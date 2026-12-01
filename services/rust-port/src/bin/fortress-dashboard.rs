@@ -75,6 +75,17 @@ fn resources() -> Vec<(&'static str, &'static str, &'static str)> {
         ("/dapp", "dapp.html", "text/html; charset=utf-8"),
         ("/assets/dapp.js", "dapp.js", "text/javascript; charset=utf-8"),
         ("/assets/dapp.css", "dapp.css", "text/css; charset=utf-8"),
+        // Public downloads (owner-approved 2026-12-01, distribution
+        // plan A). These routes are streamed from disk (see
+        // handle_get): the release zip is ~863 MB and must never be
+        // read into memory whole. The public proxy serves the same
+        // paths from its own downloads directory and never forwards
+        // them here; these routes keep loopback behaviour identical.
+        ("/downloads/FORTYX-NETWORK-v1.9-20261201.zip", "downloads/FORTYX-NETWORK-v1.9-20261201.zip", "application/zip"),
+        ("/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256", "downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256", "text/plain; charset=utf-8"),
+        ("/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "application/gzip"),
+        ("/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256", "downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256", "text/plain; charset=utf-8"),
+        ("/downloads/FULLNODE_INSTALL_GUIDE_JA.md", "downloads/FULLNODE_INSTALL_GUIDE_JA.md", "text/markdown; charset=utf-8"),
     ]
 }
 
@@ -814,6 +825,38 @@ impl Dashboard {
                 obj.insert("forte_v4_policies".into(), json!("FORTE v5 signatures compact_proof prefer fn_dsa_1024; (future only)"));
                 obj.insert("deployed_contracts".into(), contracts_count);
                 return Ok(overview);
+            }
+            "/api/starkx" => {
+                // zk-STARK shielded pool aggregates, taken from the
+                // verified snapshot (the same state the node's
+                // read-only GET /starkx exposes locally). Aggregates
+                // only: the raw commitments / nullifiers lists and
+                // the pool internals are never published.
+                let pool = state.get("starkx_pool").cloned().unwrap_or(Json::Null);
+                let activated = pool.as_map().is_some();
+                let balances = state
+                    .get("balances")
+                    .and_then(|b| b.as_map().cloned())
+                    .unwrap_or_default();
+                let escrow_addr = fortress_core::starkx::pool_x_address();
+                let list_len = |key: &str| {
+                    pool.get(key).and_then(|v| v.as_list()).map(|l| l.len()).unwrap_or(0)
+                };
+                return Ok(json!({
+                    "activated": activated,
+                    "configured": pool.get("configured").and_then(|v| v.as_bool()).unwrap_or(false),
+                    "admin": pool.get("admin").map(j2v).unwrap_or(Value::Null),
+                    "verifier": pool.get("verifier").map(j2v).unwrap_or(Value::Null),
+                    "registry": pool.get("registry").map(j2v).unwrap_or(Value::Null),
+                    "height": blocks.len(),
+                    "activation_height": fortress_core::starkx::STARKX_ACTIVATION_HEIGHT,
+                    "total_shielded": get_int(&pool, "total_shielded"),
+                    "escrow_balance": balances.get(&escrow_addr).and_then(|v| v.as_int()).unwrap_or(0),
+                    "commitments": list_len("commitments"),
+                    "nullifiers": list_len("nullifiers"),
+                    "leaf_count": get_int(&pool, "leaf_count"),
+                    "current_root": pool.get("current_root").map(j2v).unwrap_or(Value::Null),
+                }));
             }
             "/api/nodes" => return Ok(Value::Array(self.peers())),
             "/api/health" => {
@@ -1728,15 +1771,18 @@ impl FaucetQuota {
 // ---------------------------------------------------------------------------
 
 /// EVM-destination faucet amount, in native base units (the EVM
-/// subledger is 1 native unit == 1 wei). Deliberately separate from
-/// the native drip (`faucet_amount` = 10): at 10 units an EVM claim
-/// could not pay even one EVM transfer fee (21,000 gas x gas price 2
-/// = 42,000 units), so MetaMask-claimed FYX was receive-only. Raised
-/// to 100,000 by owner decision 2026-11-30 ("raise the EVM faucet to
-/// the native 10 FYX equivalent"; scale per EVM_RPC_PUBLICATION_REPORT
-/// section 7.4) so one claim covers the transfer fee with a usable
-/// remainder. The native claim amount is unchanged.
-const EVM_FAUCET_AMOUNT: i128 = 100_000;
+/// subledger is 1 native unit == 1 wei). Aligned with the native drip
+/// (`faucet_amount` = 10) by owner decision 2026-12-01, shipped
+/// together with the EVM fee schedule fix (fortress-core
+/// `evm_fee_fyx`): a plain EVM transfer now costs 1 FYX — the native
+/// MIN_FEE — so a 10-unit claim funds ten transfer fees and is no
+/// longer receive-only. History: the amount was raised to 100,000 on
+/// 2026-11-30 because under the legacy fee (21,000 gas x gas price 2
+/// = 42,000 units) a 10-unit claim could not pay even one transfer
+/// fee. That rationale ended with the fee fix; the two changes MUST
+/// deploy together — with the legacy fee still live, a 10-unit claim
+/// would be unusable.
+const EVM_FAUCET_AMOUNT: i128 = 10;
 
 const ALLOWED_BROWSER_KINDS: [&str; 13] = [
     "transfer", "delegate", "undelegate", "withdraw_delegated", "claim_staking_rewards",
@@ -1900,8 +1946,8 @@ impl Gateway {
 
     /// EVM-destination faucet claim (public EVM RPC launch, 2026-11-30).
     /// Mirrors claim() but finalises an `evm_fund` tx paying
-    /// EVM_FAUCET_AMOUNT (see the constant; raised 2026-11-30, the
-    /// native drip amount does not apply here): the faucet wallet
+    /// EVM_FAUCET_AMOUNT (see the constant; aligned with the native
+    /// drip at 10 since 2026-12-01, together with the fee fix): the faucet wallet
     /// signs a self-addressed tx whose policy names the EVM destination,
     /// crediting `evm_balances` (what eth_getBalance reads) instead of
     /// the native balance map. The quota ledger key is the destination's
@@ -2215,7 +2261,16 @@ fn handle_get(app: &App, req: &Request) -> httpx::Response {
     }
     for (route, name, media) in resources() {
         if path == route {
-            return match std::fs::read(app.ui_dir.join(name)) {
+            let full = app.ui_dir.join(name);
+            if route.starts_with("/downloads/") {
+                // Large downloads are streamed from disk in chunks
+                // (httpx file response); never read into memory.
+                return match std::fs::metadata(&full) {
+                    Ok(m) if m.is_file() => httpx::Response::file(200, media, full),
+                    _ => send(req, 503, py_error_body_typed(READ_FAIL, "FileNotFoundError"), "application/json"),
+                };
+            }
+            return match std::fs::read(&full) {
                 Ok(bytes) => send(req, 200, bytes, media),
                 Err(_) => send(req, 503, py_error_body_typed(READ_FAIL, "FileNotFoundError"), "application/json"),
             };

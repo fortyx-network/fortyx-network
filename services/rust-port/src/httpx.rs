@@ -38,11 +38,21 @@ pub struct Response {
     pub status: u16,
     pub content_type: String,
     pub body: Vec<u8>,
+    /// When set, the response body is streamed from this file in
+    /// chunks instead of being read from `body` (large downloads:
+    /// the whole file is never held in memory). `body` is unused
+    /// in that case.
+    pub file: Option<std::path::PathBuf>,
 }
 
 impl Response {
     pub fn new(status: u16, content_type: &str, body: Vec<u8>) -> Response {
-        Response { status, content_type: content_type.to_string(), body }
+        Response { status, content_type: content_type.to_string(), body, file: None }
+    }
+
+    /// Response whose body is streamed from `path` (see `file`).
+    pub fn file(status: u16, content_type: &str, path: std::path::PathBuf) -> Response {
+        Response { status, content_type: content_type.to_string(), body: Vec::new(), file: Some(path) }
     }
 }
 
@@ -207,7 +217,11 @@ fn handle_connection(mut stream: TcpStream, handler: Handler, csp: &str) {
     let (path, query_string) = split_target(&raw_target);
     let req = Request { method, raw_target, path, query_string, headers, client_ip, body };
     let resp = handler(&req);
-    let mut out: Vec<u8> = Vec::with_capacity(resp.body.len() + 512);
+    let content_length = match &resp.file {
+        Some(path) => std::fs::metadata(path).map(|m| m.len()).unwrap_or(0),
+        None => resp.body.len() as u64,
+    };
+    let mut out: Vec<u8> = Vec::with_capacity(1024);
     out.extend_from_slice(
         format!(
             "HTTP/1.0 {} {}\r\nServer: BaseHTTP/0.6 Rust\r\nDate: {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nCache-Control: no-store\r\nContent-Security-Policy: {}\r\n\r\n",
@@ -215,13 +229,35 @@ fn handle_connection(mut stream: TcpStream, handler: Handler, csp: &str) {
             reason(resp.status),
             http_date(),
             resp.content_type,
-            resp.body.len(),
+            content_length,
             csp
         )
         .as_bytes(),
     );
-    out.extend_from_slice(&resp.body);
     let _ = stream.write_all(&out);
+    match &resp.file {
+        // Streamed download: copy the file in 64 KiB chunks so an
+        // arbitrarily large body never sits in memory.
+        Some(path) => {
+            if let Ok(mut f) = std::fs::File::open(path) {
+                let mut buf = [0u8; 65_536];
+                loop {
+                    match f.read(&mut buf) {
+                        Ok(0) => break,
+                        Ok(n) => {
+                            if stream.write_all(&buf[..n]).is_err() {
+                                break;
+                            }
+                        }
+                        Err(_) => break,
+                    }
+                }
+            }
+        }
+        None => {
+            let _ = stream.write_all(&resp.body);
+        }
+    }
     let _ = stream.flush();
 }
 

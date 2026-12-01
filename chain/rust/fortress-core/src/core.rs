@@ -304,7 +304,7 @@ pub fn apply_tx_with_ctx(
     genesis_hash: Option<&str>,
     mut ctx: Option<&mut crate::evm_contract::EvmBlockCtx>,
 ) -> Result<(), Reject> {
-    if crate::evm_contract::dispatch(state, tx, ctx.as_deref_mut())? {
+    if crate::evm_contract::dispatch(state, tx, ctx.as_deref_mut(), block_height)? {
         return Ok(());
     }
     let pending = apply_tx_inner(state, tx, block_height, genesis_hash, ctx)?;
@@ -328,7 +328,7 @@ fn apply_tx_inner(
     ctx: Option<&mut crate::evm_contract::EvmBlockCtx>,
 ) -> Result<Option<(String, String, String)>, Reject> {
     if tx.get("kind").and_then(|v| v.as_str()) == Some("evm_raw_transfer") {
-        crate::evm::apply_evm_raw(state, tx)?;
+        crate::evm::apply_evm_raw(state, tx, block_height)?;
         return Ok(None);
     }
     // Format dispatch on state (design §2.1): absent = v1,

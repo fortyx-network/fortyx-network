@@ -10,10 +10,23 @@
 //!
 //! Execution is revm =43.0.3 / Cancun through the shared `fortress-evm`
 //! library. FORTYX economics:
-//! - price = min(max_fee, BASE_FEE + tip), BASE_FEE = 1 (fixed);
-//! - fee = revm gas_used * price, credited in full to `fee_pool` (no burn);
-//! - the coinbase is a reserved ordinary account; revm's tip credit to it
-//!   is removed again and routed to `fee_pool`;
+//! - price = min(max_fee, BASE_FEE + tip), BASE_FEE = 1 (fixed) — this
+//!   is the fee schedule's price input, no longer the charged rate;
+//! - fee charged = `crate::evm::evm_fee_fyx_at(block_height,
+//!   gas_used, price)` (owner spec 2026-12-01: gas accounting and the
+//!   FYX fee are decoupled; a plain transfer costs exactly the native
+//!   MIN_FEE of 1 FYX), credited in full to `fee_pool` (no burn). The
+//!   `_at` entry point applies the deployment gating of
+//!   `crate::evm::EVM_FEE_ACTIVATION_HEIGHT`: below the activation
+//!   height of a deployment build the legacy fee (gas × price) is
+//!   charged instead, so historical replay is byte-identical.
+//!   Execution runs at zero
+//!   price (the `call_readonly` convention) so revm's own deduction is
+//!   disabled and the schedule is charged once, in the accounting
+//!   below; the receipt's `effective_gas_price` is the realised price
+//!   fee / gas_used and its `fee` field is authoritative;
+//! - the coinbase is a reserved ordinary account; at zero execution
+//!   price it receives no tip or base-fee credit;
 //! - value that leaves the EVM account set without a destination
 //!   (EIP-6780 same-tx SELFDESTRUCT to self) is moved to `fee_pool` and
 //!   reported as `burned`, so supply conservation always holds;
@@ -308,7 +321,12 @@ fn receipt(
 /// Flag-on handling of the EVM kinds. Returns `Ok(true)` when the tx was
 /// handled here; `Ok(false)` means "not an EVM-flag tx, use the legacy
 /// path" (always the case on flag-off states).
-pub fn dispatch(state: &mut Json, tx: &Json, ctx: Option<&mut EvmBlockCtx>) -> Result<bool, Reject> {
+pub fn dispatch(
+    state: &mut Json,
+    tx: &Json,
+    ctx: Option<&mut EvmBlockCtx>,
+    block_height: i128,
+) -> Result<bool, Reject> {
     let kind = tx.get("kind").and_then(|v| v.as_str()).unwrap_or("");
     if kind != EVM_CONTRACT_KIND && kind != EVM_TRANSFER_KIND {
         return Ok(false);
@@ -317,7 +335,7 @@ pub fn dispatch(state: &mut Json, tx: &Json, ctx: Option<&mut EvmBlockCtx>) -> R
         return Ok(false);
     }
     if kind == EVM_TRANSFER_KIND {
-        apply_transfer_flagged(state, tx, ctx)?;
+        apply_transfer_flagged(state, tx, ctx, block_height)?;
     } else {
         let ctx = ctx.ok_or_else(|| err("evm_raw_contract requires an EVM block context"))?;
         apply_contract(state, tx, ctx)?;
@@ -325,10 +343,15 @@ pub fn dispatch(state: &mut Json, tx: &Json, ctx: Option<&mut EvmBlockCtx>) -> R
     Ok(true)
 }
 
-/// `evm_raw_transfer` on a flag-on chain: the legacy apply (unchanged
-/// arithmetic) plus the contract-recipient guard, block gas accounting and
-/// a receipt.
-fn apply_transfer_flagged(state: &mut Json, tx: &Json, ctx: Option<&mut EvmBlockCtx>) -> Result<(), Reject> {
+/// `evm_raw_transfer` on a flag-on chain: the apply (fee-schedule
+/// arithmetic since 2026-12-01) plus the contract-recipient guard, block
+/// gas accounting and a receipt.
+fn apply_transfer_flagged(
+    state: &mut Json,
+    tx: &Json,
+    ctx: Option<&mut EvmBlockCtx>,
+    block_height: i128,
+) -> Result<(), Reject> {
     let raw = parse_raw(tx, EVM_TRANSFER_KIND)?;
     let decoded = decode_signed(&raw, EVM_CHAIN_ID)
         .map_err(|_| err("EVM signature/encoding rejected"))?;
@@ -348,12 +371,15 @@ fn apply_transfer_flagged(state: &mut Json, tx: &Json, ctx: Option<&mut EvmBlock
             return Err(err("EVM block gas limit exceeded"));
         }
     }
-    crate::evm::apply_evm_raw(state, tx)?;
+    crate::evm::apply_evm_raw(state, tx, block_height)?;
     if let Some(ctx) = ctx {
         let price = effective_price(&decoded);
         ctx.gas_used += 21_000;
-        let fee = 21_000u128 * price;
-        let r = receipt(&decoded, EVM_TRANSFER_KIND, true, 21_000, ctx.gas_used, price, fee, 0, None, &[]);
+        // Same fee the apply just charged (the height-gated
+        // schedule), and the realised price it implies.
+        let fee = crate::evm::evm_fee_fyx_at(block_height, 21_000, price);
+        let r = receipt(&decoded, EVM_TRANSFER_KIND, true, 21_000, ctx.gas_used,
+                        fee / 21_000, fee, 0, None, &[]);
         ctx.receipts.push(r);
     }
     Ok(())
@@ -393,19 +419,36 @@ pub fn apply_contract(state: &mut Json, tx: &Json, ctx: &mut EvmBlockCtx) -> Res
     }
     let max = MAX_AMOUNT as u128;
     let value = if d.value > U256::from(max) { None } else { Some(d.value.to::<u128>()) };
-    let upfront = (d.gas_limit as u128).checked_mul(d.max_fee);
+    // Up-front bound under the fee schedule (owner spec 2026-12-01):
+    // the most this tx can be charged is the schedule evaluated at
+    // (gas_limit, max_fee). The legacy product gas_limit * max_fee is
+    // no longer the operative bound; it remains the schedule's cap.
+    let fee_bound = crate::evm::evm_fee_bound_fyx_at(ctx.height as i128, d.gas_limit, d.max_fee);
+    let upfront = value.and_then(|v| v.checked_add(fee_bound));
     let (value, upfront) = match (value, upfront) {
-        (Some(v), Some(u)) if u <= max && v <= max && v + u <= max => (v, u),
+        (Some(v), Some(u)) if u <= max => (v, u),
         _ => return Err(err("EVM amount/up-front fee exceeds protocol bounds")),
     };
     let balance = map_int(state, "evm_balances", &sender_key) as u128;
     if balance < value + upfront {
         return Err(err("insufficient EVM subledger funds for value + gas_limit*max_fee"));
     }
-    let block = ctx.block_context();
+    // Execution runs at zero price (the `call_readonly` convention):
+    // revm's gas metering and execution semantics are untouched, but
+    // its own fee deduction is disabled, so the FYX fee is charged
+    // exactly once — by the schedule, in the accounting below. (The
+    // GASPRICE / BASEFEE opcodes therefore read 0 during contract
+    // execution; both are fee-market parameters, not computation.)
+    let mut block = ctx.block_context();
+    block.basefee = 0;
+    let mut req = TxRequest::from_signed(&d);
+    req.gas_price = 0;
+    if req.tx_type == 2 {
+        req.priority_fee = Some(0);
+    }
     let outcome = {
         let src = JsonSource { state, hashes: &ctx.hashes };
-        match transact(&src, &block, &TxRequest::from_signed(&d)) {
+        match transact(&src, &block, &req) {
             Ok(o) => o,
             Err(ExecError::Invalid(e)) => return Err(err(format!("revm validation rejected: {e}"))),
             Err(ExecError::Fatal(e)) => return Err(err(format!("revm fatal: {e}"))),
@@ -413,13 +456,15 @@ pub fn apply_contract(state: &mut Json, tx: &Json, ctx: &mut EvmBlockCtx) -> Res
     };
     let price = effective_price(&d);
     let gas = outcome.gas_used as u128;
-    let fee = gas.checked_mul(price).ok_or_else(|| err("EVM fee overflow"))?;
-    let tip_paid = gas * (price - BASE_FEE as u128);
+    // The charged fee: the schedule over the gas revm actually used
+    // and the sender's effective price.
+    let fee = crate::evm::evm_fee_fyx_at(ctx.height as i128, outcome.gas_used, price);
     if fee > max {
         return Err(err("EVM amount/up-front fee exceeds protocol bounds"));
     }
     // Accounting over touched accounts (prior values from the state).
-    let cb = coinbase();
+    // Zero-price execution moved no fee, so over the touched set the
+    // balances conserve value exactly apart from `burned` below.
     let src_state: &Json = state;
     let mut before: u128 = 0;
     let mut after: u128 = 0;
@@ -427,24 +472,36 @@ pub fn apply_contract(state: &mut Json, tx: &Json, ctx: &mut EvmBlockCtx) -> Res
     for (addr, ch) in &outcome.changes {
         let prior = map_int(src_state, "evm_balances", &hex_addr(addr));
         before += prior as u128;
-        let mut bal = ch.balance;
-        if *addr == cb {
-            if bal < U256::from(tip_paid) {
-                return Err(err("EVM accounting inconsistent (coinbase)"));
-            }
-            bal -= U256::from(tip_paid);
-        }
-        let bal = if ch.destroyed { 0 } else { u256_to_amount(bal)? as u128 };
+        let bal = if ch.destroyed { 0 } else { u256_to_amount(ch.balance)? as u128 };
         after += bal;
         finals.insert(*addr, bal);
     }
-    if tip_paid > 0 && !outcome.changes.contains_key(&cb) {
-        return Err(err("EVM accounting inconsistent (tip)"));
-    }
-    if before < after + fee {
+    if before < after {
         return Err(err("EVM accounting inconsistent (value created)"));
     }
-    let burned = before - after - fee;
+    // Value that left the EVM account set without a destination
+    // (EIP-6780 same-tx SELFDESTRUCT to self), routed to `fee_pool`.
+    let burned = before - after;
+    // Deduct the fee from the sender's final balance. The up-front
+    // bound guarantees coverage: zero-price execution removes at most
+    // the tx value from the sender, and balance >= value + fee bound
+    // was checked before execution.
+    match finals.get_mut(&d.from) {
+        Some(bal) => {
+            if *bal < fee {
+                return Err(err("EVM accounting inconsistent (fee)"));
+            }
+            *bal -= fee;
+        }
+        None => {
+            // The sender was not touched by execution; its state
+            // balance is charged in the mutation section below.
+            let prior = map_int(src_state, "evm_balances", &sender_key) as u128;
+            if prior < fee {
+                return Err(err("EVM accounting inconsistent (fee)"));
+            }
+        }
+    }
     let fee_pool = state.get("fee_pool").and_then(|v| v.as_int()).unwrap_or(0) as u128;
     if fee_pool + fee + burned > max {
         return Err(err("fee pool overflow"));
@@ -495,12 +552,25 @@ pub fn apply_contract(state: &mut Json, tx: &Json, ctx: &mut EvmBlockCtx) -> Res
             }
         }
     }
+    if !outcome.changes.contains_key(&d.from) {
+        // The sender was not touched by execution: charge the fee to
+        // its untouched state balance and consume the nonce here.
+        let prior = map_int(state, "evm_balances", &sender_key);
+        map_mut(state, "evm_balances")
+            .insert(sender_key.clone(), Json::Int(prior - fee as i128));
+        map_mut(state, "evm_nonces")
+            .insert(sender_key.clone(), Json::Int(state_nonce + 1));
+    }
     if let Some(m) = state.as_map_mut() {
         m.insert("fee_pool".into(), Json::Int((fee_pool + fee + burned) as i128));
     }
     ctx.gas_used += outcome.gas_used;
     let ok = outcome.status == Status::Success;
-    let r = receipt(&d, EVM_CONTRACT_KIND, ok, outcome.gas_used, ctx.gas_used, price, fee, burned,
+    // The receipt's effective_gas_price is the realised price implied
+    // by the charged fee (fee / gas_used); the `fee` field is the
+    // authoritative charged amount.
+    let realised_price = if gas > 0 { fee / gas } else { 0 };
+    let r = receipt(&d, EVM_CONTRACT_KIND, ok, outcome.gas_used, ctx.gas_used, realised_price, fee, burned,
                     outcome.created_address, &outcome.logs);
     ctx.receipts.push(r);
     Ok(())

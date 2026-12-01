@@ -73,6 +73,7 @@ const SUBMIT_G_BURST: f64 = 20.0;
 
 const FAUCET_PATH: &str = "/api/faucet/claim";
 const FAUCET_AMOUNT: i64 = 10;
+const EVM_FAUCET_AMOUNT: i64 = 10;
 const FAUCET_IP_WINDOW: i64 = 86_400;
 const FAUCET_ADDR_WINDOW: i64 = 86_400;
 const FAUCET_ATTEMPTS_MAX: i64 = 5;
@@ -209,6 +210,9 @@ struct Shared {
     stats_db_path: PathBuf,
     evm_host: String,
     evm_port: u16,
+    /// Directory the public download files are streamed from
+    /// (see the /downloads/ interception in `Proxy::get`).
+    download_dir: PathBuf,
 }
 
 fn take(
@@ -333,6 +337,9 @@ fn api_matches(kind: SiteKind, path: &str) -> bool {
                 // Solana bridge status polling (GET only; the query
                 // string carries the lock_id, validated downstream).
                 "bridge/status",
+                // zk-STARK shielded pool aggregates (GET only;
+                // dashboard snapshot aggregation, added 2026-12-01).
+                "starkx",
             ];
             if LITERALS.contains(&rest) {
                 return true;
@@ -462,6 +469,36 @@ impl Proxy {
     }
 }
 
+/// Public download routes (dashboard site only): URL path ->
+/// (file name inside the downloads directory, Content-Type, send
+/// `Content-Disposition: attachment`). The files themselves are
+/// streamed from disk by the proxy; see the interception in
+/// `Proxy::get`.
+fn download_route(path: &str) -> Option<(&'static str, &'static str, bool)> {
+    match path {
+        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip" => {
+            Some(("FORTYX-NETWORK-v1.9-20261201.zip", "application/zip", true))
+        }
+        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256" => {
+            Some(("FORTYX-NETWORK-v1.9-20261201.zip.sha256", "text/plain; charset=utf-8", false))
+        }
+        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz" => {
+            Some(("fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "application/gzip", true))
+        }
+        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256" => {
+            Some((
+                "fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256",
+                "text/plain; charset=utf-8",
+                false,
+            ))
+        }
+        "/downloads/FULLNODE_INSTALL_GUIDE_JA.md" => {
+            Some(("FULLNODE_INSTALL_GUIDE_JA.md", "text/markdown; charset=utf-8", false))
+        }
+        _ => None,
+    }
+}
+
 impl Routing for Proxy {
     fn get(&self, conn: &mut Conn, req: &Request, head: bool) -> Flow {
         let raw = req.path.clone();
@@ -534,6 +571,33 @@ impl Routing for Proxy {
                 &[],
                 head,
             );
+        }
+        if self.site.kind == SiteKind::Dashboard {
+            if let Some((fname, ctype, attach)) = download_route(path) {
+                // Public downloads are streamed from disk by the
+                // proxy itself (the /robots.txt precedent): the
+                // release zip is ~863 MB, far beyond the upstream
+                // MAX_RESP cap, and neither the proxy nor the
+                // dashboard may buffer it in memory. The request has
+                // already passed the statics allowlist and the rate
+                // limiter above.
+                let full = self.shared.download_dir.join(fname);
+                if !full.is_file() {
+                    return self.deny(conn, req, 404, "not found", head);
+                }
+                let mut extra: Vec<(String, String)> = vec![
+                    ("X-Frame-Options".to_string(), "DENY".to_string()),
+                    ("Referrer-Policy".to_string(), "no-referrer".to_string()),
+                    ("Cache-Control".to_string(), "public, max-age=60".to_string()),
+                ];
+                if attach {
+                    extra.push((
+                        "Content-Disposition".to_string(),
+                        format!("attachment; filename=\"{}\"", fname),
+                    ));
+                }
+                return conn.send_file(req, 200, &full, ctype, &extra, head);
+            }
         }
         let is_api = path.starts_with("/api/");
         if is_api {
@@ -967,15 +1031,15 @@ impl Proxy {
         // relayed to the dashboard. For an EVM destination the ledger
         // key is the normalised 0x address — a namespace that cannot
         // collide with native fort1 keys.
-        let (addr, fwd_body) = match shape {
+        let (addr, fwd_body, amount) = match shape {
             Some(ClaimShape::Native(a)) if faucet_addr_ok(&a) => {
                 let body = format!("{{\"address\":\"{}\"}}", a);
-                (a, body)
+                (a, body, FAUCET_AMOUNT)
             }
             Some(ClaimShape::Evm(a)) if evm_addr_ok(&a) => {
                 let norm = a.to_lowercase();
                 let body = format!("{{\"evm_address\":\"{}\"}}", norm);
-                (norm, body)
+                (norm, body, EVM_FAUCET_AMOUNT)
             }
             Some(ClaimShape::Evm(_)) => {
                 return self.fj_error(
@@ -1038,7 +1102,7 @@ impl Proxy {
             keys: vec![ip_key.clone(), addr.clone()],
             submit: false,
         };
-        self.faucet_forward(conn, req, &ip_key, &addr, &fwd_body, now)
+        self.faucet_forward(conn, req, &ip_key, &addr, &fwd_body, now, amount)
     }
 
     fn faucet_forward(
@@ -1049,6 +1113,7 @@ impl Proxy {
         addr: &str,
         fwd_body: &str,
         now: i64,
+        amount: i64,
     ) -> Flow {
         match faucet_check(&self.shared.db_path, ip_key, addr, now) {
             Ok(Some((code, msg, retry))) => {
@@ -1124,7 +1189,7 @@ impl Proxy {
                         "block_hash",
                         r.get("block_hash").cloned().unwrap_or(Value::Null),
                     ),
-                    ("amount", int(FAUCET_AMOUNT)),
+                    ("amount", int(amount)),
                 ]),
             );
         }
@@ -1934,6 +1999,19 @@ fn main() {
     };
     let (evm_host, evm_port) =
         split_hostport(&env_or("FYX_PROXY_EVM_TARGET", "127.0.0.1:18745"), 18745);
+    // Public downloads are streamed from this directory by the proxy
+    // itself (they exceed the upstream MAX_RESP cap by design and
+    // must never be buffered). Default: `downloads/` next to the
+    // proxy binary, mirroring the faucet DB's exe-relative default.
+    let download_dir = match std::env::var("FYX_PROXY_DOWNLOAD_DIR") {
+        Ok(p) => PathBuf::from(p),
+        Err(_) => {
+            let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("."));
+            exe.parent()
+                .map(|d| d.join("downloads"))
+                .unwrap_or_else(|| PathBuf::from("downloads"))
+        }
+    };
     let shared = Arc::new(Shared {
         buckets: Mutex::new(HashMap::new()),
         cache: Mutex::new(HashMap::new()),
@@ -1943,6 +2021,7 @@ fn main() {
         stats_db_path,
         evm_host,
         evm_port,
+        download_dir,
     });
     let dash_statics: HashSet<&'static str> = [
         "/",
@@ -1963,6 +2042,15 @@ fn main() {
         "/assets/fortyx-coin.webp",
         "/assets/fortyx-wordmark.svg",
         "/favicon.svg",
+        // Public downloads (owner-approved 2026-12-01, distribution
+        // plan A). These are streamed from disk by the proxy itself
+        // (see the interception in Proxy::get); they are never
+        // forwarded upstream, whose responses are capped at MAX_RESP.
+        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip",
+        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256",
+        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz",
+        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256",
+        "/downloads/FULLNODE_INSTALL_GUIDE_JA.md",
     ]
     .into_iter()
     .collect();

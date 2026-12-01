@@ -167,6 +167,52 @@ impl Conn {
         Ok(())
     }
 
+    /// Stream a file from disk as the response body: the headers are
+    /// written first, then the file is copied to the socket in
+    /// 64 KiB chunks, so an arbitrarily large download (the ~863 MB
+    /// release zip) is never held in memory — unlike `send`, which
+    /// takes a complete in-memory body, and unlike the upstream
+    /// fetch path, which caps responses at MAX_RESP. Header
+    /// conventions mirror `send`.
+    pub fn send_file(
+        &mut self,
+        req: &Request,
+        code: u16,
+        path: &std::path::Path,
+        ctype: &str,
+        extra: &[(String, String)],
+        head: bool,
+    ) -> Flow {
+        let len = std::fs::metadata(path).map_err(|_| ())?.len();
+        self.log_request(req, code);
+        let phrase = pyutil::reason_phrase(code).ok_or(())?;
+        if !req.http09 {
+            self.status_line(code, phrase)?;
+            let mut hdr = format!(
+                "Content-Type: {}\r\nContent-Length: {}\r\nX-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\n",
+                ctype, len
+            );
+            for (k, v) in extra {
+                hdr.push_str(&format!("{}: {}\r\n", k, v));
+            }
+            hdr.push_str("\r\n");
+            self.writer.write_all(hdr.as_bytes()).map_err(|_| ())?;
+        }
+        if !head {
+            let mut file = std::fs::File::open(path).map_err(|_| ())?;
+            let mut buf = [0u8; 65_536];
+            loop {
+                match file.read(&mut buf) {
+                    Ok(0) => break,
+                    Ok(n) => self.writer.write_all(&buf[..n]).map_err(|_| ())?,
+                    Err(_) => return Err(()),
+                }
+            }
+        }
+        self.writer.flush().map_err(|_| ())?;
+        Ok(())
+    }
+
     /// Mirror of `send_error` for the cases where self.path exists
     /// (header-stage 431s and unknown-method 501s).
     pub fn send_error(&mut self, req: &Request, code: u16, message: &str, explain: &str) -> Flow {

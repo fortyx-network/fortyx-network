@@ -6,7 +6,7 @@
   const t = (key, params) => I18N ? I18N.t(key, params) : key;
   const localeTag = () => I18N ? I18N.locale() : 'ja-JP';
   const state = {view:'overview', overview:null, blocksPage:1, txPage:1, blocksTotal:0, txTotal:0, busy:false};
-  const names = {overview:t('dash.view.overview'),blocks:t('dash.view.blocks'),transactions:t('dash.view.transactions'),network:t('dash.view.network'),p2p:t('dash.view.p2p'),shards:t('dash.view.shards'),contracts:t('dash.view.contracts'),agents:t('dash.view.agents'),ai:t('dash.view.ai'),evm:t('dash.view.evm'),tools:t('dash.view.tools'),wallet:t('dash.view.wallet'),ide:t('dash.view.ide'),quantum:t('dash.view.quantum'),bridge:t('dash.view.bridge'),faucet:t('dash.view.faucet'),staking:t('dash.view.staking'),swap:t('dash.view.swap'),docs:t('dash.view.docs')};
+  const names = {overview:t('dash.view.overview'),blocks:t('dash.view.blocks'),transactions:t('dash.view.transactions'),network:t('dash.view.network'),p2p:t('dash.view.p2p'),shards:t('dash.view.shards'),contracts:t('dash.view.contracts'),agents:t('dash.view.agents'),ai:t('dash.view.ai'),evm:t('dash.view.evm'),tools:t('dash.view.tools'),wallet:t('dash.view.wallet'),ide:t('dash.view.ide'),quantum:t('dash.view.quantum'),bridge:t('dash.view.bridge'),faucet:t('dash.view.faucet'),staking:t('dash.view.staking'),swap:t('dash.view.swap'),docs:t('dash.view.docs'),links:t('dash.view.links')};
   const nf = n => (typeof n === 'number' ? n.toLocaleString(localeTag()) : (n ?? '—'));
   const h = v => String(v ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const short = (value, length=18) => {const t=String(value??'—');if(t.length<=length)return t;const tail=Math.min(6,Math.max(4,Math.floor(length/3)));return t.slice(0,Math.max(6,length-tail-1))+'…'+t.slice(-tail)};
@@ -53,9 +53,21 @@
   }
   async function refreshOverview(){
     if(state.busy)return;state.busy=true;
-    try{const data=await api('/api/overview');overviewRender(data);await loadRecentBlocks();try{const sh=await api('/api/shards');showNum('hero-shards',sh.shard_count);}catch(_){show('hero-shards','—');}loadVisitors();}
+    try{const data=await api('/api/overview');overviewRender(data);await loadRecentBlocks();try{const sh=await api('/api/shards');showNum('hero-shards',sh.shard_count);}catch(_){show('hero-shards','—');}loadVisitors();loadStarkx();}
     catch(e){error(t('dash.error.explorerFetch',{message:e.message}))}
     finally{state.busy=false}
+  }
+  // ZK-STARK pool panel (quantum view): replace the static snapshot
+  // text with live aggregates from /api/starkx. On any failure (or a
+  // chain whose pool is not activated) the server-rendered snapshot
+  // text is left untouched, so the panel never shows broken values.
+  async function loadStarkx(){
+    const el=$('starkx-pool-state');if(!el)return;
+    try{
+      const d=await api('/api/starkx');
+      if(!d||!d.activated)return;
+      el.textContent=t('idx.starkx.004',{height:nf(d.height),shielded:nf(d.total_shielded),escrow:nf(d.escrow_balance),commitments:nf(d.commitments),nullifiers:nf(d.nullifiers),leaves:nf(d.leaf_count)});
+    }catch(_){/* keep the static snapshot text */}
   }
   async function loadVisitors(){
     const rows=$('visitors-rows');if(!rows)return;

@@ -34,7 +34,7 @@
 //!   is with the default backend ('python'), under which no revm
 //!   re-check runs.
 
-use crate::core::{CHAIN_ID, EVM_CONSENSUS_CHAIN_ID};
+use crate::core::{CHAIN_ID, EVM_CONSENSUS_CHAIN_ID, MIN_FEE};
 use crate::json::Json;
 use crate::policy::MAX_AMOUNT;
 use crate::Reject;
@@ -159,6 +159,9 @@ fn big_mul_small(a: &[u8], m: u32) -> Big {
     out
 }
 
+// Retained for parity with the Python int toolkit (and exercised by
+// the tests); the fee schedule made its last production use obsolete.
+#[allow(dead_code)]
 fn big_mul(a: &[u8], b: &[u8]) -> Big {
     if a.is_empty() || b.is_empty() {
         return Vec::new();
@@ -500,6 +503,113 @@ fn parse_data(value: &Json) -> Option<Vec<u8>> {
 }
 
 // ---------------------------------------------------------------------------
+// The FORTYX fee schedule (owner spec 2026-12-01). EVM gas accounting and
+// the FYX fee actually charged are decoupled: gas limits, gas consumption
+// and execution semantics stay exactly Ethereum's, and only the
+// conversion from (gas_used, effective_price) to a charged FYX amount is
+// chain policy. The conversion lives here, in one function, so that the
+// charge itself, the balance checks, the up-front bound and the
+// receipts all read the same number.
+//
+//   legacy = gas_used * effective_price        (the legacy Ethereum form)
+//   fee    = max(MIN_FEE, min(ceil(legacy / EVM_FEE_DIVISOR), legacy))
+//
+// EVM_FEE_DIVISOR = 21_000 * 2: at the reference price 2 (the price
+// eth_gasPrice quotes), 21_000 gas of work costs exactly MIN_FEE
+// (1 FYX) — the native transfer fee. The fee grows linearly with gas
+// used and with the price the sender chose, never exceeds the legacy
+// amount (for legacy >= 1), and is never zero: the MIN_FEE floor takes
+// precedence in the degenerate legacy == 0 corner, where a zero fee is
+// prohibited. All arithmetic is saturating u128; an absurd (gas,
+// price) pair yields an absurd fee that no balance can cover, and the
+// callers' protocol-bounds checks reject it exactly as before.
+// ---------------------------------------------------------------------------
+
+pub const EVM_FEE_DIVISOR: u128 = 42_000;
+
+/// The FYX fee charged for `gas_used` gas at `effective_price`.
+pub fn evm_fee_fyx(gas_used: u64, effective_price: u128) -> u128 {
+    let legacy = (gas_used as u128).saturating_mul(effective_price);
+    let scaled = legacy / EVM_FEE_DIVISOR + u128::from(legacy % EVM_FEE_DIVISOR != 0);
+    scaled.min(legacy).max(MIN_FEE as u128)
+}
+
+/// The most `evm_fee_fyx` can charge a transaction with this gas limit
+/// and fee cap. The schedule is monotone non-decreasing in both
+/// arguments and the effective price never exceeds the cap, so
+/// evaluating it at (gas_limit, max_fee) bounds every execution.
+pub fn evm_fee_bound_fyx(gas_limit: u64, max_fee: u128) -> u128 {
+    evm_fee_fyx(gas_limit, max_fee)
+}
+
+/// Activation height for the fee schedule (deployment-gated rollout,
+/// the `starkx::STARKX_ACTIVATION_HEIGHT` pattern). Compile-time on
+/// purpose: it is a consensus parameter, and a per-node env/config
+/// value could diverge between validators and fork the chain at the
+/// activation block. `None` applies the schedule at every height (the
+/// configuration the schedule was developed and measured in). With
+/// `Some(h)`, blocks below `h` charge the legacy fee (gas × price,
+/// with the legacy up-front bound), reproducing the pre-schedule
+/// code exactly, so replay of pre-activation history stays
+/// byte-identical; blocks at or above `h` charge the schedule. The
+/// value is set per deployment build and recorded in the deployment
+/// report. (This tree carries Some(171): the resident-chain rollout
+/// of 2026-12-01, set at tip 121 + 50.)
+pub const EVM_FEE_ACTIVATION_HEIGHT: Option<i128> = Some(171);
+
+/// The pre-schedule fee: the legacy Ethereum form, gas × price.
+fn evm_fee_legacy(gas: u64, price: u128) -> u128 {
+    (gas as u128).saturating_mul(price)
+}
+
+fn fee_with_activation(activation: Option<i128>, height: i128, gas: u64, price: u128) -> u128 {
+    match activation {
+        Some(h) if height < h => evm_fee_legacy(gas, price),
+        _ => evm_fee_fyx(gas, price),
+    }
+}
+
+fn bound_with_activation(
+    activation: Option<i128>,
+    height: i128,
+    gas_limit: u64,
+    max_fee: u128,
+) -> u128 {
+    match activation {
+        Some(h) if height < h => evm_fee_legacy(gas_limit, max_fee),
+        _ => evm_fee_bound_fyx(gas_limit, max_fee),
+    }
+}
+
+/// The FYX fee charged for a transaction applied in block `height`:
+/// the legacy amount below the activation height (when a deployment
+/// build sets one), the schedule at or above it.
+pub fn evm_fee_fyx_at(height: i128, gas_used: u64, effective_price: u128) -> u128 {
+    fee_with_activation(EVM_FEE_ACTIVATION_HEIGHT, height, gas_used, effective_price)
+}
+
+/// The up-front bound companion to `evm_fee_fyx_at`, same gating.
+pub fn evm_fee_bound_fyx_at(height: i128, gas_limit: u64, max_fee: u128) -> u128 {
+    bound_with_activation(EVM_FEE_ACTIVATION_HEIGHT, height, gas_limit, max_fee)
+}
+
+fn big_to_u64_saturating(a: &[u8]) -> u64 {
+    let mut v: u64 = 0;
+    for byte in a {
+        v = v.saturating_mul(256).saturating_add(*byte as u64);
+    }
+    v
+}
+
+fn big_to_u128_saturating(a: &[u8]) -> u128 {
+    let mut v: u128 = 0;
+    for byte in a {
+        v = v.saturating_mul(256).saturating_add(*byte as u128);
+    }
+    v
+}
+
+// ---------------------------------------------------------------------------
 // `_apply_evm_raw`.
 // ---------------------------------------------------------------------------
 
@@ -522,7 +632,7 @@ fn set_in_map(state: &mut Json, field: &str, key: &str, value: Json) {
     }
 }
 
-pub fn apply_evm_raw(state: &mut Json, tx: &Json) -> Result<(), Reject> {
+pub fn apply_evm_raw(state: &mut Json, tx: &Json, block_height: i128) -> Result<(), Reject> {
     if !tx.key_set_eq(&["chain_id", "kind", "raw"])
         || tx.get("chain_id").and_then(|v| v.as_str()) != Some(CHAIN_ID)
         || tx.get("kind").and_then(|v| v.as_str()) != Some("evm_raw_transfer")
@@ -564,6 +674,10 @@ pub fn apply_evm_raw(state: &mut Json, tx: &Json) -> Result<(), Reject> {
     } else {
         one_plus_tip
     };
+    // The legacy Ethereum-form amount (price * 21_000) is retained as
+    // the protocol-bounds reference: an abnormal amount or price still
+    // rejects here exactly as before. The fee actually charged is the
+    // fee schedule's (`evm_fee_fyx`), never the legacy amount.
     let gas_fee = big_mul_small(&price, 21000);
     let amount = &parsed.value;
     let amount_plus_fee = big_add(amount, &gas_fee);
@@ -576,18 +690,26 @@ pub fn apply_evm_raw(state: &mut Json, tx: &Json) -> Result<(), Reject> {
     }
     let amount_i = big_to_i128_bounded(amount).unwrap();
     let gas_fee_i = big_to_i128_bounded(&gas_fee).unwrap();
+    // gas_fee = price * 21_000 exactly, so the division recovers the
+    // effective price; the bounds check above bounds it far inside u128.
+    let fee_i = evm_fee_fyx_at(block_height, 21_000, (gas_fee_i / 21_000) as u128) as i128;
     let state_nonce = evm_map_get(state, "evm_nonces", &sender);
     if big_cmp(&parsed.nonce, &big_from_i128(state_nonce)) != Ordering::Equal {
         return Err(err("EVM nonce mismatch/replay"));
     }
     let before = evm_map_get(state, "evm_balances", &sender);
-    if before < amount_i + gas_fee_i {
+    if before < amount_i + fee_i {
         return Err(err("insufficient EVM subledger funds"));
     }
-    // Rule v2 (Ethereum/revm semantics): the sender must cover the
-    // MAXIMUM up-front cost value + gas_limit * max_fee_per_gas.
-    let upfront = big_add(amount, &big_mul(&parsed.gas, &parsed.cap));
-    if big_cmp(&big_from_i128(before), &upfront) == Ordering::Less {
+    // Rule v2 (Ethereum/revm semantics, fee-schedule form): the sender
+    // must cover the MAXIMUM up-front cost value + the schedule's fee
+    // bound at (gas_limit, max_fee_per_gas).
+    let fee_bound = evm_fee_bound_fyx_at(
+        block_height,
+        big_to_u64_saturating(&parsed.gas),
+        big_to_u128_saturating(&parsed.cap),
+    );
+    if (amount_i as u128).saturating_add(fee_bound) > before as u128 {
         return Err(err(
             "insufficient EVM subledger funds for up-front gas_limit*max_fee (rule v2)",
         ));
@@ -597,16 +719,16 @@ pub fn apply_evm_raw(state: &mut Json, tx: &Json) -> Result<(), Reject> {
         return Err(err("EVM balance overflow"));
     }
     let fee_pool = state.get("fee_pool").and_then(|v| v.as_int()).unwrap_or(0);
-    if fee_pool > MAX_AMOUNT - gas_fee_i {
+    if fee_pool > MAX_AMOUNT - fee_i {
         return Err(err("fee pool overflow"));
     }
     // Transactional, deterministic mutation AFTER all validation —
     // identical assignment order to Python, including creating a zero
     // entry for a first-time recipient of a zero-value transfer.
     let sender_after = if sender == recipient {
-        before - gas_fee_i
+        before - fee_i
     } else {
-        before - amount_i - gas_fee_i
+        before - amount_i - fee_i
     };
     set_in_map(state, "evm_balances", &sender, Json::Int(sender_after));
     if sender != recipient {
@@ -615,7 +737,7 @@ pub fn apply_evm_raw(state: &mut Json, tx: &Json) -> Result<(), Reject> {
     }
     set_in_map(state, "evm_nonces", &sender, Json::Int(state_nonce + 1));
     if let Some(map) = state.as_map_mut() {
-        map.insert("fee_pool".into(), Json::Int(fee_pool + gas_fee_i));
+        map.insert("fee_pool".into(), Json::Int(fee_pool + fee_i));
     }
     Ok(())
 }
@@ -655,6 +777,90 @@ mod tests {
         assert!(rlp_parse(&[0xb8, 0x01, 0x61], 0, 0).is_err());
         // Trailing data must fault at the decode level.
         assert!(rlp_decode(&[0x61, 0x61]).is_err());
+    }
+
+    #[test]
+    fn evm_fee_schedule() {
+        // Reference point: 21,000 gas at the quoted price 2 costs
+        // exactly the native MIN_FEE (1 FYX).
+        assert_eq!(evm_fee_fyx(21_000, 2), 1);
+        assert_eq!(evm_fee_fyx(21_000, 1), 1);
+        // Zero price / zero gas: the MIN_FEE floor forbids a zero fee.
+        assert_eq!(evm_fee_fyx(21_000, 0), 1);
+        assert_eq!(evm_fee_fyx(0, 0), 1);
+        assert_eq!(evm_fee_fyx(0, 7), 1);
+        // Exactly 21,000 gas at higher prices scales from the floor.
+        assert_eq!(evm_fee_fyx(21_000, 4), 2);
+        assert_eq!(evm_fee_fyx(21_000, 100), 50);
+        // Contract-scale gas at the reference price: ceil(gas*2/42_000).
+        assert_eq!(evm_fee_fyx(42_000, 2), 2);
+        assert_eq!(evm_fee_fyx(100_000, 2), 5);
+        assert_eq!(evm_fee_fyx(207_291, 2), 10);
+        assert_eq!(evm_fee_fyx(1_000_000, 2), 48);
+        // Invariants over the boundary grid: never zero, never above
+        // the legacy amount (whenever legacy >= 1 and unsaturated),
+        // monotone non-decreasing in both arguments, no overflow.
+        let gases = [0u64, 1, 20_999, 21_000, 21_001, 100_000, 1_000_000, u64::MAX];
+        let prices = [0u128, 1, 2, 3, 1_000, 1_000_000, u128::MAX];
+        for gas in gases {
+            for price in prices {
+                let fee = evm_fee_fyx(gas, price);
+                assert!(fee >= 1, "gas={gas} price={price}");
+                let legacy = (gas as u128).saturating_mul(price);
+                if (1..u128::MAX).contains(&legacy) {
+                    assert!(fee <= legacy, "gas={gas} price={price} fee={fee} legacy={legacy}");
+                }
+            }
+        }
+        for price in prices {
+            let mut prev = 0u128;
+            for gas in gases {
+                let fee = evm_fee_fyx(gas, price);
+                assert!(fee >= prev, "gas monotone: price={price} gas={gas}");
+                prev = fee;
+            }
+        }
+        // The up-front bound is the same function at the limits.
+        assert_eq!(evm_fee_bound_fyx(21_000, 2), evm_fee_fyx(21_000, 2));
+        assert!(evm_fee_bound_fyx(1_000_000, 2) >= evm_fee_fyx(999_999, 2));
+        assert!(evm_fee_bound_fyx(100_000, 3) >= evm_fee_fyx(100_000, 2));
+    }
+
+    #[test]
+    fn evm_fee_activation_dispatch() {
+        // No activation configured: the schedule applies at every
+        // height (the lab-verified configuration).
+        assert_eq!(fee_with_activation(None, 1, 21_000, 2), 1);
+        assert_eq!(fee_with_activation(None, 1_000_000, 21_000, 2), 1);
+        assert_eq!(bound_with_activation(None, 1, 1_000_000, 2), 48);
+        // Activation at 100: strictly below it the legacy form is
+        // charged (byte-identical replay of pre-schedule history);
+        // at and above it the schedule applies.
+        let act = Some(100);
+        assert_eq!(fee_with_activation(act, 1, 21_000, 2), 42_000);
+        assert_eq!(fee_with_activation(act, 99, 21_000, 2), 42_000);
+        assert_eq!(fee_with_activation(act, 100, 21_000, 2), 1);
+        assert_eq!(fee_with_activation(act, 101, 21_000, 2), 1);
+        assert_eq!(fee_with_activation(act, 99, 207_291, 2), 414_582);
+        assert_eq!(fee_with_activation(act, 100, 207_291, 2), 10);
+        // The up-front bound follows the same gating.
+        assert_eq!(bound_with_activation(act, 99, 1_000_000, 2), 2_000_000);
+        assert_eq!(bound_with_activation(act, 100, 1_000_000, 2), 48);
+        // The public entry points read the tree's constant, in
+        // whichever configuration the current build carries.
+        match EVM_FEE_ACTIVATION_HEIGHT {
+            None => {
+                assert_eq!(evm_fee_fyx_at(1, 21_000, 2), evm_fee_fyx(21_000, 2));
+                assert_eq!(evm_fee_bound_fyx_at(1, 21_000, 2), evm_fee_bound_fyx(21_000, 2));
+            }
+            Some(h) => {
+                assert_eq!(evm_fee_fyx_at(h, 21_000, 2), evm_fee_fyx(21_000, 2));
+                assert_eq!(evm_fee_bound_fyx_at(h, 21_000, 2), evm_fee_bound_fyx(21_000, 2));
+                if h > 1 {
+                    assert_eq!(evm_fee_fyx_at(h - 1, 21_000, 2), 42_000);
+                }
+            }
+        }
     }
 
     #[test]
