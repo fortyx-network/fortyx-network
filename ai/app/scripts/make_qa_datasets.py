@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Deterministic QA extraction from the owner's FORTYX documents (M2).
+
+Rules (owner's standing rule): QA content is produced ONLY by deterministic
+extraction from document structure (tables, bold-lead bullets, headings,
+bold numeric spans). No LLM free-writing is involved anywhere in this file:
+every question is a fixed template and every answer is a verbatim span of
+the source document.
+
+Train and eval come from disjoint documents. Overlap between the two
+output texts is mechanically verified (normalized line hashes and 50-char
+shingle hashes must both be 0) or the script fails without writing files.
+"""
+import hashlib
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FORTYX = Path.home() / "workspace" / "fortyx"
+FORTYXAI = Path.home() / "workspace" / "fortyx-ai"
+
+TRAIN_SOURCES = [
+    FORTYX / "DEVELOPMENT_POLICY_20261128.md",
+    FORTYX / "CHAIN_LINEAGE.md",
+    FORTYX / "MULTIHOST_PLAN_V2_20261128.md",
+    FORTYX / "app-v182-src" / "docs" / "FORTE_LANGUAGE.md",
+    FORTYXAI / "FORTYX_AI_FEASIBILITY_20261128.md",
+]
+EVAL_SOURCES = [
+    FORTYX / "PERFORMANCE_STATUS_20261128.md",
+    FORTYX / "MULTIHOST_READINESS_20261128.md",
+]
+
+MAX_TRAIN = 420
+MAX_EVAL = 220
+
+
+def clean(s: str) -> str:
+    s = s.replace("**", "").replace("`", "")
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)  # md links -> text
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def first_sentence(s: str) -> str:
+    s = clean(s)
+    parts = re.split(r"(?<=。)", s)
+    out = parts[0] if parts else s
+    if len(out) < 10 and len(parts) > 1:
+        out = parts[0] + parts[1]
+    return out.strip()
+
+
+def is_hashlike(s: str) -> bool:
+    return bool(re.fullmatch(r"[0-9a-f]{44,}", s.strip()))
+
+
+def extract_tables(lines, srcname):
+    pairs = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.strip().startswith("|") and i + 1 < len(lines) and re.match(
+            r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]
+        ):
+            header = [clean(c) for c in line.strip().strip("|").split("|")]
+            i += 2
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                cells = [clean(c) for c in lines[i].strip().strip("|").split("|")]
+                if len(cells) == len(header) and len(cells) >= 3:
+                    subject = cells[0]
+                    if 2 <= len(subject) <= 40:
+                        for h, v in zip(header[1:], cells[1:]):
+                            if 1 <= len(v) <= 100 and not is_hashlike(v) and h:
+                                pairs.append(
+                                    {
+                                        "q": f"{subject}の{h}は何ですか",
+                                        "a": v,
+                                        "source": srcname,
+                                        "pattern": "table",
+                                    }
+                                )
+                i += 1
+            continue
+        i += 1
+    return pairs
+
+
+BOLD_LEAD = re.compile(r"^\s*[-*]\s*\*\*(.+?)\*\*\s*[:：—–-]\s*(.+)$")
+BOLD_LEAD2 = re.compile(r"^\s*[-*]\s*\*\*(.+?)\*\*\s+(.+)$")
+
+
+def extract_bold_bullets(lines, srcname):
+    pairs = []
+    for line in lines:
+        m = BOLD_LEAD.match(line) or BOLD_LEAD2.match(line)
+        if not m:
+            continue
+        term, body = clean(m.group(1)), first_sentence(m.group(2))
+        if 2 <= len(term) <= 45 and 10 <= len(body) <= 180:
+            pairs.append(
+                {
+                    "q": f"{term}とは何ですか",
+                    "a": body,
+                    "source": srcname,
+                    "pattern": "bold-def",
+                }
+            )
+    return pairs
+
+
+def extract_headings(lines, srcname):
+    pairs = []
+    heading = None
+    for line in lines:
+        hm = re.match(r"^#{2,3}\s+(.+)$", line)
+        if hm:
+            heading = clean(hm.group(1))
+            heading = re.sub(r"^\d+(\.\d+)*\.?\s*", "", heading).strip()
+            continue
+        if heading and line.strip() and not line.strip().startswith(
+            ("|", "-", "*", "#", "```", ">")
+        ):
+            sent = first_sentence(line)
+            if 20 <= len(sent) <= 200 and len(heading) >= 3:
+                pairs.append(
+                    {
+                        "q": f"{heading}について教えてください",
+                        "a": sent,
+                        "source": srcname,
+                        "pattern": "heading",
+                    }
+                )
+            heading = None
+    return pairs
+
+
+BOLD_SPAN = re.compile(r"\*\*([^*]{1,60})\*\*")
+
+
+def extract_cloze(lines, srcname):
+    pairs = []
+    for line in lines:
+        s = line.strip()
+        if s.startswith(("|", "#", "```", ">")) or len(s) < 20 or len(s) > 220:
+            continue
+        for m in BOLD_SPAN.finditer(s):
+            span = clean(m.group(1))
+            if not re.search(r"\d", span) or is_hashlike(span):
+                continue
+            sent = clean(s)
+            blank = clean(s[: m.start()] + "____" + s[m.end():])
+            if 15 <= len(blank) <= 200 and 1 <= len(span) <= 40:
+                pairs.append(
+                    {
+                        "q": f"次の文の空欄に入る数値や値を答えてください:{blank}",
+                        "a": span,
+                        "source": srcname,
+                        "pattern": "cloze",
+                    }
+                )
+            break  # one cloze per line
+    return pairs
+
+
+def extract(path: Path):
+    srcname = path.name
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    pairs = []
+    pairs += extract_tables(lines, srcname)
+    pairs += extract_bold_bullets(lines, srcname)
+    pairs += extract_headings(lines, srcname)
+    pairs += extract_cloze(lines, srcname)
+    # dedup by normalized question, keep first
+    seen = set()
+    out = []
+    for p in pairs:
+        key = re.sub(r"\s+", "", p["q"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(p)
+    return out
+
+
+def norm_lines(text: str):
+    return {
+        hashlib.sha256(re.sub(r"\s+", " ", ln).strip().encode()).hexdigest()
+        for ln in text.splitlines()
+        if ln.strip()
+    }
+
+
+def shingles(text: str, n=50):
+    t = re.sub(r"\s+", "", text)
+    return {
+        hashlib.sha256(t[i : i + n].encode()).hexdigest()
+        for i in range(max(0, len(t) - n + 1))
+    }
+
+
+def to_text(pairs, seed):
+    blocks = [f"質問: {p['q']}\n回答: {p['a']}" for p in pairs]
+    rng = random.Random(seed)
+    rng.shuffle(blocks)
+    return "\n\n".join(blocks) + "\n"
+
+
+def main():
+    train_pairs, eval_pairs = [], []
+    for p in TRAIN_SOURCES:
+        got = extract(p)
+        print(f"train src {p.name}: {len(got)} pairs")
+        train_pairs += got
+    for p in EVAL_SOURCES:
+        got = extract(p)
+        print(f"eval  src {p.name}: {len(got)} pairs")
+        eval_pairs += got
+    train_pairs = train_pairs[:MAX_TRAIN]
+    eval_pairs = eval_pairs[:MAX_EVAL]
+    train_text = to_text(train_pairs, 42)
+
+    # Remove eval pairs that share any normalized line or 50-char shingle
+    # with the train text (boilerplate sentences quoted in several owner
+    # documents are the usual cause). Train side is kept intact; eval is
+    # the held-out side, so it yields.
+    train_line_hashes = norm_lines(train_text)
+    train_shingles = shingles(train_text)
+    kept, dropped = [], 0
+    for p in eval_pairs:
+        block = f"質問: {p['q']}\n回答: {p['a']}"
+        if norm_lines(block) & train_line_hashes or shingles(block) & train_shingles:
+            dropped += 1
+            continue
+        kept.append(p)
+    print(f"eval pairs dropped for overlap: {dropped}")
+    eval_pairs = kept
+    eval_text = to_text(eval_pairs, 43)
+
+    lo = len(norm_lines(train_text) & norm_lines(eval_text))
+    so = len(shingles(train_text) & shingles(eval_text))
+    print(f"pairs: train={len(train_pairs)} eval={len(eval_pairs)}")
+    print(f"overlap: lines={lo} shingles50={so}")
+    if lo or so:
+        print("ERROR: train/eval overlap detected; not writing files", file=sys.stderr)
+        sys.exit(1)
+
+    data = ROOT / "data"
+    (data / "qa_train.jsonl").write_text(
+        "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in train_pairs),
+        encoding="utf-8",
+    )
+    (data / "qa_eval.jsonl").write_text(
+        "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in eval_pairs),
+        encoding="utf-8",
+    )
+    (data / "qa_train.txt").write_text(train_text, encoding="utf-8")
+    (data / "qa_eval.txt").write_text(eval_text, encoding="utf-8")
+
+    def sha(p):
+        return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+    counts = {}
+    for p in train_pairs + eval_pairs:
+        counts[(p["source"], p["pattern"])] = counts.get((p["source"], p["pattern"]), 0) + 1
+    prov = [
+        "# QA dataset provenance (milestone 2)",
+        "",
+        "All QA pairs were produced by `scripts/make_qa_datasets.py` using ONLY",
+        "deterministic extraction from document structure (markdown tables,",
+        "bold-lead bullets, section headings, bold numeric spans) with fixed",
+        "question templates. Every answer is a verbatim span of the source",
+        "document. No LLM-generated text is used anywhere.",
+        "",
+        "## Sources",
+        "",
+    ]
+    for p in TRAIN_SOURCES:
+        prov.append(f"- train: `{p}` sha256 {sha(p)}")
+    for p in EVAL_SOURCES:
+        prov.append(f"- eval (held out): `{p}` sha256 {sha(p)}")
+    prov += ["", "## Pair counts by (source, pattern)", ""]
+    for (src, pat), n in sorted(counts.items()):
+        prov.append(f"- {src} / {pat}: {n}")
+    prov += [
+        "",
+        f"Totals: train {len(train_pairs)} pairs / eval {len(eval_pairs)} pairs.",
+        f"Train/eval overlap check: normalized-line hashes 0, 50-char shingle hashes 0.",
+        f"qa_train.txt sha256 {sha(data / 'qa_train.txt')}",
+        f"qa_eval.txt sha256 {sha(data / 'qa_eval.txt')}",
+        "",
+    ]
+    (data / "QA_PROVENANCE.md").write_text("\n".join(prov), encoding="utf-8")
+    print("wrote data/qa_train.jsonl, data/qa_eval.jsonl, data/qa_train.txt, data/qa_eval.txt, data/QA_PROVENANCE.md")
+
+
+if __name__ == "__main__":
+    main()

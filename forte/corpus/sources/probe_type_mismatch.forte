@@ -1,0 +1,6 @@
+contract ProbeTypeMismatch {
+  state flag: bool = false;
+  pub fn f() {
+    set flag = 1;
+  }
+}

@@ -1,0 +1,9 @@
+[package]
+name = "fai-train"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fai-guard = { path = "../fai-guard" }
+fai-tokenizer = { path = "../fai-tokenizer" }
+fai-core = { path = "../fai-core" }

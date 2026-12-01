@@ -1,0 +1,19 @@
+# Research multi-node layout (single host or multi-host).
+# This does NOT create independent BFT committees or production networking.
+# Use for local process isolation experiments only.
+version: "3.8"
+services:
+  node0:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: [".:/app"]
+    command: ["python", "-m", "fortress.network", "--home", "/tmp/n0", "serve", "--node", "0"]
+    ports: ["18721:18721"]
+  node1:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: [".:/app"]
+    command: ["python", "-m", "fortress.network", "--home", "/tmp/n1", "serve", "--node", "1"]
+    ports: ["18722:18722"]
+  # Add node2/node3 similarly for a 4-node research layout.
+  # Independent hosts: copy the repo, set FORTRESS_HOME, and run the same serve command.

@@ -1,0 +1,100 @@
+{
+  "adapter": "adapters/final_qa.safetensors",
+  "backend": "lora",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 2089.14432,
+  "rag": false,
+  "results": [
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1",
+      "output": " 0.5B（1.5B）の実装は、1.5Bの実装が",
+      "prompt_tokens": 125
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2",
+      "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+      "prompt_tokens": 116
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3",
+      "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+      "prompt_tokens": 117
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4",
+      "output": " 0.5B（1.5B）の実装は、1.5Bの実装が",
+      "prompt_tokens": 132
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5",
+      "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+      "prompt_tokens": 123
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6",
+      "output": " 1.5B（1.5B）は、学習用の実装（学習用の実装）が主。学習用の実装は、学習",
+      "prompt_tokens": 36
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1",
+      "output": " 1.5B（1.5B）の 1.5B は 1.5B 1.5B 1.5B 1.5B 1.5B 1.5",
+      "prompt_tokens": 28
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2",
+      "output": " 0.0001 BTC（0.0001 BTC / 1 BTC）。\n\n質問: フルフローチェーンの実装は何ですか\n回答: 1.5B（",
+      "prompt_tokens": 36
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3",
+      "output": " 2027-11-19（2027-11-19 19:45（19:45 19:45））。\n\n質問: �",
+      "prompt_tokens": 31
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4",
+      "output": " 1.5.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+      "prompt_tokens": 35
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1",
+      "output": " 0.5B（1.5B）の実装は、1.5Bの実装が 1.5Bの 1.5B に 1.5B に 1.5B に 1.5B に 1.5B ",
+      "prompt_tokens": 49
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2",
+      "output": " 0.5B（1.5B）の実装は、1.5Bの実装が 1.5Bの実装の 1.5B の 1.5B の 1.5B の 1.5B の 1.5B の ",
+      "prompt_tokens": 44
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3",
+      "output": " 0.5B（1.5B）の実装は、学習/推論の重みが低く、学習/推論の重みが高いため、実装コストが高いため、実装速度が低いため、学習/推論の重",
+      "prompt_tokens": 45
+    }
+  ]
+}

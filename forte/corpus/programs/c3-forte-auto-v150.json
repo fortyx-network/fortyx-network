@@ -1,0 +1,137 @@
+{
+ "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9",
+ "events": {},
+ "functions": {
+  "available": {
+   "code": [
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "free"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "free"
+    ],
+    "writes": []
+   },
+   "mode": "view",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "lock": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "free"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "GE"
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "TAKE_RESOURCE",
+     "free",
+     "ticket"
+    ],
+    [
+     "PUT_RESOURCE",
+     "ticket",
+     "locked"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "locked"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "free",
+     "locked"
+    ],
+    "writes": [
+     "free",
+     "locked"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [
+  [
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "free"
+   ],
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "locked"
+   ],
+   [
+    "ADD"
+   ],
+   [
+    "PUSH_UINT",
+    100
+   ],
+   [
+    "EQ"
+   ],
+   [
+    "REQUIRE"
+   ]
+  ]
+ ],
+ "name": "QuantumParallelVault",
+ "parallel": "auto",
+ "signatures": "auto",
+ "state": {
+  "free": {
+   "initial": 100,
+   "type": "resource"
+  },
+  "locked": {
+   "initial": 0,
+   "type": "resource"
+  }
+ },
+ "version": 4
+}

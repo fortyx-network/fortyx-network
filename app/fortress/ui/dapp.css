@@ -1,0 +1,25 @@
+/* FORTYX dApp Hub — page-specific layout on top of dashboard.css +
+ * fortyx.css. Colors come only from the shared palette variables
+ * (--bg #030811 / --surface #091423 / --border #1e4569 /
+ * --accent-bright #5cc9ff / --silver #d9e6f9 / --warn #f9c97e). */
+.dapp-shell{max-width:1060px;margin:0 auto;padding:0 clamp(14px,3vw,30px) 44px}
+.dapp-topbar{display:flex;align-items:center;gap:16px;padding:14px 0 6px;flex-wrap:wrap}
+.dapp-back{color:var(--accent-ice);font-size:12px;font-weight:650;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.dapp-back:hover{color:var(--accent-bright)}
+.dapp-topbar .top-wordmark{margin-right:auto}
+.dapp-card{margin-bottom:16px}
+.dapp-card h3{margin-top:0}
+.dapp-subhead{margin:20px 0 6px;font-size:13px;color:var(--silver)}
+h5.dapp-subhead{font-size:12px;color:var(--accent-ice)}
+.dapp-note{color:var(--muted);font-size:12px;line-height:1.65}
+.dapp-warn{border:1px solid var(--warn);background:#2a2008;color:#f3dfae;border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.7}
+.dapp-warn-strong{border-color:var(--danger);background:#2a0f14;color:#ffc9cd}
+.dapp-card .stats-grid{margin-top:14px}
+.dapp-card table{width:100%;border-collapse:collapse;font-size:12px}
+.dapp-card th,.dapp-card td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+#fyx-review{border:1px solid var(--accent);background:var(--surface);border-radius:12px;padding:16px;margin-bottom:16px}
+#dapp-faucet-fill-note:empty{display:none}
+@media (max-width:640px){
+  .dapp-topbar{gap:10px}
+  .dapp-card .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

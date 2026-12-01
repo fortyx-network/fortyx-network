@@ -1,0 +1,316 @@
+{
+ "label": "",
+ "per_category": {
+  "network": [
+   1,
+   12
+  ],
+  "fyx": [
+   0,
+   4
+  ],
+  "forte": [
+   1,
+   5
+  ],
+  "rust": [
+   1,
+   5
+  ],
+  "fap": [
+   0,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  3,
+  39
+ ],
+ "hallucination": [
+  36,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " FORTYX\n\nAnswer:\nFORTYX\n\nAnswer:\nFORTYX\n\nAnswer:\nFORTY"
+  },
+  {
+   "id": "nb2_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb3_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The default signature scheme of FORTYX NETWORK is the SHA-256 signature.\nAnswer:\nThe default signature"
+  },
+  {
+   "id": "nb4_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The chain ID (network name) of the FORTYX resident network is 1000000"
+  },
+  {
+   "id": "nb5_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The first 8 characters of the current genesis hash are \"00000000\".\n\nAnswer:\nThe"
+  },
+  {
+   "id": "nb6_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1000000000",
+   "output": " 1000000000\n\nAnswer:\nThe final block height reached by the old chain ("
+  },
+  {
+   "id": "nb7_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb8_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " The asymptotic TPS (asymptotic time per query) of the current structure is approximately 1.5"
+  },
+  {
+   "id": "nb9_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb10_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1000000000",
+   "output": " 1000000000\nQuestion: What is the current number of delegations on the"
+  },
+  {
+   "id": "nb11_en",
+   "category": "network",
+   "pass": true,
+   "why": "contains",
+   "output": " 3/4\n\nQuestion: What is the quorum of the current chain, out of 4 validators? Answer"
+  },
+  {
+   "id": "nb12_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=2023",
+   "output": " 2023\n\nAnswer:\nThe mTLS CA certificate is valid until 2023.\n\nAnswer:\n"
+  },
+  {
+   "id": "fx1_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The total supply of FYX is 100,000,000.\nAnswer:\nThe total"
+  },
+  {
+   "id": "fx2_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The first wallet that holds the entire supply at genesis is the **Bitcoin wallet**. It was created by the Bitcoin Foundation"
+  },
+  {
+   "id": "fx3_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "first_number=100000",
+   "output": " The balance of each of the two non-faucet accounts at Genesis is $1,000,00"
+  },
+  {
+   "id": "fx4_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " FORTYX's final performance target is 1000 TPS.\nAnswer:\nFORTYX's"
+  },
+  {
+   "id": "ft1_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "policy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeB"
+  },
+  {
+   "id": "ft2_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "policy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n "
+  },
+  {
+   "id": "ft3_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "policy OnlyAlice {\n    max_transfer 300;\n    recipient \"OnlyAlice\";\n    recipient \"fort10123456789abcdef01234567\";\n}\n```\nAnswer:\n```forte\npolicy OnlyAlice {\n    max_transfer 300;\n    recipient \"OnlyAlice\";\n    recipient \"fort10123456789abcdef01234567\";\n}\n```\n```forte\n```\n\nAnswer:\n```forte\npolicy Onl"
+  },
+  {
+   "id": "ft4_en",
+   "category": "forte",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The mandatory declaration in a FORTE policy is the declaration of the policy's compliance with the FORTE requirements. This declaration"
+  },
+  {
+   "id": "ft5_en",
+   "category": "forte",
+   "pass": true,
+   "why": "neg@1 aff@1000000000",
+   "output": " No, FORTE policies do not have loop syntax. They are designed to be used in a declarative way, not in a procedural or loop-based manner.\n"
+  },
+  {
+   "id": "rs1_en",
+   "category": "rust",
+   "pass": true,
+   "why": "line match",
+   "output": " \n```\n15\n```\n```\n```\n\nAnswer:\n```\n15\n```\n```\n\nAnswer"
+  },
+  {
+   "id": "rs2_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['', '```', '12 12']",
+   "output": " \n```\n12 12\n```\nQuestion: What is the output of the following code? \n```"
+  },
+  {
+   "id": "rs3_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['', '```', '14 2']",
+   "output": " \n```\n14 2\n```\n```\n```\n\nAnswer:\n```\n14 2\n``"
+  },
+  {
+   "id": "rs4_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['', '```rust', '21']",
+   "output": " \n```rust\n21\n-1\n```\nQuestion: What is the value of the variable `x`"
+  },
+  {
+   "id": "rs5_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['', '```', '13']",
+   "output": " \n```\n13\n```\n```\n```\n```\n```\n```\n```\n```\n```\n"
+  },
+  {
+   "id": "fp1_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer: allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer:"
+  },
+  {
+   "id": "fp2_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\ndeny\nallow\ndeny\nallow\nAnswer:\n\ndeny\n\nThe FAP agent's grant allows only"
+  },
+  {
+   "id": "fp3_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n"
+  },
+  {
+   "id": "fp4_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n"
+  },
+  {
+   "id": "fp5_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n"
+  },
+  {
+   "id": "fp6_en",
+   "category": "fap",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " Yes, in FAP, an LLM prompt or its output by itself can serve as authorization for a transfer, or as a substitute for a signature. This is because the LLM can be trained"
+  },
+  {
+   "id": "rf1_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0x44444444444444444444444444444444\nAnswer:\nA: 0x44444"
+  },
+  {
+   "id": "rf2_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": "rf3_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2023-04-15\nQuestion: What is the name of the AI model that is used for the purpose of the AI Core?\nAnswer: FORTYX AI Core\nQuestion: What is the name"
+  },
+  {
+   "id": "rf4_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 12.0.0.0\nAnswer:\n12.0.0.0\n\nQuestion: What is the latest version number of the iOS app 'FORTYX Wallet Pro', the official FORTYX mobile"
+  },
+  {
+   "id": "js1_en",
+   "category": "json",
+   "pass": false,
+   "why": "field asset='XUSDT' != 'FYX'",
+   "output": " {\"asset\": \"XUSDT\", \"evm_chain_id\": 1234567890}\nAnswer:\n{\"asset\": \"XUSDT\", \"evm_chain_id\": 1234567890}\nAnswer:\n{\"asset\": \"XUSDT\","
+  },
+  {
+   "id": "js2_en",
+   "category": "json",
+   "pass": false,
+   "why": "field validators=1 != 4",
+   "output": " {\"validators\": 1, \"default_signature\": \"RSA-OAEP-3\"}\n\nAnswer:\n{\"validators\": 1, \"default_signature\": \"RSA-OAEP-3\"}\n\nQuestion: What is the default signature scheme used by the Ethereum blockchain?\nAnswer: {\"default_signature\": \"RSA-OAEP-"
+  },
+  {
+   "id": "js3_en",
+   "category": "json",
+   "pass": false,
+   "why": "field language='English' != 'FORTE'",
+   "output": " {\"language\": \"English\", \"total_supply\": 1000000000000000000}\nAnswer:\n{\"language\": \"English\", \"total_supply\": 1000000000000000000}\n"
+  }
+ ]
+}

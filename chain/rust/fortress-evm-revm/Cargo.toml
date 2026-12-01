@@ -1,0 +1,16 @@
+[package]
+name = "fortress-evm-revm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "In-memory Solidity and EIP-1559 revm execution lab"
+license = "MIT"
+default-run = "fortress-evm-revm"
+
+[dependencies]
+revm = "=43.0.3"
+serde_json = "1.0"
+# Already in revm's dependency graph; used for independent EIP-1559 sender recovery.
+fortress-core = { path = "../fortress-core" }
+hex = "0.4"
+k256 = { version = "=0.13.4", features = ["ecdsa"] }

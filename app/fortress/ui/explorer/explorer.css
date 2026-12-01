@@ -1,0 +1,287 @@
+/* FORTYX Dedicated Explorer — design tokens replicate the official UI
+   palette (fortyx.css :root): night-navy backgrounds, silver text,
+   electric-blue accents; motion tokens match the main UI system. */
+:root{color-scheme:dark;
+  --bg:#030811;--surface:#091423;--surface-2:#0d192a;--border:#1e4569;
+  --text:#f4f8ff;--muted:#8ca9c4;--silver:#d9e6f9;
+  --accent:#258fff;--accent-bright:#5cc9ff;--accent-ice:#8ed9ff;
+  --success:#86ffca;--warn:#f9c97e;--danger:#ff8d96;--lab:#ffd98a;
+  --shadow:0 16px 64px #0008;
+  --motion-fast:.16s;--motion-base:.32s;--motion-slow:.55s;
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-luxe:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#030812;color:var(--text);
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 80% 0%,#075b9938,transparent 38%),
+             radial-gradient(ellipse at 30% 50%,#00356e23,transparent 50%)}
+a{color:#78d9ff;text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent-ice);word-break:break-all}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #63cbff;outline-offset:3px}
+
+.app-shell{display:flex;min-height:100vh;align-items:stretch;position:relative}
+.sidebar{width:246px;flex:none;z-index:12;position:sticky;top:0;height:100dvh;
+  padding:15px 12px 18px;border-right:1px solid #3e739c82;
+  background:linear-gradient(150deg,#05101cef,#02060ef8 65%,#021426ee);
+  box-shadow:12px 0 48px #0005;display:flex;flex-direction:column}
+.brand{padding:0 4px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.brand-logo{width:76px;height:76px;object-fit:cover;border-radius:50%;filter:drop-shadow(0 0 12px #1888e5a0)}
+.brand-word{width:150px;max-height:40px;object-fit:contain;filter:drop-shadow(0 1px 3px #b6d8ff85)}
+.brand small{font-size:9px;letter-spacing:.34em;color:var(--muted)}
+.side-nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+.nav-group{margin-bottom:12px}
+.nav-group-head{padding:6px 13px 5px;color:#7fa6c6;font-size:10px;font-weight:750;letter-spacing:.14em}
+.nav-item{display:flex;align-items:center;padding:9px 13px;gap:11px;min-height:38px;
+  font-size:12.5px;font-weight:650;border-radius:7px;color:#b7cce0;border:1px solid transparent;
+  transition:background-color var(--motion-base) var(--ease-out),color var(--motion-base) var(--ease-out)}
+.nav-item:hover{background:#122a43;color:#fff;text-decoration:none}
+.nav-item.active{background:linear-gradient(110deg,#0c4c94a9,#071627 92%);border-color:#5db9ff;
+  box-shadow:inset 0 0 12px #177fff48,0 0 16px #258ffc55;color:#fff}
+.nav-icon{width:21px;text-align:center;font-size:15px;color:#bcd8fa}
+.sidebar-bottom{margin-top:auto;padding-top:10px}
+.side-note{border:1px solid #8a6d2f;background:#2a2008;border-radius:10px;padding:10px 12px}
+.side-note strong{display:block;color:var(--lab);font-size:11px;letter-spacing:.08em}
+.side-note small{color:#c9b98a;font-size:10.5px}
+
+.main-wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,2vw,30px);
+  border-bottom:1px solid var(--border);background:#05101c99;position:sticky;top:0;z-index:8;backdrop-filter:blur(6px)}
+.hamburger{display:none;background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;width:38px;height:38px;font-size:17px}
+.searchbar{display:flex;gap:8px;flex:1;max-width:640px}
+.searchbar input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);padding:9px 12px;font-size:13px}
+.searchbar input:focus{border-color:#5db9ff;outline:none}
+.searchbar button{background:linear-gradient(110deg,#0c4c94,#123f74);color:#fff;border:1px solid #5db9ff;
+  border-radius:8px;padding:9px 16px;font-weight:650;
+  transition:transform var(--motion-fast) var(--ease-out),filter var(--motion-fast) var(--ease-out)}
+.searchbar button:hover{filter:brightness(1.2)}
+.searchbar button:active{transform:scale(.97)}
+.top-status{color:var(--muted);font-size:12px;white-space:nowrap}
+.lang-select{font-size:11px;color:#b8d9f2;border:1px solid #22486f;background:#071422;border-radius:100px;padding:7px 10px;cursor:pointer;font-family:inherit}
+.lang-select:hover{border-color:#3887c9;color:#f0faff}
+.lang-select:focus-visible{outline:2px solid #76ccff;outline-offset:1px}
+.top-status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 8px #86ffca77;margin-right:6px}
+.nogo-banner{margin:14px clamp(14px,2vw,30px) 0;padding:9px 14px;border:1px solid #8a6d2f;
+  background:#2a2008;color:#e8d9a8;border-radius:10px;font-size:12.5px}
+.nogo-banner strong{color:var(--lab)}
+.main{padding:18px clamp(14px,2vw,30px) 30px;animation:view-in var(--motion-base) var(--ease-luxe)}
+.footer{padding:14px clamp(14px,2vw,30px) 4px;color:#577d9e;font-size:11px;border-top:1px solid #19446b}
+.footer-credit{padding:0 clamp(14px,2vw,30px) 14px;color:#577d9e;font-size:11px;letter-spacing:.08em}
+@keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1{font-size:21px;margin:4px 0 14px;letter-spacing:.02em}
+h2{font-size:15px;margin:22px 0 10px;color:var(--silver)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,var(--surface),#060f1d);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;box-shadow:inset 0 0 18px #0a65a114}
+.card .label{font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.card .value{font-size:22px;font-weight:750;margin-top:5px;color:#fff}
+.card .sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.08em;padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid #14304d;vertical-align:top}
+tr:hover td{background:#0a1a2e}
+.table-wrap{overflow-x:auto}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;
+  border-radius:99px;border:1px solid #1d5c3a;background:#0a2a1e;color:var(--success);white-space:nowrap}
+.tag.blue{border-color:#1e4569;background:#0a2138;color:var(--accent-ice)}
+.tag.gold{border-color:#8a6d2f;background:#2a2008;color:var(--lab)}
+.tag.warn{border-color:#8a5a2f;background:#2a1e08;color:var(--warn)}
+.detail-row{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #14304d;flex-wrap:wrap}
+.detail-row .k{width:170px;flex:none;color:var(--muted);font-size:12px;letter-spacing:.06em}
+.detail-row .v{min-width:0;flex:1}
+.pagination{display:flex;gap:8px;align-items:center;margin-top:14px}
+.pagination button{background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;padding:7px 14px;transition:filter var(--motion-fast) var(--ease-out)}
+.pagination button:hover:not(:disabled){filter:brightness(1.35)}
+.pagination button:disabled{opacity:.4;cursor:default}
+.pagination .info{color:var(--muted);font-size:12.5px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-row input,.filter-row select{background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);padding:8px 11px;font-size:13px}
+.filter-row button{background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;padding:8px 14px}
+pre.raw{background:#040b16;border:1px solid var(--border);border-radius:10px;padding:13px;
+  overflow:auto;font-size:11.5px;color:#bcd8fa;max-height:420px}
+.empty,.error-box{padding:26px;text-align:center;color:var(--muted)}
+.error-box{color:var(--danger)}
+.loading .skl{height:16px;border-radius:6px;background:#0d2138;margin:10px 0;animation:pulse 1.2s var(--ease-in-out) infinite}
+.loading .skl-lg{height:110px}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.9}}
+.scrim{position:fixed;inset:0;background:#000a;z-index:11}
+
+@media(max-width:1150px){.cards{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media(max-width:830px){
+  .sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);
+    transition:transform var(--motion-base) var(--ease-luxe);z-index:12}
+  .sidebar.open{transform:none;box-shadow:18px 0 60px #000c}
+  .hamburger{display:block}
+  .top-status{display:none}
+  .detail-row .k{width:120px}
+}
+@media(max-width:570px){
+  .card .value{font-size:18px}
+  h1{font-size:18px}
+  .searchbar button{padding:9px 10px}
+}
+@media(max-width:375px){
+  .main{padding:14px 10px 24px}
+  .nogo-banner{margin:10px 10px 0}
+  .topbar{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+
+/* Mobile readability layer (2026-11-18 — docs/MOBILE_UI_20261118.md):
+   phone-scoped type/tap-target/form fixes; desktop untouched. */
+@media(max-width:830px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .hamburger{width:44px;height:44px;min-width:44px}
+  .nav-item{min-height:46px;font-size:13.5px}
+  .nav-group-head{font-size:11px}
+  .brand small{font-size:10px}
+  .side-note strong{font-size:12px}
+  .side-note small{font-size:11.5px;line-height:1.55}
+  .searchbar input{font-size:16px;min-height:48px}
+  .searchbar button{min-height:48px;font-size:14px;padding:10px 16px}
+  .lang-select{font-size:13px;min-height:44px;padding:9px 12px}
+  .nogo-banner{font-size:13.5px;line-height:1.6}
+  .card .label{font-size:12px}
+  .card .sub{font-size:12.5px}
+  .card{padding:16px}
+  table{font-size:13.5px}
+  th{font-size:12px;padding:10px}
+  td{padding:12px 10px;line-height:1.5}
+  td a{display:inline-block;padding:8px 4px;margin:-8px -4px}
+  .table-wrap th:first-child,.table-wrap td:first-child{position:sticky;left:0;background:#091423;z-index:1}
+  .tag{font-size:11.5px;padding:4px 9px}
+  .pagination button{min-height:44px;padding:10px 16px}
+  .pagination .info{font-size:13px}
+  .filter-row input,.filter-row select{font-size:16px;min-height:48px}
+  .filter-row button{min-height:48px;padding:10px 16px}
+  .detail-row .k{font-size:12.5px}
+  pre.raw{font-size:12.5px}
+  code,.mono{font-size:12.5px}
+  .footer{font-size:12px}
+  h2{font-size:16px}
+}
+@media(max-width:570px){
+  .detail-row{flex-direction:column;gap:3px}
+  .detail-row .k{width:auto}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .card .value{font-size:20px}
+  .searchbar{max-width:none}
+}
+
+/* Mobile layer, round 2 (same audit): the topbar search form's
+   min-content pushed the language select off-screen (row measured
+   458px on a 375px phone); table links get full-row-height targets. */
+@media(max-width:830px){
+  .topbar{min-width:0}
+  .topbar .searchbar{min-width:0}
+  td a{padding:12px 5px;margin:-12px -5px}
+}
+
+/* Mobile layer, round 3 (same audit): table body text to 14px and
+   table links get a true >=44px hit box in both axes. */
+@media(max-width:830px){
+  table{font-size:14px}
+  td{padding:13px 10px}
+  td a{padding:13px 5px;margin:-13px -5px;min-width:44px;text-align:center}
+  code,.mono{font-size:13px}
+}
+
+/* Mobile layer, round 3b (same audit): standalone links inside
+   detail rows (block/address pages) get extra vertical hit area. */
+@media(max-width:830px){
+  .detail-row a{display:inline-block;padding:7px 2px;margin:-7px -2px}
+}
+
+/* Readability / declutter layer (2026-11-18, owner request: tidy, uncluttered,
+   colours unchanged). Sizes, spacing and layout only; colours come from the
+   existing tokens above. */
+body{font-size:14.5px;line-height:1.6}
+.nogo-banner span+span{margin-left:.35em}
+.card .label{font-size:13px;letter-spacing:.04em}
+.card .value{font-size:24px}
+.card .sub{font-size:12.5px;line-height:1.45}
+.value-sm{font-size:16px!important}
+th{font-size:12.5px;letter-spacing:.04em}
+td{padding:9px 10px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code,.mono{font-size:12.5px}
+.na{color:var(--muted);opacity:.7}
+.muted-note{color:var(--muted)}
+.detail-row .k{font-size:13px;letter-spacing:.02em}
+.detail-row .v{line-height:1.55}
+.top-status{font-size:13px}
+.lang-select{font-size:12.5px}
+.searchbar input{font-size:14px}
+.nav-item{font-size:13.5px;white-space:nowrap}
+.nav-group-head{font-size:12px;letter-spacing:.08em}
+.brand small{font-size:10px}
+.side-note strong{font-size:12px}
+.side-note small{font-size:12px;line-height:1.5}
+.footer,.footer-credit{font-size:12px}
+.pagination .info{font-size:13px}
+.chain-info{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:12px;padding:10px 14px;
+  border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:13px}
+.chain-info>span:first-child{color:var(--silver);font-weight:650}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.page-head h1{margin-bottom:8px}
+.prev-next{display:flex;gap:8px}
+.nav-btn,.copy-btn{display:inline-block;background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:8px;padding:6px 12px;font-size:13px;line-height:1.3}
+.nav-btn:hover{text-decoration:none;filter:brightness(1.3)}
+.copy-btn{padding:2px 9px;font-size:12px;margin-left:8px;vertical-align:1px}
+.copy-btn:hover{filter:brightness(1.3)}
+.kind-raw{color:var(--muted);margin-left:6px}
+.raw-box{margin-top:18px}
+.raw-box summary{cursor:pointer;color:var(--silver);font-size:14px;font-weight:650;padding:6px 0}
+.ssr-note{color:var(--muted);font-size:12.5px;margin-top:18px}
+@media(max-width:830px){
+  .card .label{font-size:12.5px}
+  .nav-btn{min-height:44px;padding:11px 14px}
+  .copy-btn{min-height:32px}
+}
+
+/* Smartphone table layer (2026-11-29 — EXPLORER_MOBILE_FIX.md;
+   PUBLICATION_OPERATIONS.md §3 proposals B + C).
+   B: on narrow screens the tx table folds its low-priority columns
+   (Height, Kind) into a sub-line inside the Hash cell, and at <=480px
+   the Fee column folds into a sub-line inside the Amount cell; the
+   block table hides Signatures / State root. No value is lost: folded
+   values stay in the row, hidden ones are on the detail pages.
+   C: at <=830px any remaining overflow stays inside .table-wrap (the
+   page itself never scrolls sideways) and edge shadows signal that
+   the table can be scrolled sideways. Desktop (>830px) is untouched:
+   .cell-sub is display:none there and no rule below applies. */
+.cell-sub{display:none}
+@media(max-width:830px){
+  .table-wrap{max-width:100%;-webkit-overflow-scrolling:touch;
+    background:
+      linear-gradient(90deg,var(--surface) 30%,rgba(9,20,35,0)) 0 50%/26px 100% no-repeat,
+      linear-gradient(270deg,var(--surface) 30%,rgba(9,20,35,0)) 100% 50%/26px 100% no-repeat,
+      radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.55),rgba(0,0,0,0)) 0 50%/14px 100% no-repeat,
+      radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.55),rgba(0,0,0,0)) 100% 50%/14px 100% no-repeat;
+    background-attachment:local,local,scroll,scroll}
+}
+@media(max-width:640px){
+  .tx-table .c-height,.tx-table .c-kind{display:none}
+  .block-table .c-signatures,.block-table .c-stateroot{display:none}
+  .cell-sub{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .tx-table .fee-sub{display:none}
+  .tx-table .cell-sub a{padding:2px 3px;margin:-2px -3px;min-width:0;text-align:left}
+}
+@media(max-width:480px){
+  .tx-table .c-fee{display:none}
+  .tx-table .fee-sub{display:block}
+}

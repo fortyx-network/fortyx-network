@@ -1,0 +1,53 @@
+{
+ "undetermined": [
+  {
+   "id": "u-live-return",
+   "subject": "returning from a branch while a resource local is live (case c5-d3-live-return)",
+   "reason": "SPEC v0 does not state the rule and A0 did not measure it; the case is kept record-only in C5 and must not be treated as the standard until adjudicated",
+   "needed": "spec decision (G-spec) or a measured ruling from the resident-chain standard"
+  },
+  {
+   "id": "u-gas-invoke-boundary",
+   "subject": "exact gas boundary 2048/2049 across an invoke chain",
+   "reason": "single-call gas cannot exceed 2048 without nested invoke (512-instruction cap per program); the Python reference executor harness in this corpus does not wire multi-contract call handlers, so a cross-implementation grounded construction is not available in P1",
+   "needed": "multi-contract execution harness shared by all six implementations"
+  },
+  {
+   "id": "u-serialized-exact-boundary",
+   "subject": "program serialized size exactly 32,768 bytes",
+   "reason": "an exactly-sized valid program cannot be calibrated independently of the instruction/name limits with the available generators; only the at-limit source-size cases (C6) are registered",
+   "needed": "a size-targeted program generator with byte-exact canonical padding"
+  },
+  {
+   "id": "u-token-boundary",
+   "subject": "token count boundary 4096/4097 (SPEC v0 §10)",
+   "reason": "reaching ~4096 tokens in a source that stays inside the field/function/instruction limits could not be calibrated during P1; no token-boundary case is registered as standard",
+   "needed": "a token-count-targeted source generator"
+  },
+  {
+   "id": "u-deployed-fixtures",
+   "subject": "real deployed v4/v5 program fixtures from the resident chain (survey corpus C4)",
+   "reason": "whether FORTE contracts are deployed on the resident chain, and which compiler produced them, is unconfirmed (A0 §9); P1 is sandbox-only and does not read the resident environment",
+   "needed": "C4 work under a separate approval"
+  },
+  {
+   "id": "u-error-positions",
+   "subject": "error position (line/column/span) conformance",
+   "reason": "no unified position scheme exists (survey G6): only SDK-2057 carries spans; the corpus compares error categories (provisional mapping) and records raw messages",
+   "needed": "error classification/position standard (P2 design decision)",
+   "resolution": "scheme formalized as a draft in ERROR_SCHEME.md v1 (2026-11-29, P2 preparation; implemented by runner/classify.py): categories are normative, positions are {source-offset | none} extracted from `at offset N`, and comparison rules (category equality; position equality when both sides provide one; one-sided positions recorded as position-unverifiable) are defined for P2 machine judgment. Remaining sub-item: the exact unit (byte vs char) of SDK-2057 offsets on non-ASCII sources is to be pinned by measurement in P2."
+  },
+  {
+   "id": "u-policy-scope",
+   "subject": "policy FORTE as a conformance target",
+   "reason": "scope decision pending (survey G7 / J5); policy cases are stored separately in cases/policy.json as record-only",
+   "needed": "owner decision on J5"
+  },
+  {
+   "id": "u-sdk1059-target",
+   "subject": "SDK-1059 as a conformance target",
+   "reason": "no tests ship with SDK-1059 (survey G2) and its target status is a J5 decision; its baseline results are recorded like the other lineages",
+   "needed": "owner decision on J5"
+  }
+ ]
+}

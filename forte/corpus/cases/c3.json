@@ -1,0 +1,215 @@
+{
+ "corpus": "C3",
+ "cases": [
+  {
+   "id": "c3-secure-counter-v05",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-secure-counter-v05.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-linear-escrow-v08",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-linear-escrow-v08.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-forte-linear-v100",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-forte-linear-v100.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-forte-borrow-v130",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-forte-borrow-v130.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-forte-auto-v150",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-forte-auto-v150.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-forte-compact-proof-v160",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-forte-compact-proof-v160.json",
+   "producer": "any (4-variant identical)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c3-d1-program",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-d1-program.json",
+   "producer": "L1-1043",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": false
+   },
+   "grounding": "SPEC v0 §9.3 D1: Rust-S rejects unreachable instructions; L1 compilers can emit such programs. OWNER DECISION J1 (2026-11-29, option A): reject per the chain standard; chain acceptance rules unchanged",
+   "notes": "known divergence D1: acceptance differs by lineage"
+  },
+  {
+   "id": "c3-d3-program",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-d3-program.json",
+   "producer": "SDK-2057",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "grounding": "SPEC v0 §9.3 D3: resident chain accepts the relaxed branch-merge form. OWNER DECISION J2 (2026-11-29, option A): the relaxed rule is authoritative for the new Rust compiler; L1 Python is not modified",
+   "notes": "known divergence D3; KNOWN CONSTRAINT under J2: the L1 Python compilers keep the stricter merge rule and reject this program (recorded, not to be fixed)"
+  },
+  {
+   "id": "c3-send-program",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-send-program.json",
+   "producer": "SDK-2057",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "grounding": "SPEC v0 §9.2/§11 E1: SEND_RESOURCE (v3) is part of the chain acceptance standard",
+   "notes": "known divergence: L1-1043 / SDK-1059 / Rust-L verifiers predate SEND_RESOURCE"
+  },
+  {
+   "id": "c3-tamper-codehash",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-tamper-codehash.json",
+   "producer": "mutation of c1-secure-counter-v05",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §9.2: verifiers recompute code_hash",
+   "notes": ""
+  },
+  {
+   "id": "c3-tamper-missing-events-key",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-tamper-missing-events-key.json",
+   "producer": "mutation of c1-linear-escrow-v08",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §5: version 2 programs require the events key",
+   "notes": ""
+  },
+  {
+   "id": "c3-tamper-version-up",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-tamper-version-up.json",
+   "producer": "mutation of c1-secure-counter-v05",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §5: version 2 requires events/invariants keys the v1 program does not carry",
+   "notes": ""
+  },
+  {
+   "id": "c3-tamper-version-opcode",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-tamper-version-opcode.json",
+   "producer": "mutation of c1-forte-linear-v100",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §9.2: TAKE_RESOURCE is not a version-2 opcode",
+   "notes": ""
+  },
+  {
+   "id": "c3-tamper-recomputed-typebreak",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-tamper-recomputed-typebreak.json",
+   "producer": "mutation of c1-secure-counter-v05 with recomputed code_hash",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §9.2: with a valid code_hash the verifier's own type/stack simulation must still reject (STORE_STATE of a u64 value into a bool field)",
+   "notes": ""
+  },
+  {
+   "id": "c3-recomputed-valid",
+   "corpus": "C3",
+   "kind": "program",
+   "program": "programs/c3-recomputed-valid.json",
+   "producer": "c1-secure-counter-v05 with recomputed code_hash",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "control case: proves the recompute procedure used for c3-tamper-recomputed-typebreak is correct",
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+contract ProbeUnconsumed {
+  state vault: resource = 10;
+  state other: resource = 0;
+  pub fn f() -> u64 {
+    let t: resource = take vault(5);
+    return balance(vault);
+  }
+}

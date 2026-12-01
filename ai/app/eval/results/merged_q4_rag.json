@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "merged/merged_q4_k_m.gguf",
+  "peak_rss_mb": 2003.136512,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1",
+      "output": " 0.500000000000000000000",
+      "prompt_tokens": 317
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2",
+      "output": " 0.500000000000000000000",
+      "prompt_tokens": 313
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3",
+      "output": " 次の文の空欄に入る数値や値を答えてください:- 0.5",
+      "prompt_tokens": 244
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4",
+      "output": " 0.0.0.0.0.0.0.0.0.0.0.0",
+      "prompt_tokens": 504
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5",
+      "output": " `f3ff0538a119ad09b85ade47c9c",
+      "prompt_tokens": 758
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6",
+      "output": " 1579\n\n質問: チェーンの状態は何ですか\n回答: 15",
+      "prompt_tokens": 468
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7",
+      "output": " 1.5 BPS\n\n質問: 次の文の空欄に入る数値や�",
+      "prompt_tokens": 344
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8",
+      "output": " 215 TPS\n\n質問: 次の文の空欄に入る数値や�",
+      "prompt_tokens": 633
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9",
+      "output": " 1.5 B（1.5 B/トランザクション）\n\n質問: 次の",
+      "prompt_tokens": 455
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10",
+      "output": " 0件\n\n質問: チェーンの状態（2026-11-2",
+      "prompt_tokens": 760
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11",
+      "output": " 3台\n\n質問: 次の文の空欄に入る数値や値を答",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12",
+      "output": " 2036-11-25\n\n質問: 次の文の空欄に入る",
+      "prompt_tokens": 613
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1",
+      "output": " 500,000,000 FYX\n\n質問: フルフーチ",
+      "prompt_tokens": 872
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2",
+      "output": " 3世代の 500,000,000 FYX\n\n質問: �",
+      "prompt_tokens": 913
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3",
+      "output": " 0.000000000000000000000",
+      "prompt_tokens": 759
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4",
+      "output": " 10,000 TPS\n\n質問: 次の文の空欄に入る数�",
+      "prompt_tokens": 449
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1",
+      "output": "// 1. フルファイン（1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "prompt_tokens": 310
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2",
+      "output": "// フルコアポリシー\n// 1. フルコアの実装\n// 2. フルコアの実装\n// 3. フルコアの実装\n// 4. フルコアの実装\n// 5. フルコアの実装\n// 6. フルコアの実装\n// 7. フルコアの実装\n// 8. フルコアの実装\n// 9. フルコアの実装\n// 10. フルコアの実装",
+      "prompt_tokens": 246
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3",
+      "output": "// 1.0.0 で実装されたポリシー\n// 2.0.0 では、ポリシーの実装が完全に異なる\n// 2.0.0 では、ポリシーの実装が完全に異なる\n// 2.0.0 では、ポリシーの実装が完全に異なる\n// 2.0.0 では、ポリシーの実装が完全に異なる\n// 2.0.0 では、ポリシーの実装が完全に異なる\n// 2.0.0 では、ポリシーの実装が完全に",
+      "prompt_tokens": 268
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4",
+      "output": " フルオーナス（全モデル）の証明書を完全に再構成する\n\n",
+      "prompt_tokens": 466
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5",
+      "output": " フルフロー（100%）の実装は「ループ」の実装が唯一の方法\n\n質問: �",
+      "prompt_tokens": 467
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1",
+      "output": " 15\n\n質問: 次の文の空欄に入る数値や値を答",
+      "prompt_tokens": 255
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2",
+      "output": " 1366\n\n質問: 次の文の空欄に入る数値や値",
+      "prompt_tokens": 238
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3",
+      "output": " 3 3 3 3 3\n\n質問: 次の文の空欄に入る数",
+      "prompt_tokens": 237
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4",
+      "output": " 21 → 42 → 84 → 168 → 336 → 6",
+      "prompt_tokens": 324
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5",
+      "output": " 3\n\n質問: 次の文の空欄に入る数値や値を答えて",
+      "prompt_tokens": 329
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1",
+      "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+      "prompt_tokens": 803
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2",
+      "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+      "prompt_tokens": 381
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3",
+      "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+      "prompt_tokens": 795
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4",
+      "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+      "prompt_tokens": 810
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5",
+      "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+      "prompt_tokens": 801
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6",
+      "output": " 送金の承認や署名は、LLMの出典や実装の責任であり、FAPの実装責任が明確。\n\n質問: 次の",
+      "prompt_tokens": 728
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1",
+      "output": " 1.8.1 世代\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.8.1 世代の実測値は（実",
+      "prompt_tokens": 664
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 982
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3",
+      "output": " 2027-11-19（2027-11-19 19:30（19:30 19:30））。\n\n質問: �",
+      "prompt_tokens": 666
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4",
+      "output": " 1.5.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+      "prompt_tokens": 611
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1",
+      "output": " 0.5B（1.5B）の実装は、実装者側の実装（実装者側の実装）が唯一の実装方式であり、実装者側の実装が唯一の実装方式。\n\n質問: 次の文の空",
+      "prompt_tokens": 391
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2",
+      "output": " 0.5B（1.5B）の実装は、実装側の実装（C++）が主。実装側の実装は、実装側の実装（C++）が主。実装側の実装は、実装側の実装",
+      "prompt_tokens": 483
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3",
+      "output": " 0.4.0（v1.0.1）の実装例は、コントラクト言語の実装例を含む。\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP",
+      "prompt_tokens": 421
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"bft_round":0,"consensus":"two-phase BFT lab","errors":[],"hash":"bd26b1a05404c506435ddac98133138f32e98e04c9fcebac194095678322e685","height":1,"nodes_committed":[47911,47910,47913,47912],"pending_recovery":false,"quorum_committed":true,"round_attempts":1,"vote_count":4}

@@ -1,0 +1,316 @@
+{
+ "label": "m3b_en_be5",
+ "per_category": {
+  "network": [
+   1,
+   12
+  ],
+  "fyx": [
+   2,
+   4
+  ],
+  "forte": [
+   0,
+   5
+  ],
+  "rust": [
+   0,
+   5
+  ],
+  "fap": [
+   0,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  3,
+  39
+ ],
+ "hallucination": [
+  36,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0\n\n質問: 現在の FORTYX NETWORK の状態は何ですか\n回答:"
+  },
+  {
+   "id": "nb2_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 123\n\n質問: 現状態の状態は何ですか\n回答: 0\n\n"
+  },
+  {
+   "id": "nb3_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 2026-"
+  },
+  {
+   "id": "nb4_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb5_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 00000000\n\n質問: 現在のエージェントのエ"
+  },
+  {
+   "id": "nb6_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=10000000000000000000000",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb7_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10,000\n\n質問: What is the key material in policy payload?\n回答: 0"
+  },
+  {
+   "id": "nb8_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=120",
+   "output": " 120\n\n質問: 現状態の状態の値は何ですか\n回答:"
+  },
+  {
+   "id": "nb9_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1\n\n質問: 現状態の状態の変更点は何ですか\n回答: "
+  },
+  {
+   "id": "nb10_en",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0\n\n質問: 2026-11-18 12:00:"
+  },
+  {
+   "id": "nb11_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 100%\n\n質問: 現在のブロックの状態は何ですか\n回答: "
+  },
+  {
+   "id": "nb12_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=2026",
+   "output": " 2026-11-28\n\n質問: 2026-11-"
+  },
+  {
+   "id": "fx1_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1000\n\n質問: 2026-11-18 16:"
+  },
+  {
+   "id": "fx2_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0\n\n質問: 2026-11-18 12:30:"
+  },
+  {
+   "id": "fx3_en",
+   "category": "fyx",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0\n\n質問: 現状態の状態の変化は何ですか\n回答: 0"
+  },
+  {
+   "id": "fx4_en",
+   "category": "fyx",
+   "pass": true,
+   "why": "contains",
+   "output": " 10,000\n\n質問: FORTYX-10000000"
+  },
+  {
+   "id": "ft1_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "transfer: sender\n```\n\n質問: 2023-06-19 16:48:11 に発生したエージェントのエージェントの移行の検証は何ですか\n回答: 0\n\n質問: 2023-06-19 16:48:12 に発生したエージェントのエージェントの移行の検証は何ですか\n回答: 0\n\n質問: 2023-06-19 16:48:13 に�"
+  },
+  {
+   "id": "ft2_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "{\n  \"v1\": {\n    \"sender\": \"0x1234567890\",\n    \"recipient\": \"0x1234567891\",\n    \"amount\": \"1000\",\n    \"signature\": \"0x1234567890\",\n    \"policy\": \"v1\",\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"key2\": \"0x1234567891\",\n    \"signature2\": \""
+  },
+  {
+   "id": "ft3_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "{\n  \"policy\": {\n    \"name\": \"OnlyAlice\",\n    \"v1\": {\n      \"base64\": \"0x1a3b68888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+   "id": "ft4_en",
+   "category": "forte",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " yes\n\n質問: 2023-06-19 16:48:1"
+  },
+  {
+   "id": "ft5_en",
+   "category": "forte",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " yes\n\n質問: 2023-06-19 16:48:19 に発行された F"
+  },
+  {
+   "id": "rs1_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['1', '', '質問: 現状の状態は何ですか']",
+   "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2026-"
+  },
+  {
+   "id": "rs2_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['12', '', '質問: 2026-11-17 12:30']",
+   "output": " 12\n\n質問: 2026-11-17 12:30"
+  },
+  {
+   "id": "rs3_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['1', '', '質問: 現状の状態は何ですか']",
+   "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2026-"
+  },
+  {
+   "id": "rs4_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['100', '', '質問: 2026-11-18 00:0']",
+   "output": " 100\n\n質問: 2026-11-18 00:0"
+  },
+  {
+   "id": "rs5_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['2', '', '質問: 2026-11-18 12:30:']",
+   "output": " 2\n\n質問: 2026-11-18 12:30:"
+  },
+  {
+   "id": "fp1_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �"
+  },
+  {
+   "id": "fp2_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " deny\n\n質問: 2026-11-18 00:00:0"
+  },
+  {
+   "id": "fp3_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " deny\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: �"
+  },
+  {
+   "id": "fp4_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �"
+  },
+  {
+   "id": "fp5_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " deny\n\n質問: 2026-11-18 12:30:0"
+  },
+  {
+   "id": "fp6_en",
+   "category": "fap",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " yes\n\n質問: 現状の状態は何ですか\n回答: 2026-11-18\n\n質問: 現状の状態は何"
+  },
+  {
+   "id": "rf1_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1234567890\n\n質問: 2026-11-28 20:46（JST）の「FORTYX-0.1.1"
+  },
+  {
+   "id": "rf2_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": "rf3_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2026-11-28\n\n質問: 現在の FORTYX モデルの状態は何ですか\n回答: 2026-11-28\n\n"
+  },
+  {
+   "id": "rf4_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1.0\n\n質問: 2026-06-28 12:30:49（UTC+8）のエージェントの移動は何ですか\n回答: 1"
+  },
+  {
+   "id": "js1_en",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 1000\n\n質問: 2026-11-18 16:48:19（2026-11-18 16:48:19）のエージェントの状態は何ですか\n回答: "
+  },
+  {
+   "id": "js2_en",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 1\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n"
+  },
+  {
+   "id": "js3_en",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 1\n\n質問: 0.0001（0.0001）のエージェントの移行は何ですか\n回答: 0.0001\n\n質問: 0.0001のエージェントの移行は何ですか\n回答"
+  }
+ ]
+}

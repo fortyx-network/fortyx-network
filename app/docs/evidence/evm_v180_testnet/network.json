@@ -1,0 +1,1 @@
+{"algorithm":"ML-DSA-65","base_port":47910,"consensus":"bft-lab","encrypted_keys":false,"evm_mode":"evm-cancun-v1","genesis_hash":"b864fbcbd5f693d131e8826c52d0162e8d9b84431b3db4ca0511cf67e42e1492","native_symbol":"FYX","peer_hosts":[],"transport":"mtls","tx_format":"slim-v2","validator_count":4}

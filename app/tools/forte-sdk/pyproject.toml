@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forte-language-sdk"
+version = "0.7.4"
+description = "Standalone research FORTE smart contract compiler, verifier, and deterministic VM"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "FORTE research contributors"}]
+dependencies = []
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3",
+               "License :: OSI Approved :: MIT License"]
+
+[project.scripts]
+fortec = "forte_lang.cli:main"
+forte-audit = "forte_lang.security_gate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["forte_lang*"]
+
+[tool.setuptools.package-data]
+forte_lang = ["studio_assets/*", "solana_assets/Cargo.lock", "near_assets/Cargo.lock"]

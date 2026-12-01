@@ -1,0 +1,12 @@
+[package]
+name = "fortress-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental parallel deterministic state transition core for FORTRESS"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = "1.0"

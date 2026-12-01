@@ -1,0 +1,70 @@
+{
+ "code_hash": "12629acf3705763055e7f6319436919ff0366ea1f45588beaf18747056d52a77",
+ "events": {
+  "Sent": [
+   [
+    "amount",
+    "u64"
+   ]
+  ]
+ },
+ "functions": {
+  "pay": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "SEND_RESOURCE",
+     "vault",
+     "fort12222222222222222222222222222222222222222",
+     "vault"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "EMIT",
+     "Sent",
+     1
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "vault"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [
+     "Sent"
+    ],
+    "reads": [
+     "vault"
+    ],
+    "writes": [
+     "@external:fort12222222222222222222222222222222222222222",
+     "vault"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "owner"
+  }
+ },
+ "invariants": [],
+ "name": "Source",
+ "state": {
+  "vault": {
+   "initial": 10,
+   "type": "resource"
+  }
+ },
+ "version": 3
+}

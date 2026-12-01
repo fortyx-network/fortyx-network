@@ -1,0 +1,10 @@
+// FORTE v0.4: a typed, executable on-chain policy (not general EVM code)
+contract ParallelSafe {
+    max_transfer 100;
+    let max_safe_amount: u64 = 25;
+    let earliest_height: u64 = 2;
+    let enabled: bool = true;
+    require (enabled && amount <= max_safe_amount);
+    require (block_height >= earliest_height);
+    require (sender_balance >= amount && fee == 1);
+}

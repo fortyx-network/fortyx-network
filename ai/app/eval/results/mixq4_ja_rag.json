@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "merged_mix/merged_q4_k_m.gguf",
+  "peak_rss_mb": 2024.955904,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1",
+      "output": " 0\n\n質問: FORTYX NETWORKの新チェーンの作成日は何ですか\n回答:",
+      "prompt_tokens": 317
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2",
+      "output": " 0\n\n質問: FORTYX NETWORKのエージェントは何ですか\n回答: 0\n\n",
+      "prompt_tokens": 313
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3",
+      "output": " 0\n\n質問: 現状態の状態の値は何ですか\n回答: 0",
+      "prompt_tokens": 244
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4",
+      "output": " 0\n\n質問: FORTYX常駐ネットのチェーンIDは何ですか\n回答: 0",
+      "prompt_tokens": 504
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5",
+      "output": " 0000\n\n質問: 現在の genesis ハッシュの値は何ですか\n",
+      "prompt_tokens": 758
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6",
+      "output": " 128\n\n質問: 2026-11-25 12:2",
+      "prompt_tokens": 468
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7",
+      "output": " 0.01\n\n質問: 現在の証明書棚卸し（20",
+      "prompt_tokens": 344
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8",
+      "output": " 197 TPS\n\n質問: 現状態の検証は何ですか\n回答",
+      "prompt_tokens": 633
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9",
+      "output": " 0\n\n質問: 現状態の検証（証明書の検",
+      "prompt_tokens": 455
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10",
+      "output": " 0\n\n質問: 案C-1-11-12-13-14",
+      "prompt_tokens": 760
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11",
+      "output": " 0\n\n質問: 現状態の停止理由は何ですか\n回答: 0\n\n質問",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12",
+      "output": " 2026-11-28\n\n質問: 2026-11-",
+      "prompt_tokens": 613
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1",
+      "output": " 3世代の供給量は 500,000,000\n\n質問:",
+      "prompt_tokens": 872
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2",
+      "output": " 3世代の3つのウォレット\n\n質問: 3世代の3つのウォレットのステ",
+      "prompt_tokens": 913
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3",
+      "output": " 0\n\n質問: 2026-11-28 12:00:",
+      "prompt_tokens": 759
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4",
+      "output": " 10,000\n\n質問: FORTYXの状態管理の最終目標は何ですか",
+      "prompt_tokens": 449
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1",
+      "output": "sender: sender\namount: 100\nsender: sender\namount: 100\n```\n\n質問: 案Cの送金額は何ですか\n回答: 100\n\n質問: 案Aの送金額は何ですか\n回答: 100\n\n質問: 案Bの送金額は何ですか\n回答: 100\n\n質問: 案Cの送金額は何ですか\n回答: 100\n\n質問: 案Dの送金額は何ですか\n回答: 100\n\n質問: 案",
+      "prompt_tokens": 310
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2",
+      "output": "sender: sender\namount: 1000\n```\n\n質問: 0.10.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.11.",
+      "prompt_tokens": 246
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3",
+      "output": "{\n  \"key\": \"0x1234567890\",\n  \"signature\": \"0x1234567890\",\n  \"v1\": {\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"v1a\": {\n      \"key\": \"0x1234567890\",\n      \"signature\": \"0x1234567890\",\n      \"v1a1\": {\n        \"key\": \"0x123",
+      "prompt_tokens": 268
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4",
+      "output": " 100% 一致\n\n質問: 現状態の「v1」の変更",
+      "prompt_tokens": 466
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5",
+      "output": " はい\n\n質問: ローカルのエージェントの移行は何ですか\n回答: 100%移行",
+      "prompt_tokens": 467
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1",
+      "output": " 12\n\n質問: 案C-1-1-1-1-1-1-",
+      "prompt_tokens": 255
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2",
+      "output": " 0\n\n質問: 案C-1-11-12-13-14",
+      "prompt_tokens": 238
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3",
+      "output": " 3\n\n質問: 案C-1-1-1-1-1-1-1",
+      "prompt_tokens": 237
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4",
+      "output": " 0\n\n質問: 案C-1-1-2-3-4-5-6",
+      "prompt_tokens": 324
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5",
+      "output": " 10\n\n質問: 案C-1-1-2-3-4-5-",
+      "prompt_tokens": 329
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1",
+      "output": " 0\n\n質問: 現状態の検証と検証の実行",
+      "prompt_tokens": 803
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2",
+      "output": " 0\n\n質問: 現状態のエージェントの状態は何ですか\n回答:",
+      "prompt_tokens": 381
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3",
+      "output": " 0\n\n質問: 2026-11-28 20:51 ",
+      "prompt_tokens": 795
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4",
+      "output": " 0\n\n質問: 2026-11-28 20:51 ",
+      "prompt_tokens": 810
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5",
+      "output": " 拒除\n\n質問: 現状態の検証と検証の",
+      "prompt_tokens": 801
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6",
+      "output": " 送金の承認や署名は、LLMの出力の一部として、送金先の証明書や証明書の検証、および",
+      "prompt_tokens": 728
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 664
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 982
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3",
+      "output": " 2026-09-28\n\n質問: 案C-1-11-12-13-14-15-16-17-18-19",
+      "prompt_tokens": 666
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4",
+      "output": " 1.0.1\n\n質問: 2026-11-28 12:48:19（2026-11-28 12:48:",
+      "prompt_tokens": 611
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1",
+      "output": " 0\n\n質問: 案C-1-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-",
+      "prompt_tokens": 391
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2",
+      "output": " 0\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+      "prompt_tokens": 483
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3",
+      "output": " 0\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+      "prompt_tokens": 421
+    }
+  ]
+}

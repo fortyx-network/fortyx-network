@@ -1,0 +1,21 @@
+[package]
+name = "fortress-evm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "FORTYX v1.8.0 EVM execution library: revm (=43.0.3, Cancun) wrapper shared by fortress-core (in-process consensus apply) and the revm_exec binary (Python bridge). Deterministic: sorted outputs, explicit block context, no wall clock."
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+revm = "=43.0.3"
+k256 = { version = "=0.13.4", features = ["ecdsa"] }
+
+[profile.release]
+debug = false
+
+[dev-dependencies]
+serde_json = "1"
+hex = "0.4"

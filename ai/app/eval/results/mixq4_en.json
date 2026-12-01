@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "merged_mix/merged_q4_k_m.gguf",
+  "peak_rss_mb": 1525.170176,
+  "rag": false,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1_en",
+      "output": " 100%\n\n質問: 現在の状態は何ですか\n回答: 202",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2_en",
+      "output": " 1\n\n質問: 2023-06-19 12:30:",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3_en",
+      "output": " 1\n\n質問: 2023-06-28 12:00:",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5_en",
+      "output": " 0\n\n質問: 現在のエージェントのエージェントIDは何ですか\n",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 24
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7_en",
+      "output": " 100\n\n質問: 2023-06-28 16:4",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8_en",
+      "output": " 100\n\n質問: 現状の状態は何ですか\n回答: 100",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9_en",
+      "output": " 1\n\n質問: 2023-06-19 12:30:",
+      "prompt_tokens": 16
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10_en",
+      "output": " 1\n\n質問: 2026-06-28 12:30:",
+      "prompt_tokens": 15
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 25
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12_en",
+      "output": " 2028-09-28\n\n質問: 2028-09-",
+      "prompt_tokens": 15
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1_en",
+      "output": " 100\n\n質問: 2023-06-19 16:4",
+      "prompt_tokens": 13
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2_en",
+      "output": " 100%\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質",
+      "prompt_tokens": 13
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3_en",
+      "output": " 1000000000\n\n質問: 2023-06-",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4_en",
+      "output": " 100\n\n質問: 現状の状態は何ですか\n回答: 202",
+      "prompt_tokens": 19
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1_en",
+      "output": "transfer: 100\n```\n\n質問: 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "prompt_tokens": 45
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2_en",
+      "output": "{\n  \"v1\": {\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"amount\": 1000\n  },\n  \"v2\": {\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"amount\": 1000\n  }\n}\n```\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態",
+      "prompt_tokens": 38
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3_en",
+      "output": "{\n  \"v1\": {\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"amount\": 1000\n  },\n  \"v2\": {\n    \"key\": \"0x1234567891\",\n    \"signature\": \"0x1234567891\",\n    \"amount\": 1000\n  }\n}\n```\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態",
+      "prompt_tokens": 70
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4_en",
+      "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問:",
+      "prompt_tokens": 14
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5_en",
+      "output": " yes\n\n質問: 2023-06-18 12:30:00 に登録されたエ",
+      "prompt_tokens": 12
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1_en",
+      "output": " 10\n\n質問: 1000000000000000",
+      "prompt_tokens": 75
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2_en",
+      "output": " 1\n\n質問: 10000000000000000",
+      "prompt_tokens": 58
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3_en",
+      "output": " 1\n\n質問: 10000000000000000",
+      "prompt_tokens": 56
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4_en",
+      "output": " 128\n\n質問: 現在の値は何ですか\n回答: 0\n\n質",
+      "prompt_tokens": 78
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5_en",
+      "output": " 10\n\n質問: モデルの値の値の値の値の",
+      "prompt_tokens": 83
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 84
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 84
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3_en",
+      "output": " deny\n\n質問: 2026-06-19 16:48:1",
+      "prompt_tokens": 79
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 94
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 88
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6_en",
+      "output": " yes\n\n質問: 現在の状態は何ですか\n回答: 2026-09-28\n\n質問: 現在の状態は何",
+      "prompt_tokens": 33
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1_en",
+      "output": " 128\n\n質問: 2026-06-19 12:30:00 に発行された FORTYX は何ですか\n回答: 0.",
+      "prompt_tokens": 24
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2_en",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 30
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3_en",
+      "output": " 2026-09-19\n\n質問: 2026-09-19 12:00:00 に発生したエージェントの移動",
+      "prompt_tokens": 23
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4_en",
+      "output": " 1.0\n\n質問: 2023-06-28 16:48:12 に発生したエージェントの移除操作は何ですか\n回答: ",
+      "prompt_tokens": 31
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1_en",
+      "output": " 100\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 38
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2_en",
+      "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在",
+      "prompt_tokens": 35
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3_en",
+      "output": " 100\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 33
+    }
+  ]
+}

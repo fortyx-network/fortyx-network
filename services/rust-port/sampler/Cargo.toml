@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "fortyx-stability-sampler"
+version = "1.0.0"
+edition = "2021"
+description = "FORTYX resident-net stability sampler (Rust port of stability-24h/sample.py): runs the read-only probe on the VPS over SSH, evaluates anomalies, appends samples.jsonl / anomalies.jsonl and prints the one-line summary. The remote probe script itself (probe.py, fed to the VPS python over stdin) is byte-identical to the Python version's PROBE string."
+
+[[bin]]
+name = "fortyx-stability-sampler"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+debug = false

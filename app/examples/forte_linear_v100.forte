@@ -1,0 +1,19 @@
+contract LinearVault {
+    state free: resource = 100;
+    state escrow: resource = 0;
+    invariant (balance(free) + balance(escrow) == 100);
+
+    event Locked(amount: u64, remaining: u64);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        let ticket: resource = take free(amount);
+        put ticket -> escrow;
+        emit Locked(amount, balance(free));
+        return balance(escrow);
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "forte-language-local", "displayName": "FORTE Language Syntax",
+  "description": "Experimental FORTE syntax highlight rules (no LSP/debugger yet)",
+  "version": "0.1.0", "publisher": "fortress-research",
+  "engines": {"vscode": "^1.85.0"},
+  "contributes": {
+    "languages": [{"id":"forte","aliases":["FORTE"],"extensions":[".forte"]}],
+    "grammars": [{"language":"forte","scopeName":"source.forte","path":"./syntaxes/forte.tmLanguage.json"}]
+  }
+}

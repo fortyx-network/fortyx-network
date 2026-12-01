@@ -1,0 +1,12 @@
+[package]
+name = "forte-verify-l"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha3 = "0.10"
+serde_json = "1"
+hex = "0.4"
+
+[profile.release]
+debug = false

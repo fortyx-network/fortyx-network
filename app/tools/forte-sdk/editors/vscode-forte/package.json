@@ -1,0 +1,44 @@
+{
+  "name": "forte-language-local",
+  "displayName": "FORTE Language Syntax",
+  "description": "FORTE syntax, live diagnostics, completion and go-to-definition (local Python LSP)",
+  "version": "0.3.4",
+  "publisher": "forte-research",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "forte",
+        "aliases": [
+          "FORTE"
+        ],
+        "extensions": [
+          ".forte"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "forte",
+        "scopeName": "source.forte",
+        "path": "./syntaxes/forte.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "FORTE",
+      "properties": {
+        "forte.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable with forte-language-sdk installed"
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:forte"
+  ]
+}

@@ -1,0 +1,361 @@
+{"q": "指示の無断変更の禁止とは何ですか", "a": "LLMが権限超過の指示を上限内の計画に置き換える動作（500 FYX→5 FYX等）を禁止。", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 3 拡張とは何ですか", "a": "単体テストの自動生成、ガス消費量の推定、FORTE公式仕様を参照する知識基盤を追加。", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 4とは何ですか", "a": "A2A通信、タスク依頼・受注、FYX決済、エスクロー、タスク完了証明、二重決済・リプレイ防止、失敗時の返金、エージェント評価・信頼スコア", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 5とは何ですか", "a": "エージェント作成・登録・公開、検索、サービス料金設定、外部開発者向けRust SDK、API・開発ドキュメント、ダッシュボードからの一元管理。", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 5完了後に Phase 1〜5 統合E2Eテストを実施とは何ですか", "a": "ユーザーがAIに仕事を依頼し、複数のエージェントが協調して作業を完了し、テストネット上のFYXで報酬を決済するところまで一連の動作を実証する", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "BYOKとは何ですか", "a": "利用者自身の API キーを使用できる", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "運営提供APIとは何ですか", "a": "利用者ごとの使用量・予算制限つきで運営キーを提供できる", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "ローカルLLMとは何ですか", "a": "外部 API に依存しない推論（既存の Ollama 抽象を活かす）", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "エージェントごとの AI モデル選択とは何ですか", "a": "エージェント単位でプロバイダ/モデルを選べる", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "費用と報酬の分離とは何ですか", "a": "API 利用料金（運営コスト側）と FYX によるサービス報酬（オンチェーン決済側）の台帳・概念を分離する", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "APIキーの暗号化管理と利用者間の完全分離とは何ですか", "a": "キーは暗号化保管し、利用者間で参照・流用できない", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "運営コストの非スケーリングとは何ですか", "a": "利用者が増えても運営側の API 費用が無制限に増えない設計（デフォルトは BYOK/ローカル、運営提供は上限つき・上限到達で fail-closed）", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "bold-def"}
+{"q": "追補3（オーナー指示 2026-11-28 21:00）— API利用方式（Phase 5 設計に組み込む）について教えてください", "a": "将来の公開運用に備え、LLM API の利用方式を以下に対応できる設計とする。", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: 単体テストの自動生成、ガス消費量の推定、FORTE公式仕様を参照する知識基盤を追加。AI生成コードはコンパイラ・ポリシー・テストによる検証を必須とする", "a": "Phase 3 拡張", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: A2A通信、タスク依頼・受注、FYX決済、エスクロー、タスク完了証明、二重決済・リプレイ防止、失敗時の返金、エージェント評価・信頼スコア", "a": "Phase 4", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: エージェント作成・登録・公開、検索、サービス料金設定、外部開発者向けRust SDK、API・開発ドキュメント、ダッシュボードからの一元管理。FAPの完成形は「外部開発者も利用できる汎用型AIエージェント経済基盤」", "a": "Phase 5", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（2026-11-28 時点で $0.0069 使用済み）", "a": "API費用上限は累計$1", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: ユーザーがAIに仕事を依頼し、複数のエージェントが協調して作業を完了し、テストネット上のFYXで報酬を決済するところまで一連の動作を実証する", "a": "Phase 5完了後に Phase 1〜5 統合E2Eテストを実施", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____。FORTE VM・コンセンサス・チェーン本体の仕様変更は承認なしで実施しない", "a": "Phase 6 は現時点では設計のみ", "source": "DEVELOPMENT_POLICY_20261128.md", "pattern": "cloze"}
+{"q": "v1.8.1の実施日は何ですか", "a": "2026-11-18 19:42 JST 再ジェネシス（オーナー承認）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "v1.8.1の差分（前世代比）は何ですか", "a": "EVM 統合（evm_mode: \"evm-cancun-v1\" ON）。これが長く稼働したチェーンの起点", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "v1.8.1のgenesis state_rootは何ですか", "a": "f20eeb2c26ccfe3d…", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "Stage 4の実施日は何ですか", "a": "2026-11-28（オーナー最終GO同日）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "Stage 4の差分（前世代比）は何ですか", "a": "forte_resources: \"send-resource-v1\" の追加のみ", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "Stage 4のgenesis state_rootは何ですか", "a": "1bbfb1892c42e2ca…", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "現在の実施日は何ですか", "a": "2026-11-28（オーナー決定 19:55 JST「証明書復旧とECDSA再ジェネシスを束ねる」）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "現在の差分（前世代比）は何ですか", "a": "ecdsa_mode: \"ecdsa-secp256k1-v1\" の追加のみ（併せて mTLS 証明書を新規CAで再発行。証明書は transport 層であり genesis には含まれない）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "現在のgenesis state_rootは何ですか", "a": "4d3f7aba163a93f9…", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "38e3a669… チェーン（h1579 まで）の保全先（VPS）は何ですか", "a": "~/fortyx/old-chain-pre-stage4-20261128-194202/", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "同上のフルバックアップの保全先（VPS）は何ですか", "a": "~/fortyx-backups/pre-stage4-regenesis-20261128-194202/（696ファイル、sha256照合済み）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "同上のフルバックアップの内容は何ですか", "a": "ロールバック用一式", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "84aa1b4d… チェーン（genesis のみ）の保全先（VPS）は何ですか", "a": "~/fortyx/old-chain-pre-ecdsa-20261128-201756/", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "84aa1b4d… チェーン（genesis のみ）の内容は何ですか", "a": "ブロック0件（生産実績なし）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "1–3の結果は何ですか", "a": "state に asset_policy が記録（2026-11-28 の安定性ベースラインでも存在を確認）", "source": "CHAIN_LINEAGE.md", "pattern": "table"}
+{"q": "バリデータ集合とコンセンサス鍵とは何ですか", "a": "genesis の validator_set（ML-DSA-65 公開鍵×4）は3世代でバイト同一。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "ウォレットとは何ですか", "a": "~/fortyx/home/wallets/ の3ファイル（faucet / alice / bob）も両再ジェネシスでバイト不変。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "genesis 時点のステークとは何ですか", "a": "3世代とも genesis state にステーク登録は存在しない（ステークは genesis 後にオンチェーンで登録されるもの。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "チェーン基本パラメータとは何ですか", "a": "chain_id（fortress-local-devnet-10）、tx_format（slim-v2）、evm_mode、voting_mode（stake-weighted-v1）、EVM chain id（913702）は全世代共通。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "旧チェーンの個別 tx 履歴と進化後状態とは何ですか", "a": "38e3a669… チェーンが h1579 時点で持っていた状態（KVストア実測: 残高口座308件うち残高あり232件、登録鍵200件、nonce 196件）は、新チェーンの台帳には含まれない。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "mTLS 証明書（transport 層）とは何ですか", "a": "2026-11-28 に新規CAで再発行された（CA・リーフとも有効期間 2026-11-27 → 2036-11-25、3650日）。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "ブロック番号の連続性とは何ですか", "a": "新チェーンの height は旧チェーンの続きではない。", "source": "CHAIN_LINEAGE.md", "pattern": "bold-def"}
+{"q": "genesis の系譜について教えてください", "a": "差分の検証方法（各再ジェネシス時に実施済み）:", "source": "CHAIN_LINEAGE.md", "pattern": "heading"}
+{"q": "旧チェーン履歴の保全先と検証可能性について教えてください", "a": "旧チェーンの完全なホームディレクトリ（node0–3 のストア、network.json、ウォレット等）が VPS 上に2系統保全されている。", "source": "CHAIN_LINEAGE.md", "pattern": "heading"}
+{"q": "新チェーン（f3ff0538…）の blocks 1–5 についてについて教えてください", "a": "これらは旧チェーン履歴の移行ではなく、2026-11-28 の投入後確認で新チェーン上に新規に実行された検証操作である。", "source": "CHAIN_LINEAGE.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 38e3a669… チェーン: height 0 → ____ まで生産。2026-11-25 12:20 JST に mTLS リーフ証明書が失効（発行 11/18、7日有効）し、ブロック生産が停止したまま Stage 4 再ジェネシスを迎えた。", "a": "1579", "source": "CHAIN_LINEAGE.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 84aa1b4d… チェーン: 証明書失効が未復旧だったため ____（height 0 のまま）。この世代の tx 履歴は存在しない。", "a": "ブロックは1つも生産されなかった", "source": "CHAIN_LINEAGE.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- フラグ用スカラーを除いた genesis state 全体: ____", "a": "3世代で完全一致", "source": "CHAIN_LINEAGE.md", "pattern": "cloze"}
+{"q": "現状の構成は何ですか", "a": "1ホスト×4台", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "現状の1ホスト停止時は何ですか", "a": "全停止", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "現状の2ホスト停止時は何ですか", "a": "—", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "現状の長所は何ですか", "a": "運用が単純", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "現状の短所は何ですか", "a": "単一障害点・単一侵害点", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案0: 3+1（旧計画）の構成は何ですか", "a": "現行VPS×3 + オーナーのノートPC×1", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案0: 3+1（旧計画）の1ホスト停止時は何ですか", "a": "継続（どちらのホストが落ちても残り3台で確定）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案0: 3+1（旧計画）の2ホスト停止時は何ですか", "a": "全停止", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案0: 3+1（旧計画）の長所は何ですか", "a": "追加費用ゼロで即着手可。侵害耐性も一歩前進", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案0: 3+1（旧計画）の短所は何ですか", "a": "ノートPCはサーバー級の稼働率ではない（スリープ/移動/回線）。恒常構成には不向き", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案A: 2+2の構成は何ですか", "a": "ホスト2台×各2台", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案A: 2+2の1ホスト停止時は何ですか", "a": "停止（残り2台はクォーラム未満）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案A: 2+2の2ホスト停止時は何ですか", "a": "全停止", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案A: 2+2の長所は何ですか", "a": "ホスト数が少なく安い", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案A: 2+2の短所は何ですか", "a": "片系停止でチェーンが止まる。中間形態としても非推奨（旧計画の結論と同じ）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案B: 2+1+1の構成は何ですか", "a": "ホスト3台（2+1+1）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案B: 2+1+1の1ホスト停止時は何ですか", "a": "継続（2台載せホストが落ちても残り2台…ではなく、2台載せホスト停止時は残り2台で停止。1台載せホスト停止時は継続）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案B: 2+1+1の2ホスト停止時は何ですか", "a": "全停止", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案B: 2+1+1の長所は何ですか", "a": "案Cより1台安い", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案B: 2+1+1の短所は何ですか", "a": "2台載せホストが単一障害点として残る（そのホストが落ちると止まる）。非対称で運用判断が複雑", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C: 4台独立（推奨の最終形）の構成は何ですか", "a": "独立ホスト4台×各1台、2社以上のプロバイダーに分散", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C: 4台独立（推奨の最終形）の1ホスト停止時は何ですか", "a": "継続（残り3台で確定）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C: 4台独立（推奨の最終形）の2ホスト停止時は何ですか", "a": "停止（f=1 の範囲外。安全に止まる）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C: 4台独立（推奨の最終形）の長所は何ですか", "a": "ホスト単位の単一障害点を解消。プロバイダー分散で相関障害（同社全断）にも耐える。侵害時は1鍵のみ", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C: 4台独立（推奨の最終形）の短所は何ですか", "a": "費用・運用対象が最大", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案D: バリデータ増設（5台/7台）の構成は何ですか", "a": "genesis のバリデータ集合変更が前提", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案D: バリデータ増設（5台/7台）の1ホスト停止時は何ですか", "a": "5台: f=1、7台: f=2", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案D: バリデータ増設（5台/7台）の2ホスト停止時は何ですか", "a": "7台なら継続", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案D: バリデータ増設（5台/7台）の長所は何ですか", "a": "耐障害性を一段上げられる", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案D: バリデータ増設（5台/7台）の短所は何ですか", "a": "バリデータ集合の変更自体が別途オーナー承認と再ジェネシス級の作業を要する。本計画の範囲外（将来課題として §8 に記載）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ノード RSS（アイドル時）の実測は何ですか", "a": "25–33MB/台", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ノード RSS（アイドル時）の出典は何ですか", "a": "2026-11-28 常駐実測（ps / 24h 安定性検証ベースライン）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ノード CPU（アイドル時）の実測は何ですか", "a": "0.1–0.2%/台", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ノード CPU（アイドル時）の出典は何ですか", "a": "同上", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "shadow replay ピーク RSSの実測は何ですか", "a": "約1.4GB（旧チェーン全1,580ブロック再生時）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "shadow replay ピーク RSSの出典は何ですか", "a": "2026-11-28 Stage 4 / ECDSA 投入時の実測", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ML-DSA-65 検証コストの実測は何ですか", "a": "約0.48ms/件（ネイティブ）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ML-DSA-65 検証コストの出典は何ですか", "a": "既存測定（STARK 可行性調査時）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "バイナリサイズの実測は何ですか", "a": "fortress-node 約28MB", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "バイナリサイズの出典は何ですか", "a": "2026-11-28 常駐実測", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "チェーンストアの実測は何ですか", "a": "現行 約1.2MB/台（h5）。旧チェーン 約300MB/台（h1579）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "チェーンストアの出典は何ですか", "a": "2026-11-28 常駐実測（du）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ConoHa VPSのプランは何ですか", "a": "4GB（まとめトク1ヶ月）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ConoHa VPSのvCPU / RAM / SSDは何ですか", "a": "4 / 4GB / 100GB", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ConoHa VPSの月額は何ですか", "a": "¥2,189", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ConoHa VPSの円換算目安は何ですか", "a": "¥2,189", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "ConoHa VPSの拠点は何ですか", "a": "東京", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "さくらのVPSのプランは何ですか", "a": "4GB（月額払い）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "さくらのVPSのvCPU / RAM / SSDは何ですか", "a": "4 / 4GB / 200GB", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "さくらのVPSの月額は何ですか", "a": "¥3,520", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "さくらのVPSの円換算目安は何ですか", "a": "¥3,520", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "さくらのVPSの拠点は何ですか", "a": "石狩・東京・大阪", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "XServer VPSのプランは何ですか", "a": "4GB（1ヶ月契約）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "XServer VPSのvCPU / RAM / SSDは何ですか", "a": "4 / 4GB / 150GB NVMe", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "XServer VPSの月額は何ですか", "a": "¥2,640", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "XServer VPSの円換算目安は何ですか", "a": "¥2,640", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "XServer VPSの拠点は何ですか", "a": "国内", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Vultrのプランは何ですか", "a": "Cloud Compute 2c-4gb（東京）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "VultrのvCPU / RAM / SSDは何ですか", "a": "2 / 4GB / 80GB", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Vultrの月額は何ですか", "a": "$20", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Vultrの円換算目安は何ですか", "a": "約¥3,100", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Vultrの拠点は何ですか", "a": "東京・大阪", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Hetzner Cloudのプランは何ですか", "a": "CX22（EU価格）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Hetzner CloudのvCPU / RAM / SSDは何ですか", "a": "2 / 4GB / 40GB NVMe", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Hetzner Cloudの月額は何ですか", "a": "€3.79", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Hetzner Cloudの円換算目安は何ですか", "a": "約¥630", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Hetzner Cloudの拠点は何ですか", "a": "独・芬・シンガポール・米", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Phase 1 到達時点（新規1台）の内訳は何ですか", "a": "ConoHa 4GB ×1", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Phase 1 到達時点（新規1台）の月額合計目安は何ですか", "a": "¥2,189/月", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・国内2社分散）の内訳は何ですか", "a": "ConoHa 4GB ×2 + さくら 4GB ×1", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・国内2社分散）の月額合計目安は何ですか", "a": "¥7,898/月", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・最安寄り）の内訳は何ですか", "a": "ConoHa 4GB ×2 + Hetzner CX22 ×1（シンガポール）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・最安寄り）の月額合計目安は何ですか", "a": "約¥5,000/月（Hetzner の SGP 価格未確認のため幅あり）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・2GB帯）の内訳は何ですか", "a": "ConoHa 2GB ×3", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "案C 到達（新規3台・2GB帯）の月額合計目安は何ですか", "a": "¥3,777/月（非推奨帯）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Phase 4 まで（現行VPSからも撤収、新規4台）の内訳は何ですか", "a": "ConoHa 4GB ×2 + さくら 4GB ×2", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "Phase 4 まで（現行VPSからも撤収、新規4台）の月額合計目安は何ですか", "a": "¥11,418/月", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "18711–18714の用途は何ですか", "a": "BFT コンセンサス", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "18711–18714の公開範囲は何ですか", "a": "tailnet 内のみ（バリデータ間 + 管理端末）。パブリック禁止", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "22 (SSH)の用途は何ですか", "a": "管理", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "22 (SSH)の公開範囲は何ですか", "a": "tailnet 内のみ（現行運用を踏襲）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "8765 / 8770の用途は何ですか", "a": "ダッシュボード / Explorer", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "8765 / 8770の公開範囲は何ですか", "a": "現行どおり tailnet + 既存の公開プロキシ経由（公開 UI の方針は本計画では変更しない）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "18745の用途は何ですか", "a": "EVM RPC", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "18745の公開範囲は何ですか", "a": "loopback / tailnet のみ。公開可否は別途オーナー判断（2026-11-20 から保留中）であり、本計画では公開しない", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "二重起動（equivocation）の内容は何ですか", "a": "同一バリデータの同時起動は二重署名となりスラッシュ対象", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "二重起動（equivocation）の対策・検証は何ですか", "a": "手順の順序厳守（§3.2）。移行元 pm2 エントリは無効化して自動再起動を防ぐ。移行前後でプロセス一覧を目視確認", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "投票力分布の前提崩れの内容は何ですか", "a": "stake-weighted のため、投票力が偏っていると「1台停止OK」の前提が崩れる", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "投票力分布の前提崩れの対策・検証は何ですか", "a": "Phase 1 着手前に現行の投票力分布を実測し、台数ベースの故障許容が成り立つか確認。偏りがある場合は移行順序（どのバリデータから移すか）を分布に合わせて再設計", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "証明書 SAN 不一致の内容は何ですか", "a": "SAN に無いアドレス経由の接続は検証失敗でピア接続不可", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "証明書 SAN 不一致の対策・検証は何ですか", "a": "§6.3 の再発行を前提作業化。再起動後に4台のピア接続数（3/3）と height 一致で疎通を実証", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "遅延増加の内容は何ですか", "a": "ホスト間 RTT が BFT ラウンドに加算され確定が遅くなる", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "遅延増加の対策・検証は何ですか", "a": "国内配置を基本とする。移行前後でブロック確定の様子（height 進行・finality lag）を 24h 安定性検証と同じ指標で比較", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "時刻ずれの内容は何ですか", "a": "ホスト間クロックスキューは BFT のタイムアウト判定を乱す", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "時刻ずれの対策・検証は何ですか", "a": "全ホストで NTP 同期を必須とし、移行チェックリストに timedatectl の同期状態確認を含める", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "相関障害の内容は何ですか", "a": "同一プロバイダーの全断で複数台が同時に落ちる", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "相関障害の対策・検証は何ですか", "a": "2社以上に分散（案C の要件）。同一社内でも拠点（東京/大阪）を分ける", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "移行先の同期失敗の内容は何ですか", "a": "新ホストのノードが追いつかない", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "移行先の同期失敗の対策・検証は何ですか", "a": "height/state root が他3台と一致するまで次 Phase に進まない。一致しない場合はロールバック", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "鍵素材の漏洩の内容は何ですか", "a": "転送経路での漏洩", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "鍵素材の漏洩の対策・検証は何ですか", "a": "Tailscale 経由の転送のみ。転送後に移行先のファイル権限（0600/0700）を確認", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "table"}
+{"q": "単一障害点とは何ですか", "a": "VPS 1台の停止（ハード障害、プロバイダー障害、誤操作、侵害）がそのまま全バリデータ停止 = チェーン停止になる。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "単一侵害点とは何ですか", "a": "1台の侵害でバリデータ鍵4つ全てに到達しうる。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "リソース競合とは何ですか", "a": "同居プロジェクトと CPU/メモリを取り合う。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 0（任意・暫定）とは何ですか", "a": "案0（node3 → ノートPC）。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 1とは何ですか", "a": "node3 → 新規VPS #1（プロバイダーB）。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 2とは何ですか", "a": "node2 → 新規VPS #2（プロバイダーB でも C でも可。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 3とは何ですか", "a": "node1 → 新規VPS #3。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "Phase 4（任意）とは何ですか", "a": "node0 も移し、現行VPSはバリデータ役を引退（ダッシュボード/Explorer/EVM RPC 等のサービス役専用、または完全撤収）。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "CPUとは何ですか", "a": "アイドルはほぼゼロだが、負荷は「同期・再プレイ・署名検証バースト」に集中する。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "RAMとは何ですか", "a": "ノード自体は数十MBだが、replay/同期ピーク約1.4GB + OS + 監視・ログ + 将来の同居物（そのホストのノード専用運用が前提でも、保守作業の余裕）を見て、最低 2GB（ピークで swap 依存になるため非推奨）、推奨 4GB。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "ストレージとは何ですか", "a": "§4.3 の成長見積もりから 最低 40GB SSD、推奨 80–100GB SSD。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "帯域とは何ですか", "a": "BFT のゴシップはブロックと投票の交換で、現行トラフィック量では月間でも数GB級に収まる見込み。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "bold-def"}
+{"q": "クォーラム観点の故障許容（前提の明示）について教えてください", "a": "投票は stake-weighted で、クォーラムは総投票力の 2/3 超。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "1台分の移行手順（Phase 1–3 共通テンプレート）について教えてください", "a": "前提作業（初回のみ）: §6.3 の証明書再発行（全ホストの Tailscale IP を SAN に含む新セット）を全ノードへ配布し、再起動して疎通確認する。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "スペック決定について教えてください", "a": "→ 推奨プラン帯: 2–4 vCPU / 4GB RAM / 80–100GB SSD。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "ストレージ成長の見積もり（注意付き）について教えてください", "a": "旧チェーンは h1579 で約300MB/台、単純平均で約190KB/ブロックの成長だった。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "最小帯（2GB RAM）プラン — 1台あたり月額について教えてください", "a": "2GB 帯は費用は下がるが §4.2 のとおり replay ピークで逼迫するため、本計画では推奨しない（予算最優先の場合の選択肢として残す）。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "構成別の月額合計（新規契約分のみ。現行VPSの既存費用は含まない）について教えてください", "a": "Tailscale は現行の利用形態（個人・小規模）の範囲では追加費用なしで運用してきた実績があるが、チーム/商用プランの要否は契約形態によるため、台数が増える時点で公式の料金条件を再確認すること（本調査では未確認）。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "移行時のリスクと検証方法について教えてください", "a": "検証方法（各 Phase 共通の完了条件）:", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "オーナー承認が必要な事項について教えてください", "a": "以下は本計画の範囲外であり、実施にはオーナーの承認が要る。", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:投票は stake-weighted で、クォーラムは総投票力の 2/3 超。____である。現行 genesis にはステーク登録が無く、実運用の投票力分布は移行前に必ず実測確認する（§7）。投票力が特定バリデータに集中している場合、台数ではなく「落ちた投票力の合計が 1/3 を超えるか」で止まる/止まらないが決まる。", "a": "以下の「台数」ベースの記述は、4バリデータに投票力が概ね均等に分布している前提", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:均等前提での一般則: 4ノード BFT は ____（1台分の故障/停止まで確定継続、2台分落ちると安全に停止する。壊れるのではなく止まる）。", "a": "f=1", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: 案0（node3 → ノートPC）。費用ゼロで単一障害点を部分的に解消できる。オーナー側の準備（Tailscale 参加、スリープ無効、WSL2）が前提。恒常構成の代替ではなく、Phase 1 までの繋ぎ、または移行手順そのものの予行演習として価値がある。実施手順は旧計画 MULTIHOST_PLAN_20261118.md のまま使える。", "a": "Phase 0（任意・暫定）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: node3 → 新規VPS #1（プロバイダーB）。構成: 現行VPS×3 + VPS#1×1。", "a": "Phase 1", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: node2 → 新規VPS #2（プロバイダーB でも C でも可。ただし Phase 3 と合わせて2社以上になるよう選ぶ）。構成: 現行VPS×2 + #1 + #2。", "a": "Phase 2", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: node1 → 新規VPS #3。構成: 現行VPS×1（node0）+ #1 + #2 + #3 = 案C 到達。", "a": "Phase 3", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: node0 も移し、現行VPSはバリデータ役を引退（ダッシュボード/Explorer/EVM RPC 等のサービス役専用、または完全撤収）。サービス役の分離は §6.4 のとおり別判断でもよい。", "a": "Phase 4（任意）", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（二重署名 = equivocation、スラッシュ対象）。手順は「止める → 死を確認 → 転送 → 起動」の順を厳守。", "a": "同一バリデータを2か所で同時に起動しない", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- CPU: アイドルはほぼゼロだが、負荷は「同期・再プレイ・署名検証バースト」に集中する。ML-DSA-65 検証 0.48ms/件 × キャッチアップ時の大量検証 + BFT の並行処理を見て、____。", "a": "最低 2 vCPU、推奨 2–4 vCPU", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- RAM: ノード自体は数十MBだが、replay/同期ピーク約1.4GB + OS + 監視・ログ + 将来の同居物（そのホストのノード専用運用が前提でも、保守作業の余裕）を見て、____。", "a": "最低 2GB（ピークで swap 依存になるため非推奨）、推奨 4GB", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ストレージ: §4.3 の成長見積もりから ____。NVMe でなくてよい（現行も通常 SSD で問題なし）。", "a": "最低 40GB SSD、推奨 80–100GB SSD", "source": "MULTIHOST_PLAN_V2_20261128.md", "pattern": "cloze"}
+{"q": "Exampleについて教えてください", "a": "contract ParallelSafe {", "source": "FORTE_LANGUAGE.md", "pattern": "heading"}
+{"q": "Design boundaries / planned language roadmapについて教えてください", "a": "1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).", "source": "FORTE_LANGUAGE.md", "pattern": "heading"}
+{"q": "0.6BのFP16 (2 B/p)は何ですか", "a": "1.20 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "0.6BのQ8 (約1.03 B/p)は何ですか", "a": "0.62 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "0.6BのQ4_K_M (約0.62〜0.73 B/p)は何ですか", "a": "約 0.40 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.5BのFP16 (2 B/p)は何ですか", "a": "3.08 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.5BのQ8 (約1.03 B/p)は何ですか", "a": "1.59 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.5BのQ4_K_M (約0.62〜0.73 B/p)は何ですか", "a": "約 1.12 GB（公開実績値）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.7BのFP16 (2 B/p)は何ですか", "a": "3.44 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.7BのQ8 (約1.03 B/p)は何ですか", "a": "1.77 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.7BのQ4_K_M (約0.62〜0.73 B/p)は何ですか", "a": "約 1.20 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "3BのFP16 (2 B/p)は何ですか", "a": "6.16 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "3BのQ8 (約1.03 B/p)は何ですか", "a": "3.17 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "3BのQ4_K_M (約0.62〜0.73 B/p)は何ですか", "a": "約 1.92 GB（SmolLM3-3B 公開実績値）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "4BのFP16 (2 B/p)は何ですか", "a": "8.04 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "4BのQ8 (約1.03 B/p)は何ですか", "a": "4.14 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "4BのQ4_K_M (約0.62〜0.73 B/p)は何ですか", "a": "約 2.50 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6B (FP16ベース)のベース重みは何ですか", "a": "1.20 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6B (FP16ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.15 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6B (FP16ベース)の活性化は何ですか", "a": "約 0.6 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6B (FP16ベース)の合計目安は何ですか", "a": "約 2.0 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6B (FP16ベース)の判定（予算4GB）は何ですか", "a": "◎ 快適", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5B (FP16ベース)のベース重みは何ですか", "a": "3.08 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5B (FP16ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.35 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5B (FP16ベース)の活性化は何ですか", "a": "約 1.0 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5B (FP16ベース)の合計目安は何ですか", "a": "約 4.4 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5B (FP16ベース)の判定（予算4GB）は何ですか", "a": "△ 予算超過気味。マイクロバッチ最小+勾配チェックポイント必須、オフピーク限定", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.7B (FP16ベース)のベース重みは何ですか", "a": "3.44 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.7B (FP16ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.40 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.7B (FP16ベース)の活性化は何ですか", "a": "約 1.0 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.7B (FP16ベース)の合計目安は何ですか", "a": "約 4.8 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.7B (FP16ベース)の判定（予算4GB）は何ですか", "a": "△ 絶対上限（5GB）圏内。常駐共存では危険域", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 1.5B (NF4ベース)のベース重みは何ですか", "a": "約 0.9 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 1.5B (NF4ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.35 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 1.5B (NF4ベース)の活性化は何ですか", "a": "約 1.0 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 1.5B (NF4ベース)の合計目安は何ですか", "a": "約 2.3 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 1.5B (NF4ベース)の判定（予算4GB）は何ですか", "a": "◎ メモリ上は快適（実装成熟度は §5 の課題）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3B (NF4ベース)のベース重みは何ですか", "a": "約 1.7 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3B (NF4ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.50 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3B (NF4ベース)の活性化は何ですか", "a": "約 1.3 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3B (NF4ベース)の合計目安は何ですか", "a": "約 3.5 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3B (NF4ベース)の判定（予算4GB）は何ですか", "a": "○ メモリ上は可能", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 4B (NF4ベース)のベース重みは何ですか", "a": "約 2.3 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 4B (NF4ベース)のアダプタ+Optimizerは何ですか", "a": "約 0.60 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 4B (NF4ベース)の活性化は何ですか", "a": "約 1.5 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 4B (NF4ベース)の合計目安は何ですか", "a": "約 4.4 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 4B (NF4ベース)の判定（予算4GB）は何ですか", "a": "△ 際どい", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "0.6Bの生成速度は何ですか", "a": "約 20〜40 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "0.6Bの用途感は何ですか", "a": "対話・FAPエージェント応答に実用", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.5B / 1.7Bの生成速度は何ですか", "a": "約 9〜16 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "1.5B / 1.7Bの用途感は何ですか", "a": "短文応答・分類・要約なら実用。長文生成は待ち時間大", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "3Bの生成速度は何ですか", "a": "約 5〜9 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "3Bの用途感は何ですか", "a": "バッチ・低頻度タスク向け", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "4Bの生成速度は何ですか", "a": "約 4〜7 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "4Bの用途感は何ですか", "a": "バッチ専用", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6Bの処理速度は何ですか", "a": "約 20 tok/s（占有）/ 約 10 tok/s（共存）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6Bの10万トークンは何ですか", "a": "約 1.4 h / 約 2.8 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 0.6Bの100万トークンは何ですか", "a": "約 14 h / 約 28 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5Bの処理速度は何ですか", "a": "約 8 tok/s / 約 4 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5Bの10万トークンは何ですか", "a": "約 3.5 h / 約 7 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRA 1.5Bの100万トークンは何ですか", "a": "約 35 h（1.5日）/ 約 70 h（3日）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3Bの処理速度は何ですか", "a": "約 3 tok/s / 約 1.6 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3Bの10万トークンは何ですか", "a": "約 9 h / 約 17 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA 3Bの100万トークンは何ですか", "a": "約 4日 / 約 8日", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "フルFT 135M（動作確認用）の処理速度は何ですか", "a": "約 60 tok/s / 約 30 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "フルFT 135M（動作確認用）の10万トークンは何ですか", "a": "約 0.5 h / 約 1 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "フルFT 135M（動作確認用）の100万トークンは何ですか", "a": "約 5 h / 約 10 h", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen3（Alibaba）のサイズは何ですか", "a": "0.6B / 1.7B / 4B（dense）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen3（Alibaba）のライセンスは何ですか", "a": "Apache 2.0（全 dense サイズ、公式ブログで明示）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen3（Alibaba）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen3（Alibaba）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen3（Alibaba）の備考は何ですか", "a": "本命候補。日本語を含む多言語対応、32K コンテキスト（0.6B/1.7B/4B）。Candle/llama.cpp 系の対応も早い", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen2.5（Alibaba）のサイズは何ですか", "a": "0.5B / 1.5B / 7B 他", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen2.5（Alibaba）のライセンスは何ですか", "a": "Apache 2.0（ただし下記の例外あり）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen2.5（Alibaba）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen2.5（Alibaba）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Qwen2.5（Alibaba）の備考は何ですか", "a": "実績豊富。⚠ Qwen2.5-3B は Qwen Research License（非商用・研究専用）で不可。72B は別途 Qwen License。「3B級が欲しい」場合に踏みやすい地雷", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM2（Hugging Face）のサイズは何ですか", "a": "135M / 360M / 1.7B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM2（Hugging Face）のライセンスは何ですか", "a": "Apache 2.0", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM2（Hugging Face）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM2（Hugging Face）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM2（Hugging Face）の備考は何ですか", "a": "学習データ・レシピまで完全公開。135M/360M はパイプライン検証（フルFT含む）に最適。1.7B も候補", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM3（Hugging Face）のサイズは何ですか", "a": "3B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM3（Hugging Face）のライセンスは何ですか", "a": "Apache 2.0", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM3（Hugging Face）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM3（Hugging Face）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "SmolLM3（Hugging Face）の備考は何ですか", "a": "3B級では高性能。ただし本VPSでは推論=バッチ用途、学習=QLoRA実験止まり", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phi-4-mini / Phi-3.5-mini（Microsoft）のサイズは何ですか", "a": "3.8B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phi-4-mini / Phi-3.5-mini（Microsoft）のライセンスは何ですか", "a": "MIT", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phi-4-mini / Phi-3.5-mini（Microsoft）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phi-4-mini / Phi-3.5-mini（Microsoft）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phi-4-mini / Phi-3.5-mini（Microsoft）の備考は何ですか", "a": "最も制限の少ない MIT。ただし 3.8B は本VPSでは推論バッチ用途が中心（Q4 約2.2GB）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Llama 3.2（Meta）のサイズは何ですか", "a": "1B / 3B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Llama 3.2（Meta）のライセンスは何ですか", "a": "Llama 3.2 Community License（OSI非認定の独自ライセンス）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Llama 3.2（Meta）の商用は何ですか", "a": "条件付き可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Llama 3.2（Meta）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Gemma 3（Google）のサイズは何ですか", "a": "1B / 4B 他", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Gemma 3（Google）のライセンスは何ですか", "a": "Gemma Terms of Use（OSI非認定）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Gemma 3（Google）の商用は何ですか", "a": "条件付き可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Gemma 3（Google）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Gemma 3（Google）の備考は何ですか", "a": "商用・追加学習は可だが、禁止用途ポリシーを下流へ伝播させる義務があり、Google がポリシー違反時に利用を制限しうる条項がある。ダウンロードは規約同意ゲート付き。優先度低", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "（参考）Gemma 4（Google、2026年）のサイズは何ですか", "a": "E2B/E4B 等", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "（参考）Gemma 4（Google、2026年）のライセンスは何ですか", "a": "Apache 2.0 に移行（二次情報）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "（参考）Gemma 4（Google、2026年）の商用は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "（参考）Gemma 4（Google、2026年）の追加学習は何ですか", "a": "可", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "（参考）Gemma 4（Google、2026年）の備考は何ですか", "a": "採用検討時はモデルカード原文で一次確認が必須。本書では候補の本命には置かない", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "設計思想のCandle（Hugging Face）は何ですか", "a": "軽量・推論中心。PyTorch 風のミニマル API", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "設計思想のBurn（Tracel AI）は何ですか", "a": "学習を主眼にした本格 DL フレームワーク。バックエンド抽象が中核", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Tensor・行列演算のCandle（Hugging Face）は何ですか", "a": "○（CPU/CUDA/Metal。CPU は ndarray 系 + 一部 SIMD）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Tensor・行列演算のBurn（Tracel AI）は何ですか", "a": "○（CubeCL によるカーネル融合、wgpu/CUDA/ROCm/CPU を切替可能）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "自動微分のCandle（Hugging Face）は何ですか", "a": "○（Var/VarMap ベース、必要十分）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "自動微分のBurn（Tracel AI）は何ですか", "a": "◎（学習フレームワークとして一級。動的グラフ）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "NN / TransformerのCandle（Hugging Face）は何ですか", "a": "candle-transformers に Llama/Qwen 等の実装例が豊富。そのまま動く既存モデルが多い", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "NN / TransformerのBurn（Tracel AI）は何ですか", "a": "モデル実装例は少なめ。Llama 系は import/自前実装が前提", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "OptimizerのCandle（Hugging Face）は何ですか", "a": "candle-nn に AdamW/SGD 等の基本実装", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "OptimizerのBurn（Tracel AI）は何ですか", "a": "◎（Optimizer、LRスケジューラ、学習ループ基盤まで揃う）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRAのCandle（Hugging Face）は何ですか", "a": "コアには無いが、コミュニティ製 candle-lora 等がある。自前実装も容易な規模", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "LoRAのBurn（Tracel AI）は何ですか", "a": "フレームワーク内の仕組みとして組み込みやすいが、既製の LoRA 実装は限定的", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA（NF4凍結ベース学習）のCandle（Hugging Face）は何ですか", "a": "量子化 Tensor（GGUF 系 K-quants）の読み込みは強いが、「量子化ベースのまま学習」は自前実装が必要", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "QLoRA（NF4凍結ベース学習）のBurn（Tracel AI）は何ですか", "a": "近期バージョンで量子化の構成部品が入り始めた段階で、NF4 凍結ベース学習は turnkey ではない", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "量子化推論のCandle（Hugging Face）は何ですか", "a": "◎（GGUF/QTensor 対応。CPU 量子化推論は llama.cpp の約6〜7割の速度という分析あり）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "量子化推論のBurn（Tracel AI）は何ですか", "a": "△（LLM 向け量子化推論は弱い）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "モデル保存・読込のCandle（Hugging Face）は何ですか", "a": "◎（safetensors / GGUF ネイティブ、ゼロコピー読込）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "モデル保存・読込のBurn（Tracel AI）は何ですか", "a": "○（独自レコード形式 + safetensors/ONNX import あり）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "GPU 対応のCandle（Hugging Face）は何ですか", "a": "CUDA / Metal", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "GPU 対応のBurn（Tracel AI）は何ですか", "a": "CubeCL 経由で CUDA / ROCm / wgpu（将来の GPU 移行時の抽象として有利）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "成熟度のCandle（Hugging Face）は何ですか", "a": "推論用途では実績豊富（mistral.rs 等の採用例）。学習用途は「できるが最小限」", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "成熟度のBurn（Tracel AI）は何ですか", "a": "学習用途の設計は本格的だが API の進化が速く、LLM の既製資産は薄い", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase A: 分離と推論検証の必要リソースは何ですか", "a": "費用 0。モデル DL 約 0.4〜1.2 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase A: 分離と推論検証の完了条件の目安は何ですか", "a": "推論が localhost で動き、実測 tok/s と RSS が記録される", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase B: LoRA 小規模実験の内容は何ですか", "a": "Qwen3-0.6B + LoRA（r=16）、権利クリアな小規模データ（数千件・数十万トークン級）で学習→評価のループを確立。SmolLM2-135M でフルFT含むパイプライン自体の検証", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase B: LoRA 小規模実験の必要リソースは何ですか", "a": "費用 0。VPS の夜間帯バックグラウンド実行（数時間級）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase B: LoRA 小規模実験の完了条件の目安は何ですか", "a": "学習前後で評価指標の変化が測れ、チェックポイント再開が動作する", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase C: FORTE AI 言語拡張の最小実装の内容は何ですか", "a": "Tensor 型・自動微分・線形層/Attention の最小セットを FORTE AI 構文で書き、Candle/Burn へロワリングする最小コンパイラ。§6 のクレート分離を実装に反映", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase C: FORTE AI 言語拡張の最小実装の必要リソースは何ですか", "a": "費用 0（開発工数のみ）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase C: FORTE AI 言語拡張の最小実装の完了条件の目安は何ですか", "a": "FORTE AI で書いた小さな NN が学習・推論とも動作する", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase D: 継続学習と FAP 接続の内容は何ですか", "a": "1.7B LoRA の継続学習サイクル、QLoRA（3B）の実験的実装、forte-ai-serve + FAP FortexLocalProvider 接続（承認制の手動切替まで）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase D: 継続学習と FAP 接続の必要リソースは何ですか", "a": "費用 0。学習は日単位のバックグラウンド", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "Phase D: 継続学習と FAP 接続の完了条件の目安は何ですか", "a": "FAP エージェントがローカルモデルで応答し、モデル切替が承認フロー経由でのみ行われる", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "table"}
+{"q": "推論とは何ですか", "a": "Q4量子化で 〜4B級まで 実行可能。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "追加学習とは何ですか", "a": "LoRA が唯一の現実解。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "QLoRA（3B級）とは何ですか", "a": "はメモリ計算上は収まるが、Rust側（Candle/Burn）の QLoRA 実装は未成熟で自前実装コストが高い。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "学習済みモデルの自動本番反映は禁止とは何ですか", "a": "registry 登録 → 評価結果の提示 → 人手承認 → FAP 側で明示的にモデル切替、の手順を必須とする。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "対話用途で 3B 超を低遅延に servingとは何ですか", "a": "すること、複数モデルの同時常駐", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "スワップ逼迫とは何ですか", "a": "VPS は平時でもスワップ 1.8/2.4 GB 使用中。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "CPU 競合とは何ですか", "a": "学習の 4 コア占有は BFT ノードや他ボットのレイテンシに影響しうる。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "Rust ML エコシステムの未成熟さとは何ですか", "a": "QLoRA 等は Python 系（bitsandbytes 前提）の資産が使えず、自前実装コストが読みにくい。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "ライセンスの世代差とは何ですか", "a": "同一ファミリーでも世代・サイズでライセンスが変わる（Qwen2.5-3B、Gemma 3→4 等）。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "bold-def"}
+{"q": "VPS 実測スペックについて教えてください", "a": "2026-11-28 21:06 JST、SSH 経由の読み取り専用コマンドで取得。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "推論メモリについて教えてください", "a": "重みメモリ = パラメータ数 × 1パラメータあたりバイト数。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "LoRA / QLoRA 追加学習メモリについて教えてください", "a": "学習メモリ = 凍結ベース重み + アダプタ重み・勾配・Optimizer状態 + 活性化（バッチ×系列長依存）。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "フルファインチューニングは不可能（135M級を除く）について教えてください", "a": "AdamW の FP32 学習では 重み4 + 勾配4 + Adam状態8 = 16 B/param（混合精度ではマスタ重み込みで最大 20 B/param）。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "推論速度について教えてください", "a": "公開 llama.cpp 実測の裏付け:", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "LoRA 学習時間について教えてください", "a": "実効 50 GFLOPS（4コア占有時）/ 25 GFLOPS（共存時の実効2コア）で計算:", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "候補モデルとライセンスについて教えてください", "a": "すべて「商用利用可・追加学習（ファインチューニング）可」を一次情報系ソースで確認したもの。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "Candle vs Burn 比較（FORTE AI 計算バックエンドとして）について教えてください", "a": "両者とも Rust 製、ライセンスは MIT / Apache-2.0 デュアル（商用利用に問題なし）。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "VPS では不可能な境界（別ハードウェア = オーナー承認制）について教えてください", "a": "これらが必要になった場合は、着手前に「必要スペック・費用・運用形態」を別途報告し、オーナー承認を得る。", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- VPS は ____。常駐サービスと共存する前提では、ML用途に安全に使えるメモリ予算は 約4 GB（絶対上限 約5 GB）、CPU は 実質2コア分程度 が安全圏。", "a": "4 vCPU / RAM 7.8 GiB / GPU なし", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 推論: Q4量子化で ____ 実行可能。実用速度が見込めるのは 0.6B〜1.7B級（約10〜40 tok/s）。3B〜4B級はバッチ・低頻度用途なら可。", "a": "〜4B級まで", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 追加学習: LoRA が唯一の現実解。0.6B級なら快適、1.5B〜1.7B級は一晩〜数日単位のバックグラウンド実験として可能。____（Optimizer状態だけでメモリが破綻する）。", "a": "フルファインチューニングは 135M級の動作確認用を除き不可能", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____ はメモリ計算上は収まるが、Rust側（Candle/Burn）の QLoRA 実装は未成熟で自前実装コストが高い。中期課題。", "a": "QLoRA（3B級）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 初期ベースモデルの推奨は ____ と SmolLM2-135M/360M（Apache 2.0、パイプライン検証用）。ライセンスの地雷（Qwen2.5-3B の研究専用ライセンス等）は §4 に明記。", "a": "Qwen3-0.6B / Qwen3-1.7B（Apache 2.0）", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 常駐サービスの変動吸収とページフォルト回避のため、MLプロセスの常駐メモリは ____ とする。", "a": "4 GB を計画予算、5 GB を絶対上限", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- CPU は 4 コアを常駐サービスと共有する。学習ジョブは nice 優先度を下げ、____ で見積もるのが安全（4コア全開の数値も併記する）。", "a": "実効 2 コア相当", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:これに KVキャッシュ（2K〜8K コンテキストで約 0.1〜0.6 GB、モデル構成依存）と ____ が加わる。", "a": "ランタイム作業域 約 0.2〜0.4 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（1.5B: 3.08+0.5 ≒ 3.6 GB で予算内だが余裕小。1.7B は上限際どい）", "a": "FP16 推論: 〜1.5B が実用上限", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（3B: 3.17+0.6 ≒ 3.8 GB、際どい）", "a": "Q8 推論: 〜3B まで", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（4B: 2.5+0.7 ≒ 3.2 GB）。7B Q4（約4.7 GB+作業域）は予算超過のため常駐共存では不可", "a": "Q4 推論: 〜4B まで快適", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- LoRA アダプタ（r=16、全線形層適用時）: 学習可能パラメータは 1.5B モデルで約 2,000万〜4,000万。FP32 重み+勾配+Adam(m,v) で 12 B/param としても ____ と小さい。", "a": "約 0.25〜0.5 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 活性化: 系列長 1024・マイクロバッチ 1〜4・勾配チェックポイント有効で ____（これが実質の支配項）。", "a": "約 0.6〜1.5 GB", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:AdamW の FP32 学習では 重み4 + 勾配4 + Adam状態8 = ____（混合精度ではマスタ重み込みで最大 20 B/param）。", "a": "16 B/param", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（SmolLM2-135M。ただし「パイプラインが学習として成立するか」の動作確認用であり、実用モデルにはならない）", "a": "135M フルFT: 2.2〜2.7 GB → 可能", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- CPU の FP32 理論ピーク: 4コア × 3.2 GHz × 16 FLOP/cycle（AVX2 FMA）≒ ____。Rust 系 CPU バックエンド（Candle の ndarray 系 / Burn の CPU バックエンド）の持続実効は楽観できないため 40〜80 GFLOPS を計画帯域とする（実効が 20 GFLOPS 台に落ちる実装では所要時間はさらに 2〜4 倍）。", "a": "205 GFLOPS", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 学習の計算量: フルFT ≒ 6×N FLOP/token。LoRA は凍結重みの重み勾配を省略できるため ≒ ____ が目安（順伝播+活性化勾配は全層を通るため、LoRA でも計算量はフルFTの約 2/3 しか減らない——ここを過小評価しないこと）。QLoRA は逆量子化の上乗せで +10〜30%。", "a": "4×N FLOP/token", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 推論（生成）はメモリ帯域律速。公開 llama.cpp 実測では旧世代 Xeon でも実効 約13〜16 GB/s の重み読み出しが観測されており、本VPS（DDR4-3200 世代）では ____ を見積帯域とする。", "a": "15〜25 GB/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- プロンプト処理（prefill）は 1.5B Q4 で ____。長いプロンプトでは初回応答までの遅延が支配的になる。", "a": "約 60〜120 tok/s", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____。FAP の実運用推論に使うなら、応答速度よりも「外部APIに依存しない」点が価値であり、速度は割り切る必要がある。", "a": "常駐サービスと共存し実効2コアしか使えない場合は上記の約半分", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:1. ____ — LoRA 実験の主対象（メモリ・速度とも余裕があり、反復実験が回せる）", "a": "Qwen3-0.6B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:2. ____ — 品質が必要な検証用（LoRA はオフピーク・長時間前提）", "a": "Qwen3-1.7B", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:3. ____ — 学習パイプライン自体の動作確認（フルFT含む）・FORTE AI ランタイムの単体検証用", "a": "SmolLM2-135M / 360M", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____（QLoRA ですら速度が実用域を下回る）", "a": "≥4B モデルの本格的な追加学習", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____ すること、複数モデルの同時常駐", "a": "対話用途で 3B 超を低遅延に serving", "source": "FORTYX_AI_FEASIBILITY_20261128.md", "pattern": "cloze"}

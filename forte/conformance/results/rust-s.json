@@ -1,0 +1,731 @@
+{
+ "C1-secure_counter_v05": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 17,
+    "return": null,
+    "events": [],
+    "storage": {
+     "count": 5,
+     "paused": false
+    }
+   },
+   {
+    "ok": true,
+    "gas": 17,
+    "return": null,
+    "events": [],
+    "storage": {
+     "count": 8,
+     "paused": false
+    }
+   }
+  ],
+  "final_storage": {
+   "count": 8,
+   "paused": false
+  }
+ },
+ "C1-linear_escrow_v08": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "escrow": 0,
+     "free": 100
+    }
+   },
+   {
+    "ok": true,
+    "gas": 16,
+    "return": 40,
+    "events": [
+     {
+      "event": "Locked",
+      "fields": {
+       "amount": 40
+      }
+     }
+    ],
+    "storage": {
+     "escrow": 40,
+     "free": 60
+    }
+   }
+  ],
+  "final_storage": {
+   "escrow": 40,
+   "free": 60
+  }
+ },
+ "C1-forte_linear_v100": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "escrow": 0,
+     "free": 100
+    }
+   },
+   {
+    "ok": true,
+    "gas": 18,
+    "return": 25,
+    "events": [
+     {
+      "event": "Locked",
+      "fields": {
+       "amount": 25,
+       "remaining": 75
+      }
+     }
+    ],
+    "storage": {
+     "escrow": 25,
+     "free": 75
+    }
+   }
+  ],
+  "final_storage": {
+   "escrow": 25,
+   "free": 75
+  }
+ },
+ "C1-forte_borrow_v130": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 10,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "available": 100,
+     "reserved": 0,
+     "total_calls": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 23,
+    "return": 10,
+    "events": [],
+    "storage": {
+     "available": 90,
+     "reserved": 10,
+     "total_calls": 1
+    }
+   }
+  ],
+  "final_storage": {
+   "available": 90,
+   "reserved": 10,
+   "total_calls": 1
+  }
+ },
+ "C1-forte_auto_v150": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "free": 100,
+     "locked": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 19,
+    "return": 7,
+    "events": [],
+    "storage": {
+     "free": 93,
+     "locked": 7
+    }
+   }
+  ],
+  "final_storage": {
+   "free": 93,
+   "locked": 7
+  }
+ },
+ "C1-forte_compact_proof_v160": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "available": 100,
+     "locked": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 15,
+    "return": 9,
+    "events": [],
+    "storage": {
+     "available": 91,
+     "locked": 9
+    }
+   }
+  ],
+  "final_storage": {
+   "available": 91,
+   "locked": 9
+  }
+ },
+ "C1-minimal-v1": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 4,
+    "return": null,
+    "events": [],
+    "storage": {
+     "x": 1
+    }
+   }
+  ],
+  "final_storage": {
+   "x": 1
+  }
+ },
+ "C1-POLICY-forte_v04_guard": {},
+ "C1-POLICY-guarded_treasury_v06": {},
+ "C1-POLICY-allowlist_template": {},
+ "C1-POLICY-guardian_template": {},
+ "C1-POLICY-vault": {},
+ "C3-prog-C1-secure_counter_v05": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-linear_escrow_v08": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-forte_linear_v100": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-forte_borrow_v130": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-forte_auto_v150": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-forte_compact_proof_v160": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-C1-minimal-v1": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-D1-unreachable": {
+  "verify": {
+   "accept": false,
+   "error": "unreachable instruction after guaranteed return"
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C3-prog-D3-relaxed-join": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "linear branch ownership mismatch"
+  }
+ },
+ "C3-prog-send-resource": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "effect manifest mismatch"
+  }
+ },
+ "C3-prog-new-opcodes": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "effect manifest mismatch"
+  },
+  "calls": [
+   {
+    "ok": true,
+    "gas": 16,
+    "return": 3,
+    "events": [],
+    "storage": {
+     "bank": 7,
+     "escrow": 3
+    }
+   }
+  ],
+  "final_storage": {
+   "bank": 7,
+   "escrow": 3
+  }
+ },
+ "C3-mut-tampered-code-hash": {
+  "verify": {
+   "accept": false,
+   "error": "compiled program hash mismatch"
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "compiled program hash mismatch"
+  }
+ },
+ "C3-mut-unknown-opcode": {
+  "verify": {
+   "accept": false,
+   "error": "forbidden or malformed opcode"
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "forbidden or malformed opcode"
+  }
+ },
+ "C3-mut-v4-missing-signatures-key": {
+  "verify": {
+   "accept": false,
+   "error": "malformed program"
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "malformed program"
+  }
+ },
+ "C3-mut-v5-wrong-compact-proof": {
+  "verify": {
+   "accept": false,
+   "error": "invalid FORTE v5 compact proof preference"
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "invalid FORTE v5 compact proof preference"
+  }
+ },
+ "C3-mut-version-9": {
+  "verify": {
+   "accept": false,
+   "error": "malformed program"
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "malformed program"
+  }
+ },
+ "C5-D1-unreachable-after-return": {
+  "verify": {
+   "accept": false,
+   "error": "unreachable instruction after guaranteed return"
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-D1-unreachable-in-branch": {
+  "verify": {
+   "accept": false,
+   "error": "unreachable instruction after guaranteed return"
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-D2-view-take": {},
+ "C5-D3-asymmetric-join": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "linear branch ownership mismatch"
+  }
+ },
+ "C5-D3-symmetric-join": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-send-source-syntax": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "effect manifest mismatch"
+  }
+ },
+ "C5-grid-both-consume-return-write": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-grid-both-consume-return-view": {},
+ "C5-grid-one-return-one-fallthrough-write": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": false,
+   "error": "linear branch ownership mismatch"
+  }
+ },
+ "C5-grid-one-return-one-fallthrough-view": {},
+ "C5-grid-both-fallthrough-consume-after-write": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-grid-both-fallthrough-consume-after-view": {},
+ "C5-grid-one-branch-leaks-write": {},
+ "C5-grid-one-branch-leaks-view": {},
+ "C5-grid-both-branches-leak-write": {},
+ "C5-grid-both-branches-leak-view": {},
+ "C5-borrow-shared-write": {},
+ "C5-borrow-mut-in-view": {},
+ "C5-borrow-invoke-inside": {},
+ "C5-borrow-shared-read-ok": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-borrow-two-shared-ok": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C5-borrow-mut-conflict": {},
+ "C6-fields-32": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-fields-33": {},
+ "C6-functions-24": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-functions-25": {},
+ "C6-params-8": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-params-9": {},
+ "C6-events-16": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-events-17": {},
+ "C6-eventfields-6": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-eventfields-7": {},
+ "C6-invariants-16": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-invariants-17": {},
+ "C6-nesting-5": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-nesting-6": {},
+ "C6-source-32768": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-source-32769": {},
+ "C6-ident-64": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-ident-65": {},
+ "C6-exprdepth-40": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-exprdepth-80": {},
+ "C6-instructions-512": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  }
+ },
+ "C6-instructions-516": {},
+ "C6-u64-overflow": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": false,
+    "error": "checked arithmetic failed: ADD"
+   }
+  ],
+  "final_storage": {
+   "x": 18446744073709551615
+  }
+ },
+ "C6-u64-div-zero": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": false,
+    "error": "checked arithmetic failed: DIV"
+   }
+  ],
+  "final_storage": {
+   "x": 0
+  }
+ },
+ "C6-require-false": {
+  "verify": {
+   "accept": true,
+   "error": null
+  },
+  "verify_rust_l": {
+   "accept": true,
+   "error": null
+  },
+  "calls": [
+   {
+    "ok": false,
+    "error": "require failed"
+   }
+  ],
+  "final_storage": {
+   "x": 0
+  }
+ }
+}

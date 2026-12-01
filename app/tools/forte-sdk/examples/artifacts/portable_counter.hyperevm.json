@@ -1,0 +1,126 @@
+{
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "a_value",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "a_halted",
+          "type": "bool"
+        }
+      ],
+      "name": "e_Changed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "f_current",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "a_by",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "a_guarded",
+          "type": "bool"
+        }
+      ],
+      "name": "f_increment",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "a_by",
+          "type": "uint64"
+        }
+      ],
+      "name": "f_safe_divide",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "a_value",
+          "type": "bool"
+        }
+      ],
+      "name": "f_set_paused",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a08060405234603257600080546001600160481b0319169055336080526102c790816100388239608051816101180152f35b600080fdfe6080604052600436101561001257600080fd5b60003560e01c80632b4b1061146101695780633651d134146100f85780637f7fed46146100c95763b63b0bff1461004857600080fd5b346100c45760203660031901126100c4576001600160401b036100696101b4565b1680158015610088575b60209061007e6102a4565b6040519015158152f35b6001600160401b0360005416906100ae576020916001600160401b039104161515610073565b634e487b7160e01b600052601260045260246000fd5b600080fd5b346100c45760003660031901126100c45760206001600160401b03600054166100f06102a4565b604051908152f35b346100c45760203660031901126100c4576004358015158091036100c4577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036100c45760ff60401b6000549160401b169060ff60401b1916176000556101676102a4565b005b346100c45760403660031901126100c4576101826101b4565b6024359081151582036100c45760209161019b916101ca565b6101a36102a4565b6001600160401b0360405191168152f35b600435906001600160401b03821682036100c457565b6000549160ff8360401c16159081610282575b50156100c4576001600160401b03168015610275576001600160401b038216016001600160401b03811161025f5760406001600160401b037fc3c0e65e0b243aaf1b8f7e32fc8a063c68714432ddad1aa32ffed91d889c116a921680936001600160401b031916178060005560ff825191858352831c1615156020820152a190565b634e487b7160e01b600052601160045260246000fd5b506001600160401b031690565b9050158015610292575b386101dd565b506001600160401b038116151561028c565b6103e86001600160401b0360005416116100c45756fea164736f6c634300081c000a",
+  "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c",
+  "deployed_bytecode_template": "0x6080604052600436101561001257600080fd5b60003560e01c80632b4b1061146101695780633651d134146100f85780637f7fed46146100c95763b63b0bff1461004857600080fd5b346100c45760203660031901126100c4576001600160401b036100696101b4565b1680158015610088575b60209061007e6102a4565b6040519015158152f35b6001600160401b0360005416906100ae576020916001600160401b039104161515610073565b634e487b7160e01b600052601260045260246000fd5b600080fd5b346100c45760003660031901126100c45760206001600160401b03600054166100f06102a4565b604051908152f35b346100c45760203660031901126100c4576004358015158091036100c4577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036100c45760ff60401b6000549160401b169060ff60401b1916176000556101676102a4565b005b346100c45760403660031901126100c4576101826101b4565b6024359081151582036100c45760209161019b916101ca565b6101a36102a4565b6001600160401b0360405191168152f35b600435906001600160401b03821682036100c457565b6000549160ff8360401c16159081610282575b50156100c4576001600160401b03168015610275576001600160401b038216016001600160401b03811161025f5760406001600160401b037fc3c0e65e0b243aaf1b8f7e32fc8a063c68714432ddad1aa32ffed91d889c116a921680936001600160401b031916178060005560ff825191858352831c1615156020820152a190565b634e487b7160e01b600052601160045260246000fd5b506001600160401b031690565b9050158015610292575b386101dd565b506001600160401b038116151561028c565b6103e86001600160401b0360005416116100c45756fea164736f6c634300081c000a",
+  "events": {
+    "Changed": "e_Changed"
+  },
+  "evm_version": "paris",
+  "file": "ForteContract.sol",
+  "format": "forte-hyperevm-bytecode-v1",
+  "methods": {
+    "current": "f_current",
+    "increment": "f_increment",
+    "safe_divide": "f_safe_divide",
+    "set_paused": "f_set_paused"
+  },
+  "networks": {
+    "mainnet": {
+      "chain_id": 999,
+      "gas_token": "HYPE",
+      "rpc_url": "https://rpc.hyperliquid.xyz/evm"
+    },
+    "testnet": {
+      "chain_id": 998,
+      "gas_token": "HYPE",
+      "rpc_url": "https://rpc.hyperliquid-testnet.xyz/evm"
+    }
+  },
+  "source": "// Generated from FORTE IR v1. Requires solc 0.8.28.\npragma solidity 0.8.28;\ncontract ForteContract {\n    address private immutable forte_owner;\n    uint64 s_count = 0;\n    bool s_paused = false;\n    event e_Changed(uint64 a_value, bool a_halted);\n    constructor() {\n        forte_owner = msg.sender;\n        forte_invariants();\n    }\n    function forte_invariants() private view {\n        uint64 t_1 = s_count;\n        uint64 t_2 = 1000;\n        bool t_3 = t_1 <= t_2;\n        require(t_3);\n    }\n    function f_current() external view returns (uint64) {\n        uint64 forte_result = impl_current();\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_current() private view returns (uint64) {\n        uint64 t_4 = s_count;\n        return t_4;\n    }\n    function f_increment(uint64 a_by, bool a_guarded) external returns (uint64) {\n        uint64 forte_result = impl_increment(a_by, a_guarded);\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_increment(uint64 a_by, bool a_guarded) private returns (uint64) {\n        uint256 forte_events = 0;\n        bool t_5 = s_paused;\n        bool t_6 = !t_5;\n        bool t_7 = t_6;\n        if (t_7) {\n            bool t_8 = !a_guarded;\n            bool t_9 = t_8;\n            if (!t_9) {\n                uint64 t_10 = 0;\n                bool t_11 = a_by > t_10;\n                t_9 = t_11;\n            }\n            t_7 = t_9;\n        }\n        require(t_7);\n        uint64 t_12 = 0;\n        bool t_13 = a_by > t_12;\n        if (t_13) {\n            uint64 t_14 = s_count;\n            uint64 t_15 = t_14 + a_by;\n            s_count = t_15;\n            uint64 t_16 = s_count;\n            bool t_17 = s_paused;\n            require(forte_events < 16);\n            forte_events += 1;\n            emit e_Changed(t_16, t_17);\n            uint64 t_18 = s_count;\n            return t_18;\n        }\n        else {\n            uint64 t_19 = s_count;\n            return t_19;\n        }\n    }\n    function f_safe_divide(uint64 a_by) external view returns (bool) {\n        bool forte_result = impl_safe_divide(a_by);\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_safe_divide(uint64 a_by) private view returns (bool) {\n        uint64 t_20 = 0;\n        bool t_21 = a_by == t_20;\n        bool t_22 = t_21;\n        if (!t_22) {\n            uint64 t_23 = s_count;\n            uint64 t_24 = t_23 / a_by;\n            uint64 t_25 = 0;\n            bool t_26 = t_24 > t_25;\n            t_22 = t_26;\n        }\n        return t_22;\n    }\n    function f_set_paused(bool a_value) external {\n        require(msg.sender == forte_owner);\n        impl_set_paused(a_value);\n        forte_invariants();\n    }\n    function impl_set_paused(bool a_value) private {\n        s_paused = a_value;\n    }\n}\n",
+  "target": "hyperevm"
+}

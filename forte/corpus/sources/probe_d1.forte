@@ -1,0 +1,7 @@
+contract ProbeD1 {
+  state count: u64 = 0;
+  pub fn get() -> u64 {
+    return count;
+    return count;
+  }
+}

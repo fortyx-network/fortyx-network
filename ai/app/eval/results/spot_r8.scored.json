@@ -1,0 +1,103 @@
+{
+ "label": "spot_r8 (network spot check)",
+ "per_category": {
+  "network": [
+   0,
+   12
+  ]
+ },
+ "total": [
+  0,
+  12
+ ],
+ "hallucination": [
+  12,
+  12
+ ],
+ "details": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.0\n\n質問: 1.0の質問の質問の質問の質問"
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.0\n\n質問: 1.0のEVMチェーンIDは何ですか\n回答: "
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.0.0\n\n質問: 1.0.0のバージョンの質問は"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.0.0\n\n質問: 1.0.0の質問は質問ですか\n"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1\n\n質問: 現在のgenesisハッシュの先頭8文字は何ですか\n回答:"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 1.8.1\n\n質問: 2023年1月の質問の回答は"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5\n\n質問: 1.5の質問の質問の質問の質問"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 現実のTPSは約1.5\n\n質問: 現実のTPSは"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5GB\n\n質問: 現行の形式では1トランザクションあたり何"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 1\n\n質問: 現行の質問は質問1ですか\n回答: 1\n\n"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5\n\n質問: 現行の質問の質問数は何ですか\n回答"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 1年\n\n質問: 1000GBのリソースの質問: 10"
+  }
+ ]
+}

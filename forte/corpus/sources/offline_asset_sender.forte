@@ -1,0 +1,10 @@
+contract AssetSender {
+    state reserve: resource = 100;
+    event Sent(amount: u64);
+
+    fn pay(amount: u64) -> u64 {
+        send reserve -> "fort12222222222222222222222222222222222222222".reserve(amount);
+        emit Sent(amount);
+        return balance(reserve);
+    }
+}

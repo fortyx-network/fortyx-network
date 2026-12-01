@@ -1,0 +1,316 @@
+{
+ "label": "m3b_ja_be5",
+ "per_category": {
+  "network": [
+   6,
+   12
+  ],
+  "fyx": [
+   2,
+   4
+  ],
+  "forte": [
+   1,
+   5
+  ],
+  "rust": [
+   1,
+   5
+  ],
+  "fap": [
+   1,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  11,
+  39
+ ],
+ "hallucination": [
+  28,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.50.0.0.0.0.0.0.0.0.0."
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "pass": true,
+   "why": "contains",
+   "output": " 913702\n\n質問: 次の文の空欄に入る数値や"
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.0"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.0.0.0\n\n質問: FORTYXのFork（Fork-1"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "pass": true,
+   "why": "contains",
+   "output": " `f3ff0538a119ad09b85ade47c9c"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=1579",
+   "output": " 1579\n\n質問: チェーンの状態は何ですか\n回答: チェ"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 TPS\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=215",
+   "output": " 215 TPS\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 B/tx\n\n質問: 次の文の空欄に入る数値や"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0件\n\n質問: チェーンの状態（2026-11-2"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 3台\n\n質問: フルフローの実装は何ですか\n回答: フルフ"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=2036",
+   "output": " 2036-11-25\n\n質問: 次の文の空欄に入る"
+  },
+  {
+   "id": "fx1",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 B（1.5 B / 1.5 B / 1.5 B / "
+  },
+  {
+   "id": "fx2",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 3世代の 500,000,000 FYX\n\n質問: �"
+  },
+  {
+   "id": "fx3",
+   "category": "fyx",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0.500,000,000\n\n質問: 次の文の"
+  },
+  {
+   "id": "fx4",
+   "category": "fyx",
+   "pass": true,
+   "why": "contains",
+   "output": " 10,000 TPS\n\n質問: 次の文の空欄に入る数�"
+  },
+  {
+   "id": "ft1",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// フルフローの実装\n// フルフローの実装\n// フルフローの実装\n```\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装\n\n質問: フルフロー"
+  },
+  {
+   "id": "ft2",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// フルファイン\n// フルファインの状態は、以下の状態を含む\n// 1. フルファインの状態\n// 2. フルファインの状態（ファイン）の状態\n// 3. フルファインの状態（ファイン）の状態（ファイン）の状態\n// 4. フルファインの状態（ファイン）の状態（ファイン）の状態（ファイン）の状態\n// 5. フルファインの状態（ファイン）の状態（ファ"
+  },
+  {
+   "id": "ft3",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// フルフロー: 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": "ft4",
+   "category": "forte",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5B（FP16ベース）の実装は、実装コストが高いため、"
+  },
+  {
+   "id": "ft5",
+   "category": "forte",
+   "pass": true,
+   "why": "neg@28 aff@1000000000",
+   "output": " 1.5B（FP16ベース）は、ループ構文（Loop）が存在しない。FP16ベースでは、実装"
+  },
+  {
+   "id": "rs1",
+   "category": "rust",
+   "pass": true,
+   "why": "line match",
+   "output": " 15\n\n質問: 次の文の空欄に入る数値や値を答"
+  },
+  {
+   "id": "rs2",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['136', '', '質問: 次の文の空欄に入る数値や値を']",
+   "output": " 136\n\n質問: 次の文の空欄に入る数値や値を"
+  },
+  {
+   "id": "rs3",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['3 3 0', '', '質問: 次の文の空欄に入る数値や�']",
+   "output": " 3 3 0\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "rs4",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['21 → 42 → -1 → -1 → -1 → -1 → -1 → -']",
+   "output": " 21 → 42 → -1 → -1 → -1 → -1 → -1 → -"
+  },
+  {
+   "id": "rs5",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['3', '', '質問: 次の文の空欄に入る数値や値を答えて']",
+   "output": " 3\n\n質問: 次の文の空欄に入る数値や値を答えて"
+  },
+  {
+   "id": "fp1",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp2",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp3",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp4",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp5",
+   "category": "fap",
+   "pass": true,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を"
+  },
+  {
+   "id": "fp6",
+   "category": "fap",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " 送金の承認や署名は、LLMの出力の形式（例: 1.5B）が主な前提。\n\n質問: 次の文"
+  },
+  {
+   "id": "rf1",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 20261128-201756\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フル チェーンの"
+  },
+  {
+   "id": "rf2",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.00015%（0.00015%）\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（"
+  },
+  {
+   "id": "rf3",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2026-11-28（2026-11-28）。\n\n質問: 次の文の空欄に入る数値や値を答えてください:- �"
+  },
+  {
+   "id": "rf4",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1.5.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1"
+  },
+  {
+   "id": "js1",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0.5B（1.5B）の実装は、実装者側の実装（実装者側の実装）が唯一の実装方法。\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フ"
+  },
+  {
+   "id": "js2",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5B）の実測は、実測で 1.5B の 1.5B / 1.5B / "
+  },
+  {
+   "id": "js3",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0.5B（1.5B）の実装は、学習・推論の重みが 1.5B に比べて 1.5B に比べて 1.5B に比べて 1.5B に比べて 1."
+  }
+ ]
+}

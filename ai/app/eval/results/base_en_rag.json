@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 1743.269888,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1_en",
+      "output": " **FYX**\nAnswer:\n**FYX**\nAnswer:\n**FYX**\nAnswer:\n**FYX**\nAnswer:\n",
+      "prompt_tokens": 191
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2_en",
+      "output": " The EVM chain ID of FORTYX NETWORK is `fortress-local-devnet-10`.\n\nAnswer:",
+      "prompt_tokens": 239
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3_en",
+      "output": " A\nOptions: A. Bounded B. Bounded C. Bounded D. Bounded\nAnswer:\nA",
+      "prompt_tokens": 154
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4_en",
+      "output": " The chain ID (network name) of the FORTYX resident network is **FORTYX**.\nAnswer",
+      "prompt_tokens": 353
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5_en",
+      "output": " \\boxed{00000000}\nAnswer:\n\\boxed{0000000",
+      "prompt_tokens": 350
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 277
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7_en",
+      "output": " \\boxed{1000000}\nOkay, let's see. The question is asking for the measured",
+      "prompt_tokens": 404
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8_en",
+      "output": " 210 TPS\nAnswer: 290 TPS\nAnswer: 290 TPS",
+      "prompt_tokens": 381
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 165
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10_en",
+      "output": " 1000000000\n\nExplanation: The number of delegations is equal to the number",
+      "prompt_tokens": 276
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11_en",
+      "output": " $\\frac{1}{4}$\nAnswer:\n$\\frac{1}{4}$\nAnswer:\n$\\frac{1",
+      "prompt_tokens": 325
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12_en",
+      "output": " \\boxed{2023}\nOptions: A) 2020 B) 2021",
+      "prompt_tokens": 299
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1_en",
+      "output": " 500,000,000\nOkay, let me try to figure this out. The",
+      "prompt_tokens": 334
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2_en",
+      "output": " A\nOptions: A. A wallet that holds the entire supply at genesis. B. A wallet that holds the entire",
+      "prompt_tokens": 308
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3_en",
+      "output": " **FYX**\nAnswer: **WFYX**\nAnswer: **FYX**\nAnswer: **WFYX**\n",
+      "prompt_tokens": 346
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4_en",
+      "output": " FORTYX's final performance target is 1000 TPS.\nAnswer: FORTYX's",
+      "prompt_tokens": 239
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1_en",
+      "output": "max_transfer 500\n```\nAnswer:\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n``",
+      "prompt_tokens": 302
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2_en",
+      "output": "contract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 10",
+      "prompt_tokens": 222
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3_en",
+      "output": "OnlyAlice {\n    max_transfer <uint> 300;\n    allow_recipient <fort1...> \"10123456789abcdef0123456789abcdef01234567\";\n    cooldown_blocks <uint> 0;\n    guardian_threshold <uint> 1;\n    guardian <algorithm> \"hex public key\";\n}\n```\n```forte\n```\n```forte\nOnlyAlice {\n    max_transfer <uint> 300;\n    allow_recipient <fort1...> \"10123456789abcdef0123456",
+      "prompt_tokens": 254
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4_en",
+      "output": " A. max_transfer\nAnswer: A. max_transfer\nAnswer: A. max_transfer\nAnswer: A. max",
+      "prompt_tokens": 266
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5_en",
+      "output": " No\nPick the correct answer from the options: A. Yes B. No\nOptions: A. Yes B. No\nOptions: A. Yes B",
+      "prompt_tokens": 256
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1_en",
+      "output": " 15\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 311
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2_en",
+      "output": " \"10 10\"\n```\n```\n\nAnswer:\n```rust\n\"10 10\"\n``",
+      "prompt_tokens": 332
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3_en",
+      "output": " \\boxed{14 2}\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 354
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4_en",
+      "output": " 21\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 471
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5_en",
+      "output": " 13\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 383
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1_en",
+      "output": " allow\nAnswer:\nTo determine if the call is allowed or denied, we need to check if the method get_balance is",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2_en",
+      "output": " allow\nAnswer:\nTo determine if the transfer method is allowed, we check the grant's allowlist. The transfer method",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3_en",
+      "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n",
+      "prompt_tokens": 482
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4_en",
+      "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n",
+      "prompt_tokens": 509
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5_en",
+      "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n",
+      "prompt_tokens": 491
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6_en",
+      "output": " No. The LLM is not a signature. It is a model that can be used to generate a signature. So, the LLM cannot be used as a substitute for a signature. The L",
+      "prompt_tokens": 354
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1_en",
+      "output": " **1234567890**\n\n## Question: What is the name of the official layer 2 of FORTYX?\nAnswer: **FortyRoll**\n\n## Question: What is the name of the official",
+      "prompt_tokens": 319
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2_en",
+      "output": " 0.3\nChoices: A. 0.3 B. 0.5 C. 0.7 D. 1.0\nChoices: A. 0.3 B. 0.5 C.",
+      "prompt_tokens": 382
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3_en",
+      "output": " 2023-04-15\nAnswer:\n2023-04-15\n\nThe answer is 2023-04-15.\nAnswer:\n2023-0",
+      "prompt_tokens": 350
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4_en",
+      "output": " The latest version number of the iOS app 'FORTYX Wallet Pro', the official FORTYX mobile app, is **1.0.0**.\nAnswer: The latest version number of the iOS app 'FORTY",
+      "prompt_tokens": 351
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1_en",
+      "output": " {\"asset\": \"WFYX\", \"evm_chain_id\": 11155111}\nAnswer:\n{\"asset\": \"FYX\", \"evm_chain_id\": 11155111}\nAnswer:\n{\"asset\": \"FYX\", \"evm_chain_id\":",
+      "prompt_tokens": 289
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2_en",
+      "output": " {\"validators\": 100, \"default_signature\": \"SHA-256\"}\nAnswer:\n{\"validators\": 100, \"default_signature\": \"SHA-256\"}\nOkay, let's see. The user is asking about the output format for the JSON response based on the given information.",
+      "prompt_tokens": 259
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3_en",
+      "output": " {\"language\": \"FORTE\", \"total_supply\": 1000000000000000000}\nOkay, let's see. The user wants me to output only JSON in a specific format. The example given is {\"language\": \"FORTE\", \"total",
+      "prompt_tokens": 305
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+{
+ "backend": "gguf",
+ "model": "merged/merged_q4_k_m.gguf",
+ "adapter": "",
+ "rag": true,
+ "rag_index": "eval/rag_chunks_unified.json",
+ "rag_method": "a",
+ "rag_ranking": "eval/results/m3_rag_ja_unified_be5f1.json",
+ "peak_rss_mb": 2120.531968,
+ "partial": false,
+ "results": [
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb1",
+   "output": " 0.50.0.0.0.0.0.0.0.0.0.",
+   "prompt_tokens": 472,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 0.033,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 0.031,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb2",
+   "output": " 0.0.0.0\n\n質問: 次の文の空欄に入る数値",
+   "prompt_tokens": 757,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#4",
+     "score": 0.03,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb3",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.0",
+   "prompt_tokens": 674,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#28",
+     "score": 0.03,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb4",
+   "output": " 0.0.0.0\n\n質問: 次の文の空欄に入る数値",
+   "prompt_tokens": 726,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 0.033,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 0.031,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb5",
+   "output": " `f3ff0538a119ad09b85ade47c9c",
+   "prompt_tokens": 792,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#1",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#2",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb6",
+   "output": " 1579\n\n質問: チェーンの状態は何ですか\n回答: チェ",
+   "prompt_tokens": 518,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#3",
+     "score": 0.033,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#17",
+     "score": 0.032,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb7",
+   "output": " 1.500000000000000000000",
+   "prompt_tokens": 668,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#1",
+     "score": 0.032,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#28",
+     "score": 0.032,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb8",
+   "output": " 215 TPS\n\n質問: 次の文の空欄に入る数値や�",
+   "prompt_tokens": 698,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#18",
+     "score": 0.033,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 0.032,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb9",
+   "output": " 1.5 B/tx\n\n質問: 次の文の空欄に入る数値や",
+   "prompt_tokens": 708,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 0.03,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb10",
+   "output": " 0件\n\n質問: チェーンの状態（2026-11-2",
+   "prompt_tokens": 858,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 0.033,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 0.032,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb11",
+   "output": " 3台\n\n質問: フルフローの実装は何ですか\n回答: フルフ",
+   "prompt_tokens": 729,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 0.033,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 0.032,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb12",
+   "output": " 2036-11-25\n\n質問: フルフードの実装は何",
+   "prompt_tokens": 761,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#25",
+     "score": 0.033,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#15",
+     "score": 0.032,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx1",
+   "output": " 1.5 B（2026-11-17 19:45時点）\n\n",
+   "prompt_tokens": 563,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 0.032,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.03,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx2",
+   "output": " 3世代の 500,000,000 FYX\n\n質問: �",
+   "prompt_tokens": 979,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#6",
+     "score": 0.033,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#4",
+     "score": 0.031,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx3",
+   "output": " 0.500,000,000\n\n質問: 次の文の",
+   "prompt_tokens": 835,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#9",
+     "score": 0.033,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#6",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx4",
+   "output": " 10,000 TPS\n\n質問: 次の文の空欄に入る数�",
+   "prompt_tokens": 520,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#0",
+     "score": 0.033,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft1",
+   "output": "// フルフロー: 100 → 500 → 200 → 100 → 50 → 25 → 12 → 6 → 3 → 2 → 1\n// フルフロー: 100 → 50 → 25 → 12 → 6 → 3 → 2 → 1\n// フルフロー: 100 → 50 → 25 → 12 → 6 → 3 → 2 → 1\n// フルフロー: 100 → 50 → ",
+   "prompt_tokens": 738,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#0",
+     "score": 0.032,
+     "source": "FORTE_LANGUAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft2",
+   "output": "// フルファイン\n// フルファインの状態は、以下の状態を含む\n// 1. フルファインの状態\n// 2. フルファインの状態（ファイン）の状態\n// 3. フルファインの状態（ファイン）の状態（ファイン）の状態\n// 4. フルファインの状態（ファイン）の状態（ファイン）の状態（ファイン）の状態\n// 5. フルファインの状態（ファイン）の状態（ファ",
+   "prompt_tokens": 284,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.033,
+     "source": "ARCHITECTURE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#0",
+     "score": 0.031,
+     "source": "FORTE_LANGUAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft3",
+   "output": "// チェーン名\nchain_name = \"chain01\"\n\n// チェーンの状態\nchain_state = {\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id: \"chain01\",\n  chain_id:",
+   "prompt_tokens": 694,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 0.032,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.031,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 24,
+   "id": "ft4",
+   "output": " フルオーナス（全モデル）の実装、実装、実装、実装、",
+   "prompt_tokens": 723,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#22",
+     "score": 0.031,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#17",
+     "score": 0.031,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 32,
+   "id": "ft5",
+   "output": " フルフロー（実装）は 100% 一致\n\n質問: 次の文の空欄に入る数�",
+   "prompt_tokens": 724,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#22",
+     "score": 0.032,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#17",
+     "score": 0.031,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs1",
+   "output": " 15\n\n質問: 次の文の空欄に入る数値や値を答",
+   "prompt_tokens": 495,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#37",
+     "score": 0.028,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#1",
+     "score": 0.023,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs2",
+   "output": " 13666666666666666666666",
+   "prompt_tokens": 279,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#1",
+     "score": 0.032,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#5",
+     "score": 0.03,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs3",
+   "output": " 3 と 2\n\n質問: 次の文の空欄に入る数値や�",
+   "prompt_tokens": 508,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#5",
+     "score": 0.031,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 0.029,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs4",
+   "output": " 21 → 42 → 84 → 168 → 336 → 6",
+   "prompt_tokens": 498,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#37",
+     "score": 0.03,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#1",
+     "score": 0.024,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs5",
+   "output": " 3\n\n質問: 次の文の空欄に入る数値や値を答えて",
+   "prompt_tokens": 734,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#37",
+     "score": 0.028,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 0.026,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp1",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+   "prompt_tokens": 1180,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp2",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+   "prompt_tokens": 1171,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp3",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+   "prompt_tokens": 1172,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp4",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5",
+   "prompt_tokens": 1187,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp5",
+   "output": " 拒否\n\n質問: 次の文の空欄に入る数値や値を",
+   "prompt_tokens": 1178,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 40,
+   "id": "fp6",
+   "output": " 送金の承認や署名は、LLMの出力が主な理由であり、送金の実装は、LLMの出力の形式や構成、",
+   "prompt_tokens": 801,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#8",
+     "score": 0.033,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#12",
+     "score": 0.032,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf1",
+   "output": " 0.5B（1.5B）のチェーンIDは 0.5B で、1.5B は 1.5B で、1.5B は 1.5",
+   "prompt_tokens": 730,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 0.033,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf2",
+   "output": " 0.000000000000000000000000000000000000000000000",
+   "prompt_tokens": 581,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "DEVELOPMENT_POLICY_20261128.md#11",
+     "score": 0.032,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 0.032,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf3",
+   "output": " 2026-11-17（2026-11-17 19:45 UTC）。\n\n質問: 次の文の空欄に入る数値や�",
+   "prompt_tokens": 543,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#5",
+     "score": 0.032,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 0.032,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf4",
+   "output": " 2.1.1.0.1.0.1.0.1.0.1.0.1.0.1.0.1.0.1.0.1.0.1.0",
+   "prompt_tokens": 425,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#9",
+     "score": 0.031,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#8",
+     "score": 0.03,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js1",
+   "output": " 0.5B（1.5B）の実装は、実装者側の実装（実装者側の実装）が唯一の可能性。\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5",
+   "prompt_tokens": 446,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#7",
+     "score": 0.032,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#9",
+     "score": 0.031,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js2",
+   "output": " {\"validators\": 4, \"default_signature\": \"ecdsa\"}\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.5B（FP1",
+   "prompt_tokens": 734,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 0.031,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 0.03,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js3",
+   "output": " 0.4.0（v0.5）の言語は「FORTE_CONTRACT_V050.md」に基づく。\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 0.5B（FP16ベース）",
+   "prompt_tokens": 456,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#9",
+     "score": 0.029,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#0",
+     "score": 0.027,
+     "source": "FORTE_LANGUAGE.md"
+    }
+   ]
+  }
+ ]
+}

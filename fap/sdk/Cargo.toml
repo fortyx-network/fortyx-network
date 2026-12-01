@@ -1,0 +1,17 @@
+[package]
+name = "fap-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX Agent Protocol (FAP) — public Rust SDK for external developers. Talks to a running fap-agentd over its loopback HTTP API; contains no daemon internals."
+license = "MIT"
+
+# Standalone workspace: the SDK is a separate deliverable from the
+# daemon crate and must build on its own (as it would for an external
+# developer who only has the SDK).
+[workspace]
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

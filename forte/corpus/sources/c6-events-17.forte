@@ -1,0 +1,21 @@
+contract Gen {
+  state count: u64 = 0;
+  event E0(a0: u64);
+  event E1(a0: u64);
+  event E2(a0: u64);
+  event E3(a0: u64);
+  event E4(a0: u64);
+  event E5(a0: u64);
+  event E6(a0: u64);
+  event E7(a0: u64);
+  event E8(a0: u64);
+  event E9(a0: u64);
+  event E10(a0: u64);
+  event E11(a0: u64);
+  event E12(a0: u64);
+  event E13(a0: u64);
+  event E14(a0: u64);
+  event E15(a0: u64);
+  event E16(a0: u64);
+  pub fn f() { emit E0(1); }
+}

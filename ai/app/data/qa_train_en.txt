@@ -1,0 +1,1109 @@
+Question: Tell me about Router convenience (module-level, not tx kinds)
+Answer: find_pool, quote_path (chains get_amount_out across a path;
+
+Question: What is the total of ML-DSA-65 transfer + 1 guardian vote?
+Answer: +12,126 per vote
+
+Question: What is the sig hex of ML-DSA-65 transfer + 2 guardian votes?
+Answer: —
+
+Question: What is the Accounts of FYX?
+Answer: fort1… native accounts
+
+Question: What is the v2 treatment of 10?
+Answer: auth → registry
+
+Question: What is the v2 treatment of 31?
+Answer: auth → registry
+
+Question: What is the key in v1 sender auth of 13?
+Answer: yes
+
+Question: What is the v1 of tx per 8,000,000 B sync page?
+Answer: 648
+
+Question: What is the How it is funded of WFYX?
+Answer: evm_fund (locks native FYX 1:1), bridge_mint
+
+Question: What is the v2 treatment of 27?
+Answer: auth → registry (minor vs ~63 KB proof)
+
+Question: What is the key in v1 sender auth of 17?
+Answer: yes
+
+Question: What is the kind of 28?
+Answer: stark_v2_withdraw
+
+Question: Tell me about Try the locally opt-in web services
+Answer: Run bash START_FORTYX_SERVICES_LOCAL.sh or START_FORTYX_SERVICES_LOCAL.bat; browse to http://127.0.0.1:8765.
+
+Question: What is the v1 withdraw of Verify?
+Answer: 1.7–1.9 ms
+
+Question: What is the v2 withdraw of Verify?
+Answer: 1.7–1.9 ms
+
+Question: Fill in the blank with the correct value: - ____ Agent-kind key resolution is forced to the head of
+Answer: D11
+
+Question: What is the kind of 21?
+Answer: bridge_burn
+
+Question: What is the (i) v1 as-is of SLH-DSA transfer?
+Answer: 16,245
+
+Question: What is Client rule?
+Answer: (the only rule a client needs): *include
+
+Question: What is Dispatch predicate?
+Answer: (single source of truth, both languages):
+
+Question: What is the v2 transfer of Verify?
+Answer: 1.7 ms
+
+Question: What is the v2 transfer of Proof size?
+Answer: 62,942 B (+10.2%)
+
+Question: What is the v2 treatment of 20?
+Answer: auth → registry; attestations unchanged in v2 (see note)
+
+Question: What is the v2 treatment of 29?
+Answer: auth → registry
+
+Question: What is the key material in policy payload (v1) of 19?
+Answer: dest_evm (not a key)
+
+Question: Tell me about Curve and fee
+Answer: Constant product x · y = k with a 0.3% swap fee (997/1000),
+
+Question: What is the sig hex of ML-DSA-65 transfer + 1 guardian vote?
+Answer: 6,618/vote
+
+Question: What is the v2 treatment of 30?
+Answer: auth → registry
+
+Question: Tell me about Key rotation
+Answer: There is none in v1 and v2 does not add one: an account *is* its
+
+Question: What is the (iii-a) registry + base64 signature of total / tx?
+Answer: 4,678
+
+Question: What is the kind of 20?
+Answer: bridge_mint
+
+Question: What is the Gate of training?
+Answer: guard trip = automatic abort
+
+Question: What is the stored / tx of (ii) registry?
+Answer: ≈7.93 KB
+
+Question: What is the v1 spend of Prove (loaded)?
+Answer: 195–207 ms
+
+Question: What is the v2 treatment of 28?
+Answer: auth → registry
+
+Question: What is the (ii) registry, JSON+hex kept of Ed25519 transfer?
+Answer: 397
+
+Question: What is the sig hex of Ed25519 (demo) transfer?
+Answer: 128
+
+Question: Tell me about Track-specific notes
+Answer: rollback never requires touching the base model, and several
+
+Question: What is the (iii-b) registry + full binary envelope of other fields + syntax?
+Answer: ≈22 (kind/chain tags, u64 amount/nonce, fee, empty-policy marker)
+
+Question: What is the kind of 32?
+Answer: amm_swap
+
+Question: What is the driver of blocks of 100 per sync page?
+Answer: page cap stops binding
+
+Question: What is the v1 pool of Payee?
+Answer: same owner only (AIR binds output to input sk)
+
+Question: Tell me about Pool layer (Python)
+Answer: fortress/stark_pool_v2.py, a sibling module; v1's module is
+
+Question: What is the v2 pool of Pool state?
+Answer: state["stark_pool_v2"] (own tree / nullifiers / account)
+
+Question: What is the stored / tx of (iii-a)?
+Answer: ≈5.73 KB
+
+Question: Tell me about Loss of standalone tx verifiability
+Answer: In v1, a tx is self-contained: anyone holding the tx bytes can
+
+Question: What is the (i) v1 as-is of addresses?
+Answer: 90 (2× fort1 string)
+
+Question: What is the v2 treatment of 23?
+Answer: auth → registry
+
+Question: Fill in the blank with the correct value: - ____ Domains: FORTRESS/DEVNET/TX/V2\0,
+Answer: D6
+
+Question: What is the GB/day per node @ 100 TPS of (i) v1?
+Answer: ≈116 (measured ≈120)
+
+Question: What is Impermanent loss?
+Answer: is inherent to constant-product pools: LPs can
+
+Question: What is the key in v1 sender auth of 27?
+Answer: yes
+
+Question: What is the Ledger of FYX?
+Answer: state["balances"]
+
+Question: What is the v1 withdraw of Trace?
+Answer: 512 × 25
+
+Question: What is the v2 pool of Conservation?
+Answer: v_in = amt_payee + amt_change over the integers, amounts < field modulus (≈ 2^64)
+
+Question: What is the kind of 16?
+Answer: distribute_staking_rewards
+
+Question: What is the (iii-a) registry + base64 signature of Ed25519 transfer?
+Answer: 341
+
+Question: What is the v2 pool of In-proof fee?
+Answer: none (exact identity; the ledger MIN_FEE still applies per tx)
+
+Question: What is the kind of 10?
+Answer: stake
+
+Question: What is the key in v1 sender auth of 22?
+Answer: yes
+
+Question: Tell me about Measured costs (v1 vs v2)
+Answer: Same prover options, hash and coin for both (v2 reuses v1's
+
+Question: What is the Gate of approved-to-serve?
+Answer: owner approval
+
+Question: What is the key material in policy payload (v1) of 27?
+Answer: proof (no key)
+
+Question: What is the v1 spend of Assertions / constraints?
+Answer: 29 / 22
+
+Question: What is the v2 (option ii) of tx/block under 1,000,000 B cap?
+Answer: 145 → count cap 100 binds
+
+Question: What is the key material in policy payload (v1) of 25?
+Answer: proof (no key)
+
+Question: Tell me about The key registry: state["keys"]
+Answer: State layout (identical in the Python dict-state and the Rust
+
+Question: Fill in the blank with the correct value: - ____ Registry: state["keys"]: {address → {"algorithm",
+Answer: D4
+
+Question: What is the v2 transfer of Prove (quiet)?
+Answer: 109 ms
+
+Question: What is Failure mode if a client gets it wrong?
+Answer: a tx from an
+
+Question: Tell me about External interoperability
+Answer: fortress/interop.py exposes a fail-closed design registry for EVM, NEAR, Solana and Bitcoin.
+
+Question: What is the key material in policy payload (v1) of 31?
+Answer: amounts
+
+Question: What is the kind of 29?
+Answer: amm_create_pool
+
+Question: What is the ×4 nodes on one host of (ii) registry?
+Answer: ≈274
+
+Question: What is the pk hex of ML-DSA-65 transfer?
+Answer: 5,452
+
+Question: What is the key material in policy payload (v1) of 30?
+Answer: amounts / evm_address link
+
+Question: Tell me about EVM-leg account binding
+Answer: Native senders are fort1 accounts; WFYX legs move an 0x account.
+
+Question: What is the Gate of evaluated?
+Answer: —
+
+Question: What is the v1 spend of Prove (quiet)?
+Answer: 89 ms
+
+Question: What is the key in v1 sender auth of 10?
+Answer: yes
+
+Question: What is the kind of 26?
+Answer: stark_v2_deposit
+
+Question: What is the v1 pool of Spend shape?
+Answer: 1-in / 1-out
+
+Question: What is FN-DSA not implemented.?
+Answer: A standard and reviewed implementation is required before it may become enabled.
+
+Question: What is the How it is funded of FYX?
+Answer: genesis supply, transfers, faucet
+
+Question: Tell me about Security argument
+Answer: Base: the only way value enters is a deposit, which moves a public
+
+Question: What is the (iii-b) registry + full binary envelope of addresses?
+Answer: 40 (2× 20 B)
+
+Question: What is D8?
+Answer: Guardian votes reference the guardian by address,
+
+Question: What is Gateway?
+Answer: (fortress/fyx_gateway.py): browser-submitted txs
+
+Question: What is the note of everything else?
+Answer: field names, chain_id, kind, 2× addresses (45 ch), "algorithm":"ML-DSA-65", numbers, JSON syntax
+
+Question: Tell me about Verified-data accumulation flow
+Answer: Raw material becomes training data only through a gated pipeline.
+
+Question: Tell me about Design boundaries / planned language roadmap
+Answer: 1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).
+
+Question: Fill in the blank with the correct value: - ____ CHAIN_ID unchanged; separation via genesis hash + domains. (§2.1)
+Answer: D3
+
+Question: What is the pk hex of ML-DSA-65 transfer + 1 guardian vote?
+Answer: 5,452/vote
+
+Question: Tell me about Merkle and shards
+Answer: The block commits to tx_root and four shard_roots.
+
+Question: Tell me about Registration flow — wallet and gateway impact
+Answer: public_key in auth iff the account is not yet registered;
+
+Question: What is the key in v1 sender auth of 11?
+Answer: yes
+
+Question: Tell me about Registry growth and state-size tax
+Answer: Covered quantitatively in §4.3: ≈5.54 KB of state per ML-DSA
+
+Question: What is the ×4 nodes on one host of (i) v1?
+Answer: ≈465–507
+
+Question: What is the key in v1 sender auth of 31?
+Answer: yes
+
+Question: What is the key in v1 sender auth of 20?
+Answer: yes
+
+Question: What is the kind of 22?
+Answer: bridge_release
+
+Question: What is the (ii) registry, JSON+hex kept of total / tx?
+Answer: 6,884
+
+Question: Tell me about What is deliberately out of scope (for now)
+Answer: unrelated artifacts; only the registry and pipeline are shared).
+
+Question: What is the GB/day per node @ 100 TPS of (iii-a)?
+Answer: ≈50
+
+Question: What is the v1 of blocks of 100 per sync page?
+Answer: —
+
+Question: What is FORTYX AI?
+Answer: (app/): open-weight base + LoRA adapters.
+
+Question: What is the (ii) registry, JSON+hex kept of sender public key?
+Answer: 0 (state)
+
+Question: What is the key material in policy payload (v1) of 11?
+Answer: none
+
+Question: What is the key in v1 sender auth of 23?
+Answer: yes
+
+Question: What is the kind of 14?
+Answer: undelegate
+
+Question: What is the v1 pool of Pool state?
+Answer: state["stark_pool"]
+
+Question: What is the kind of 18?
+Answer: slash_equivocation
+
+Question: Tell me about Why: the measured v1 cost structure
+Answer: One ML-DSA-65 transfer tx, canonical JSON (measured on this tree,
+
+Question: What is the key material in policy payload (v1) of 13?
+Answer: validator_id (a digest, not a key)
+
+Question: What is the v2 treatment of 21?
+Answer: auth → registry
+
+Question: What is the kind of 12?
+Answer: withdraw_stake
+
+Question: What is the (iii-b) registry + full binary envelope of sender public key?
+Answer: 0
+
+Question: What is D1?
+Answer: Format name/flag value: "slim-v2" in genesis["tx_format"]
+
+Question: What is D15?
+Answer: Admission gains a batch-local registration overlay;
+
+Question: What is the ×4 nodes on one host of (iii-b)?
+Answer: ≈144
+
+Question: What is the v2 pool of Transfer amounts?
+Answer: hidden — no amount in any public output
+
+Question: What is the bytes of auth.public_key (hex)?
+Answer: 5,452
+
+Question: What is FYX browser wallet?
+Answer: (fortress/ui/fyx_wallet_v13.js,
+
+Question: What is the (i) v1 as-is of signature?
+Answer: 6,618 (hex)
+
+Question: What is the v1 withdraw of Prove (quiet)?
+Answer: —
+
+Question: What is the kind of 11?
+Answer: unstake
+
+Question: What is the (iii-b) registry + full binary envelope of guardian vote (each)?
+Answer: ≈3,356
+
+Question: What is the kind of 24?
+Answer: stark_spend
+
+Question: What is the key material in policy payload (v1) of 20?
+Answer: attestations: list of {algorithm, public_key, signature} by staking-registry members
+
+Question: What is the (iii-a) registry + base64 signature of addresses?
+Answer: 90
+
+Question: What is the (iii-b) registry + full binary envelope of total / tx?
+Answer: ≈3,371
+
+Question: Fill in the blank with the correct value: - ____ Guardian votes reference the guardian by address,
+Answer: D8
+
+Question: What is D12?
+Answer: Payload-embedded key *definitions* (set_policy guardians,
+
+Question: What is the (iii-a) registry + base64 signature of signature?
+Answer: 4,412 (base64)
+
+Question: What is the driver of tx/block under 1,000,000 B cap?
+Answer: 1,000,000 / 6,884 = 145.3
+
+Question: What is Withdraw (mode 2)?
+Answer: out_amount = v_in (the note's full
+
+Question: What is Registration is the only writer.?
+Answer: Entries are never modified or
+
+Question: What is the GB/day per node @ 100 TPS of (ii) registry?
+Answer: ≈69
+
+Question: What is the key in v1 sender auth of 26?
+Answer: yes
+
+Question: Tell me about Implementation plan
+Answer: Each phase lands Python + Rust together or not at all; the
+
+Question: What is the sig hex of ML-DSA-65 transfer?
+Answer: 6,618
+
+Question: Tell me about Domains (no cross-format replay)
+Answer: New constants, both languages, alongside the existing ones
+
+Question: What is the key material in policy payload (v1) of 23?
+Answer: note commitment (no key)
+
+Question: Tell me about No in-proof fee in v2
+Answer: v1's statement carries a public in-proof fee
+
+Question: Tell me about The v2 statement
+Answer: One AIR, two modes, following the reference design's six-output
+
+Question: Tell me about The price-keeper question
+Answer: ZERONYTH ran an off-chain price keeper that pushed reference prices
+
+Question: What is the pk hex of Ed25519 (demo) transfer?
+Answer: 64
+
+Question: What is Explorer / indexer requirement?
+Answer: (functional, for phase 4):
+
+Question: What is the v2 treatment of 22?
+Answer: as bridge_mint
+
+Question: What is the v1 pool of Tx kinds?
+Answer: stark_deposit/spend/withdraw
+
+Question: What is the kind of 31?
+Answer: amm_remove_liquidity
+
+Question: What is the key material in policy payload (v1) of 18?
+Answer: evidence: two BFT vote objects {algorithm, public_key, signature}
+
+Question: Tell me about What v2 does NOT hide
+Answer: Following the reference's §6, stated for this implementation:
+
+Question: What is the (ii) registry, JSON+hex kept of guardian vote (each)?
+Answer: 6,688
+
+Question: Tell me about The §5 wei-cap does not bind for FYX
+Answer: The reference's §5 flags that a 2^64 cap is a real constraint for
+
+Question: What is the note of total?
+Answer: briefs cite 12,349 (2-digit amount); same tx
+
+Question: What is D7?
+Answer: Auth keeps algorithm; drops public_key except on
+
+Question: Fill in the blank with the correct value: - ____ New Reject strings (exact, pinned by corpora):
+Answer: D10
+
+Question: Tell me about What v2 does not fix
+Answer: Signature size (3,309 B raw floor), ML-DSA verification cost,
+
+Question: What is the (ii) registry, JSON+hex kept of vs v1?
+Answer: −44.3%
+
+Question: What is the Ledger of WFYX?
+Answer: state["evm_balances"]
+
+Question: What is the v2 withdraw of Prove (loaded)?
+Answer: 169–222 ms
+
+Question: What is D5?
+Answer: Registry committed via state_root (automatic) and via
+
+Question: What is the v2 (option ii) of tx per 8,000,000 B sync page?
+Answer: 1,162
+
+Question: What is the v2 pool of Spend shape?
+Answer: 1-in / 2-out (payee + change)
+
+Question: What is the v2 pool of Payee?
+Answer: any owner key
+
+Question: Tell me about Key resolution and application algorithm (v2 branch of apply_tx)
+Answer: The v2 branch replaces v1 steps "auth shape → derive signer →
+
+Question: What is the v2 withdraw of Trace?
+Answer: 512 × 39
+
+Question: Fill in the blank with the correct value: - ____ Registration is staged and written only on overall tx
+Answer: D9
+
+Question: Tell me about Migration (mirrors reference §8)
+Answer: The v1 pool stays live and unchanged.
+
+Question: What is the total of ML-DSA-65 transfer?
+Answer: 12,351
+
+Question: What is the key material in policy payload (v1) of 32?
+Answer: amounts / evm_address link
+
+Question: What is the Gate of trained?
+Answer: —
+
+Question: What is the total of SLH-DSA-SHA2-128s transfer?
+Answer: 16,245
+
+Question: What is the kind of 15?
+Answer: withdraw_delegated
+
+Question: Fill in the blank with the correct value: - ____ Auth keeps algorithm; drops public_key except on
+Answer: D7
+
+Question: What is the (iii-a) registry + base64 signature of vs v1?
+Answer: −62.1%
+
+Question: What is the (i) v1 as-is of Ed25519 transfer?
+Answer: 476
+
+Question: What is the kind of 30?
+Answer: amm_add_liquidity
+
+Question: What is D9?
+Answer: Registration is staged and written only on overall tx
+
+Question: What is Shard roots?
+Answer: partition_roots (Python fortress/sharding.py,
+
+Question: What is the bytes of total?
+Answer: 12,351
+
+Question: What is the Meaning of proposed?
+Answer: Registered with dataset hash, base generation, expected resource use
+
+Question: What is the sig hex of SLH-DSA-SHA2-128s transfer?
+Answer: 15,712
+
+Question: What is the v2 pool of Tx kinds?
+Answer: stark_v2_deposit/transfer/withdraw
+
+Question: What is Batch overlay?
+Answer: precheck_transactions (and its Rust
+
+Question: What is the v2 treatment of 24?
+Answer: auth → registry (saving is minor next to the ~57 KB proof)
+
+Question: Tell me about Known limitation (inherited from v1): deposit commitments are depositor-supplied
+Answer: The pool cannot verify that a deposited commitment actually
+
+Question: What is D10?
+Answer: New Reject strings (exact, pinned by corpora):
+
+Question: What is Deposit and withdrawal amounts are public?
+Answer: that is the
+
+Question: What is Core?
+Answer: "continual learning" means a new run initialized from the
+
+Question: Tell me about Range enforcement: why a ripple-carry adder (the important one)
+Answer: The reference argues: range-check both summands to < 2^64; then
+
+Question: What is the v1 pool of Conservation?
+Answer: v_in = v_out + payout + fee, amounts < 2^32
+
+Question: What is the key material in policy payload (v1) of 21?
+Answer: lock_id reference
+
+Question: Tell me about Admission / DoS analysis
+Answer: v1 admission derives the sender from the carried key (a hash) and
+
+Question: What is Single pair:?
+Answer: only FYX/WFYX exists; the pair is a wrapped pair
+
+Question: What is ML-KEM not wired to transport.?
+Answer: HTTP loopback is not quantum-resistant transport.
+
+Question: What is the Meaning of approved-to-train?
+Answer: A human approved this specific run
+
+Question: What is the key material in policy payload (v1) of 12?
+Answer: none
+
+Question: What is the (iii-a) registry + base64 signature of guardian vote (each)?
+Answer: 4,482
+
+Question: Fill in the blank with the correct value: default: block sizes ____, repo protocol (10 s ×3,
+Answer: 40 / 70 / 100
+
+Question: Tell me about CLI and dashboard
+Answer: amm-swap subcommands in fortress/network.py, following the stake
+
+Question: What is the key material in policy payload (v1) of 14?
+Answer: as delegate
+
+Question: What is the v1 of tx/block under 1,000,000 B cap?
+Answer: 80
+
+Question: What is the kind of 19?
+Answer: bridge_lock
+
+Question: What is Other constructors?
+Answer: create_signed_tx gains a v2 sibling
+
+Question: What is the Meaning of trained?
+Answer: Finished; checkpoints + training log preserved
+
+Question: Tell me about What (iii-b) would additionally change
+Answer: A binary tx cannot ride inside a JSON block without base64
+
+Question: Fill in the blank with the correct value: Scope: a new transaction format, ____, for NEW chains,
+Answer: v2 ("slim-v2")
+
+Question: Tell me about Files
+Answer: Rust (rust/fortress-stark/, all additive — no v1 file changed
+
+Question: What is the v2 withdraw of Assertions / constraints?
+Answer: 34 / 37
+
+Question: What is the stored / tx of (i) v1?
+Answer: ≈13.4 KB (measured 13.3–13.8)
+
+Question: What is the (i) v1 as-is of other fields + syntax?
+Answer: 194
+
+Question: What is the kind of 13?
+Answer: delegate
+
+Question: Tell me about Caps and capacities under (ii)
+Answer: The sync-page cap that made >70 tx/block unmeasurable in the
+
+Question: What is the v2 treatment of 11?
+Answer: auth → registry
+
+Question: Fill in the blank with the correct value: - ____ Format name/flag value: "slim-v2" in genesis["tx_format"]
+Answer: D1
+
+Question: What is the Meaning of retired?
+Answer: No longer serving; artifacts retained
+
+Question: What is the v2 treatment of 25?
+Answer: auth → registry
+
+Question: Fill in the blank with the correct value: - Official selected initial supply: ____ on an explicitly created new research devnet only.
+Answer: 500,000,000 FYX
+
+Question: Fill in the blank with the correct value: - ____ Admission gains a batch-local registration overlay;
+Answer: D15
+
+Question: What is the (iii-b) registry + full binary envelope of SLH-DSA transfer?
+Answer: ≈7,920
+
+Question: What is Genesis content?
+Answer: on a v2 genesis, keys is born containing
+
+Question: What is the v2 treatment of 12?
+Answer: auth → registry
+
+Question: What is the v2 treatment of 14?
+Answer: auth → registry
+
+Question: What is the key material in policy payload (v1) of 28?
+Answer: proof
+
+Question: What is the (iii-a) registry + base64 signature of other fields + syntax?
+Answer: 176
+
+Question: What is the bytes of auth.signature (hex)?
+Answer: 6,618
+
+Question: Tell me about Hash and note structure: Rescue stays
+Answer: The reference is stated over an algebraic (Poseidon-style) hash.
+
+Question: What is the key material in policy payload (v1) of 17?
+Answer: none
+
+Question: What is D11?
+Answer: Agent-kind key resolution is forced to the head of
+
+Question: What is the (ii) registry, JSON+hex kept of other fields + syntax?
+Answer: 176
+
+Question: Tell me about Asset investigation — what can actually be pooled
+Answer: A native (ledger-level) AMM can only pool assets that exist as ledger
+
+Question: Tell me about Transaction and auth shapes in v2
+Answer: The tx envelope is unchanged: the same 9 fields
+
+Question: What is the v1 spend of Proof size?
+Answer: 57,092 B
+
+Question: What is the (iii-b) registry + full binary envelope of Ed25519 transfer?
+Answer: ≈200
+
+Question: What is the Gate of proposed?
+Answer: —
+
+Question: What is the v1 pool of Withdraw?
+Answer: payout + change note in one proof
+
+Question: What is the ×4 nodes on one host of (iii-a)?
+Answer: ≈198
+
+Question: Tell me about Genesis selection and dispatch
+Answer: fortress-core/src/core.rs) gains a keyword/parameter
+
+Question: What is the v2 transfer of Prove (loaded)?
+Answer: 183–215 ms
+
+Question: What is Transfer existence and timing are public?
+Answer: every transfer is a
+
+Question: Tell me about Test results
+Answer: 18/18 and v2 suite 8/8 green.
+
+Question: Tell me about What (iii-a) would additionally change
+Answer: Base64 for auth.signature (and guardian vote signatures) only;
+
+Question: Tell me about Storage
+Answer: Stored bytes/tx ≈ canonical + block overhead.
+
+Question: Tell me about Decision log (everything an implementer needs, in one place)
+Answer: and state["tx_format"]; absent = v1.
+
+Question: What is the (iii-b) registry + full binary envelope of signature?
+Answer: 3,309 (raw)
+
+Question: Fill in the blank with the correct value: * ____ — out_amount = 0, recipient = 0,
+Answer: Transfer (mode 1)
+
+Question: What is First-link race?
+Answer: on the EVM-account binding (see §2) — devnet
+
+Question: Tell me about Model generation registry
+Answer: One registry serves both tracks.
+
+Question: What is the v2 withdraw of Prove (quiet)?
+Answer: 101 ms
+
+Question: What is D6?
+Answer: Domains: FORTRESS/DEVNET/TX/V2\0,
+
+Question: Fill in the blank with the correct value: - ____ Registry committed via state_root (automatic) and via
+Answer: D5
+
+Question: What is the v2 withdraw of Proof size?
+Answer: 59,891 B (+4.9%)
+
+Question: What is the v2 (option ii) of blocks of 100 per sync page?
+Answer: ≈11 (5.5 MB per 8-block page in the bench harness)
+
+Question: What is the key in v1 sender auth of 32?
+Answer: yes
+
+Question: What is the key in v1 sender auth of 19?
+Answer: yes
+
+Question: Tell me about Per-kind treatment (all 32 native kinds + evm_raw_transfer)
+Answer: Uniform rules first: every native kind's *sender auth* follows
+
+Question: What is the kind of 17?
+Answer: claim_staking_rewards
+
+Question: Fill in the blank with the correct value: 0.443 ≈ (1.52 + 0.83 + 0.24 + 0.39) × 0.443 ≈ ____ →
+Answer: 1.32 ms/tx
+
+Question: Tell me about Stage costs and the TPS asymptote
+Answer: Baseline (combined configuration, docs/SPEED_LEVERS_20261118.md):
+
+Question: What is the v1 withdraw of Prove (loaded)?
+Answer: 194–195 ms
+
+Question: Fill in the blank with the correct value: Constant product x · y = k with a ____ (997/1000),
+Answer: 0.3% swap fee
+
+Question: What is the key in v1 sender auth of 14?
+Answer: yes
+
+Question: What is the v1 withdraw of Proof size?
+Answer: 56,993 B
+
+Question: What is the key material in policy payload (v1) of 16?
+Answer: none
+
+Question: Tell me about NOT built (deliberately)
+Answer: AMM routing across them).
+
+Question: What is the driver of block size at 100 tx?
+Answer: 100 × 6,884
+
+Question: Tell me about Rollback on performance regression
+Answer: Because generations are immutable and the previous generation is
+
+Question: What is the v2 treatment of 15?
+Answer: auth → registry
+
+Question: What is D3?
+Answer: CHAIN_ID unchanged; separation via genesis hash + domains.
+
+Question: Tell me about FORTE v0.2 language
+Answer: Accepted declarations inside contract ContractName { ...
+
+Question: What is the bytes of everything else?
+Answer: 281
+
+Question: What is the key material in policy payload (v1) of 15?
+Answer: none
+
+Question: Tell me about Tests
+Answer: tests/test_amm_20261118.py (15 tests): pool creation + registry
+
+Question: What is the key in v1 sender auth of 18?
+Answer: yes
+
+Question: Tell me about Consensus demo vs production BFT
+Answer: fortress/network.py runs separate HTTP processes.
+
+Question: What is the (iii-a) registry + base64 signature of SLH-DSA transfer?
+Answer: 10,753
+
+Question: What is the (i) v1 as-is of total / tx?
+Answer: 12,351
+
+Question: What is the (ii) registry, JSON+hex kept of signature?
+Answer: 6,618 (hex)
+
+Question: Tell me about Parallel signature pre-verification (PAR-VERIFY interplay)
+Answer: signature_jobs (Rust fortress-core/src/core.rs) derives verify
+
+Question: Tell me about Liquidity shares
+Answer: with MIN_LIQUIDITY = 1000 shares locked forever under the pool's
+
+Question: What is D2?
+Answer: Dispatch predicate: state.get("tx_format") == "slim-v2";
+
+Question: Tell me about Risks and scope limits
+Answer: withdraw less value than holding, especially on a wrapped pair whose
+
+Question: What is the v2 transfer of Trace?
+Answer: 512 × 39
+
+Question: What is the Gate of serving?
+Answer: —
+
+Question: What is the key material in policy payload (v1) of 24?
+Answer: proof + nullifier (no key)
+
+Question: What is the kind of 27?
+Answer: stark_v2_transfer
+
+Question: Fill in the blank with the correct value: ____: a 1-in / 2-out STARK statement with hidden transfer amounts,
+Answer: v2
+
+Question: What is the Gate of approved-to-train?
+Answer: owner approval (standing rule for long jobs)
+
+Question: What is the driver of tx per 8,000,000 B sync page?
+Answer: 8,000,000 / 6,884
+
+Question: What is the v1 pool of In-proof fee?
+Answer: yes (public)
+
+Question: What is the key material in policy payload (v1) of 26?
+Answer: note commitment
+
+Question: Tell me about Example
+Answer: contract ParallelSafe {
+
+Question: Fill in the blank with the correct value: - ____ Client registration rule: carry the key iff
+Answer: D14
+
+Question: What is the v1 pool of Transfer amounts?
+Answer: public (v_out, payout, fee are public inputs)
+
+Question: What is the v1 spend of Trace?
+Answer: 512 × 25
+
+Question: Tell me about v0.3.0 account-conflict execution engine
+Answer: fortress/parallel.py builds a deterministic dependency DAG by reserving *both*
+
+Question: What is the stored / tx of (iii-b)?
+Answer: ≈4.2 KB
+
+Question: What is the Meaning of serving?
+Answer: The active generation
+
+Question: What is the Meaning of approved-to-serve?
+Answer: Human approved promotion
+
+Question: What is the key in v1 sender auth of 16?
+Answer: yes
+
+Question: Fill in the blank with the correct value: * ____ — out_amount = v_in (the note's full
+Answer: Withdraw (mode 2)
+
+Question: What is the key in v1 sender auth of 25?
+Answer: yes
+
+Question: What is D14?
+Answer: Client registration rule: carry the key iff
+
+Question: Tell me about Recommendation
+Answer: Reasoning: (1) the registry is the only consensus-novel element;
+
+Question: What is the key material in policy payload (v1) of 10?
+Answer: none
+
+Question: What is the (i) v1 as-is of vs v1?
+Answer: —
+
+Question: Fill in the blank with the correct value: - ____ Payload-embedded key *definitions* (set_policy guardians,
+Answer: D12
+
+Question: What is the Meaning of training?
+Answer: Running under fai-guard envelope (RSS/CPU limits, auto-stop)
+
+Question: What is D13?
+Answer: Encoding: option (ii) — JSON + hex kept.
+
+Question: Tell me about Admission (cheap pre-checks)
+Answer: Python fortress/admission.py::precheck_tx and Rust
+
+Question: What is the key in v1 sender auth of 28?
+Answer: yes
+
+Question: What is the kind of 23?
+Answer: stark_deposit
+
+Question: What is Donations / ratio skew:?
+Answer: direct transfers to pool accounts raise
+
+Question: What is D4?
+Answer: Registry: state["keys"]: {address → {"algorithm",
+
+Question: Tell me about Pool identity and reserves
+Answer: the sorted pair — one pool per pair, deterministic.
+
+Question: Tell me about Slippage and deadline
+Answer: computed output; violation rejects the tx and leaves state
+
+Question: What is the key in v1 sender auth of 12?
+Answer: yes
+
+Question: What is the v2 treatment of 13?
+Answer: auth → registry
+
+Question: What is the (ii) registry, JSON+hex kept of addresses?
+Answer: 90
+
+Question: What is the v1 of block size at 100 tx?
+Answer: (unreachable)
+
+Question: What is the v2 (option ii) of block size at 100 tx?
+Answer: 688 KB
+
+Question: Tell me about What does not change
+Answer: Block header/roots computation (other than the gated
+
+Question: Tell me about Encoding sub-decision
+Answer: Three options for a plain ML-DSA-65 transfer, all including the §2
+
+Question: What is the pk hex of ML-DSA-65 transfer + 2 guardian votes?
+Answer: —
+
+Question: What is the key in v1 sender auth of 30?
+Answer: yes
+
+Question: What is the kind of 25?
+Answer: stark_withdraw
+
+Question: What is MEV / sandwiching:?
+Answer: txs are announced over the public P2P plane
+
+Question: What is FORTYX AI Core?
+Answer: (core/): fully original small LMs trained from
+
+Question: What is Transfer (mode 1)?
+Answer: out_amount = 0, recipient = 0,
+
+Question: What is the pk hex of SLH-DSA-SHA2-128s transfer?
+Answer: 244
+
+Question: What is the key in v1 sender auth of 21?
+Answer: yes
+
+Question: What is the key in v1 sender auth of 15?
+Answer: yes
+
+Question: What is the total of ML-DSA-65 transfer + 2 guardian votes?
+Answer: 36,624
+
+Question: What is the v1 withdraw of Assertions / constraints?
+Answer: 29 / 22
+
+Question: What is the note of auth.signature (hex)?
+Answer: raw signature 3,309 B (FIPS 204, irreducible)
+
+Question: Fill in the blank with the correct value: algorithms — so the field costs ____ chars, not the 3,904 that the
+Answer: 5,452
+
+Question: What is the (i) v1 as-is of sender public key?
+Answer: 5,467 (field + hex PEM)
+
+Question: What is the (i) v1 as-is of guardian vote (each)?
+Answer: 12,126
+
+Question: What is the v1 spend of Verify?
+Answer: 1.6–1.9 ms
+
+Question: What is the v2 treatment of 16?
+Answer: auth → registry
+
+Question: What is the key in v1 sender auth of 24?
+Answer: yes
+
+Question: What is the note of auth.public_key (hex)?
+Answer: hex of the PEM text (2,726 B), not of the raw key
+
+Question: What is the v2 treatment of 26?
+Answer: auth → registry
+
+Question: What is the key material in policy payload (v1) of 22?
+Answer: attestations, as bridge_mint
+
+Question: Tell me about Compatibility
+Answer: This change extends accepted transaction policy shapes and thus changes consensus validation.
+
+Question: What is the v2 treatment of 32?
+Answer: auth → registry
+
+Question: What is the v2 transfer of Assertions / constraints?
+Answer: 34 / 37
+
+Question: What is the key in v1 sender auth of 29?
+Answer: yes
+
+Question: What is Metadata?
+Answer: (who submits transactions, network-level observers)
+
+Question: What is the v2 treatment of 19?
+Answer: auth → registry
+
+Question: What is the Meaning of evaluated?
+Answer: Fixed eval suite run (see §3)
+
+Question: Fill in the blank with the correct value: marginal ≈ 3.41 ms/tx → ____ (from ≈210;
+Answer: asymptote ≈ 290 TPS
+
+Question: What is the (iii-b) registry + full binary envelope of vs v1?
+Answer: −72.7%
+
+Question: What is the total of Ed25519 (demo) transfer?
+Answer: 476
+
+Question: Tell me about Guardians vs MPC
+Answer: Guardian multi-signature approvals are separate, individually verifiable signatures.
+
+Question: What is the v2 pool of Withdraw?
+Answer: full-amount payout, no change note (aux2 pinned to zero)
+
+Question: Tell me about Training-candidate management
+Answer: A *candidate* is a (dataset version, base generation, hyperparameter
+
+Question: What is App (LoRA)?
+Answer: generations are adapter sets against a pinned base;
+
+Question: What is the Accounts of WFYX?
+Answer: 0x… EVM accounts on the EVM sub-ledger (chain 913702)
+
+Question: What is the v2 treatment of 17?
+Answer: auth → registry
+
+Question: What is the GB/day per node @ 100 TPS of (iii-b)?
+Answer: ≈36
+
+Question: What is the key material in policy payload (v1) of 29?
+Answer: asset ids (no keys)
+
+Question: What is the (ii) registry, JSON+hex kept of SLH-DSA transfer?
+Answer: 15,990
+
+Question: What is the (iii-a) registry + base64 signature of sender public key?
+Answer: 0
+
+Question: What is the Gate of retired?
+Answer: —
+
+Question: Fill in the blank with the correct value: - ____ Encoding: option (ii) — JSON + hex kept. Base64 auth
+Answer: D13
+
+Question: Fill in the blank with the correct value: - ____ Dispatch predicate: state.get("tx_format") == "slim-v2";
+Answer: D2
+
+Question: What is State-root inclusion?
+Answer: state_root(state) = digest(state)

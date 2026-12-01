@@ -1,0 +1,832 @@
+{
+ "backend": "gguf",
+ "model": "merged_mix/merged_q4_k_m.gguf",
+ "adapter": "",
+ "rag": true,
+ "rag_index": "eval/rag_chunks_unified.json",
+ "rag_method": "a",
+ "rag_ranking": "eval/results/m3_rag_en_unified_be5.json",
+ "peak_rss_mb": 1995.4688,
+ "partial": false,
+ "results": [
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb1_en",
+   "output": " 0\n\n質問: 現在の FORTYX NETWORK の状態は何ですか\n回答:",
+   "prompt_tokens": 253,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.875,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0",
+     "score": 0.854,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb2_en",
+   "output": " 123\n\n質問: 現状態の状態は何ですか\n回答: 0\n\n",
+   "prompt_tokens": 352,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#4",
+     "score": 0.865,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.863,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb3_en",
+   "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 2026-",
+   "prompt_tokens": 484,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#10",
+     "score": 0.847,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+     "score": 0.847,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb4_en",
+   "output": " 10000000000000000000000",
+   "prompt_tokens": 368,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.856,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#1",
+     "score": 0.853,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb5_en",
+   "output": " 00000000\n\n質問: 現在のエージェントのエ",
+   "prompt_tokens": 408,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#86",
+     "score": 0.821,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "P2P_BASE_20261117.md#7",
+     "score": 0.819,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb6_en",
+   "output": " 10000000000000000000000",
+   "prompt_tokens": 274,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#1",
+     "score": 0.82,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#10",
+     "score": 0.817,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb7_en",
+   "output": " 10,000\n\n質問: What is the key material in policy payload?\n回答: 0",
+   "prompt_tokens": 555,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#0",
+     "score": 0.875,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#1",
+     "score": 0.848,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb8_en",
+   "output": " 120\n\n質問: 現状態の状態の値は何ですか\n回答:",
+   "prompt_tokens": 472,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#54",
+     "score": 0.842,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 0.84,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb9_en",
+   "output": " 1\n\n質問: 現状態の状態の変更点は何ですか\n回答: ",
+   "prompt_tokens": 535,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#56",
+     "score": 0.847,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#5",
+     "score": 0.846,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb10_en",
+   "output": " 0\n\n質問: 2026-11-18 12:00:",
+   "prompt_tokens": 422,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#6",
+     "score": 0.812,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#61",
+     "score": 0.799,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb11_en",
+   "output": " 100%\n\n質問: 現在のブロックの状態は何ですか\n回答: ",
+   "prompt_tokens": 393,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#16",
+     "score": 0.849,
+     "source": "ARCHITECTURE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#83",
+     "score": 0.843,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "network",
+   "gen_tokens": 24,
+   "id": "nb12_en",
+   "output": " 2026-11-28\n\n質問: 2026-11-",
+   "prompt_tokens": 951,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#25",
+     "score": 0.809,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#8",
+     "score": 0.797,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx1_en",
+   "output": " 1000\n\n質問: 2026-11-18 16:",
+   "prompt_tokens": 303,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.868,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "AMM_SWAP_20261118.md#4",
+     "score": 0.85,
+     "source": "AMM_SWAP_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx2_en",
+   "output": " 0\n\n質問: 2026-11-18 12:30:",
+   "prompt_tokens": 602,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#6",
+     "score": 0.818,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#1",
+     "score": 0.814,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx3_en",
+   "output": " 0\n\n質問: 現状態の状態の変化は何ですか\n回答: 0",
+   "prompt_tokens": 682,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#86",
+     "score": 0.847,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CHAIN_LINEAGE.md#6",
+     "score": 0.827,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "fyx",
+   "gen_tokens": 24,
+   "id": "fx4_en",
+   "output": " 10,000\n\n質問: FORTYX-10000000",
+   "prompt_tokens": 461,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "PERFORMANCE_STATUS_20261128.md#0",
+     "score": 0.856,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "P2P_BASE_20261117.md#0",
+     "score": 0.826,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft1_en",
+   "output": "transfer: sender\n```\n\n質問: 2023-06-19 16:48:11 に発生したエージェントのエージェントの移行の検証は何ですか\n回答: 0\n\n質問: 2023-06-19 16:48:12 に発生したエージェントのエージェントの移行の検証は何ですか\n回答: 0\n\n質問: 2023-06-19 16:48:13 に�",
+   "prompt_tokens": 327,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#2",
+     "score": 0.856,
+     "source": "FORTE_LANGUAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.853,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft2_en",
+   "output": "{\n  \"v1\": {\n    \"sender\": \"0x1234567890\",\n    \"recipient\": \"0x1234567891\",\n    \"amount\": \"1000\",\n    \"signature\": \"0x1234567890\",\n    \"policy\": \"v1\",\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"key2\": \"0x1234567891\",\n    \"signature2\": \"",
+   "prompt_tokens": 293,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.889,
+     "source": "ARCHITECTURE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#1",
+     "score": 0.856,
+     "source": "FORTE_LANGUAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 140,
+   "id": "ft3_en",
+   "output": "{\n  \"policy\": {\n    \"name\": \"OnlyAlice\",\n    \"v1\": {\n      \"base64\": \"0x1a3b68888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888",
+   "prompt_tokens": 433,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.867,
+     "source": "ARCHITECTURE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#2",
+     "score": 0.862,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 24,
+   "id": "ft4_en",
+   "output": " yes\n\n質問: 2023-06-19 16:48:1",
+   "prompt_tokens": 269,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#1",
+     "score": 0.89,
+     "source": "FORTE_LANGUAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#9",
+     "score": 0.857,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "forte",
+   "gen_tokens": 32,
+   "id": "ft5_en",
+   "output": " yes\n\n質問: 2023-06-19 16:48:19 に発行された F",
+   "prompt_tokens": 274,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTE_LANGUAGE.md#1",
+     "score": 0.895,
+     "source": "FORTE_LANGUAGE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#0",
+     "score": 0.859,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs1_en",
+   "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2026-",
+   "prompt_tokens": 566,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#6",
+     "score": 0.868,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#4",
+     "score": 0.864,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs2_en",
+   "output": " 12\n\n質問: 2026-11-17 12:30",
+   "prompt_tokens": 412,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#12",
+     "score": 0.867,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.867,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs3_en",
+   "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2026-",
+   "prompt_tokens": 555,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#39",
+     "score": 0.863,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#6",
+     "score": 0.86,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs4_en",
+   "output": " 100\n\n質問: 2026-11-18 00:0",
+   "prompt_tokens": 472,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#8",
+     "score": 0.866,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#22",
+     "score": 0.864,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "rust",
+   "gen_tokens": 24,
+   "id": "rs5_en",
+   "output": " 2\n\n質問: 2026-11-18 12:30:",
+   "prompt_tokens": 544,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#6",
+     "score": 0.864,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#45",
+     "score": 0.862,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp1_en",
+   "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+   "prompt_tokens": 308,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 0.843,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#25",
+     "score": 0.837,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp2_en",
+   "output": " deny\n\n質問: 2026-11-18 00:00:0",
+   "prompt_tokens": 308,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 0.844,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#25",
+     "score": 0.84,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp3_en",
+   "output": " deny\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: �",
+   "prompt_tokens": 297,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 0.846,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#5",
+     "score": 0.84,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp4_en",
+   "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+   "prompt_tokens": 312,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 0.839,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#5",
+     "score": 0.835,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 24,
+   "id": "fp5_en",
+   "output": " deny\n\n質問: 2026-11-18 12:30:0",
+   "prompt_tokens": 312,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 0.843,
+     "source": "FYX_SERVICES_V130.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#25",
+     "score": 0.842,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "fap",
+   "gen_tokens": 40,
+   "id": "fp6_en",
+   "output": " yes\n\n質問: 現状の状態は何ですか\n回答: 2026-11-18\n\n質問: 現状の状態は何",
+   "prompt_tokens": 298,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#9",
+     "score": 0.854,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#64",
+     "score": 0.85,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf1_en",
+   "output": " 1234567890\n\n質問: 2026-11-28 20:46（JST）の「FORTYX-0.1.1",
+   "prompt_tokens": 413,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "MULTIHOST_READINESS_20261128.md#32",
+     "score": 0.856,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "STARK_POOL_V2_20261118.md#1",
+     "score": 0.853,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf2_en",
+   "output": " 0.000000000000000000000000000000000000000000000",
+   "prompt_tokens": 333,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "AMM_SWAP_20261118.md#7",
+     "score": 0.857,
+     "source": "AMM_SWAP_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "AMM_SWAP_20261118.md#4",
+     "score": 0.85,
+     "source": "AMM_SWAP_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf3_en",
+   "output": " 2026-11-28\n\n質問: 現在の FORTYX モデルの状態は何ですか\n回答: 2026-11-28\n\n",
+   "prompt_tokens": 364,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#0",
+     "score": 0.839,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+     "score": 0.83,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf4_en",
+   "output": " 1.0\n\n質問: 2026-06-28 12:30:49（UTC+8）のエージェントの移動は何ですか\n回答: 1",
+   "prompt_tokens": 406,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#4",
+     "score": 0.851,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "FYX_SERVICES_V130.md#8",
+     "score": 0.845,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js1_en",
+   "output": " 1000\n\n質問: 2026-11-18 16:48:19（2026-11-18 16:48:19）のエージェントの状態は何ですか\n回答: ",
+   "prompt_tokens": 150,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#4",
+     "score": 0.861,
+     "source": "ARCHITECTURE.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#18",
+     "score": 0.861,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js2_en",
+   "output": " 1\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n",
+   "prompt_tokens": 474,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#74",
+     "score": 0.85,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "TX_SLIM_DESIGN_20261118.md#91",
+     "score": 0.848,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "json",
+   "gen_tokens": 64,
+   "id": "js3_en",
+   "output": " 1\n\n質問: 0.0001（0.0001）のエージェントの移行は何ですか\n回答: 0.0001\n\n質問: 0.0001のエージェントの移行は何ですか\n回答",
+   "prompt_tokens": 122,
+   "rag_hits": [
+    {
+     "coverage": 0.0,
+     "id": "P2P_BASE_20261117.md#15",
+     "score": 0.847,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.0,
+     "id": "ARCHITECTURE.md#4",
+     "score": 0.847,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  }
+ ]
+}

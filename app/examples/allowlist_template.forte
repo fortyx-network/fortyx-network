@@ -1,0 +1,5 @@
+// Replace the sample address with a real devnet wallet's fort1 address.
+contract RestrictedTreasury {
+  max_transfer 100;
+  allow_recipient "fort10000000000000000000000000000000000000000";
+}

@@ -1,0 +1,32 @@
+{
+ "S97": {
+  "exit": 1,
+  "summary_line": "7 failed, 166 passed in 19.89s (13 forte files, 173 cases collected)",
+  "failures": [
+   "tests/test_forte_auto_v150.py::test_signer_identity_remains_pinned",
+   "tests/test_forte_auto_v150.py::test_v4_deploy_requires_pq_and_call_with_pq",
+   "tests/test_forte_auto_v150.py::test_four_pq_transactions_auto_parallel_matches_serial",
+   "tests/test_forte_auto_v150.py::test_auto_signed_transaction_keeps_account_identity_and_domain",
+   "tests/test_forte_compact_v160.py::test_deploy_v5_requires_ml_signature_and_stores_manifest",
+   "tests/test_forte_verified_v170.py::test_offchain_pq_attestation_is_valid_and_purpose_bound",
+   "tests/test_forte_verified_v170.py::test_verified_auto_uses_real_pq_concurrent_backend"
+  ],
+  "raw_tail": "        if result.returncode:\n>           raise RuntimeError(\"OpenSSL operation failed: \" + result.stderr.decode(errors=\"replace\")[:300])\nE           RuntimeError: OpenSSL operation failed: Error initializing ML-DSA-65 context\nE           40573FF8CF710000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)\n\nfortress/crypto.py:89: RuntimeError\n=========================== short test summary info ============================\nFAILED tests/test_forte_auto_v150.py::test_signer_identity_remains_pinned - R...\nFAILED tests/test_forte_auto_v150.py::test_v4_deploy_requires_pq_and_call_with_pq\nFAILED tests/test_forte_auto_v150.py::test_four_pq_transactions_auto_parallel_matches_serial\nFAILED tests/test_forte_auto_v150.py::test_auto_signed_transaction_keeps_account_identity_and_domain\nFAILED tests/test_forte_compact_v160.py::test_deploy_v5_requires_ml_signature_and_stores_manifest\nFAILED tests/test_forte_verified_v170.py::test_offchain_pq_attestation_is_valid_and_purpose_bound\nFAILED tests/test_forte_verified_v170.py::test_verified_auto_uses_real_pq_concurrent_backend\n7 failed, 169 passed, 271 deselected in 32.89s",
+  "scope": "v1.3-extracted tree tests/test_forte_*.py (13 files, 97 test functions, L1-1043 lineage)",
+  "env_classification": "All 7 failures are PQ-signature (ML-DSA-65) tests; sandbox OpenSSL 3.0.13 lacks ML-DSA (needs 3.5+). Environment factor, zero semantic failures - identical to A0 survey section 4."
+ },
+ "S17": {
+  "exit": 0,
+  "summary_line": "15 passed, 2 skipped in 3.14s",
+  "failures": [],
+  "raw_tail": "...............ss                                                        [100%]\n15 passed, 2 skipped in 3.14s",
+  "scope": "work-ecdsa/tree Stage 4 forte tests (3 files, 17 cases; SDK-2057 compiler x L1-1076 base)"
+ },
+ "SSDK": {
+  "exit": 0,
+  "summary_line": "111 passed, 14 subtests passed in 18.68s",
+  "failures": [],
+  "raw_tail": ".......................................................... [ 52%]\n.....................................................                    [100%]\n111 passed, 14 subtests passed in 18.68s",
+  "scope": "SDK v0.26 language-core 8 files: test_language.py, test_control_flow.py, test_source_syntax.py, test_references.py, test_resource_send.py, test_resource_helpers.py, test_branch_borrows.py, test_local_borrow.py"
+ }
+}

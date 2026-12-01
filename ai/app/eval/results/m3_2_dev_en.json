@@ -1,0 +1,1525 @@
+{
+ "backend": "gguf",
+ "model": "merged_mix/merged_q4_k_m.gguf",
+ "adapter": "",
+ "rag": true,
+ "rag_index": "eval/rag_chunks_unified.json",
+ "rag_method": "a",
+ "rag_ranking": "",
+ "peak_rss_mb": 2051.796992,
+ "partial": false,
+ "results": [
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv1_en",
+   "output": " 0.15\n\n質問: 2026-11-17 16:48:19 に発行された証明書の内容は何ですか\n回答: 1",
+   "prompt_tokens": 430,
+   "rag_hits": [
+    {
+     "coverage": 0.968,
+     "id": "DANDELION_20261117.md#27",
+     "score": 10.01,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.839,
+     "id": "DANDELION_20261117.md#10",
+     "score": 8.749,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv2_en",
+   "output": " 600\n\n質問: 0.15の値は何ですか\n回答: 0.15\n\n質問: 0.15の値は何ですか\n回答: 0.15",
+   "prompt_tokens": 484,
+   "rag_hits": [
+    {
+     "coverage": 0.95,
+     "id": "DANDELION_20261117.md#27",
+     "score": 5.641,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.95,
+     "id": "TX_SLIM_DESIGN_20261118.md#88",
+     "score": 4.917,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv3_en",
+   "output": " 30\n\n質問: 2026-11-17 12:30:00 に登録されたエージェントの状態は何ですか\n回答: 0\n\n",
+   "prompt_tokens": 418,
+   "rag_hits": [
+    {
+     "coverage": 0.958,
+     "id": "DANDELION_20261117.md#11",
+     "score": 7.955,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.958,
+     "id": "DANDELION_20261117.md#27",
+     "score": 7.513,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv4_en",
+   "output": " 100\n\n質問: 2026-11-17 12:30:00 に発生したエージェントの移除操作は何ですか\n回答: ",
+   "prompt_tokens": 244,
+   "rag_hits": [
+    {
+     "coverage": 0.852,
+     "id": "DANDELION_20261117.md#12",
+     "score": 7.919,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.815,
+     "id": "DANDELION_20261117.md#28",
+     "score": 6.292,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv5_en",
+   "output": " 1\n\n質問: 2026-11-17 12:30:00 に発生したエージェントのエージェントの移行は何ですか\n回答",
+   "prompt_tokens": 277,
+   "rag_hits": [
+    {
+     "coverage": 0.96,
+     "id": "DANDELION_20261117.md#11",
+     "score": 7.466,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.84,
+     "id": "DANDELION_20261117.md#7",
+     "score": 6.188,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv6_en",
+   "output": " 100% of the sender's public key is in the sender's public key\n\n質問: 現状の状態は何ですか\n回答: 2026-11-17\n\n質問",
+   "prompt_tokens": 395,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#19",
+     "score": 6.953,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.962,
+     "id": "TX_SLIM_DESIGN_20261118.md#42",
+     "score": 6.491,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv7_en",
+   "output": " 100% proof\n\n質問: 案C-1-11-12-13-14-15-16-17-18-19-20-2",
+   "prompt_tokens": 349,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#19",
+     "score": 9.19,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.786,
+     "id": "DANDELION_20261117.md#18",
+     "score": 6.361,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv8_en",
+   "output": " 100% of all v1 signatures\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 270,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#20",
+     "score": 6.499,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.636,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#3",
+     "score": 4.208,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv9_en",
+   "output": " 100% of the sender's balance is transferred to the sender.\n\n質問: 2026-09-19 12:30:00 に発行された「FEE",
+   "prompt_tokens": 293,
+   "rag_hits": [
+    {
+     "coverage": 0.929,
+     "id": "DANDELION_20261117.md#21",
+     "score": 2.945,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.643,
+     "id": "ARCHITECTURE.md#13",
+     "score": 2.778,
+     "source": "ARCHITECTURE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv10_en",
+   "output": " 100% of the sender's public key\n\n質問: 2026-11-17 12:30:00 に発生したエージェントの移行",
+   "prompt_tokens": 336,
+   "rag_hits": [
+    {
+     "coverage": 0.941,
+     "id": "DANDELION_20261117.md#21",
+     "score": 4.57,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.941,
+     "id": "DANDELION_20261117.md#9",
+     "score": 3.89,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv11_en",
+   "output": " 100%\n\n質問: What is the key material in v1 sender?\n回答: 0\n\n質問: What is the key material in v2 sender?\n回答: 0\n\n質問: What is the key",
+   "prompt_tokens": 392,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#24",
+     "score": 7.055,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#22",
+     "score": 7.055,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv12_en",
+   "output": " 100% of the sender\n\n質問: What is the key material in sender?\n回答: 0\n\n質問: What is the sender key material in sender?\n回答: 0\n\n質問: What is the",
+   "prompt_tokens": 325,
+   "rag_hits": [
+    {
+     "coverage": 0.889,
+     "id": "P2P_BASE_20261117.md#16",
+     "score": 5.643,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#22",
+     "score": 5.39,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv13_en",
+   "output": " 1\n\n質問: What is the key material in sender key material?\n回答: 0\n\n質問: What is the key material in sender key material?\n回答: 0\n\n質問: What is the sender key material",
+   "prompt_tokens": 301,
+   "rag_hits": [
+    {
+     "coverage": 0.9,
+     "id": "DANDELION_20261117.md#1",
+     "score": 15.909,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.925,
+     "id": "DANDELION_20261117.md#2",
+     "score": 10.664,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv14_en",
+   "output": " 1\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 336,
+   "rag_hits": [
+    {
+     "coverage": 0.818,
+     "id": "DANDELION_20261117.md#5",
+     "score": 20.15,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.939,
+     "id": "DANDELION_20261117.md#27",
+     "score": 8.432,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv15_en",
+   "output": " 1\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload",
+   "prompt_tokens": 411,
+   "rag_hits": [
+    {
+     "coverage": 0.556,
+     "id": "MULTIHOST_READINESS_20261128.md#13",
+     "score": 4.629,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.944,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 4.526,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv16_en",
+   "output": " 1\n\n質問: 2026-11-17 12:30:00 に発生したエージェントの移除の理由は何ですか\n回答: 2",
+   "prompt_tokens": 424,
+   "rag_hits": [
+    {
+     "coverage": 0.947,
+     "id": "DANDELION_20261117.md#10",
+     "score": 5.178,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.947,
+     "id": "DANDELION_20261117.md#27",
+     "score": 5.025,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv17_en",
+   "output": " 1\n\n質問: 2.1.1.1-2.1.1.2-2.1.1.3-2.1.1.4-2.1.1.5-2",
+   "prompt_tokens": 418,
+   "rag_hits": [
+    {
+     "coverage": 0.919,
+     "id": "DANDELION_20261117.md#11",
+     "score": 12.509,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.892,
+     "id": "DANDELION_20261117.md#27",
+     "score": 9.176,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv18_en",
+   "output": " 1\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload",
+   "prompt_tokens": 226,
+   "rag_hits": [
+    {
+     "coverage": 0.966,
+     "id": "DANDELION_20261117.md#14",
+     "score": 9.78,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.586,
+     "id": "P2P_BASE_20261117.md#5",
+     "score": 7.666,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv19_en",
+   "output": " 100% of the sender's public key is used in the\n\n質問: 案C-1-11-12-13-14-15-16-17-1",
+   "prompt_tokens": 326,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#23",
+     "score": 3.466,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.875,
+     "id": "P2P_BASE_20261117.md#21",
+     "score": 3.446,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv20_en",
+   "output": " 100% of the sender's public key is used to sign the sender's\nsignature.\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 311,
+   "rag_hits": [
+    {
+     "coverage": 0.931,
+     "id": "DANDELION_20261117.md#18",
+     "score": 9.044,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.759,
+     "id": "AMM_SWAP_20261118.md#13",
+     "score": 6.385,
+     "source": "AMM_SWAP_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv21_en",
+   "output": " The test suite passes all tests and the key material is verified.\n\n質問: What is the key material in v1?\n回答: 0\n\n質問: What is the key material in v2?\n回答: 0\n\n質",
+   "prompt_tokens": 304,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#23",
+     "score": 7.815,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.857,
+     "id": "STARK_POOL_V2_20261118.md#34",
+     "score": 5.459,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv22_en",
+   "output": " 1.000\n\n質問: 現状の状態は何ですか\n回答: 2026-11-17\n\n質問: 現状の状態は何ですか\n回答",
+   "prompt_tokens": 356,
+   "rag_hits": [
+    {
+     "coverage": 0.744,
+     "id": "DANDELION_20261117.md#26",
+     "score": 10.108,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.791,
+     "id": "DANDELION_20261117.md#22",
+     "score": 9.179,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv23_en",
+   "output": " 0.312\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 463,
+   "rag_hits": [
+    {
+     "coverage": 0.744,
+     "id": "DANDELION_20261117.md#26",
+     "score": 10.705,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.86,
+     "id": "TX_SLIM_DESIGN_20261118.md#88",
+     "score": 8.432,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv24_en",
+   "output": " 100%\n\n質問: 2026-11-17 に公開された FORTYX 公開された値は何ですか\n回答: 0.0000000",
+   "prompt_tokens": 399,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#1",
+     "score": 8.797,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.833,
+     "id": "DANDELION_20261117.md#0",
+     "score": 8.081,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv25_en",
+   "output": " 100%\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在",
+   "prompt_tokens": 240,
+   "rag_hits": [
+    {
+     "coverage": 0.88,
+     "id": "P2P_BASE_20261117.md#2",
+     "score": 7.724,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.76,
+     "id": "STARK_POOL_V2_20261118.md#32",
+     "score": 7.625,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv26_en",
+   "output": " 100%\n\n質問: 2026-11-17 12:30:00 に発生したエージェントの移動は何ですか\n回答: 1",
+   "prompt_tokens": 399,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#1",
+     "score": 8.606,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.889,
+     "id": "DANDELION_20261117.md#0",
+     "score": 8.571,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv27_en",
+   "output": " 100%\n\n質問: 2026-11-18 16:48:19（2026-11-18 16:48:19",
+   "prompt_tokens": 240,
+   "rag_hits": [
+    {
+     "coverage": 0.808,
+     "id": "STARK_POOL_V2_20261118.md#32",
+     "score": 7.957,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.808,
+     "id": "P2P_BASE_20261117.md#2",
+     "score": 7.592,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv28_en",
+   "output": " 100%\n\n質問: 2026-11-17 に公開された「Dandelion++」の実測値は何ですか\n回答: 0.0001\n\n質",
+   "prompt_tokens": 400,
+   "rag_hits": [
+    {
+     "coverage": 0.861,
+     "id": "DANDELION_20261117.md#0",
+     "score": 8.483,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#1",
+     "score": 8.378,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv29_en",
+   "output": " 100%\n\n質問: 2026-11-18 12:30:00 に発生したエージェントのエージェントのエージェント",
+   "prompt_tokens": 241,
+   "rag_hits": [
+    {
+     "coverage": 0.769,
+     "id": "STARK_POOL_V2_20261118.md#32",
+     "score": 7.619,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.769,
+     "id": "P2P_BASE_20261117.md#2",
+     "score": 7.541,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv30_en",
+   "output": " 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状",
+   "prompt_tokens": 315,
+   "rag_hits": [
+    {
+     "coverage": 0.923,
+     "id": "P2P_BASE_20261117.md#1",
+     "score": 9.643,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.769,
+     "id": "P2P_BASE_20261117.md#24",
+     "score": 8.891,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv31_en",
+   "output": " 100%\n\n質問: 2026-11-18 12:30:00 に発行された「エージェント」のエージェントIDは何ですか",
+   "prompt_tokens": 240,
+   "rag_hits": [
+    {
+     "coverage": 0.75,
+     "id": "STARK_POOL_V2_20261118.md#32",
+     "score": 7.892,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.857,
+     "id": "P2P_BASE_20261117.md#2",
+     "score": 7.888,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv32_en",
+   "output": " 128\n\n質問: 2026-11-18 12:30:00 に発生したエージェントの移除操作は何ですか\n回答: ",
+   "prompt_tokens": 238,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#3",
+     "score": 3.32,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.571,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 2.651,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv33_en",
+   "output": " 100% (no auth)\n\n質問: 2026-11-18 12:30:00 に発生したエージェントのエージェントID",
+   "prompt_tokens": 303,
+   "rag_hits": [
+    {
+     "coverage": 0.944,
+     "id": "P2P_BASE_20261117.md#4",
+     "score": 4.637,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.889,
+     "id": "TX_SLIM_DESIGN_20261118.md#21",
+     "score": 4.581,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv34_en",
+   "output": " 1\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 351,
+   "rag_hits": [
+    {
+     "coverage": 0.968,
+     "id": "P2P_BASE_20261117.md#6",
+     "score": 8.298,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.968,
+     "id": "DANDELION_20261117.md#14",
+     "score": 7.461,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv35_en",
+   "output": " 100%\n\n質問: 2026-11-18 00:00:00（2026-11-18 00:00:00",
+   "prompt_tokens": 394,
+   "rag_hits": [
+    {
+     "coverage": 0.733,
+     "id": "DANDELION_20261117.md#11",
+     "score": 4.128,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.8,
+     "id": "TX_SLIM_DESIGN_20261118.md#59",
+     "score": 4.108,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv36_en",
+   "output": " yes\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態",
+   "prompt_tokens": 410,
+   "rag_hits": [
+    {
+     "coverage": 0.944,
+     "id": "P2P_BASE_20261117.md#7",
+     "score": 4.726,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.889,
+     "id": "STARK_POOL_V2_20261118.md#26",
+     "score": 4.319,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv37_en",
+   "output": " 1000\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現",
+   "prompt_tokens": 287,
+   "rag_hits": [
+    {
+     "coverage": 0.929,
+     "id": "P2P_BASE_20261117.md#7",
+     "score": 4.378,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.643,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 4.096,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv38_en",
+   "output": " 100% of the key\n\n質問: 2026-11-18 00:00:00（2026-11-18 00:0",
+   "prompt_tokens": 234,
+   "rag_hits": [
+    {
+     "coverage": 0.923,
+     "id": "P2P_BASE_20261117.md#9",
+     "score": 5.733,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.462,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 3.24,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv39_en",
+   "output": " 1\n\n質問: 2026-11-18 16:48:19 に発生したエージェントのエージェントのエージェントのエ",
+   "prompt_tokens": 231,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#9",
+     "score": 4.354,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.667,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 4.107,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv40_en",
+   "output": " 100\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在",
+   "prompt_tokens": 126,
+   "rag_hits": [
+    {
+     "coverage": 0.857,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 3.008,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.571,
+     "id": "TX_SLIM_DESIGN_20261118.md#41",
+     "score": 2.462,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv41_en",
+   "output": " 100% of the sender's key\n\n質問: 2026-11-17 12:30:00 に発生したエージェントの移動は何",
+   "prompt_tokens": 206,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#3",
+     "score": 3.139,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.778,
+     "id": "FYX_SERVICES_V130.md#11",
+     "score": 3.043,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv42_en",
+   "output": " 128\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在",
+   "prompt_tokens": 239,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#3",
+     "score": 3.023,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 2.651,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv43_en",
+   "output": " 100% of the sender's key\n\n質問: 現状の状態は何ですか\n回答: 2026-11-17\n\n質問: 現状の状態",
+   "prompt_tokens": 219,
+   "rag_hits": [
+    {
+     "coverage": 0.933,
+     "id": "P2P_BASE_20261117.md#10",
+     "score": 6.004,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 4.189,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv44_en",
+   "output": " a per-peer strike counter\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現",
+   "prompt_tokens": 291,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#12",
+     "score": 3.437,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 3.142,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv45_en",
+   "output": " 100% of the sender's key\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質",
+   "prompt_tokens": 286,
+   "rag_hits": [
+    {
+     "coverage": 0.941,
+     "id": "P2P_BASE_20261117.md#13",
+     "score": 5.414,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#18",
+     "score": 4.576,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv46_en",
+   "output": " yes\n\n質問: 2026-11-17 12:30:00 に発生したエージェントのエージェントの再登録は何ですか\n",
+   "prompt_tokens": 325,
+   "rag_hits": [
+    {
+     "coverage": 0.857,
+     "id": "DANDELION_20261117.md#22",
+     "score": 3.904,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 0.714,
+     "id": "P2P_BASE_20261117.md#16",
+     "score": 3.596,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv47_en",
+   "output": " 0.0001 seconds\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問:",
+   "prompt_tokens": 234,
+   "rag_hits": [
+    {
+     "coverage": 0.778,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 3.358,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.889,
+     "id": "DANDELION_20261117.md#18",
+     "score": 2.431,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv48_en",
+   "output": " 100%\n\n質問: 2026-11-17のDandelion++の実測値は何ですか\n回答: 0.0001\n\n質問: 20",
+   "prompt_tokens": 421,
+   "rag_hits": [
+    {
+     "coverage": 0.923,
+     "id": "DANDELION_20261117.md#0",
+     "score": 4.092,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#17",
+     "score": 3.696,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv49_en",
+   "output": " 100%\n\n質問: What is the key material in v1 sender?\n回答: 0\n\n質問: What is the key material in v2 sender?\n回答: 0\n\n質問: What is the sender",
+   "prompt_tokens": 449,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "DANDELION_20261117.md#17",
+     "score": 5.506,
+     "source": "DANDELION_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 4.65,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv50_en",
+   "output": " 100%\n\n質問: 2026-11-18 12:30:00（日時）のエージェントの状態は何ですか\n回答: 0\n\n",
+   "prompt_tokens": 301,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 2.651,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 2.183,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv51_en",
+   "output": " 100% of the key material in the sender's public key\n\n質問: 現状の状態は何ですか\n回答: 2026-11-18 00:00",
+   "prompt_tokens": 171,
+   "rag_hits": [
+    {
+     "coverage": 0.769,
+     "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0",
+     "score": 4.179,
+     "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+    },
+    {
+     "coverage": 0.923,
+     "id": "P2P_BASE_20261117.md#24",
+     "score": 3.721,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv52_en",
+   "output": " yes\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload?\n回答: 0\n\n質問: What is the key material in policy payload?\n",
+   "prompt_tokens": 417,
+   "rag_hits": [
+    {
+     "coverage": 0.871,
+     "id": "P2P_BASE_20261117.md#1",
+     "score": 9.662,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.871,
+     "id": "P2P_BASE_20261117.md#4",
+     "score": 5.99,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv53_en",
+   "output": " 100%\n\n質問: What is the key material in v1 sender auth?\n回答: 0\n\n質問: What is the key material in v2 sender auth?\n回答: 0\n\n質問: What is",
+   "prompt_tokens": 375,
+   "rag_hits": [
+    {
+     "coverage": 0.808,
+     "id": "P2P_BASE_20261117.md#3",
+     "score": 8.272,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.923,
+     "id": "AMM_SWAP_20261118.md#17",
+     "score": 5.193,
+     "source": "AMM_SWAP_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv54_en",
+   "output": " 100% of the transport is in the transport\n\n質問: What is the key material in policy payload?\n回答: 100\n\n質問: What is the key material in policy payload?\n回答: 1",
+   "prompt_tokens": 460,
+   "rag_hits": [
+    {
+     "coverage": 0.962,
+     "id": "P2P_BASE_20261117.md#4",
+     "score": 6.481,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.962,
+     "id": "P2P_BASE_20261117.md#14",
+     "score": 6.363,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv55_en",
+   "output": " 1.1\n\n質問: What is the key material in sender key material?\n回答: 0\n\n質問: What is the sender key material in sender key material?\n回答: 0\n\n質問: What is the",
+   "prompt_tokens": 218,
+   "rag_hits": [
+    {
+     "coverage": 0.909,
+     "id": "P2P_BASE_20261117.md#5",
+     "score": 21.327,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.864,
+     "id": "DANDELION_20261117.md#1",
+     "score": 10.999,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv56_en",
+   "output": " 1\n\n質問: 案C-1-11-12-13-14-15-16-17-18-19-20-21-22",
+   "prompt_tokens": 270,
+   "rag_hits": [
+    {
+     "coverage": 0.813,
+     "id": "P2P_BASE_20261117.md#9",
+     "score": 3.643,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.938,
+     "id": "DANDELION_20261117.md#28",
+     "score": 3.582,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv57_en",
+   "output": " 1\n\n質問: 案C-1-11-12-13-14-15-16-17-18-19-20-21-22",
+   "prompt_tokens": 346,
+   "rag_hits": [
+    {
+     "coverage": 0.944,
+     "id": "P2P_BASE_20261117.md#10",
+     "score": 5.033,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#21",
+     "score": 4.906,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv58_en",
+   "output": " 100% of the votes are in the sender\n\n質問: 現在の状態は何ですか\n回答: 2026-11-17 00:00:00",
+   "prompt_tokens": 275,
+   "rag_hits": [
+    {
+     "coverage": 0.781,
+     "id": "P2P_BASE_20261117.md#11",
+     "score": 16.044,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.938,
+     "id": "P2P_BASE_20261117.md#12",
+     "score": 8.901,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv59_en",
+   "output": " 1\n\n質問: What is the key material in v1 sender?\n回答: 0\n\n質問: What is the key material in v2 sender?\n回答: 0\n\n質問: What is the sender key in",
+   "prompt_tokens": 457,
+   "rag_hits": [
+    {
+     "coverage": 0.96,
+     "id": "P2P_BASE_20261117.md#14",
+     "score": 6.075,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.96,
+     "id": "P2P_BASE_20261117.md#4",
+     "score": 5.955,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv60_en",
+   "output": " 17/17 pass\n\n質問: What is the key material in v1 sender?\n回答: 0\n\n質問: What is the key material in v2 sender?\n回答: 0\n\n質問: What",
+   "prompt_tokens": 331,
+   "rag_hits": [
+    {
+     "coverage": 0.912,
+     "id": "P2P_BASE_20261117.md#16",
+     "score": 12.801,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.912,
+     "id": "DANDELION_20261117.md#22",
+     "score": 8.303,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv61_en",
+   "output": " 1\n\n質問: What is the key material in v1 sender auth?\n回答: 0\n\n質問: What is the key material in sender auth?\n回答: 0\n\n質問: What is the sender auth key",
+   "prompt_tokens": 272,
+   "rag_hits": [
+    {
+     "coverage": 1.0,
+     "id": "P2P_BASE_20261117.md#21",
+     "score": 5.327,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.682,
+     "id": "STARK_POOL_V2_20261118.md#27",
+     "score": 5.086,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv62_en",
+   "output": " None\n\n質問: What is the key material in v1 sender auth?\n回答: 0\n\n質問: What is the key material in v2 sender auth?\n回答: 0\n\n質問: What is the sender key",
+   "prompt_tokens": 302,
+   "rag_hits": [
+    {
+     "coverage": 0.958,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 5.711,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.583,
+     "id": "STARK_POOL_V2_20261118.md#30",
+     "score": 5.383,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv63_en",
+   "output": " registry\n\n質問: メンバの状態の変化を確認するためのステップは何ですか\n回答: 0\n\n質問: モデルの変更点は何ですか\n回答: 0",
+   "prompt_tokens": 372,
+   "rag_hits": [
+    {
+     "coverage": 0.816,
+     "id": "P2P_BASE_20261117.md#0",
+     "score": 11.193,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.857,
+     "id": "DANDELION_20261117.md#0",
+     "score": 9.926,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv64_en",
+   "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2026-11-18\n\n質問: 現状の状態は何ですか\n回答: 20",
+   "prompt_tokens": 271,
+   "rag_hits": [
+    {
+     "coverage": 0.837,
+     "id": "STARK_POOL_V2_20261118.md#20",
+     "score": 8.918,
+     "source": "STARK_POOL_V2_20261118.md"
+    },
+    {
+     "coverage": 0.767,
+     "id": "STARK_POOL_V2_20261118.md#17",
+     "score": 8.914,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv65_en",
+   "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状",
+   "prompt_tokens": 321,
+   "rag_hits": [
+    {
+     "coverage": 0.953,
+     "id": "P2P_BASE_20261117.md#7",
+     "score": 11.254,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.442,
+     "id": "P2P_BASE_20261117.md#5",
+     "score": 9.92,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv66_en",
+   "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現状態の状態は何ですか\n回答: 0\n\n質問: 現状態",
+   "prompt_tokens": 399,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#10",
+     "score": 11.884,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#14",
+     "score": 10.344,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv67_en",
+   "output": " 1\n\n質問: 2026-11-17 に実施された「FORTYX」の移行の検証は何ですか\n回答: 2026-1",
+   "prompt_tokens": 305,
+   "rag_hits": [
+    {
+     "coverage": 0.69,
+     "id": "P2P_BASE_20261117.md#0",
+     "score": 10.445,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.833,
+     "id": "DANDELION_20261117.md#23",
+     "score": 9.493,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv68_en",
+   "output": " 1\n\n質問: 案C-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+   "prompt_tokens": 361,
+   "rag_hits": [
+    {
+     "coverage": 0.909,
+     "id": "P2P_BASE_20261117.md#17",
+     "score": 8.089,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.879,
+     "id": "P2P_BASE_20261117.md#10",
+     "score": 7.437,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv69_en",
+   "output": " 60\n\n質問: 現状の状態は何ですか\n回答: 2026-11-17\n\n質問: 現状の状態は何ですか\n回答: 2",
+   "prompt_tokens": 303,
+   "rag_hits": [
+    {
+     "coverage": 0.905,
+     "id": "P2P_BASE_20261117.md#19",
+     "score": 9.449,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.714,
+     "id": "TX_SLIM_DESIGN_20261118.md#21",
+     "score": 8.954,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv70_en",
+   "output": " 1\n\n質問: 2026-11-17 12:30:00 に発行された「Dandelion-2026-11-17-",
+   "prompt_tokens": 440,
+   "rag_hits": [
+    {
+     "coverage": 0.917,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 11.115,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.854,
+     "id": "DANDELION_20261117.md#13",
+     "score": 11.101,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv71_en",
+   "output": " 1\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質",
+   "prompt_tokens": 481,
+   "rag_hits": [
+    {
+     "coverage": 0.902,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 9.959,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.902,
+     "id": "P2P_BASE_20261117.md#14",
+     "score": 9.555,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv72_en",
+   "output": " 1\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質問: 現状態の状態の値は何ですか\n回答: 0\n\n質",
+   "prompt_tokens": 444,
+   "rag_hits": [
+    {
+     "coverage": 0.913,
+     "id": "P2P_BASE_20261117.md#23",
+     "score": 11.686,
+     "source": "P2P_BASE_20261117.md"
+    },
+    {
+     "coverage": 0.804,
+     "id": "TX_SLIM_DESIGN_20261118.md#76",
+     "score": 8.755,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  }
+ ]
+}

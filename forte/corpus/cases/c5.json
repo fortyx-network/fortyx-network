@@ -1,0 +1,275 @@
+{
+ "corpus": "C5",
+ "cases": [
+  {
+   "id": "c5-d1-straight",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d1.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": {
+    "count": 0
+   },
+   "grounding": "SPEC v0 §9.3 D1: the resident chain (Rust-S) rejects unreachable instructions; spec §9.1 code_hash identity is not the standard. OWNER DECISION J1 (2026-11-29, option A): unreachable code is rejected per the chain standard; the new Rust compiler must reject it. The chain's acceptance rules are unchanged",
+   "notes": ""
+  },
+  {
+   "id": "c5-d1-branch",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d1_branch.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": {
+    "count": 0
+   },
+   "grounding": "SPEC v0 §9.3 D1 (branch form). OWNER DECISION J1 (2026-11-29, option A): reject per the chain standard",
+   "notes": ""
+  },
+  {
+   "id": "c5-d1-control",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d1_control.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": {
+    "count": 0
+   },
+   "grounding": "a statement after an if whose branch returns is reachable; `terminated` requires a guaranteed return on the path (Rust-S forte.rs)",
+   "notes": ""
+  },
+  {
+   "id": "c5-d2-view-take",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d2.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §9.3 D2 + §2.5: view functions cannot take/move resources (all implementations reject; only the failing stage differs)",
+   "notes": ""
+  },
+  {
+   "id": "c5-d2-view-move",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d2_move.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §2.5 view restrictions",
+   "notes": ""
+  },
+  {
+   "id": "c5-d3-asym",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d3.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": {
+    "vault": 10,
+    "other": 0
+   },
+   "grounding": "SPEC v0 §9.3 D3: resident chain runs the relaxed branch-merge rule (first_continues). OWNER DECISION J2 (2026-11-29, option A): the relaxed rule (chain standard / SDK-2057) is authoritative and is to be implemented in the new Rust compiler. The L1 Python compilers are NOT modified; their stricter merge rule is a KNOWN CONSTRAINT (divergence D3 remains recorded for the Python lineages until retirement)",
+   "notes": ""
+  },
+  {
+   "id": "c5-d3-sym",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d3sym.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": {
+    "vault": 10,
+    "other": 0
+   },
+   "grounding": "A0 §5 probe: accepted by all 4 variants with identical code_hash",
+   "notes": ""
+  },
+  {
+   "id": "c5-send-source",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_send.forte",
+   "calls": [],
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "initial_storage": {
+    "vault": 10
+   },
+   "grounding": "SPEC v0 §11 E1: send syntax is SDK-2057 only; the emitted SEND_RESOURCE program is a chain-standard case (see C3)",
+   "notes": ""
+  },
+  {
+   "id": "c5-linear-unconsumed",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_unconsumed.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §4.2: a function must not end with a live resource local",
+   "notes": ""
+  },
+  {
+   "id": "c5-linear-double-put",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_double_put.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §4.2: a consumed local cannot be put twice",
+   "notes": ""
+  },
+  {
+   "id": "c5-borrow-write-shared",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_borrow_write.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §4.1: writes are forbidden inside a shared borrow block",
+   "notes": ""
+  },
+  {
+   "id": "c5-borrow-mut-view",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_borrow_mut_view.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §4.1: view functions cannot use borrow_mut",
+   "notes": ""
+  },
+  {
+   "id": "c5-missing-return",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_missing_return.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §2.4: every path of a value-returning function must return",
+   "notes": ""
+  },
+  {
+   "id": "c5-type-mismatch",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_type_mismatch.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §3: state assignment is type-checked",
+   "notes": ""
+  },
+  {
+   "id": "c5-unknown-name",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_unknown_name.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §3: undeclared names are rejected",
+   "notes": ""
+  },
+  {
+   "id": "c5-d3-live-return",
+   "corpus": "C5",
+   "kind": "source",
+   "source": "sources/probe_d3_live_return.forte",
+   "calls": [],
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "UNDETERMINED: whether a path may return while a resource local is still live is not stated in SPEC v0 and was not measured in A0; recorded only, not part of the standard (see undetermined/u-live-return) ",
+   "notes": "record-only case"
+  }
+ ]
+}

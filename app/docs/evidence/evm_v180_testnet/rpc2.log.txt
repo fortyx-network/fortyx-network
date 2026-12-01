@@ -1,0 +1,1 @@
+{"service":"fortress-evm-rpc/1.8.0","listen":"http://127.0.0.1:47945","chainId":913702,"head":7}

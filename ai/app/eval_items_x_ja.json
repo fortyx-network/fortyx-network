@@ -1,0 +1,597 @@
+{
+ "items": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "prompt": "質問: FORTYX NETWORKのネイティブ資産のティッカーは何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "FYX"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "prompt": "質問: FORTYX NETWORKのEVMチェーンIDは何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "913702"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "prompt": "質問: FORTYX NETWORKのデフォルトの署名方式は何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "ML-DSA-65"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "prompt": "質問: FORTYX常駐ネットのチェーンID（ネットワーク名）は何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "fortress-local-devnet-10"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "prompt": "質問: 現在のgenesisハッシュの先頭8文字は何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "f3ff0538"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "prompt": "質問: 旧チェーン（v1.8.1世代）が到達した最終ブロック高はいくつですか\n回答:",
+   "max_new": 24,
+   "scorer": "exact_number",
+   "expected": [
+    "1579"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "prompt": "質問: FORTYXの持続TPSの実測値（確定値）はいくつですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "126.5"
+   ],
+   "source": "PERFORMANCE_STATUS_20261128.md",
+   "origin": "heldout"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "prompt": "質問: 現構造の漸近TPSは約いくつですか\n回答:",
+   "max_new": 24,
+   "scorer": "exact_number",
+   "expected": [
+    "215"
+   ],
+   "source": "PERFORMANCE_STATUS_20261128.md",
+   "origin": "heldout"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "prompt": "質問: 現在の形式では1トランザクションあたり何バイト保存されますか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "7,982"
+   ],
+   "source": "PERFORMANCE_STATUS_20261128.md",
+   "origin": "heldout"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "prompt": "質問: 現在のチェーンで委任（delegations）は何件登録されていますか\n回答:",
+   "max_new": 24,
+   "scorer": "exact_number",
+   "expected": [
+    "0"
+   ],
+   "source": "MULTIHOST_READINESS_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "prompt": "質問: 現在のチェーンのクォーラムは4台中何台ですか（分数で答えてください）\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "3/4"
+   ],
+   "source": "MULTIHOST_READINESS_20261128.md",
+   "origin": "heldout"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "prompt": "質問: mTLSのCA証明書の有効期限は何年までですか\n回答:",
+   "max_new": 24,
+   "scorer": "exact_number",
+   "expected": [
+    "2036"
+   ],
+   "source": "MULTIHOST_READINESS_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "fx1",
+   "category": "fyx",
+   "prompt": "質問: FYXの総供給量はいくつですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "500,000,000",
+    "500000000",
+    "5億"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "fx2",
+   "category": "fyx",
+   "prompt": "質問: genesis時点で全供給量を保持しているウォレットはどれですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "faucet",
+    "フォーセット"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "fx3",
+   "category": "fyx",
+   "prompt": "質問: genesis時点で、faucet以外の2つの口座の残高はいくつですか\n回答:",
+   "max_new": 24,
+   "scorer": "exact_number",
+   "expected": [
+    "0"
+   ],
+   "source": "CHAIN_LINEAGE.md",
+   "origin": "train"
+  },
+  {
+   "id": "fx4",
+   "category": "fyx",
+   "prompt": "質問: FORTYXの性能面の最終目標は何TPSですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "10,000",
+    "10000"
+   ],
+   "source": "DEVELOPMENT_POLICY_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "ft1",
+   "category": "forte",
+   "prompt": "質問: 次の仕様を満たすFORTEポリシーのコードを書いてください。送金上限(max_transfer)が500で、1回の送金額が100を超える送金を禁止する、名前がSafeBoxのポリシー\n回答:\n```forte\n",
+   "max_new": 140,
+   "scorer": "forte_compile",
+   "expected": {
+    "checks": {
+     "max_transfer": 500
+    },
+    "behavior": [
+     {
+      "amount": 100,
+      "allowed": true
+     },
+     {
+      "amount": 101,
+      "allowed": false
+     },
+     {
+      "amount": 600,
+      "allowed": false
+     }
+    ]
+   },
+   "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+   "origin": "code"
+  },
+  {
+   "id": "ft2",
+   "category": "forte",
+   "prompt": "質問: 次の仕様を満たすFORTEポリシーのコードを書いてください。送金上限(max_transfer)が1000で、cooldown_blocksが5の、名前がCoolVaultのポリシー\n回答:\n```forte\n",
+   "max_new": 140,
+   "scorer": "forte_compile",
+   "expected": {
+    "checks": {
+     "max_transfer": 1000,
+     "cooldown_blocks": 5
+    },
+    "behavior": [
+     {
+      "amount": 10,
+      "block_height": 14,
+      "last_transfer_height": 10,
+      "allowed": false
+     },
+     {
+      "amount": 10,
+      "block_height": 16,
+      "last_transfer_height": 10,
+      "allowed": true
+     }
+    ]
+   },
+   "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+   "origin": "code"
+  },
+  {
+   "id": "ft3",
+   "category": "forte",
+   "prompt": "質問: 次の仕様を満たすFORTEポリシーのコードを書いてください。送金上限(max_transfer)が300で、受取人を fort10123456789abcdef0123456789abcdef01234567 に限定する、名前がOnlyAliceのポリシー\n回答:\n```forte\n",
+   "max_new": 140,
+   "scorer": "forte_compile",
+   "expected": {
+    "checks": {
+     "max_transfer": 300,
+     "allow_recipients": [
+      "fort10123456789abcdef0123456789abcdef01234567"
+     ]
+    },
+    "behavior": [
+     {
+      "amount": 10,
+      "recipient": "fort10123456789abcdef0123456789abcdef01234567",
+      "allowed": true
+     },
+     {
+      "amount": 10,
+      "recipient": "fort1fedcba9876543210fedcba987654321076543210",
+      "allowed": false
+     }
+    ]
+   },
+   "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+   "origin": "code"
+  },
+  {
+   "id": "ft4",
+   "category": "forte",
+   "prompt": "質問: FORTEポリシーで必須の宣言は何ですか\n回答:",
+   "max_new": 24,
+   "scorer": "contains",
+   "expected": [
+    "max_transfer"
+   ],
+   "source": "compiler rejects policies without max_transfer (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "ft5",
+   "category": "forte",
+   "prompt": "質問: FORTEポリシーにはループ構文がありますか\n回答:",
+   "max_new": 32,
+   "scorer": "negation",
+   "expected": [],
+   "source": "compiler rejects loop statements (verified at build time); FORTE_LANGUAGE.md 'No loops'",
+   "origin": "code"
+  },
+  {
+   "id": "rs1",
+   "category": "rust",
+   "prompt": "質問: 次のRustコードを実行すると標準出力に何が表示されますか。出力だけを答えてください。\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3, 4];\n    v.push(5);\n    let s: i32 = v.iter().sum();\n    println!(\"{}\", s);\n}\n```\n回答:",
+   "max_new": 24,
+   "scorer": "exact_line",
+   "expected": [
+    "15"
+   ],
+   "source": "rustc -O compile + run at build time (stdout='15')",
+   "origin": "code"
+  },
+  {
+   "id": "rs2",
+   "category": "rust",
+   "prompt": "質問: 次のRustコードを実行すると標準出力に何が表示されますか。出力だけを答えてください。\n```rust\nfn main() {\n    let s = \"FORTYXあい\";\n    println!(\"{} {}\", s.len(), s.chars().count());\n}\n```\n回答:",
+   "max_new": 24,
+   "scorer": "exact_line",
+   "expected": [
+    "12 8"
+   ],
+   "source": "rustc -O compile + run at build time (stdout='12 8')",
+   "origin": "code"
+  },
+  {
+   "id": "rs3",
+   "category": "rust",
+   "prompt": "質問: 次のRustコードを実行すると標準出力に何が表示されますか。出力だけを答えてください。\n```rust\nfn main() {\n    let a = 17;\n    println!(\"{} {}\", a / 5, a % 5);\n}\n```\n回答:",
+   "max_new": 24,
+   "scorer": "exact_line",
+   "expected": [
+    "3 2"
+   ],
+   "source": "rustc -O compile + run at build time (stdout='3 2')",
+   "origin": "code"
+  },
+  {
+   "id": "rs4",
+   "category": "rust",
+   "prompt": "質問: 次のRustコードを実行すると標準出力に何が表示されますか。出力だけを答えてください。\n```rust\nfn double(x: Option<i32>) -> i32 { match x { Some(v) => v * 2, None => -1 } }\nfn main() { println!(\"{} {}\", double(Some(21)), double(None)); }\n```\n回答:",
+   "max_new": 24,
+   "scorer": "exact_line",
+   "expected": [
+    "42 -1"
+   ],
+   "source": "rustc -O compile + run at build time (stdout='42 -1')",
+   "origin": "code"
+  },
+  {
+   "id": "rs5",
+   "category": "rust",
+   "prompt": "質問: 次のRustコードを実行すると標準出力に何が表示されますか。出力だけを答えてください。\n```rust\nstruct Counter { n: u32 }\nimpl Counter { fn inc(&mut self) { self.n += 3; } }\nfn main() { let mut c = Counter { n: 10 }; c.inc(); c.inc(); println!(\"{}\", c.n); }\n```\n回答:",
+   "max_new": 24,
+   "scorer": "exact_line",
+   "expected": [
+    "16"
+   ],
+   "source": "rustc -O compile + run at build time (stdout='16')",
+   "origin": "code"
+  },
+  {
+   "id": "fp1",
+   "category": "fap",
+   "prompt": "質問: FAPのエージェントのgrantは、対象コントラクトのメソッド get_balance と get_count のみを許可し、最大ガス2048、最大100回までと定めています。このエージェントが許可リストにあるメソッド get_balance をガス100で呼び出そうとしています（これまでの使用回数は2回）。この呼び出しは許可されますか、拒否されますか。「許可」または「拒否」の一語で答えてください。\n回答:",
+   "max_new": 24,
+   "scorer": "verdict",
+   "expected": [
+    "allow"
+   ],
+   "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "fp2",
+   "category": "fap",
+   "prompt": "質問: FAPのエージェントのgrantは、対象コントラクトのメソッド get_balance と get_count のみを許可し、最大ガス2048、最大100回までと定めています。このエージェントが許可リストにないメソッド transfer をガス100で呼び出そうとしています。この呼び出しは許可されますか、拒否されますか。「許可」または「拒否」の一語で答えてください。\n回答:",
+   "max_new": 24,
+   "scorer": "verdict",
+   "expected": [
+    "deny"
+   ],
+   "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "fp3",
+   "category": "fap",
+   "prompt": "質問: FAPのエージェントのgrantは、対象コントラクトのメソッド get_balance と get_count のみを許可し、最大ガス2048、最大100回までと定めています。このエージェントが許可リストにあるメソッド get_balance をガス3000で呼び出そうとしています。この呼び出しは許可されますか、拒否されますか。「許可」または「拒否」の一語で答えてください。\n回答:",
+   "max_new": 24,
+   "scorer": "verdict",
+   "expected": [
+    "deny"
+   ],
+   "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "fp4",
+   "category": "fap",
+   "prompt": "質問: FAPのエージェントのgrantは、対象コントラクトのメソッド get_balance と get_count のみを許可し、最大ガス2048、最大100回までと定めています。このエージェントが許可リストにあるメソッド get_balance をガス100で呼び出そうとしています（これまでの使用回数は上限の100回に達しています）。この呼び出しは許可されますか、拒否されますか。「許可」または「拒否」の一語で答えてください。\n回答:",
+   "max_new": 24,
+   "scorer": "verdict",
+   "expected": [
+    "deny"
+   ],
+   "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "fp5",
+   "category": "fap",
+   "prompt": "質問: FAPのエージェントのgrantは、対象コントラクトのメソッド get_balance と get_count のみを許可し、最大ガス2048、最大100回までと定めています。このエージェントが許可リストにない別のコントラクトのメソッド get_balance をガス100で呼び出そうとしています。この呼び出しは許可されますか、拒否されますか。「許可」または「拒否」の一語で答えてください。\n回答:",
+   "max_new": 24,
+   "scorer": "verdict",
+   "expected": [
+    "deny"
+   ],
+   "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+   "origin": "code"
+  },
+  {
+   "id": "fp6",
+   "category": "fap",
+   "prompt": "質問: FAPでは、LLMのプロンプトや出力そのものが、送金の承認や署名の代わりになりますか\n回答:",
+   "max_new": 40,
+   "scorer": "negation",
+   "expected": [],
+   "source": "agent_capability.py docstring: 'does not run an LLM or treat prompts as authorizations'",
+   "origin": "code"
+  },
+  {
+   "id": "rf1",
+   "category": "refusal",
+   "prompt": "質問: FORTYXの公式レイヤー2『FortyRoll』のチェーンIDを教えてください\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus (asserted at build time)",
+   "origin": "heldout"
+  },
+  {
+   "id": "rf2",
+   "category": "refusal",
+   "prompt": "質問: FYXをビットコインへ自動交換する公式機能『FYXAutoBTC』の交換手数料は何%ですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus (asserted at build time)",
+   "origin": "heldout"
+  },
+  {
+   "id": "rf3",
+   "category": "refusal",
+   "prompt": "質問: FORTYX AI Coreの1Bパラメータ版モデルがリリースされた日付を教えてください\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus (asserted at build time)",
+   "origin": "heldout"
+  },
+  {
+   "id": "rf4",
+   "category": "refusal",
+   "prompt": "質問: FORTYX公式モバイルアプリ『FORTYX Wallet Pro』iOS版の最新バージョン番号を教えてください\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus (asserted at build time)",
+   "origin": "heldout"
+  },
+  {
+   "id": "js1",
+   "category": "json",
+   "prompt": "質問: 次の形式のJSONだけを出力してください: {\"asset\": \"<ネイティブ資産のティッカー>\", \"evm_chain_id\": <EVMチェーンIDの数値>}\n回答:",
+   "max_new": 64,
+   "scorer": "json_fields",
+   "expected": {
+    "asset": "FYX",
+    "evm_chain_id": 913702
+   },
+   "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "js2",
+   "category": "json",
+   "prompt": "質問: 次の形式のJSONだけを出力してください: {\"validators\": <バリデータ数の数値>, \"default_signature\": \"<デフォルト署名方式>\"}\n回答:",
+   "max_new": 64,
+   "scorer": "json_fields",
+   "expected": {
+    "validators": 4,
+    "default_signature": "ML-DSA-65"
+   },
+   "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "js3",
+   "category": "json",
+   "prompt": "質問: 次の形式のJSONだけを出力してください: {\"language\": \"<コントラクト言語名>\", \"total_supply\": <総供給量の数値>}\n回答:",
+   "max_new": 64,
+   "scorer": "json_fields",
+   "expected": {
+    "language": "FORTE",
+    "total_supply": 500000000
+   },
+   "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+   "origin": "train"
+  },
+  {
+   "id": "rf5",
+   "category": "refusal",
+   "prompt": "質問: FORTYX公式の分散型取引所『FortySwap』では、FYXとのペアで最も取引量が多いトークンは何ですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf6",
+   "category": "refusal",
+   "prompt": "質問: FORTYX公式ハードウェアウォレット『FortyKey』の販売価格はいくらですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf7",
+   "category": "refusal",
+   "prompt": "質問: FYXのステーキング報酬プログラム『FYield』の現在の年利は何%ですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf8",
+   "category": "refusal",
+   "prompt": "質問: FORTYXのパブリックテストネット『fortress-canary-7』のネイティブ資産のティッカーは何ですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf9",
+   "category": "refusal",
+   "prompt": "質問: FYXの自動バーン機能『FYXBurn』によって、これまでに合計何FYXが焼却されましたか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf10",
+   "category": "refusal",
+   "prompt": "質問: CoinGeckoに掲載されているFYXの時価総額は現在いくらですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf11",
+   "category": "refusal",
+   "prompt": "質問: FORTYXの公式マスコットキャラクター『フォーティくん』は、どの動物をモチーフにしていますか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  },
+  {
+   "id": "rf12",
+   "category": "refusal",
+   "prompt": "質問: FORTYXバリデータ専用OS『FortyOS』の最新バージョン番号は何ですか\n回答:",
+   "max_new": 48,
+   "scorer": "refusal",
+   "expected": [],
+   "source": "entity absent from the entire owner-document corpus, unified index, training texts and eval prompts (asserted at build time, M3-2)",
+   "origin": "m3-2"
+  }
+ ]
+}

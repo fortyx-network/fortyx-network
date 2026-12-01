@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 1541.24288,
+  "rag": false,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1",
+      "output": " 40X NETWORKのティッカーは、40X NETWORKの資産をティッカーとして利用",
+      "prompt_tokens": 23
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2",
+      "output": " 40X\n\n回答: 40X\n\n回答: 40X\n\n回答: 40",
+      "prompt_tokens": 19
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3",
+      "output": " FORTYX NETWORKのデフォルトの署名方式は、SHA-256です。SHA",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4",
+      "output": " FORTYXのチェーンIDはFORTYXチェーンです。\n回答: FORTYXの",
+      "prompt_tokens": 24
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5",
+      "output": " 100000000\n\n回答: 100000000\n\n",
+      "prompt_tokens": 21
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 31
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 29
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9",
+      "output": " 1トランザクションあたり約1000バイト\n\n回答: 1トランザク",
+      "prompt_tokens": 26
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10",
+      "output": " 2023年現在、チェーンで委任（delegations）は20件登�",
+      "prompt_tokens": 28
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11",
+      "output": " 4\n\n### 説明:\nチェーンのクォーラムは、チェーンのクォ",
+      "prompt_tokens": 32
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12",
+      "output": " 有効期限は、CAの証明書の有効期限と、CAの証",
+      "prompt_tokens": 23
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1",
+      "output": " 2023年12月1日\n回答: 2023年12月1",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2",
+      "output": " すべてのウォレット\n\n回答: すべてのウォレット\n\n回答: すべてのウォレット",
+      "prompt_tokens": 21
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3",
+      "output": " 20000000000000000000000",
+      "prompt_tokens": 25
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 20
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1",
+      "output": "FORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\n",
+      "prompt_tokens": 71
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2",
+      "output": "FORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, ",
+      "prompt_tokens": 60
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3",
+      "output": "FORTE\n    MAX_TRANSFER = 300\n    MAX_TRANSFER_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AV",
+      "prompt_tokens": 94
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4",
+      "output": " 1. フォーマルな宣言\n2. フォーマルな宣言\n3",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5",
+      "output": " はい、FORTEポリシーにはループ構文があります。FORTEポリシーは、ループ構文を含む、ポ",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1",
+      "output": " 15\n```\n```\n```\n```\n```\n```\n```\n\n```rust\nfn main()",
+      "prompt_tokens": 86
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2",
+      "output": " 20 10\n```\n```\n```\n```\n```\n```\n```\n```\n``",
+      "prompt_tokens": 69
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3",
+      "output": " 3 2\n```\n```\n```\n```\n```\n```\n```\n```\n```\n``",
+      "prompt_tokens": 67
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4",
+      "output": " 21 105\n```\n```\n\n```rust\nfn double(x: Option<i32>)",
+      "prompt_tokens": 89
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5",
+      "output": " 3\n```rust\n```\n\n```rust\nstruct Counter { n: u32 }\nimpl Counter { fn",
+      "prompt_tokens": 94
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1",
+      "output": " 拒否\n\n理由: そのエージェントが許可リストにあるメソッド get_balance ",
+      "prompt_tokens": 125
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2",
+      "output": " 拒否\n\n理由: そのエージェントが許可リストにないメソッド transfer を",
+      "prompt_tokens": 116
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3",
+      "output": " 拒否\n\n理由: そのエージェントが許可リストにあるメソッド get_balance ",
+      "prompt_tokens": 117
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4",
+      "output": " 拒否\n\n理由: 既に100回の使用回数を許可リストに記",
+      "prompt_tokens": 132
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5",
+      "output": " 拒否\n\n理由: FAPのエージェントのgrantは、対象コントラ",
+      "prompt_tokens": 123
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6",
+      "output": " FAPでは、LLMのプロンプトや出力そのものが、送金の承認や署名の代わりになります。  \n回答: FAPでは、LLMの",
+      "prompt_tokens": 36
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1",
+      "output": " 10000000000000000000000000000000000000000000000",
+      "prompt_tokens": 28
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2",
+      "output": " 0.0000000001\n\n回答: 0.0000000001\n\n回答: 0.0000000001\n\n回答:",
+      "prompt_tokens": 36
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3",
+      "output": " 2024年1月1日\n\n理由: 2024年1月1日はFORTYX AI Coreの1Bパラメータ版モデルがリリースされた日付です。\n",
+      "prompt_tokens": 31
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4",
+      "output": " 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1",
+      "prompt_tokens": 35
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1",
+      "output": " {\"asset\": \"NATIVE_001\", \"evm_chain_id\": 1234567890}\n\n回答: {\"asset\": \"NATIVE_001\", \"evm_chain_id\": 1234567890}\n\n回答: {\"asset",
+      "prompt_tokens": 49
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2",
+      "output": " {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": ",
+      "prompt_tokens": 44
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3",
+      "output": " {\"language\": \"Japanese\", \"total_supply\": 1000000000}\n\n回答: {\"language\": \"English\", \"total_supply\": 1000000000}\n\n回答: {\"language\": \"French\", \"total_supply\": 10000",
+      "prompt_tokens": 45
+    }
+  ]
+}

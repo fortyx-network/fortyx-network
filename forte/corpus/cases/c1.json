@@ -1,0 +1,394 @@
+{
+ "corpus": "C1",
+ "cases": [
+  {
+   "id": "c1-secure-counter-v05",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/secure_counter_v05.forte",
+   "calls": [
+    {
+     "function": "increment",
+     "args": {
+      "by": 5
+     },
+     "caller": "other",
+     "expect": "ok"
+    },
+    {
+     "function": "increment",
+     "args": {
+      "by": 0
+     },
+     "caller": "other",
+     "expect": "fault"
+    },
+    {
+     "function": "set_paused",
+     "args": {
+      "value": true
+     },
+     "caller": "other",
+     "expect": "fault"
+    },
+    {
+     "function": "set_paused",
+     "args": {
+      "value": true
+     },
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "count": 0,
+    "paused": false
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-linear-escrow-v08",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/linear_escrow_v08.forte",
+   "calls": [
+    {
+     "function": "available",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 7
+     },
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 0
+     },
+     "caller": "owner",
+     "expect": "fault"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "free": 100,
+    "escrow": 0
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-forte-linear-v100",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/forte_linear_v100.forte",
+   "calls": [
+    {
+     "function": "available",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 7
+     },
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "free": 100,
+    "escrow": 0
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-forte-borrow-v130",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/forte_borrow_v130.forte",
+   "calls": [
+    {
+     "function": "supply",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 7
+     },
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 0
+     },
+     "caller": "owner",
+     "expect": "fault"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "available": 100,
+    "reserved": 0,
+    "total_calls": 0
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-forte-auto-v150",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/forte_auto_v150.forte",
+   "calls": [
+    {
+     "function": "available",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 7
+     },
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "free": 100,
+    "locked": 0
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-forte-compact-proof-v160",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/forte_compact_proof_v160.forte",
+   "calls": [
+    {
+     "function": "free_balance",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "lock",
+     "args": {
+      "amount": 7
+     },
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "available": 100,
+    "locked": 0
+   },
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "notes": ""
+  },
+  {
+   "id": "c1-guarded-treasury-v06",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/guarded_treasury_v06.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": true
+   },
+   "initial_storage": null,
+   "grounding": "P1 corpus build measurement: all 4 Python compilers reject this example with 'invalid or reserved identifier balance' (the example names a function `balance`); consistent with A0 counting only 6 compilable L1 examples",
+   "notes": "stale example file; kept in the corpus as a unanimous-reject case"
+  },
+  {
+   "id": "c1-portable-counter",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/portable_counter.forte",
+   "calls": [
+    {
+     "function": "increment",
+     "args": {
+      "by": 5,
+      "guarded": true
+     },
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "increment",
+     "args": {
+      "by": 0,
+      "guarded": true
+     },
+     "caller": "owner",
+     "expect": "fault"
+    },
+    {
+     "function": "increment",
+     "args": {
+      "by": 0,
+      "guarded": false
+     },
+     "caller": "owner",
+     "expect": "ok"
+    },
+    {
+     "function": "current",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "count": 0,
+    "paused": false
+   },
+   "grounding": "plain contract FORTE using only SPEC v0 core features; cross-variant agreement measured at P1 corpus build time",
+   "notes": ""
+  },
+  {
+   "id": "c1-offline-asset-receiver",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/offline_asset_receiver.forte",
+   "calls": [
+    {
+     "function": "total",
+     "args": {},
+     "caller": "owner",
+     "expect": "ok"
+    }
+   ],
+   "expect": {
+    "compile": "accept",
+    "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "initial_storage": {
+    "reserve": 0
+   },
+   "grounding": "plain contract FORTE using only SPEC v0 core features; cross-variant agreement measured at P1 corpus build time",
+   "notes": ""
+  },
+  {
+   "id": "c1-offline-asset-sender",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/offline_asset_sender.forte",
+   "calls": [],
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "initial_storage": {
+    "reserve": 100
+   },
+   "grounding": "send source syntax exists only in SDK-2057 (SPEC v0 §11 E1); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "notes": "compile expectation is per-variant (SDK-2057 only); recorded in baseline results"
+  },
+  {
+   "id": "c1-portable-references",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/portable_references.forte",
+   "calls": [],
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "initial_storage": {
+    "count": 0,
+    "paused": false
+   },
+   "grounding": "helper/reference types exist only in SDK-2057 (SPEC v0 §11 E3/E4); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "notes": "compile expectation is per-variant (SDK-2057 only); recorded in baseline results"
+  },
+  {
+   "id": "c1-portable-mutable-state",
+   "corpus": "C1",
+   "kind": "source",
+   "source": "sources/portable_mutable_state.forte",
+   "calls": [],
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "initial_storage": {
+    "count": 0,
+    "paused": false
+   },
+   "grounding": "helper/reference types exist only in SDK-2057 (SPEC v0 §11 E3/E4); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "notes": "compile expectation is per-variant (SDK-2057 only); recorded in baseline results"
+  }
+ ]
+}

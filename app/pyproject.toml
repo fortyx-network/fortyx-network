@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fortyx-network-l1"
+version = "1.8.2"
+description = "FORTYX NETWORK research L1 with FYX native genesis, FORTE, BFT lab and Rust/Python VM validation"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=43,<49", "pqcrypto>=1.0", "dilithium-py"]
+
+[project.scripts]
+fortress = "fortress.cli:main"
+fortyx = "fortress.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fortress*"]
+
+[tool.setuptools.package-data]
+fortress = ["ui/*.html", "ui/*.css", "ui/*.js", "ui/*.svg", "ui/*.webp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

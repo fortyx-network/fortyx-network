@@ -1,0 +1,12 @@
+rootdir: /workspace/fortyx/work/v180-evm/FORTYX_NETWORK_SERVICES_v1.7.7_20261118
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_evm_v180.py::test_genesis_python_equals_rust_flag_on_and_off PASSED [ 16%]
+tests/test_evm_v180.py::test_flag_off_genesis_unchanged_by_v180_code PASSED [ 33%]
+tests/test_evm_v180.py::test_unknown_mode_and_missing_slim_rejected PASSED [ 50%]
+tests/test_evm_v180.py::test_flag_off_rejects_contract_kind_same_as_rust PASSED [ 66%]
+tests/test_evm_v180.py::test_deploy_call_revert_oog_transfer_legacy_python_equals_rust PASSED [ 83%]
+tests/test_evm_v180.py::test_tampered_evm_receipts_root_rejected PASSED  [100%]
+
+============================== 6 passed in 0.12s ===============================

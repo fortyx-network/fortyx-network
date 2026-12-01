@@ -1,0 +1,35 @@
+contract Gen {
+  state f0: u64 = 0;
+  state f1: u64 = 0;
+  state f2: u64 = 0;
+  state f3: u64 = 0;
+  state f4: u64 = 0;
+  state f5: u64 = 0;
+  state f6: u64 = 0;
+  state f7: u64 = 0;
+  state f8: u64 = 0;
+  state f9: u64 = 0;
+  state f10: u64 = 0;
+  state f11: u64 = 0;
+  state f12: u64 = 0;
+  state f13: u64 = 0;
+  state f14: u64 = 0;
+  state f15: u64 = 0;
+  state f16: u64 = 0;
+  state f17: u64 = 0;
+  state f18: u64 = 0;
+  state f19: u64 = 0;
+  state f20: u64 = 0;
+  state f21: u64 = 0;
+  state f22: u64 = 0;
+  state f23: u64 = 0;
+  state f24: u64 = 0;
+  state f25: u64 = 0;
+  state f26: u64 = 0;
+  state f27: u64 = 0;
+  state f28: u64 = 0;
+  state f29: u64 = 0;
+  state f30: u64 = 0;
+  state f31: u64 = 0;
+  pub view fn get() -> u64 { return f0; }
+}

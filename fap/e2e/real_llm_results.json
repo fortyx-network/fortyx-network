@@ -1,0 +1,25 @@
+{
+  "model": "gpt-5-nano",
+  "cap_micros_cumulative": 1000000,
+  "prior_spend_micros": 39343,
+  "e2e_cost_micros": 521,
+  "cumulative_cost_micros": 39864,
+  "cumulative_cost_usd": 0.039864,
+  "stop_starting_micros": 950000,
+  "calls": 1,
+  "max_call_latency_ms": 5481,
+  "mean_call_latency_ms": 5481,
+  "items": [
+    {
+      "item": "L_integrated_marketplace_real_llm",
+      "passed": true,
+      "detail": "listing=listing-84b6efdf3b5f9b49 price=25 search_hits=1 order=\"offered\" reward=25 runner_submitted=Some(\"commerce-4b694c541127cb4b\") final=\"settled\" seller_balance=25 (expect 25) buyer_balance=473 (expect 473 = 500 − (25 + 2 fees)) trust=3.50 over 1 rating(s) (expect 3.50 / 1) seller_audit_chain_verified=true recorded_llm_calls=1 ",
+      "llm_calls": 1,
+      "tokens_in": 442,
+      "tokens_out": 1248,
+      "cost_micros": 521,
+      "llm_latency_ms_total": 5481,
+      "wall_ms": 6759
+    }
+  ]
+}

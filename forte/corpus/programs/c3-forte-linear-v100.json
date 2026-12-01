@@ -1,0 +1,147 @@
+{
+ "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b",
+ "events": {
+  "Locked": [
+   [
+    "amount",
+    "u64"
+   ],
+   [
+    "remaining",
+    "u64"
+   ]
+  ]
+ },
+ "functions": {
+  "available": {
+   "code": [
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "free"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "free"
+    ],
+    "writes": []
+   },
+   "mode": "view",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "lock": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "TAKE_RESOURCE",
+     "free",
+     "ticket"
+    ],
+    [
+     "PUT_RESOURCE",
+     "ticket",
+     "escrow"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "free"
+    ],
+    [
+     "EMIT",
+     "Locked",
+     2
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "escrow"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [
+     "Locked"
+    ],
+    "reads": [
+     "escrow",
+     "free"
+    ],
+    "writes": [
+     "escrow",
+     "free"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [
+  [
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "free"
+   ],
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "escrow"
+   ],
+   [
+    "ADD"
+   ],
+   [
+    "PUSH_UINT",
+    100
+   ],
+   [
+    "EQ"
+   ],
+   [
+    "REQUIRE"
+   ]
+  ]
+ ],
+ "name": "LinearVault",
+ "state": {
+  "escrow": {
+   "initial": 0,
+   "type": "resource"
+  },
+  "free": {
+   "initial": 100,
+   "type": "resource"
+  }
+ },
+ "version": 3
+}

@@ -1,0 +1,72 @@
+{"q": "What is the Default of q (per-hop fluff probability)?", "a": "0.15", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Default of epoch_secs?", "a": "600", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Default of embargo_min_ms / embargo_max_ms?", "a": "30 000 / 60 000", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Default of stem request timeout?", "a": "30 s", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Default of seen-payload cache?", "a": "8 192 hashes, FIFO", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Rationale of seen-payload cache?", "a": "Session-scoped, like bans and replay windows; bounds memory while covering any realistic stem cycle.", "source": "DANDELION_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is First-hop circumstantial evidence.?", "a": "The first stem hop cannot", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Global passive adversary.?", "a": "An observer watching *all* links", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Sybil / eclipse.?", "a": "If an adversary controls most of an origin's", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Malicious relays?", "a": "can drop stems (recovered by embargoes, at", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is The origin-embargo tell.?", "a": "When every stem route fails and the", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Loopback evidence.?", "a": "All tests run in-process on loopback in a", "source": "DANDELION_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about The object that travels is the payload, not the origin's envelope", "a": "The P1 envelope discipline binds every announcement to its author: an", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Stem graph: one successor per node per epoch", "a": "Each node with Dandelion++ active picks a single stem peer (its stem", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Stem transport", "a": "Stem traffic uses a dedicated libp2p request-response protocol,", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Fluff decision", "a": "On accepting a stem envelope, a relay flips a coin:", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Embargo: the only failure-recovery mechanism", "a": "Every node that stems a payload — origin and relays alike — arms an", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Validation discipline on the stem", "a": "Inbound stem envelopes go through the *same* Validator instance and", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Activation", "a": "Config::dandelion_enabled() resolution:", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Attacker model and known limits", "a": "What Dandelion++ here does: it breaks the *direct* link between a", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Tests and measured results", "a": "cargo test --release in rust/fortress-p2p: all 17 pre-existing", "source": "DANDELION_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: source is the origin = ____ (by construction — the author is", "a": "1.000", "source": "DANDELION_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: fraction = ____ (measured 2026-11-17, n = 16; the test", "a": "0.312", "source": "DANDELION_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "What is the Validator plane (existing, untouched) of Purpose?", "a": "BFT consensus", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Public plane (this crate) of Purpose?", "a": "tx / block announcement propagation, peer discovery, sync assistance", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Validator plane (existing, untouched) of Transport?", "a": "mTLS HTTP between committee members", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Public plane (this crate) of Transport?", "a": "libp2p: TCP+Noise, QUIC (TLS 1.3), relay client", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Validator plane (existing, untouched) of Carries?", "a": "proposals, prevotes, precommits, commits, /sync", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Public plane (this crate) of Carries?", "a": "signed tx / block announcements only", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Validator plane (existing, untouched) of Membership?", "a": "validator committee only", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Public plane (this crate) of Membership?", "a": "any node; joining confers zero consensus rights", "source": "P2P_BASE_20261117.md", "pattern": "table", "lang": "en"}
+{"q": "What is QUIC?", "a": "(native TLS 1.3, identity-bound) and TCP + Noise (authenticated", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Automatic reconnect?", "a": "configured bootnodes are redialled with", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Per-peer monotonic sequence + replay window?", "a": "(lab semantics: accept", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Payload cap 64 KiB?", "a": "(lab value); gossipsub max_transmit_size 73,728", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Genesis binding twice?", "a": "topic names embed the genesis hash", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Height window?", "a": "(lab rule, saturating): height must be within", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Kademlia DHT?", "a": "(server mode on all nodes) + Identify", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Bootnodes?", "a": "explicit config, full multiaddrs ending in /p2p/<id>", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Ping?", "a": "for liveness.", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is AutoNAT?", "a": "(v1) enabled, only_global_ips: false so devnet nodes run", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is DCUtR?", "a": "behaviour wired (direct connection upgrade over relayed", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Circuit Relay v2?", "a": "client transport composed into the swarm builder", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Strikes → ban?", "a": "hard failures (bad signature, oversize, wrong", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Connection limits?", "a": "behaviour: pending incoming/outgoing ≤ 32,", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Loopback only.?", "a": "This sandbox has no useful external network; NAT", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Latency?", "a": "figures are sandbox-bound (see above).", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is P2 (Dandelion++)?", "a": "stem/fluff relaying for tx announcements on top of", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is P3 (Privacy Mode)?", "a": "Arti-based Tor transport slotted into", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is P4 (PQ)?", "a": "ML-KEM hybrid key exchange for the Noise handshake and", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Integration?", "a": "wiring fortress-node to run this overlay alongside", "source": "P2P_BASE_20261117.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about Architecture: two planes, kept apart", "a": "Separation is by construction, not by policy text:", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What was built, per requirement", "a": "Versions pinned in Cargo.lock: libp2p 0.57.1 (gossipsub 0.50.1,", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Transports (High-Speed mode)", "a": "encryption) with yamux multiplexing; the libp2p-tls crate is enabled in the", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about GossipSub announcements with the lab envelope discipline", "a": "src/envelope.rs is the Rust port of fortress/p2p_envelope_lab.py:", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Discovery", "a": "(/fortyx/pub/0.1.0); Identify-learned listen addresses are fed into", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about NAT traversal", "a": "the state machine (they will simply stay classified private).", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Peer scoring, rate limiting, DoS hygiene", "a": "our strike counter, −1/strike × weight 10; thresholds gossip −50 /", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Modes and configuration", "a": "(placeholder for the Arti/Tor follow-up).", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Test evidence (all loopback, release build)", "a": "cargo test --release in rust/fortress-p2p: 17/17 pass", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Known limitations", "a": "traversal (AutoNAT classification, DCUtR hole punching, relay", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What remains for follow-ups", "a": "this overlay; the envelope + topic split already separates announcement", "source": "P2P_BASE_20261117.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: Task P1 deliverable: new crate ____ implementing the", "a": "rust/fortress-p2p", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * Signer identity is the ____; validation re-derives the", "a": "libp2p PeerId", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____ (lab value); gossipsub max_transmit_size 73,728", "a": "Payload cap 64 KiB", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____: client transport composed into the swarm builder", "a": "Circuit Relay v2", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: cargo test --release in rust/fortress-p2p: ____", "a": "17/17 pass", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: 1. ____ — only node 0 is a bootnode;", "a": "Discovery + propagation (5 nodes)", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: deliveries, ____ (no amplification", "a": "exactly 60 accepted, zero duplicates", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____: stem/fluff relaying for tx announcements on top of", "a": "P2 (Dandelion++)", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____: Arti-based Tor transport slotted into", "a": "P3 (Privacy Mode)", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____: ML-KEM hybrid key exchange for the Noise handshake and", "a": "P4 (PQ)", "source": "P2P_BASE_20261117.md", "pattern": "cloze", "lang": "en"}

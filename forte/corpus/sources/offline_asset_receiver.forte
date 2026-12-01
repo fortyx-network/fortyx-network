@@ -1,0 +1,8 @@
+contract AssetReceiver {
+    state reserve: resource = 0;
+    invariant (balance(reserve) <= 100);
+
+    pub view fn total() -> u64 {
+        return balance(reserve);
+    }
+}

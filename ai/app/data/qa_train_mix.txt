@@ -1,0 +1,2192 @@
+Question: Tell me about Stage costs and the TPS asymptote
+Answer: Baseline (combined configuration, docs/SPEED_LEVERS_20261118.md):
+
+Question: What is the key in v1 sender auth of 25?
+Answer: yes
+
+Question: What is the kind of 10?
+Answer: stake
+
+Question: What is the (iii-a) registry + base64 signature of guardian vote (each)?
+Answer: 4,482
+
+Question: What is the key material in policy payload (v1) of 16?
+Answer: none
+
+質問: LoRA 1.7B (FP16ベース)のベース重みは何ですか
+回答: 3.44 GB
+
+Question: What is the v1 of blocks of 100 per sync page?
+Answer: —
+
+質問: Phi-4-mini / Phi-3.5-mini（Microsoft）の備考は何ですか
+回答: 最も制限の少ない MIT。ただし 3.8B は本VPSでは推論バッチ用途が中心（Q4 約2.2GB）
+
+Question: What is the v1 spend of Trace?
+Answer: 512 × 25
+
+質問: BYOKとは何ですか
+回答: 利用者自身の API キーを使用できる
+
+質問: LoRA 0.6Bの100万トークンは何ですか
+回答: 約 14 h / 約 28 h
+
+Question: What is the sig hex of Ed25519 (demo) transfer?
+Answer: 128
+
+Question: What is the v2 (option ii) of block size at 100 tx?
+Answer: 688 KB
+
+Question: What is App (LoRA)?
+Answer: generations are adapter sets against a pinned base;
+
+質問: mTLS 証明書（transport 層）とは何ですか
+回答: 2026-11-28 に新規CAで再発行された（CA・リーフとも有効期間 2026-11-27 → 2036-11-25、3650日）。
+
+質問: 案B: 2+1+1の1ホスト停止時は何ですか
+回答: 継続（2台載せホストが落ちても残り2台…ではなく、2台載せホスト停止時は残り2台で停止。1台載せホスト停止時は継続）
+
+質問: Phase 4とは何ですか
+回答: A2A通信、タスク依頼・受注、FYX決済、エスクロー、タスク完了証明、二重決済・リプレイ防止、失敗時の返金、エージェント評価・信頼スコア
+
+Question: What is the bytes of auth.public_key (hex)?
+Answer: 5,452
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 活性化: 系列長 1024・マイクロバッチ 1〜4・勾配チェックポイント有効で ____（これが実質の支配項）。
+回答: 約 0.6〜1.5 GB
+
+質問: 時刻ずれの対策・検証は何ですか
+回答: 全ホストで NTP 同期を必須とし、移行チェックリストに timedatectl の同期状態確認を含める
+
+Question: What is the stored / tx of (iii-b)?
+Answer: ≈4.2 KB
+
+Question: What is the v2 treatment of 19?
+Answer: auth → registry
+
+質問: さくらのVPSの拠点は何ですか
+回答: 石狩・東京・大阪
+
+質問: Phi-4-mini / Phi-3.5-mini（Microsoft）の商用は何ですか
+回答: 可
+
+Question: What is the v2 treatment of 28?
+Answer: auth → registry
+
+質問: OptimizerのCandle（Hugging Face）は何ですか
+回答: candle-nn に AdamW/SGD 等の基本実装
+
+Question: Tell me about Storage
+Answer: Stored bytes/tx ≈ canonical + block overhead.
+
+質問: Tensor・行列演算のCandle（Hugging Face）は何ですか
+回答: ○（CPU/CUDA/Metal。CPU は ndarray 系 + 一部 SIMD）
+
+質問: Phase 2とは何ですか
+回答: node2 → 新規VPS #2（プロバイダーB でも C でも可。
+
+質問: 案C 到達（新規3台・最安寄り）の月額合計目安は何ですか
+回答: 約¥5,000/月（Hetzner の SGP 価格未確認のため幅あり）
+
+質問: 次の文の空欄に入る数値や値を答えてください:- CPU: アイドルはほぼゼロだが、負荷は「同期・再プレイ・署名検証バースト」に集中する。ML-DSA-65 検証 0.48ms/件 × キャッチアップ時の大量検証 + BFT の並行処理を見て、____。
+回答: 最低 2 vCPU、推奨 2–4 vCPU
+
+質問: エージェントごとの AI モデル選択とは何ですか
+回答: エージェント単位でプロバイダ/モデルを選べる
+
+質問: 二重起動（equivocation）の内容は何ですか
+回答: 同一バリデータの同時起動は二重署名となりスラッシュ対象
+
+Question: What is the (iii-b) registry + full binary envelope of vs v1?
+Answer: −72.7%
+
+質問: OptimizerのBurn（Tracel AI）は何ですか
+回答: ◎（Optimizer、LRスケジューラ、学習ループ基盤まで揃う）
+
+Question: What is the sig hex of ML-DSA-65 transfer?
+Answer: 6,618
+
+Question: Tell me about Asset investigation — what can actually be pooled
+Answer: A native (ledger-level) AMM can only pool assets that exist as ledger
+
+質問: Phase D: 継続学習と FAP 接続の必要リソースは何ですか
+回答: 費用 0。学習は日単位のバックグラウンド
+
+Question: What is the key material in policy payload (v1) of 25?
+Answer: proof (no key)
+
+Question: What is ML-KEM not wired to transport.?
+Answer: HTTP loopback is not quantum-resistant transport.
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: node1 → 新規VPS #3。構成: 現行VPS×1（node0）+ #1 + #2 + #3 = 案C 到達。
+回答: Phase 3
+
+Question: What is the (ii) registry, JSON+hex kept of other fields + syntax?
+Answer: 176
+
+Question: Tell me about Model generation registry
+Answer: One registry serves both tracks.
+
+Question: What is the v2 transfer of Trace?
+Answer: 512 × 39
+
+Question: Tell me about Key rotation
+Answer: There is none in v1 and v2 does not add one: an account *is* its
+
+Question: What is the stored / tx of (ii) registry?
+Answer: ≈7.93 KB
+
+Question: What is the (ii) registry, JSON+hex kept of sender public key?
+Answer: 0 (state)
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: node0 も移し、現行VPSはバリデータ役を引退（ダッシュボード/Explorer/EVM RPC 等のサービス役専用、または完全撤収）。サービス役の分離は §6.4 のとおり別判断でもよい。
+回答: Phase 4（任意）
+
+質問: Llama 3.2（Meta）のサイズは何ですか
+回答: 1B / 3B
+
+Question: What is the (iii-a) registry + base64 signature of other fields + syntax?
+Answer: 176
+
+Question: Fill in the blank with the correct value: - ____ Registry committed via state_root (automatic) and via
+Answer: D5
+
+Question: What is the (i) v1 as-is of total / tx?
+Answer: 12,351
+
+質問: 案D: バリデータ増設（5台/7台）の1ホスト停止時は何ですか
+回答: 5台: f=1、7台: f=2
+
+質問: 推論速度について教えてください
+回答: 公開 llama.cpp 実測の裏付け:
+
+Question: Tell me about Key resolution and application algorithm (v2 branch of apply_tx)
+Answer: The v2 branch replaces v1 steps "auth shape → derive signer →
+
+Question: What is the key material in policy payload (v1) of 24?
+Answer: proof + nullifier (no key)
+
+質問: genesis 時点のステークとは何ですか
+回答: 3世代とも genesis state にステーク登録は存在しない（ステークは genesis 後にオンチェーンで登録されるもの。
+
+質問: 案C 到達（新規3台・国内2社分散）の内訳は何ですか
+回答: ConoHa 4GB ×2 + さくら 4GB ×1
+
+Question: What is the note of auth.signature (hex)?
+Answer: raw signature 3,309 B (FIPS 204, irreducible)
+
+Question: What is Failure mode if a client gets it wrong?
+Answer: a tx from an
+
+Question: Tell me about External interoperability
+Answer: fortress/interop.py exposes a fail-closed design registry for EVM, NEAR, Solana and Bitcoin.
+
+Question: What is the v2 pool of Payee?
+Answer: any owner key
+
+Question: What is the key material in policy payload (v1) of 10?
+Answer: none
+
+Question: What is the (iii-b) registry + full binary envelope of sender public key?
+Answer: 0
+
+Question: What is the key in v1 sender auth of 13?
+Answer: yes
+
+Question: What is the v1 of block size at 100 tx?
+Answer: (unreachable)
+
+Question: Tell me about Admission / DoS analysis
+Answer: v1 admission derives the sender from the carried key (a hash) and
+
+質問: 1.5BのQ4_K_M (約0.62〜0.73 B/p)は何ですか
+回答: 約 1.12 GB（公開実績値）
+
+質問: Phase D: 継続学習と FAP 接続の完了条件の目安は何ですか
+回答: FAP エージェントがローカルモデルで応答し、モデル切替が承認フロー経由でのみ行われる
+
+Question: What is the sig hex of ML-DSA-65 transfer + 2 guardian votes?
+Answer: —
+
+Question: Tell me about Risks and scope limits
+Answer: withdraw less value than holding, especially on a wrapped pair whose
+
+Question: What is the key material in policy payload (v1) of 27?
+Answer: proof (no key)
+
+Question: What is the v2 treatment of 21?
+Answer: auth → registry
+
+Question: What is the (iii-a) registry + base64 signature of sender public key?
+Answer: 0
+
+質問: 現状の短所は何ですか
+回答: 単一障害点・単一侵害点
+
+Question: What is the pk hex of ML-DSA-65 transfer + 2 guardian votes?
+Answer: —
+
+Question: What is Donations / ratio skew:?
+Answer: direct transfers to pool accounts raise
+
+Question: What is the key in v1 sender auth of 31?
+Answer: yes
+
+質問: 現在の実施日は何ですか
+回答: 2026-11-28（オーナー決定 19:55 JST「証明書復旧とECDSA再ジェネシスを束ねる」）
+
+Question: Tell me about What (iii-a) would additionally change
+Answer: Base64 for auth.signature (and guardian vote signatures) only;
+
+質問: チェーンストアの出典は何ですか
+回答: 2026-11-28 常駐実測（du）
+
+Question: What is First-link race?
+Answer: on the EVM-account binding (see §2) — devnet
+
+質問: 新チェーン（f3ff0538…）の blocks 1–5 についてについて教えてください
+回答: これらは旧チェーン履歴の移行ではなく、2026-11-28 の投入後確認で新チェーン上に新規に実行された検証操作である。
+
+Question: Fill in the blank with the correct value: - ____ Payload-embedded key *definitions* (set_policy guardians,
+Answer: D12
+
+質問: QLoRA 4B (NF4ベース)の活性化は何ですか
+回答: 約 1.5 GB
+
+Question: What is the v1 pool of Payee?
+Answer: same owner only (AIR binds output to input sk)
+
+質問: LoRA 1.5Bの処理速度は何ですか
+回答: 約 8 tok/s / 約 4 tok/s
+
+Question: What is the v1 withdraw of Prove (quiet)?
+Answer: —
+
+Question: What is the key in v1 sender auth of 10?
+Answer: yes
+
+質問: 旧チェーンの個別 tx 履歴と進化後状態とは何ですか
+回答: 38e3a669… チェーンが h1579 時点で持っていた状態（KVストア実測: 残高口座308件うち残高あり232件、登録鍵200件、nonce 196件）は、新チェーンの台帳には含まれない。
+
+質問: 成熟度のCandle（Hugging Face）は何ですか
+回答: 推論用途では実績豊富（mistral.rs 等の採用例）。学習用途は「できるが最小限」
+
+質問: 証明書 SAN 不一致の対策・検証は何ですか
+回答: §6.3 の再発行を前提作業化。再起動後に4台のピア接続数（3/3）と height 一致で疎通を実証
+
+質問: Gemma 3（Google）のライセンスは何ですか
+回答: Gemma Terms of Use（OSI非認定）
+
+Question: Tell me about The §5 wei-cap does not bind for FYX
+Answer: The reference's §5 flags that a 2^64 cap is a real constraint for
+
+Question: What is the v2 treatment of 20?
+Answer: auth → registry; attestations unchanged in v2 (see note)
+
+質問: Phi-4-mini / Phi-3.5-mini（Microsoft）のサイズは何ですか
+回答: 3.8B
+
+質問: 追補3（オーナー指示 2026-11-28 21:00）— API利用方式（Phase 5 設計に組み込む）について教えてください
+回答: 将来の公開運用に備え、LLM API の利用方式を以下に対応できる設計とする。
+
+Question: What is the v2 transfer of Prove (loaded)?
+Answer: 183–215 ms
+
+Question: Tell me about Range enforcement: why a ripple-carry adder (the important one)
+Answer: The reference argues: range-check both summands to < 2^64; then
+
+Question: What is the (iii-a) registry + base64 signature of Ed25519 transfer?
+Answer: 341
+
+Question: What is the key material in policy payload (v1) of 18?
+Answer: evidence: two BFT vote objects {algorithm, public_key, signature}
+
+Question: Tell me about No in-proof fee in v2
+Answer: v1's statement carries a public in-proof fee
+
+Question: What is the v2 treatment of 12?
+Answer: auth → registry
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____ すること、複数モデルの同時常駐
+回答: 対話用途で 3B 超を低遅延に serving
+
+質問: 0.6Bの生成速度は何ですか
+回答: 約 20〜40 tok/s
+
+質問: Phase 1 到達時点（新規1台）の内訳は何ですか
+回答: ConoHa 4GB ×1
+
+Question: What is D7?
+Answer: Auth keeps algorithm; drops public_key except on
+
+質問: 1.5B / 1.7Bの生成速度は何ですか
+回答: 約 9〜16 tok/s
+
+Question: What is the key material in policy payload (v1) of 12?
+Answer: none
+
+質問: ML-DSA-65 検証コストの実測は何ですか
+回答: 約0.48ms/件（ネイティブ）
+
+質問: 成熟度のBurn（Tracel AI）は何ですか
+回答: 学習用途の設計は本格的だが API の進化が速く、LLM の既製資産は薄い
+
+Question: What is the Gate of proposed?
+Answer: —
+
+質問: 相関障害の内容は何ですか
+回答: 同一プロバイダーの全断で複数台が同時に落ちる
+
+質問: Vultrのプランは何ですか
+回答: Cloud Compute 2c-4gb（東京）
+
+質問: 案0: 3+1（旧計画）の構成は何ですか
+回答: 現行VPS×3 + オーナーのノートPC×1
+
+Question: What is the key in v1 sender auth of 12?
+Answer: yes
+
+質問: 旧チェーン履歴の保全先と検証可能性について教えてください
+回答: 旧チェーンの完全なホームディレクトリ（node0–3 のストア、network.json、ウォレット等）が VPS 上に2系統保全されている。
+
+質問: 推論メモリについて教えてください
+回答: 重みメモリ = パラメータ数 × 1パラメータあたりバイト数。
+
+Question: What is the key in v1 sender auth of 22?
+Answer: yes
+
+Question: Tell me about Verified-data accumulation flow
+Answer: Raw material becomes training data only through a gated pipeline.
+
+質問: 現状の1ホスト停止時は何ですか
+回答: 全停止
+
+質問: 18745の用途は何ですか
+回答: EVM RPC
+
+Question: What is the kind of 19?
+Answer: bridge_lock
+
+Question: What is the v2 pool of Tx kinds?
+Answer: stark_v2_deposit/transfer/withdraw
+
+Question: What is the total of Ed25519 (demo) transfer?
+Answer: 476
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 初期ベースモデルの推奨は ____ と SmolLM2-135M/360M（Apache 2.0、パイプライン検証用）。ライセンスの地雷（Qwen2.5-3B の研究専用ライセンス等）は §4 に明記。
+回答: Qwen3-0.6B / Qwen3-1.7B（Apache 2.0）
+
+Question: What is the (iii-b) registry + full binary envelope of guardian vote (each)?
+Answer: ≈3,356
+
+Question: What is the (iii-b) registry + full binary envelope of SLH-DSA transfer?
+Answer: ≈7,920
+
+質問: QLoRA 1.5B (NF4ベース)の合計目安は何ですか
+回答: 約 2.3 GB
+
+Question: What is the v2 treatment of 16?
+Answer: auth → registry
+
+質問: 単一侵害点とは何ですか
+回答: 1台の侵害でバリデータ鍵4つ全てに到達しうる。
+
+Question: What is the kind of 17?
+Answer: claim_staking_rewards
+
+Question: What is the (iii-a) registry + base64 signature of total / tx?
+Answer: 4,678
+
+質問: LoRA 0.6B (FP16ベース)の活性化は何ですか
+回答: 約 0.6 GB
+
+質問: ローカルLLMとは何ですか
+回答: 外部 API に依存しない推論（既存の Ollama 抽象を活かす）
+
+質問: LoRA 1.7B (FP16ベース)の合計目安は何ですか
+回答: 約 4.8 GB
+
+質問: QLoRA 3B (NF4ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.50 GB
+
+Question: What is Genesis content?
+Answer: on a v2 genesis, keys is born containing
+
+Question: What is the kind of 26?
+Answer: stark_v2_deposit
+
+質問: QLoRA 4B (NF4ベース)の判定（予算4GB）は何ですか
+回答: △ 際どい
+
+Question: What is the ×4 nodes on one host of (i) v1?
+Answer: ≈465–507
+
+Question: What is MEV / sandwiching:?
+Answer: txs are announced over the public P2P plane
+
+質問: 証明書 SAN 不一致の内容は何ですか
+回答: SAN に無いアドレス経由の接続は検証失敗でピア接続不可
+
+Question: What is the (i) v1 as-is of signature?
+Answer: 6,618 (hex)
+
+Question: Tell me about Liquidity shares
+Answer: with MIN_LIQUIDITY = 1000 shares locked forever under the pool's
+
+Question: What is Other constructors?
+Answer: create_signed_tx gains a v2 sibling
+
+Question: Fill in the blank with the correct value: ____: a 1-in / 2-out STARK statement with hidden transfer amounts,
+Answer: v2
+
+質問: Phase 5完了後に Phase 1〜5 統合E2Eテストを実施とは何ですか
+回答: ユーザーがAIに仕事を依頼し、複数のエージェントが協調して作業を完了し、テストネット上のFYXで報酬を決済するところまで一連の動作を実証する
+
+質問: 4Bの用途感は何ですか
+回答: バッチ専用
+
+質問: Stage 4の実施日は何ですか
+回答: 2026-11-28（オーナー最終GO同日）
+
+Question: Tell me about What does not change
+Answer: Block header/roots computation (other than the gated
+
+Question: What is the v2 treatment of 32?
+Answer: auth → registry
+
+質問: SmolLM3（Hugging Face）の商用は何ですか
+回答: 可
+
+質問: QLoRA（3B級）とは何ですか
+回答: はメモリ計算上は収まるが、Rust側（Candle/Burn）の QLoRA 実装は未成熟で自前実装コストが高い。
+
+質問: shadow replay ピーク RSSの実測は何ですか
+回答: 約1.4GB（旧チェーン全1,580ブロック再生時）
+
+質問: スペック決定について教えてください
+回答: → 推奨プラン帯: 2–4 vCPU / 4GB RAM / 80–100GB SSD。
+
+質問: v1.8.1のgenesis state_rootは何ですか
+回答: f20eeb2c26ccfe3d…
+
+Question: Tell me about Try the locally opt-in web services
+Answer: Run bash START_FORTYX_SERVICES_LOCAL.sh or START_FORTYX_SERVICES_LOCAL.bat; browse to http://127.0.0.1:8765.
+
+質問: 候補モデルとライセンスについて教えてください
+回答: すべて「商用利用可・追加学習（ファインチューニング）可」を一次情報系ソースで確認したもの。
+
+質問: 4Bの生成速度は何ですか
+回答: 約 4〜7 tok/s
+
+Question: What is the key material in policy payload (v1) of 21?
+Answer: lock_id reference
+
+質問: Phase B: LoRA 小規模実験の内容は何ですか
+回答: Qwen3-0.6B + LoRA（r=16）、権利クリアな小規模データ（数千件・数十万トークン級）で学習→評価のループを確立。SmolLM2-135M でフルFT含むパイプライン自体の検証
+
+Question: What is FORTYX AI Core?
+Answer: (core/): fully original small LMs trained from
+
+Question: Tell me about v0.3.0 account-conflict execution engine
+Answer: fortress/parallel.py builds a deterministic dependency DAG by reserving *both*
+
+Question: What is the (iii-b) registry + full binary envelope of addresses?
+Answer: 40 (2× 20 B)
+
+Question: What is the kind of 28?
+Answer: stark_v2_withdraw
+
+Question: What is the sig hex of SLH-DSA-SHA2-128s transfer?
+Answer: 15,712
+
+Question: Tell me about EVM-leg account binding
+Answer: Native senders are fort1 accounts; WFYX legs move an 0x account.
+
+Question: Tell me about Test results
+Answer: 18/18 and v2 suite 8/8 green.
+
+Question: What is FYX browser wallet?
+Answer: (fortress/ui/fyx_wallet_v13.js,
+
+質問: 3Bの生成速度は何ですか
+回答: 約 5〜9 tok/s
+
+Question: Tell me about Transaction and auth shapes in v2
+Answer: The tx envelope is unchanged: the same 9 fields
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 学習の計算量: フルFT ≒ 6×N FLOP/token。LoRA は凍結重みの重み勾配を省略できるため ≒ ____ が目安（順伝播+活性化勾配は全層を通るため、LoRA でも計算量はフルFTの約 2/3 しか減らない——ここを過小評価しないこと）。QLoRA は逆量子化の上乗せで +10〜30%。
+回答: 4×N FLOP/token
+
+Question: Tell me about Curve and fee
+Answer: Constant product x · y = k with a 0.3% swap fee (997/1000),
+
+Question: What is the key material in policy payload (v1) of 19?
+Answer: dest_evm (not a key)
+
+質問: 案C: 4台独立（推奨の最終形）の2ホスト停止時は何ですか
+回答: 停止（f=1 の範囲外。安全に止まる）
+
+質問: 案A: 2+2の長所は何ですか
+回答: ホスト数が少なく安い
+
+質問: SmolLM3（Hugging Face）の追加学習は何ですか
+回答: 可
+
+Question: What is the key in v1 sender auth of 11?
+Answer: yes
+
+Question: Tell me about Track-specific notes
+Answer: rollback never requires touching the base model, and several
+
+質問: 同上のフルバックアップの保全先（VPS）は何ですか
+回答: ~/fortyx-backups/pre-stage4-regenesis-20261128-194202/（696ファイル、sha256照合済み）
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: 案0（node3 → ノートPC）。費用ゼロで単一障害点を部分的に解消できる。オーナー側の準備（Tailscale 参加、スリープ無効、WSL2）が前提。恒常構成の代替ではなく、Phase 1 までの繋ぎ、または移行手順そのものの予行演習として価値がある。実施手順は旧計画 MULTIHOST_PLAN_20261118.md のまま使える。
+回答: Phase 0（任意・暫定）
+
+Question: Tell me about Security argument
+Answer: Base: the only way value enters is a deposit, which moves a public
+
+質問: 18745の公開範囲は何ですか
+回答: loopback / tailnet のみ。公開可否は別途オーナー判断（2026-11-20 から保留中）であり、本計画では公開しない
+
+質問: さくらのVPSのプランは何ですか
+回答: 4GB（月額払い）
+
+質問: LoRA 1.5B (FP16ベース)のベース重みは何ですか
+回答: 3.08 GB
+
+質問: 投票力分布の前提崩れの内容は何ですか
+回答: stake-weighted のため、投票力が偏っていると「1台停止OK」の前提が崩れる
+
+Question: What is the key material in policy payload (v1) of 31?
+Answer: amounts
+
+質問: Qwen3（Alibaba）の商用は何ですか
+回答: 可
+
+質問: XServer VPSの月額は何ですか
+回答: ¥2,640
+
+Question: What is Core?
+Answer: "continual learning" means a new run initialized from the
+
+質問: Phase B: LoRA 小規模実験の必要リソースは何ですか
+回答: 費用 0。VPS の夜間帯バックグラウンド実行（数時間級）
+
+質問: 時刻ずれの内容は何ですか
+回答: ホスト間クロックスキューは BFT のタイムアウト判定を乱す
+
+質問: LoRA 0.6B (FP16ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.15 GB
+
+質問: 案A: 2+2の構成は何ですか
+回答: ホスト2台×各2台
+
+質問: バリデータ集合とコンセンサス鍵とは何ですか
+回答: genesis の validator_set（ML-DSA-65 公開鍵×4）は3世代でバイト同一。
+
+質問: GPU 対応のCandle（Hugging Face）は何ですか
+回答: CUDA / Metal
+
+質問: フルファインチューニングは不可能（135M級を除く）について教えてください
+回答: AdamW の FP32 学習では 重み4 + 勾配4 + Adam状態8 = 16 B/param（混合精度ではマスタ重み込みで最大 20 B/param）。
+
+質問: 1–3の結果は何ですか
+回答: state に asset_policy が記録（2026-11-28 の安定性ベースラインでも存在を確認）
+
+質問: ライセンスの世代差とは何ですか
+回答: 同一ファミリーでも世代・サイズでライセンスが変わる（Qwen2.5-3B、Gemma 3→4 等）。
+
+質問: Qwen3（Alibaba）の備考は何ですか
+回答: 本命候補。日本語を含む多言語対応、32K コンテキスト（0.6B/1.7B/4B）。Candle/llama.cpp 系の対応も早い
+
+質問: VultrのvCPU / RAM / SSDは何ですか
+回答: 2 / 4GB / 80GB
+
+質問: 案B: 2+1+1の2ホスト停止時は何ですか
+回答: 全停止
+
+Question: What is the Gate of trained?
+Answer: —
+
+質問: 3BのQ8 (約1.03 B/p)は何ですか
+回答: 3.17 GB
+
+質問: 案D: バリデータ増設（5台/7台）の長所は何ですか
+回答: 耐障害性を一段上げられる
+
+質問: 案D: バリデータ増設（5台/7台）の2ホスト停止時は何ですか
+回答: 7台なら継続
+
+質問: Design boundaries / planned language roadmapについて教えてください
+回答: 1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).
+
+Question: What is the v2 (option ii) of tx/block under 1,000,000 B cap?
+Answer: 145 → count cap 100 binds
+
+Question: What is the (iii-b) registry + full binary envelope of Ed25519 transfer?
+Answer: ≈200
+
+Question: What is the key material in policy payload (v1) of 22?
+Answer: attestations, as bridge_mint
+
+質問: 推論とは何ですか
+回答: Q4量子化で 〜4B級まで 実行可能。
+
+Question: What is the key in v1 sender auth of 18?
+Answer: yes
+
+Question: What is the Meaning of evaluated?
+Answer: Fixed eval suite run (see §3)
+
+質問: LoRA 1.5B (FP16ベース)の判定（予算4GB）は何ですか
+回答: △ 予算超過気味。マイクロバッチ最小+勾配チェックポイント必須、オフピーク限定
+
+Question: What is the v2 treatment of 23?
+Answer: auth → registry
+
+Question: What is the stored / tx of (iii-a)?
+Answer: ≈5.73 KB
+
+質問: ConoHa VPSの円換算目安は何ですか
+回答: ¥2,189
+
+質問: 4BのFP16 (2 B/p)は何ですか
+回答: 8.04 GB
+
+Question: What is the key material in policy payload (v1) of 14?
+Answer: as delegate
+
+Question: Tell me about Loss of standalone tx verifiability
+Answer: In v1, a tx is self-contained: anyone holding the tx bytes can
+
+質問: 現在のgenesis state_rootは何ですか
+回答: 4d3f7aba163a93f9…
+
+質問: XServer VPSのvCPU / RAM / SSDは何ですか
+回答: 4 / 4GB / 150GB NVMe
+
+質問: QLoRA 4B (NF4ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.60 GB
+
+質問: 運営提供APIとは何ですか
+回答: 利用者ごとの使用量・予算制限つきで運営キーを提供できる
+
+質問: Llama 3.2（Meta）のライセンスは何ですか
+回答: Llama 3.2 Community License（OSI非認定の独自ライセンス）
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（4B: 2.5+0.7 ≒ 3.2 GB）。7B Q4（約4.7 GB+作業域）は予算超過のため常駐共存では不可
+回答: Q4 推論: 〜4B まで快適
+
+質問: 22 (SSH)の公開範囲は何ですか
+回答: tailnet 内のみ（現行運用を踏襲）
+
+質問: Phase C: FORTE AI 言語拡張の最小実装の完了条件の目安は何ですか
+回答: FORTE AI で書いた小さな NN が学習・推論とも動作する
+
+質問: 量子化推論のCandle（Hugging Face）は何ですか
+回答: ◎（GGUF/QTensor 対応。CPU 量子化推論は llama.cpp の約6〜7割の速度という分析あり）
+
+Question: What is the v2 transfer of Verify?
+Answer: 1.7 ms
+
+Question: What is the (iii-b) registry + full binary envelope of other fields + syntax?
+Answer: ≈22 (kind/chain tags, u64 amount/nonce, fee, empty-policy marker)
+
+質問: Vultrの円換算目安は何ですか
+回答: 約¥3,100
+
+Question: What is the Gate of approved-to-train?
+Answer: owner approval (standing rule for long jobs)
+
+質問: Gemma 3（Google）の備考は何ですか
+回答: 商用・追加学習は可だが、禁止用途ポリシーを下流へ伝播させる義務があり、Google がポリシー違反時に利用を制限しうる条項がある。ダウンロードは規約同意ゲート付き。優先度低
+
+Question: Fill in the blank with the correct value: - ____ Agent-kind key resolution is forced to the head of
+Answer: D11
+
+質問: QLoRA（NF4凍結ベース学習）のBurn（Tracel AI）は何ですか
+回答: 近期バージョンで量子化の構成部品が入り始めた段階で、NF4 凍結ベース学習は turnkey ではない
+
+質問: 0.6Bの用途感は何ですか
+回答: 対話・FAPエージェント応答に実用
+
+質問: 費用と報酬の分離とは何ですか
+回答: API 利用料金（運営コスト側）と FYX によるサービス報酬（オンチェーン決済側）の台帳・概念を分離する
+
+質問: 次の文の空欄に入る数値や値を答えてください:- プロンプト処理（prefill）は 1.5B Q4 で ____。長いプロンプトでは初回応答までの遅延が支配的になる。
+回答: 約 60〜120 tok/s
+
+Question: What is the kind of 15?
+Answer: withdraw_delegated
+
+Question: What is the v2 treatment of 11?
+Answer: auth → registry
+
+Question: What is the Meaning of approved-to-serve?
+Answer: Human approved promotion
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 84aa1b4d… チェーン: 証明書失効が未復旧だったため ____（height 0 のまま）。この世代の tx 履歴は存在しない。
+回答: ブロックは1つも生産されなかった
+
+質問: QLoRA 3B (NF4ベース)のベース重みは何ですか
+回答: 約 1.7 GB
+
+Question: What is the Accounts of WFYX?
+Answer: 0x… EVM accounts on the EVM sub-ledger (chain 913702)
+
+質問: SmolLM2（Hugging Face）の備考は何ですか
+回答: 学習データ・レシピまで完全公開。135M/360M はパイプライン検証（フルFT含む）に最適。1.7B も候補
+
+Question: What is the v2 treatment of 27?
+Answer: auth → registry (minor vs ~63 KB proof)
+
+Question: What is the v1 spend of Verify?
+Answer: 1.6–1.9 ms
+
+Question: What is the (iii-a) registry + base64 signature of signature?
+Answer: 4,412 (base64)
+
+Question: What is the kind of 20?
+Answer: bridge_mint
+
+質問: 4BのQ4_K_M (約0.62〜0.73 B/p)は何ですか
+回答: 約 2.50 GB
+
+質問: 現状の長所は何ですか
+回答: 運用が単純
+
+質問: SmolLM2（Hugging Face）のライセンスは何ですか
+回答: Apache 2.0
+
+Question: Fill in the blank with the correct value: - ____ Client registration rule: carry the key iff
+Answer: D14
+
+質問: Phi-4-mini / Phi-3.5-mini（Microsoft）の追加学習は何ですか
+回答: 可
+
+質問: 次の文の空欄に入る数値や値を答えてください:- RAM: ノード自体は数十MBだが、replay/同期ピーク約1.4GB + OS + 監視・ログ + 将来の同居物（そのホストのノード専用運用が前提でも、保守作業の余裕）を見て、____。
+回答: 最低 2GB（ピークで swap 依存になるため非推奨）、推奨 4GB
+
+質問: VPS では不可能な境界（別ハードウェア = オーナー承認制）について教えてください
+回答: これらが必要になった場合は、着手前に「必要スペック・費用・運用形態」を別途報告し、オーナー承認を得る。
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: エージェント作成・登録・公開、検索、サービス料金設定、外部開発者向けRust SDK、API・開発ドキュメント、ダッシュボードからの一元管理。FAPの完成形は「外部開発者も利用できる汎用型AIエージェント経済基盤」
+回答: Phase 5
+
+質問: ストレージ成長の見積もり（注意付き）について教えてください
+回答: 旧チェーンは h1579 で約300MB/台、単純平均で約190KB/ブロックの成長だった。
+
+質問: LoRA 1.5Bの100万トークンは何ですか
+回答: 約 35 h（1.5日）/ 約 70 h（3日）
+
+Question: What is D9?
+Answer: Registration is staged and written only on overall tx
+
+質問: SmolLM3（Hugging Face）の備考は何ですか
+回答: 3B級では高性能。ただし本VPSでは推論=バッチ用途、学習=QLoRA実験止まり
+
+Question: What is the key in v1 sender auth of 29?
+Answer: yes
+
+質問: Qwen3（Alibaba）の追加学習は何ですか
+回答: 可
+
+質問: Qwen2.5（Alibaba）の備考は何ですか
+回答: 実績豊富。⚠ Qwen2.5-3B は Qwen Research License（非商用・研究専用）で不可。72B は別途 Qwen License。「3B級が欲しい」場合に踏みやすい地雷
+
+Question: Tell me about Known limitation (inherited from v1): deposit commitments are depositor-supplied
+Answer: The pool cannot verify that a deposited commitment actually
+
+質問: 案C: 4台独立（推奨の最終形）の1ホスト停止時は何ですか
+回答: 継続（残り3台で確定）
+
+質問: 18711–18714の用途は何ですか
+回答: BFT コンセンサス
+
+Question: What is Client rule?
+Answer: (the only rule a client needs): *include
+
+Question: Tell me about Recommendation
+Answer: Reasoning: (1) the registry is the only consensus-novel element;
+
+質問: LoRAのBurn（Tracel AI）は何ですか
+回答: フレームワーク内の仕組みとして組み込みやすいが、既製の LoRA 実装は限定的
+
+質問: 現状の2ホスト停止時は何ですか
+回答: —
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____。FAP の実運用推論に使うなら、応答速度よりも「外部APIに依存しない」点が価値であり、速度は割り切る必要がある。
+回答: 常駐サービスと共存し実効2コアしか使えない場合は上記の約半分
+
+質問: （参考）Gemma 4（Google、2026年）のサイズは何ですか
+回答: E2B/E4B 等
+
+Question: What is the v2 pool of Pool state?
+Answer: state["stark_pool_v2"] (own tree / nullifiers / account)
+
+Question: What is the v2 transfer of Prove (quiet)?
+Answer: 109 ms
+
+Question: Fill in the blank with the correct value: - ____ Auth keeps algorithm; drops public_key except on
+Answer: D7
+
+Question: Tell me about FORTE v0.2 language
+Answer: Accepted declarations inside contract ContractName { ...
+
+Question: What is the driver of tx/block under 1,000,000 B cap?
+Answer: 1,000,000 / 6,884 = 145.3
+
+質問: 次の文の空欄に入る数値や値を答えてください:2. ____ — 品質が必要な検証用（LoRA はオフピーク・長時間前提）
+回答: Qwen3-1.7B
+
+質問: Qwen2.5（Alibaba）のライセンスは何ですか
+回答: Apache 2.0（ただし下記の例外あり）
+
+Question: What is the driver of block size at 100 tx?
+Answer: 100 × 6,884
+
+質問: 案0: 3+1（旧計画）の短所は何ですか
+回答: ノートPCはサーバー級の稼働率ではない（スリープ/移動/回線）。恒常構成には不向き
+
+質問: 1.5B / 1.7Bの用途感は何ですか
+回答: 短文応答・分類・要約なら実用。長文生成は待ち時間大
+
+質問: shadow replay ピーク RSSの出典は何ですか
+回答: 2026-11-28 Stage 4 / ECDSA 投入時の実測
+
+Question: What is State-root inclusion?
+Answer: state_root(state) = digest(state)
+
+質問: XServer VPSの円換算目安は何ですか
+回答: ¥2,640
+
+Question: Tell me about Implementation plan
+Answer: Each phase lands Python + Rust together or not at all; the
+
+Question: Fill in the blank with the correct value: Scope: a new transaction format, ____, for NEW chains,
+Answer: v2 ("slim-v2")
+
+Question: Fill in the blank with the correct value: * ____ — out_amount = v_in (the note's full
+Answer: Withdraw (mode 2)
+
+Question: What is the (iii-b) registry + full binary envelope of total / tx?
+Answer: ≈3,371
+
+質問: Hetzner Cloudの拠点は何ですか
+回答: 独・芬・シンガポール・米
+
+Question: What is the v1 pool of Pool state?
+Answer: state["stark_pool"]
+
+Question: What is the v1 spend of Prove (loaded)?
+Answer: 195–207 ms
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（SmolLM2-135M。ただし「パイプラインが学習として成立するか」の動作確認用であり、実用モデルにはならない）
+回答: 135M フルFT: 2.2〜2.7 GB → 可能
+
+質問: Phase 1 到達時点（新規1台）の月額合計目安は何ですか
+回答: ¥2,189/月
+
+Question: What is Transfer existence and timing are public?
+Answer: every transfer is a
+
+質問: Phase C: FORTE AI 言語拡張の最小実装の内容は何ですか
+回答: Tensor 型・自動微分・線形層/Attention の最小セットを FORTE AI 構文で書き、Candle/Burn へロワリングする最小コンパイラ。§6 のクレート分離を実装に反映
+
+質問: SmolLM2（Hugging Face）の追加学習は何ですか
+回答: 可
+
+質問: NN / TransformerのCandle（Hugging Face）は何ですか
+回答: candle-transformers に Llama/Qwen 等の実装例が豊富。そのまま動く既存モデルが多い
+
+Question: What is the stored / tx of (i) v1?
+Answer: ≈13.4 KB (measured 13.3–13.8)
+
+質問: QLoRA 3B (NF4ベース)の判定（予算4GB）は何ですか
+回答: ○ メモリ上は可能
+
+Question: What is the v2 withdraw of Proof size?
+Answer: 59,891 B (+4.9%)
+
+Question: What is the (i) v1 as-is of addresses?
+Answer: 90 (2× fort1 string)
+
+Question: What is the v1 spend of Prove (quiet)?
+Answer: 89 ms
+
+Question: What is D14?
+Answer: Client registration rule: carry the key iff
+
+Question: What is the Meaning of training?
+Answer: Running under fai-guard envelope (RSS/CPU limits, auto-stop)
+
+Question: What is the driver of tx per 8,000,000 B sync page?
+Answer: 8,000,000 / 6,884
+
+Question: What is the Meaning of trained?
+Answer: Finished; checkpoints + training log preserved
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 推論（生成）はメモリ帯域律速。公開 llama.cpp 実測では旧世代 Xeon でも実効 約13〜16 GB/s の重み読み出しが観測されており、本VPS（DDR4-3200 世代）では ____ を見積帯域とする。
+回答: 15〜25 GB/s
+
+Question: What is the key material in policy payload (v1) of 26?
+Answer: note commitment
+
+質問: Rust ML エコシステムの未成熟さとは何ですか
+回答: QLoRA 等は Python 系（bitsandbytes 前提）の資産が使えず、自前実装コストが読みにくい。
+
+Question: Fill in the blank with the correct value: - ____ New Reject strings (exact, pinned by corpora):
+Answer: D10
+
+Question: What is the Gate of retired?
+Answer: —
+
+質問: モデル保存・読込のCandle（Hugging Face）は何ですか
+回答: ◎（safetensors / GGUF ネイティブ、ゼロコピー読込）
+
+質問: 次の文の空欄に入る数値や値を答えてください:- フラグ用スカラーを除いた genesis state 全体: ____
+回答: 3世代で完全一致
+
+質問: フルFT 135M（動作確認用）の10万トークンは何ですか
+回答: 約 0.5 h / 約 1 h
+
+質問: Tensor・行列演算のBurn（Tracel AI）は何ですか
+回答: ○（CubeCL によるカーネル融合、wgpu/CUDA/ROCm/CPU を切替可能）
+
+質問: RAMとは何ですか
+回答: ノード自体は数十MBだが、replay/同期ピーク約1.4GB + OS + 監視・ログ + 将来の同居物（そのホストのノード専用運用が前提でも、保守作業の余裕）を見て、最低 2GB（ピークで swap 依存になるため非推奨）、推奨 4GB。
+
+質問: 案A: 2+2の2ホスト停止時は何ですか
+回答: 全停止
+
+質問: 相関障害の対策・検証は何ですか
+回答: 2社以上に分散（案C の要件）。同一社内でも拠点（東京/大阪）を分ける
+
+Question: Fill in the blank with the correct value: - ____ Domains: FORTRESS/DEVNET/TX/V2\0,
+Answer: D6
+
+質問: LoRA 1.5B (FP16ベース)の合計目安は何ですか
+回答: 約 4.4 GB
+
+Question: What is the kind of 29?
+Answer: amm_create_pool
+
+質問: Phase B: LoRA 小規模実験の完了条件の目安は何ですか
+回答: 学習前後で評価指標の変化が測れ、チェックポイント再開が動作する
+
+質問: Qwen2.5（Alibaba）のサイズは何ですか
+回答: 0.5B / 1.5B / 7B 他
+
+質問: QLoRA 3B (NF4ベース)の活性化は何ですか
+回答: 約 1.3 GB
+
+質問: 現在の差分（前世代比）は何ですか
+回答: ecdsa_mode: "ecdsa-secp256k1-v1" の追加のみ（併せて mTLS 証明書を新規CAで再発行。証明書は transport 層であり genesis には含まれない）
+
+Question: Tell me about The v2 statement
+Answer: One AIR, two modes, following the reference design's six-output
+
+質問: 22 (SSH)の用途は何ですか
+回答: 管理
+
+質問: 案D: バリデータ増設（5台/7台）の構成は何ですか
+回答: genesis のバリデータ集合変更が前提
+
+質問: SmolLM2（Hugging Face）のサイズは何ですか
+回答: 135M / 360M / 1.7B
+
+質問: Llama 3.2（Meta）の商用は何ですか
+回答: 条件付き可
+
+質問: XServer VPSのプランは何ですか
+回答: 4GB（1ヶ月契約）
+
+質問: QLoRA 1.5B (NF4ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.35 GB
+
+Question: What is the v1 pool of Tx kinds?
+Answer: stark_deposit/spend/withdraw
+
+Question: What is the v1 pool of Spend shape?
+Answer: 1-in / 1-out
+
+質問: （参考）Gemma 4（Google、2026年）の商用は何ですか
+回答: 可
+
+質問: Gemma 3（Google）のサイズは何ですか
+回答: 1B / 4B 他
+
+質問: 0.6BのFP16 (2 B/p)は何ですか
+回答: 1.20 GB
+
+質問: Exampleについて教えてください
+回答: contract ParallelSafe {
+
+Question: Fill in the blank with the correct value: - ____ Encoding: option (ii) — JSON + hex kept. Base64 auth
+Answer: D13
+
+Question: What is the v2 treatment of 10?
+Answer: auth → registry
+
+Question: Tell me about What is deliberately out of scope (for now)
+Answer: unrelated artifacts; only the registry and pipeline are shared).
+
+質問: ConoHa VPSのプランは何ですか
+回答: 4GB（まとめトク1ヶ月）
+
+質問: Phase D: 継続学習と FAP 接続の内容は何ですか
+回答: 1.7B LoRA の継続学習サイクル、QLoRA（3B）の実験的実装、forte-ai-serve + FAP FortexLocalProvider 接続（承認制の手動切替まで）
+
+Question: What is the v2 withdraw of Prove (loaded)?
+Answer: 169–222 ms
+
+Question: Fill in the blank with the correct value: - ____ Admission gains a batch-local registration overlay;
+Answer: D15
+
+Question: What is the Meaning of approved-to-train?
+Answer: A human approved this specific run
+
+質問: Phi-4-mini / Phi-3.5-mini（Microsoft）のライセンスは何ですか
+回答: MIT
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: node3 → 新規VPS #1（プロバイダーB）。構成: 現行VPS×3 + VPS#1×1。
+回答: Phase 1
+
+質問: 次の文の空欄に入る数値や値を答えてください:均等前提での一般則: 4ノード BFT は ____（1台分の故障/停止まで確定継続、2台分落ちると安全に停止する。壊れるのではなく止まる）。
+回答: f=1
+
+Question: Tell me about Decision log (everything an implementer needs, in one place)
+Answer: and state["tx_format"]; absent = v1.
+
+Question: What is the key in v1 sender auth of 19?
+Answer: yes
+
+Question: What is Deposit and withdrawal amounts are public?
+Answer: that is the
+
+Question: What is Batch overlay?
+Answer: precheck_transactions (and its Rust
+
+Question: What is the (ii) registry, JSON+hex kept of vs v1?
+Answer: −44.3%
+
+質問: ML-DSA-65 検証コストの出典は何ですか
+回答: 既存測定（STARK 可行性調査時）
+
+Question: What is the pk hex of ML-DSA-65 transfer?
+Answer: 5,452
+
+Question: Tell me about The key registry: state["keys"]
+Answer: State layout (identical in the Python dict-state and the Rust
+
+質問: 3BのFP16 (2 B/p)は何ですか
+回答: 6.16 GB
+
+質問: （参考）Gemma 4（Google、2026年）の備考は何ですか
+回答: 採用検討時はモデルカード原文で一次確認が必須。本書では候補の本命には置かない
+
+質問: LoRAのCandle（Hugging Face）は何ですか
+回答: コアには無いが、コミュニティ製 candle-lora 等がある。自前実装も容易な規模
+
+Question: Fill in the blank with the correct value: default: block sizes ____, repo protocol (10 s ×3,
+Answer: 40 / 70 / 100
+
+質問: LoRA 1.7B (FP16ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.40 GB
+
+Question: What is the v2 treatment of 26?
+Answer: auth → registry
+
+Question: What is the key in v1 sender auth of 23?
+Answer: yes
+
+Question: What is D4?
+Answer: Registry: state["keys"]: {address → {"algorithm",
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 常駐サービスの変動吸収とページフォルト回避のため、MLプロセスの常駐メモリは ____ とする。
+回答: 4 GB を計画予算、5 GB を絶対上限
+
+Question: What is the v2 treatment of 14?
+Answer: auth → registry
+
+Question: What is the v2 treatment of 13?
+Answer: auth → registry
+
+Question: What is the v2 (option ii) of tx per 8,000,000 B sync page?
+Answer: 1,162
+
+Question: What is Withdraw (mode 2)?
+Answer: out_amount = v_in (the note's full
+
+質問: 構成別の月額合計（新規契約分のみ。現行VPSの既存費用は含まない）について教えてください
+回答: Tailscale は現行の利用形態（個人・小規模）の範囲では追加費用なしで運用してきた実績があるが、チーム/商用プランの要否は契約形態によるため、台数が増える時点で公式の料金条件を再確認すること（本調査では未確認）。
+
+質問: 次の文の空欄に入る数値や値を答えてください:- LoRA アダプタ（r=16、全線形層適用時）: 学習可能パラメータは 1.5B モデルで約 2,000万〜4,000万。FP32 重み+勾配+Adam(m,v) で 12 B/param としても ____ と小さい。
+回答: 約 0.25〜0.5 GB
+
+質問: 1台分の移行手順（Phase 1–3 共通テンプレート）について教えてください
+回答: 前提作業（初回のみ）: §6.3 の証明書再発行（全ホストの Tailscale IP を SAN に含む新セット）を全ノードへ配布し、再起動して疎通確認する。
+
+Question: What is the key in v1 sender auth of 15?
+Answer: yes
+
+Question: What is FN-DSA not implemented.?
+Answer: A standard and reviewed implementation is required before it may become enabled.
+
+Question: What is the v2 treatment of 29?
+Answer: auth → registry
+
+質問: さくらのVPSの円換算目安は何ですか
+回答: ¥3,520
+
+質問: QLoRA 4B (NF4ベース)のベース重みは何ですか
+回答: 約 2.3 GB
+
+Question: Tell me about Pool layer (Python)
+Answer: fortress/stark_pool_v2.py, a sibling module; v1's module is
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: ユーザーがAIに仕事を依頼し、複数のエージェントが協調して作業を完了し、テストネット上のFYXで報酬を決済するところまで一連の動作を実証する
+回答: Phase 5完了後に Phase 1〜5 統合E2Eテストを実施
+
+Question: What is the v2 pool of Conservation?
+Answer: v_in = amt_payee + amt_change over the integers, amounts < field modulus (≈ 2^64)
+
+Question: What is the v1 pool of Transfer amounts?
+Answer: public (v_out, payout, fee are public inputs)
+
+質問: Phase 3とは何ですか
+回答: node1 → 新規VPS #3。
+
+質問: ストレージとは何ですか
+回答: §4.3 の成長見積もりから 最低 40GB SSD、推奨 80–100GB SSD。
+
+Question: What is the ×4 nodes on one host of (iii-b)?
+Answer: ≈144
+
+質問: 38e3a669… チェーン（h1579 まで）の保全先（VPS）は何ですか
+回答: ~/fortyx/old-chain-pre-stage4-20261128-194202/
+
+質問: 最小帯（2GB RAM）プラン — 1台あたり月額について教えてください
+回答: 2GB 帯は費用は下がるが §4.2 のとおり replay ピークで逼迫するため、本計画では推奨しない（予算最優先の場合の選択肢として残す）。
+
+Question: What is the v2 pool of Transfer amounts?
+Answer: hidden — no amount in any public output
+
+Question: What is the (i) v1 as-is of SLH-DSA transfer?
+Answer: 16,245
+
+質問: v1.8.1の実施日は何ですか
+回答: 2026-11-18 19:42 JST 再ジェネシス（オーナー承認）
+
+Question: What is the v2 withdraw of Prove (quiet)?
+Answer: 101 ms
+
+Question: What is the (i) v1 as-is of other fields + syntax?
+Answer: 194
+
+質問: v1.8.1の差分（前世代比）は何ですか
+回答: EVM 統合（evm_mode: "evm-cancun-v1" ON）。これが長く稼働したチェーンの起点
+
+Question: What is the v2 withdraw of Trace?
+Answer: 512 × 39
+
+質問: 鍵素材の漏洩の内容は何ですか
+回答: 転送経路での漏洩
+
+Question: Fill in the blank with the correct value: - ____ Format name/flag value: "slim-v2" in genesis["tx_format"]
+Answer: D1
+
+質問: Qwen3（Alibaba）のサイズは何ですか
+回答: 0.6B / 1.7B / 4B（dense）
+
+Question: Fill in the blank with the correct value: - ____ CHAIN_ID unchanged; separation via genesis hash + domains. (§2.1)
+Answer: D3
+
+質問: QLoRA 1.5B (NF4ベース)の活性化は何ですか
+回答: 約 1.0 GB
+
+Question: What is the v2 treatment of 31?
+Answer: auth → registry
+
+Question: What is the sig hex of ML-DSA-65 transfer + 1 guardian vote?
+Answer: 6,618/vote
+
+質問: LoRA 0.6B (FP16ベース)の判定（予算4GB）は何ですか
+回答: ◎ 快適
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（QLoRA ですら速度が実用域を下回る）
+回答: ≥4B モデルの本格的な追加学習
+
+Question: What is the key material in policy payload (v1) of 23?
+Answer: note commitment (no key)
+
+質問: SmolLM3（Hugging Face）のライセンスは何ですか
+回答: Apache 2.0
+
+Question: What is the driver of blocks of 100 per sync page?
+Answer: page cap stops binding
+
+Question: What is the v2 (option ii) of blocks of 100 per sync page?
+Answer: ≈11 (5.5 MB per 8-block page in the bench harness)
+
+質問: Llama 3.2（Meta）の追加学習は何ですか
+回答: 可
+
+Question: Fill in the blank with the correct value: Constant product x · y = k with a ____ (997/1000),
+Answer: 0.3% swap fee
+
+Question: What is Shard roots?
+Answer: partition_roots (Python fortress/sharding.py,
+
+質問: 次の文の空欄に入る数値や値を答えてください:1. ____ — LoRA 実験の主対象（メモリ・速度とも余裕があり、反復実験が回せる）
+回答: Qwen3-0.6B
+
+Question: What is the How it is funded of FYX?
+Answer: genesis supply, transfers, faucet
+
+Question: What is Explorer / indexer requirement?
+Answer: (functional, for phase 4):
+
+質問: APIキーの暗号化管理と利用者間の完全分離とは何ですか
+回答: キーは暗号化保管し、利用者間で参照・流用できない
+
+質問: LoRA 0.6B (FP16ベース)のベース重みは何ですか
+回答: 1.20 GB
+
+Question: Tell me about Files
+Answer: Rust (rust/fortress-stark/, all additive — no v1 file changed
+
+Question: What is the kind of 14?
+Answer: undelegate
+
+Question: What is the v2 treatment of 24?
+Answer: auth → registry (saving is minor next to the ~57 KB proof)
+
+Question: Tell me about Pool identity and reserves
+Answer: the sorted pair — one pool per pair, deterministic.
+
+質問: 同上のフルバックアップの内容は何ですか
+回答: ロールバック用一式
+
+Question: What is the Meaning of retired?
+Answer: No longer serving; artifacts retained
+
+質問: 移行先の同期失敗の対策・検証は何ですか
+回答: height/state root が他3台と一致するまで次 Phase に進まない。一致しない場合はロールバック
+
+Question: What is the Ledger of FYX?
+Answer: state["balances"]
+
+Question: What is the note of total?
+Answer: briefs cite 12,349 (2-digit amount); same tx
+
+Question: What is the Accounts of FYX?
+Answer: fort1… native accounts
+
+質問: 0.6BのQ4_K_M (約0.62〜0.73 B/p)は何ですか
+回答: 約 0.40 GB
+
+Question: What is the v1 of tx per 8,000,000 B sync page?
+Answer: 648
+
+Question: Tell me about What (iii-b) would additionally change
+Answer: A binary tx cannot ride inside a JSON block without base64
+
+Question: What is the key material in policy payload (v1) of 20?
+Answer: attestations: list of {algorithm, public_key, signature} by staking-registry members
+
+質問: 次の文の空欄に入る数値や値を答えてください:- CPU は 4 コアを常駐サービスと共有する。学習ジョブは nice 優先度を下げ、____ で見積もるのが安全（4コア全開の数値も併記する）。
+回答: 実効 2 コア相当
+
+Question: Tell me about Registry growth and state-size tax
+Answer: Covered quantitatively in §4.3: ≈5.54 KB of state per ML-DSA
+
+Question: What is the v1 pool of Withdraw?
+Answer: payout + change note in one proof
+
+質問: Hetzner CloudのvCPU / RAM / SSDは何ですか
+回答: 2 / 4GB / 40GB NVMe
+
+質問: ConoHa VPSの拠点は何ですか
+回答: 東京
+
+Question: What is the key material in policy payload (v1) of 28?
+Answer: proof
+
+Question: What is the (i) v1 as-is of vs v1?
+Answer: —
+
+Question: Fill in the blank with the correct value: algorithms — so the field costs ____ chars, not the 3,904 that the
+Answer: 5,452
+
+Question: What is the Gate of evaluated?
+Answer: —
+
+Question: What is the kind of 18?
+Answer: slash_equivocation
+
+質問: QLoRA 1.5B (NF4ベース)の判定（予算4GB）は何ですか
+回答: ◎ メモリ上は快適（実装成熟度は §5 の課題）
+
+Question: Tell me about What v2 does not fix
+Answer: Signature size (3,309 B raw floor), ML-DSA verification cost,
+
+質問: チェーン基本パラメータとは何ですか
+回答: chain_id（fortress-local-devnet-10）、tx_format（slim-v2）、evm_mode、voting_mode（stake-weighted-v1）、EVM chain id（913702）は全世代共通。
+
+Question: What is the key material in policy payload (v1) of 30?
+Answer: amounts / evm_address link
+
+質問: CPU 競合とは何ですか
+回答: 学習の 4 コア占有は BFT ノードや他ボットのレイテンシに影響しうる。
+
+質問: オーナー承認が必要な事項について教えてください
+回答: 以下は本計画の範囲外であり、実施にはオーナーの承認が要る。
+
+Question: What is the ×4 nodes on one host of (iii-a)?
+Answer: ≈198
+
+質問: 案0: 3+1（旧計画）の1ホスト停止時は何ですか
+回答: 継続（どちらのホストが落ちても残り3台で確定）
+
+Question: What is the (iii-a) registry + base64 signature of SLH-DSA transfer?
+Answer: 10,753
+
+Question: What is the kind of 21?
+Answer: bridge_burn
+
+質問: 移行時のリスクと検証方法について教えてください
+回答: 検証方法（各 Phase 共通の完了条件）:
+
+Question: What is the v2 withdraw of Verify?
+Answer: 1.7–1.9 ms
+
+Question: What is D12?
+Answer: Payload-embedded key *definitions* (set_policy guardians,
+
+Question: What is the v2 pool of Spend shape?
+Answer: 1-in / 2-out (payee + change)
+
+質問: 鍵素材の漏洩の対策・検証は何ですか
+回答: Tailscale 経由の転送のみ。転送後に移行先のファイル権限（0600/0700）を確認
+
+Question: What is the kind of 24?
+Answer: stark_spend
+
+質問: SmolLM2（Hugging Face）の商用は何ですか
+回答: 可
+
+質問: LoRA 0.6B (FP16ベース)の合計目安は何ですか
+回答: 約 2.0 GB
+
+質問: QLoRA（NF4凍結ベース学習）のCandle（Hugging Face）は何ですか
+回答: 量子化 Tensor（GGUF 系 K-quants）の読み込みは強いが、「量子化ベースのまま学習」は自前実装が必要
+
+Question: What is the (ii) registry, JSON+hex kept of addresses?
+Answer: 90
+
+Question: What is the v2 transfer of Proof size?
+Answer: 62,942 B (+10.2%)
+
+質問: さくらのVPSの月額は何ですか
+回答: ¥3,520
+
+質問: 8765 / 8770の公開範囲は何ですか
+回答: 現行どおり tailnet + 既存の公開プロキシ経由（公開 UI の方針は本計画では変更しない）
+
+質問: フルFT 135M（動作確認用）の処理速度は何ですか
+回答: 約 60 tok/s / 約 30 tok/s
+
+質問: 次の文の空欄に入る数値や値を答えてください:投票は stake-weighted で、クォーラムは総投票力の 2/3 超。____である。現行 genesis にはステーク登録が無く、実運用の投票力分布は移行前に必ず実測確認する（§7）。投票力が特定バリデータに集中している場合、台数ではなく「落ちた投票力の合計が 1/3 を超えるか」で止まる/止まらないが決まる。
+回答: 以下の「台数」ベースの記述は、4バリデータに投票力が概ね均等に分布している前提
+
+Question: What is D10?
+Answer: New Reject strings (exact, pinned by corpora):
+
+Question: What is D1?
+Answer: Format name/flag value: "slim-v2" in genesis["tx_format"]
+
+質問: 案A: 2+2の短所は何ですか
+回答: 片系停止でチェーンが止まる。中間形態としても非推奨（旧計画の結論と同じ）
+
+質問: 1.5BのQ8 (約1.03 B/p)は何ですか
+回答: 1.59 GB
+
+Question: What is D15?
+Answer: Admission gains a batch-local registration overlay;
+
+Question: Fill in the blank with the correct value: - ____ Dispatch predicate: state.get("tx_format") == "slim-v2";
+Answer: D2
+
+Question: What is the (i) v1 as-is of Ed25519 transfer?
+Answer: 476
+
+質問: Vultrの月額は何ですか
+回答: $20
+
+Question: What is D11?
+Answer: Agent-kind key resolution is forced to the head of
+
+Question: What is Gateway?
+Answer: (fortress/fyx_gateway.py): browser-submitted txs
+
+質問: ノード CPU（アイドル時）の出典は何ですか
+回答: 同上
+
+Question: Tell me about Measured costs (v1 vs v2)
+Answer: Same prover options, hash and coin for both (v2 reuses v1's
+
+Question: What is the (ii) registry, JSON+hex kept of signature?
+Answer: 6,618 (hex)
+
+Question: Fill in the blank with the correct value: - ____ Guardian votes reference the guardian by address,
+Answer: D8
+
+Question: What is the key in v1 sender auth of 27?
+Answer: yes
+
+Question: What is the key in v1 sender auth of 14?
+Answer: yes
+
+質問: 運営コストの非スケーリングとは何ですか
+回答: 利用者が増えても運営側の API 費用が無制限に増えない設計（デフォルトは BYOK/ローカル、運営提供は上限つき・上限到達で fail-closed）
+
+質問: 案C 到達（新規3台・2GB帯）の内訳は何ですか
+回答: ConoHa 2GB ×3
+
+Question: Tell me about What v2 does NOT hide
+Answer: Following the reference's §6, stated for this implementation:
+
+Question: What is the kind of 22?
+Answer: bridge_release
+
+Question: Tell me about Parallel signature pre-verification (PAR-VERIFY interplay)
+Answer: signature_jobs (Rust fortress-core/src/core.rs) derives verify
+
+質問: 移行先の同期失敗の内容は何ですか
+回答: 新ホストのノードが追いつかない
+
+質問: 案C: 4台独立（推奨の最終形）の短所は何ですか
+回答: 費用・運用対象が最大
+
+Question: What is the key in v1 sender auth of 24?
+Answer: yes
+
+Question: What is the GB/day per node @ 100 TPS of (i) v1?
+Answer: ≈116 (measured ≈120)
+
+Question: What is the Meaning of proposed?
+Answer: Registered with dataset hash, base generation, expected resource use
+
+Question: What is the v1 withdraw of Assertions / constraints?
+Answer: 29 / 22
+
+質問: ノード CPU（アイドル時）の実測は何ですか
+回答: 0.1–0.2%/台
+
+質問: Stage 4のgenesis state_rootは何ですか
+回答: 1bbfb1892c42e2ca…
+
+質問: スワップ逼迫とは何ですか
+回答: VPS は平時でもスワップ 1.8/2.4 GB 使用中。
+
+質問: QLoRA 3Bの10万トークンは何ですか
+回答: 約 9 h / 約 17 h
+
+Question: What is the pk hex of SLH-DSA-SHA2-128s transfer?
+Answer: 244
+
+Question: Tell me about Compatibility
+Answer: This change extends accepted transaction policy shapes and thus changes consensus validation.
+
+Question: What is the bytes of auth.signature (hex)?
+Answer: 6,618
+
+質問: 次の文の空欄に入る数値や値を答えてください:- CPU の FP32 理論ピーク: 4コア × 3.2 GHz × 16 FLOP/cycle（AVX2 FMA）≒ ____。Rust 系 CPU バックエンド（Candle の ndarray 系 / Burn の CPU バックエンド）の持続実効は楽観できないため 40〜80 GFLOPS を計画帯域とする（実効が 20 GFLOPS 台に落ちる実装では所要時間はさらに 2〜4 倍）。
+回答: 205 GFLOPS
+
+質問: 18711–18714の公開範囲は何ですか
+回答: tailnet 内のみ（バリデータ間 + 管理端末）。パブリック禁止
+
+Question: What is the key material in policy payload (v1) of 11?
+Answer: none
+
+質問: 指示の無断変更の禁止とは何ですか
+回答: LLMが権限超過の指示を上限内の計画に置き換える動作（500 FYX→5 FYX等）を禁止。
+
+質問: LoRA 学習時間について教えてください
+回答: 実効 50 GFLOPS（4コア占有時）/ 25 GFLOPS（共存時の実効2コア）で計算:
+
+Question: What is the v1 spend of Assertions / constraints?
+Answer: 29 / 22
+
+Question: What is the v2 treatment of 17?
+Answer: auth → registry
+
+Question: What is the key in v1 sender auth of 16?
+Answer: yes
+
+質問: バイナリサイズの出典は何ですか
+回答: 2026-11-28 常駐実測
+
+Question: What is D6?
+Answer: Domains: FORTRESS/DEVNET/TX/V2\0,
+
+質問: 次の文の空欄に入る数値や値を答えてください:3. ____ — 学習パイプライン自体の動作確認（フルFT含む）・FORTE AI ランタイムの単体検証用
+回答: SmolLM2-135M / 360M
+
+Question: What is the key material in policy payload (v1) of 32?
+Answer: amounts / evm_address link
+
+Question: Tell me about Registration flow — wallet and gateway impact
+Answer: public_key in auth iff the account is not yet registered;
+
+Question: What is the (iii-a) registry + base64 signature of addresses?
+Answer: 90
+
+質問: Phase A: 分離と推論検証の必要リソースは何ですか
+回答: 費用 0。モデル DL 約 0.4〜1.2 GB
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 追加学習: LoRA が唯一の現実解。0.6B級なら快適、1.5B〜1.7B級は一晩〜数日単位のバックグラウンド実験として可能。____（Optimizer状態だけでメモリが破綻する）。
+回答: フルファインチューニングは 135M級の動作確認用を除き不可能
+
+質問: QLoRA 4B (NF4ベース)の合計目安は何ですか
+回答: 約 4.4 GB
+
+質問: Phase 0（任意・暫定）とは何ですか
+回答: 案0（node3 → ノートPC）。
+
+Question: What is the GB/day per node @ 100 TPS of (iii-a)?
+Answer: ≈50
+
+Question: What is the (iii-a) registry + base64 signature of vs v1?
+Answer: −62.1%
+
+質問: 自動微分のCandle（Hugging Face）は何ですか
+回答: ○（Var/VarMap ベース、必要十分）
+
+Question: What is the key material in policy payload (v1) of 15?
+Answer: none
+
+Question: What is the v1 withdraw of Proof size?
+Answer: 56,993 B
+
+質問: 設計思想のCandle（Hugging Face）は何ですか
+回答: 軽量・推論中心。PyTorch 風のミニマル API
+
+質問: LoRA 1.7B (FP16ベース)の判定（予算4GB）は何ですか
+回答: △ 絶対上限（5GB）圏内。常駐共存では危険域
+
+質問: 二重起動（equivocation）の対策・検証は何ですか
+回答: 手順の順序厳守（§3.2）。移行元 pm2 エントリは無効化して自動再起動を防ぐ。移行前後でプロセス一覧を目視確認
+
+Question: Tell me about Rollback on performance regression
+Answer: Because generations are immutable and the previous generation is
+
+質問: Vultrの拠点は何ですか
+回答: 東京・大阪
+
+質問: Candle vs Burn 比較（FORTE AI 計算バックエンドとして）について教えてください
+回答: 両者とも Rust 製、ライセンスは MIT / Apache-2.0 デュアル（商用利用に問題なし）。
+
+質問: 3BのQ4_K_M (約0.62〜0.73 B/p)は何ですか
+回答: 約 1.92 GB（SmolLM3-3B 公開実績値）
+
+Question: What is Metadata?
+Answer: (who submits transactions, network-level observers)
+
+質問: LoRA / QLoRA 追加学習メモリについて教えてください
+回答: 学習メモリ = 凍結ベース重み + アダプタ重み・勾配・Optimizer状態 + 活性化（バッチ×系列長依存）。
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 38e3a669… チェーン: height 0 → ____ まで生産。2026-11-25 12:20 JST に mTLS リーフ証明書が失効（発行 11/18、7日有効）し、ブロック生産が停止したまま Stage 4 再ジェネシスを迎えた。
+回答: 1579
+
+Question: What is the kind of 27?
+Answer: stark_v2_transfer
+
+質問: 案B: 2+1+1の長所は何ですか
+回答: 案Cより1台安い
+
+質問: 8765 / 8770の用途は何ですか
+回答: ダッシュボード / Explorer
+
+Question: What is the key in v1 sender auth of 32?
+Answer: yes
+
+Question: What is the (i) v1 as-is of guardian vote (each)?
+Answer: 12,126
+
+質問: QLoRA 3Bの100万トークンは何ですか
+回答: 約 4日 / 約 8日
+
+質問: ConoHa VPSの月額は何ですか
+回答: ¥2,189
+
+質問: 1.5BのFP16 (2 B/p)は何ですか
+回答: 3.08 GB
+
+Question: Tell me about Migration (mirrors reference §8)
+Answer: The v1 pool stays live and unchanged.
+
+Question: What is the v2 transfer of Assertions / constraints?
+Answer: 34 / 37
+
+Question: What is the (ii) registry, JSON+hex kept of total / tx?
+Answer: 6,884
+
+Question: What is the key material in policy payload (v1) of 13?
+Answer: validator_id (a digest, not a key)
+
+Question: What is the (iii-b) registry + full binary envelope of signature?
+Answer: 3,309 (raw)
+
+質問: フルFT 135M（動作確認用）の100万トークンは何ですか
+回答: 約 5 h / 約 10 h
+
+質問: Gemma 3（Google）の商用は何ですか
+回答: 条件付き可
+
+Question: What is the kind of 12?
+Answer: withdraw_stake
+
+Question: What is the kind of 16?
+Answer: distribute_staking_rewards
+
+質問: バイナリサイズの実測は何ですか
+回答: fortress-node 約28MB
+
+Question: Tell me about Merkle and shards
+Answer: The block commits to tx_root and four shard_roots.
+
+Question: What is D13?
+Answer: Encoding: option (ii) — JSON + hex kept.
+
+Question: What is D3?
+Answer: CHAIN_ID unchanged; separation via genesis hash + domains.
+
+質問: GPU 対応のBurn（Tracel AI）は何ですか
+回答: CubeCL 経由で CUDA / ROCm / wgpu（将来の GPU 移行時の抽象として有利）
+
+質問: LoRA 1.5Bの10万トークンは何ですか
+回答: 約 3.5 h / 約 7 h
+
+Question: Tell me about Training-candidate management
+Answer: A *candidate* is a (dataset version, base generation, hyperparameter
+
+Question: What is the v1 spend of Proof size?
+Answer: 57,092 B
+
+質問: 案C 到達（新規3台・2GB帯）の月額合計目安は何ですか
+回答: ¥3,777/月（非推奨帯）
+
+質問: NN / TransformerのBurn（Tracel AI）は何ですか
+回答: モデル実装例は少なめ。Llama 系は import/自前実装が前提
+
+質問: クォーラム観点の故障許容（前提の明示）について教えてください
+回答: 投票は stake-weighted で、クォーラムは総投票力の 2/3 超。
+
+Question: What is the bytes of everything else?
+Answer: 281
+
+質問: SmolLM3（Hugging Face）のサイズは何ですか
+回答: 3B
+
+Question: What is the key material in policy payload (v1) of 17?
+Answer: none
+
+Question: Tell me about Design boundaries / planned language roadmap
+Answer: 1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).
+
+質問: 次の文の空欄に入る数値や値を答えてください:AdamW の FP32 学習では 重み4 + 勾配4 + Adam状態8 = ____（混合精度ではマスタ重み込みで最大 20 B/param）。
+回答: 16 B/param
+
+Question: What is the v1 withdraw of Prove (loaded)?
+Answer: 194–195 ms
+
+質問: QLoRA 3B (NF4ベース)の合計目安は何ですか
+回答: 約 3.5 GB
+
+質問: リソース競合とは何ですか
+回答: 同居プロジェクトと CPU/メモリを取り合う。
+
+Question: What is the (i) v1 as-is of sender public key?
+Answer: 5,467 (field + hex PEM)
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: A2A通信、タスク依頼・受注、FYX決済、エスクロー、タスク完了証明、二重決済・リプレイ防止、失敗時の返金、エージェント評価・信頼スコア
+回答: Phase 4
+
+Question: What is the How it is funded of WFYX?
+Answer: evm_fund (locks native FYX 1:1), bridge_mint
+
+質問: Phase 4 まで（現行VPSからも撤収、新規4台）の内訳は何ですか
+回答: ConoHa 4GB ×2 + さくら 4GB ×2
+
+Question: What is the key in v1 sender auth of 30?
+Answer: yes
+
+質問: LoRA 0.6Bの10万トークンは何ですか
+回答: 約 1.4 h / 約 2.8 h
+
+質問: ConoHa VPSのvCPU / RAM / SSDは何ですか
+回答: 4 / 4GB / 100GB
+
+Question: What is the total of ML-DSA-65 transfer + 1 guardian vote?
+Answer: +12,126 per vote
+
+Question: What is the kind of 32?
+Answer: amm_swap
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____。FORTE VM・コンセンサス・チェーン本体の仕様変更は承認なしで実施しない
+回答: Phase 6 は現時点では設計のみ
+
+Question: What is the v2 pool of In-proof fee?
+Answer: none (exact identity; the ledger MIN_FEE still applies per tx)
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: node2 → 新規VPS #2（プロバイダーB でも C でも可。ただし Phase 3 と合わせて2社以上になるよう選ぶ）。構成: 現行VPS×2 + #1 + #2。
+回答: Phase 2
+
+Question: What is the Gate of training?
+Answer: guard trip = automatic abort
+
+Question: What is Single pair:?
+Answer: only FYX/WFYX exists; the pair is a wrapped pair
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（2026-11-28 時点で $0.0069 使用済み）
+回答: API費用上限は累計$1
+
+質問: QLoRA 1.5B (NF4ベース)のベース重みは何ですか
+回答: 約 0.9 GB
+
+質問: 単一障害点とは何ですか
+回答: VPS 1台の停止（ハード障害、プロバイダー障害、誤操作、侵害）がそのまま全バリデータ停止 = チェーン停止になる。
+
+Question: Fill in the blank with the correct value: * ____ — out_amount = 0, recipient = 0,
+Answer: Transfer (mode 1)
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____: 単体テストの自動生成、ガス消費量の推定、FORTE公式仕様を参照する知識基盤を追加。AI生成コードはコンパイラ・ポリシー・テストによる検証を必須とする
+回答: Phase 3 拡張
+
+Question: What is the v2 treatment of 30?
+Answer: auth → registry
+
+Question: What is the (ii) registry, JSON+hex kept of Ed25519 transfer?
+Answer: 397
+
+Question: Tell me about Encoding sub-decision
+Answer: Three options for a plain ML-DSA-65 transfer, all including the §2
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____ はメモリ計算上は収まるが、Rust側（Candle/Burn）の QLoRA 実装は未成熟で自前実装コストが高い。中期課題。
+回答: QLoRA（3B級）
+
+質問: 案B: 2+1+1の構成は何ですか
+回答: ホスト3台（2+1+1）
+
+Question: What is the v2 treatment of 15?
+Answer: auth → registry
+
+Question: What is the kind of 25?
+Answer: stark_withdraw
+
+Question: Tell me about Per-kind treatment (all 32 native kinds + evm_raw_transfer)
+Answer: Uniform rules first: every native kind's *sender auth* follows
+
+Question: Tell me about Hash and note structure: Rescue stays
+Answer: The reference is stated over an algebraic (Poseidon-style) hash.
+
+Question: What is the note of everything else?
+Answer: field names, chain_id, kind, 2× addresses (45 ch), "algorithm":"ML-DSA-65", numbers, JSON syntax
+
+質問: 次の文の空欄に入る数値や値を答えてください:- VPS は ____。常駐サービスと共存する前提では、ML用途に安全に使えるメモリ予算は 約4 GB（絶対上限 約5 GB）、CPU は 実質2コア分程度 が安全圏。
+回答: 4 vCPU / RAM 7.8 GiB / GPU なし
+
+質問: Phase 5とは何ですか
+回答: エージェント作成・登録・公開、検索、サービス料金設定、外部開発者向けRust SDK、API・開発ドキュメント、ダッシュボードからの一元管理。
+
+質問: Qwen3（Alibaba）のライセンスは何ですか
+回答: Apache 2.0（全 dense サイズ、公式ブログで明示）
+
+質問: 現状の構成は何ですか
+回答: 1ホスト×4台
+
+Question: What is Dispatch predicate?
+Answer: (single source of truth, both languages):
+
+質問: 量子化推論のBurn（Tracel AI）は何ですか
+回答: △（LLM 向け量子化推論は弱い）
+
+質問: Phase C: FORTE AI 言語拡張の最小実装の必要リソースは何ですか
+回答: 費用 0（開発工数のみ）
+
+Question: What is the key in v1 sender auth of 17?
+Answer: yes
+
+Question: What is the note of auth.public_key (hex)?
+Answer: hex of the PEM text (2,726 B), not of the raw key
+
+質問: Gemma 3（Google）の追加学習は何ですか
+回答: 可
+
+質問: Qwen2.5（Alibaba）の商用は何ですか
+回答: 可
+
+Question: What is Transfer (mode 1)?
+Answer: out_amount = 0, recipient = 0,
+
+質問: 案A: 2+2の1ホスト停止時は何ですか
+回答: 停止（残り2台はクォーラム未満）
+
+質問: 対話用途で 3B 超を低遅延に servingとは何ですか
+回答: すること、複数モデルの同時常駐
+
+Question: What is the key in v1 sender auth of 21?
+Answer: yes
+
+質問: （参考）Gemma 4（Google、2026年）の追加学習は何ですか
+回答: 可
+
+Question: What is the Gate of approved-to-serve?
+Answer: owner approval
+
+Question: Fill in the blank with the correct value: - ____ Registry: state["keys"]: {address → {"algorithm",
+Answer: D4
+
+質問: Phase 4 まで（現行VPSからも撤収、新規4台）の月額合計目安は何ですか
+回答: ¥11,418/月
+
+質問: LoRA 1.5B (FP16ベース)の活性化は何ですか
+回答: 約 1.0 GB
+
+質問: 案0: 3+1（旧計画）の2ホスト停止時は何ですか
+回答: 全停止
+
+質問: Hetzner Cloudの月額は何ですか
+回答: €3.79
+
+質問: genesis の系譜について教えてください
+回答: 差分の検証方法（各再ジェネシス時に実施済み）:
+
+Question: Tell me about CLI and dashboard
+Answer: amm-swap subcommands in fortress/network.py, following the stake
+
+質問: 投票力分布の前提崩れの対策・検証は何ですか
+回答: Phase 1 着手前に現行の投票力分布を実測し、台数ベースの故障許容が成り立つか確認。偏りがある場合は移行順序（どのバリデータから移すか）を分布に合わせて再設計
+
+Question: Tell me about Router convenience (module-level, not tx kinds)
+Answer: find_pool, quote_path (chains get_amount_out across a path;
+
+質問: 追加学習とは何ですか
+回答: LoRA が唯一の現実解。
+
+Question: Tell me about NOT built (deliberately)
+Answer: AMM routing across them).
+
+質問: Phase 1とは何ですか
+回答: node3 → 新規VPS #1（プロバイダーB）。
+
+Question: Tell me about Slippage and deadline
+Answer: computed output; violation rejects the tx and leaves state
+
+Question: Tell me about Example
+Answer: contract ParallelSafe {
+
+質問: 設計思想のBurn（Tracel AI）は何ですか
+回答: 学習を主眼にした本格 DL フレームワーク。バックエンド抽象が中核
+
+Question: What is the v1 withdraw of Trace?
+Answer: 512 × 25
+
+Question: Tell me about The price-keeper question
+Answer: ZERONYTH ran an off-chain price keeper that pushed reference prices
+
+質問: 遅延増加の対策・検証は何ですか
+回答: 国内配置を基本とする。移行前後でブロック確定の様子（height 進行・finality lag）を 24h 安定性検証と同じ指標で比較
+
+質問: 0.6BのQ8 (約1.03 B/p)は何ですか
+回答: 0.62 GB
+
+Question: What is the (ii) registry, JSON+hex kept of SLH-DSA transfer?
+Answer: 15,990
+
+Question: What is the bytes of total?
+Answer: 12,351
+
+質問: ノード RSS（アイドル時）の実測は何ですか
+回答: 25–33MB/台
+
+質問: チェーンストアの実測は何ですか
+回答: 現行 約1.2MB/台（h5）。旧チェーン 約300MB/台（h1579）
+
+Question: What is the v2 withdraw of Assertions / constraints?
+Answer: 34 / 37
+
+質問: QLoRA 3Bの処理速度は何ですか
+回答: 約 3 tok/s / 約 1.6 tok/s
+
+質問: LoRA 1.5B (FP16ベース)のアダプタ+Optimizerは何ですか
+回答: 約 0.35 GB
+
+質問: ウォレットとは何ですか
+回答: ~/fortyx/home/wallets/ の3ファイル（faucet / alice / bob）も両再ジェネシスでバイト不変。
+
+Question: What is the kind of 23?
+Answer: stark_deposit
+
+質問: Stage 4の差分（前世代比）は何ですか
+回答: forte_resources: "send-resource-v1" の追加のみ
+
+Question: What is D8?
+Answer: Guardian votes reference the guardian by address,
+
+Question: What is the pk hex of Ed25519 (demo) transfer?
+Answer: 64
+
+Question: What is the v1 withdraw of Verify?
+Answer: 1.7–1.9 ms
+
+質問: 1.7BのQ4_K_M (約0.62〜0.73 B/p)は何ですか
+回答: 約 1.20 GB
+
+質問: Phase 3 拡張とは何ですか
+回答: 単体テストの自動生成、ガス消費量の推定、FORTE公式仕様を参照する知識基盤を追加。
+
+Question: What is D5?
+Answer: Registry committed via state_root (automatic) and via
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ストレージ: §4.3 の成長見積もりから ____。NVMe でなくてよい（現行も通常 SSD で問題なし）。
+回答: 最低 40GB SSD、推奨 80–100GB SSD
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（3B: 3.17+0.6 ≒ 3.8 GB、際どい）
+回答: Q8 推論: 〜3B まで
+
+質問: XServer VPSの拠点は何ですか
+回答: 国内
+
+Question: What is the total of ML-DSA-65 transfer?
+Answer: 12,351
+
+質問: 案C: 4台独立（推奨の最終形）の構成は何ですか
+回答: 独立ホスト4台×各1台、2社以上のプロバイダーに分散
+
+質問: 4BのQ8 (約1.03 B/p)は何ですか
+回答: 4.14 GB
+
+Question: What is the key material in policy payload (v1) of 29?
+Answer: asset ids (no keys)
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（二重署名 = equivocation、スラッシュ対象）。手順は「止める → 死を確認 → 転送 → 起動」の順を厳守。
+回答: 同一バリデータを2か所で同時に起動しない
+
+Question: Tell me about Why: the measured v1 cost structure
+Answer: One ML-DSA-65 transfer tx, canonical JSON (measured on this tree,
+
+Question: What is the v2 pool of Withdraw?
+Answer: full-amount payout, no change note (aux2 pinned to zero)
+
+Question: What is D2?
+Answer: Dispatch predicate: state.get("tx_format") == "slim-v2";
+
+Question: What is the key in v1 sender auth of 26?
+Answer: yes
+
+Question: What is the Ledger of WFYX?
+Answer: state["evm_balances"]
+
+質問: 1.7BのFP16 (2 B/p)は何ですか
+回答: 3.44 GB
+
+Question: What is Registration is the only writer.?
+Answer: Entries are never modified or
+
+Question: What is Impermanent loss?
+Answer: is inherent to constant-product pools: LPs can
+
+質問: 案C 到達（新規3台・最安寄り）の内訳は何ですか
+回答: ConoHa 4GB ×2 + Hetzner CX22 ×1（シンガポール）
+
+質問: 自動微分のBurn（Tracel AI）は何ですか
+回答: ◎（学習フレームワークとして一級。動的グラフ）
+
+質問: 案B: 2+1+1の短所は何ですか
+回答: 2台載せホストが単一障害点として残る（そのホストが落ちると止まる）。非対称で運用判断が複雑
+
+質問: 学習済みモデルの自動本番反映は禁止とは何ですか
+回答: registry 登録 → 評価結果の提示 → 人手承認 → FAP 側で明示的にモデル切替、の手順を必須とする。
+
+Question: Fill in the blank with the correct value: marginal ≈ 3.41 ms/tx → ____ (from ≈210;
+Answer: asymptote ≈ 290 TPS
+
+質問: Qwen2.5（Alibaba）の追加学習は何ですか
+回答: 可
+
+Question: What is FORTYX AI?
+Answer: (app/): open-weight base + LoRA adapters.
+
+質問: 案C 到達（新規3台・国内2社分散）の月額合計目安は何ですか
+回答: ¥7,898/月
+
+質問: LoRA 1.7B (FP16ベース)の活性化は何ですか
+回答: 約 1.0 GB
+
+Question: Tell me about Guardians vs MPC
+Answer: Guardian multi-signature approvals are separate, individually verifiable signatures.
+
+質問: Phase A: 分離と推論検証の完了条件の目安は何ですか
+回答: 推論が localhost で動き、実測 tok/s と RSS が記録される
+
+Question: Tell me about Tests
+Answer: tests/test_amm_20261118.py (15 tests): pool creation + registry
+
+質問: 1.7BのQ8 (約1.03 B/p)は何ですか
+回答: 1.77 GB
+
+Question: What is the total of SLH-DSA-SHA2-128s transfer?
+Answer: 16,245
+
+Question: What is the ×4 nodes on one host of (ii) registry?
+Answer: ≈274
+
+質問: 次の文の空欄に入る数値や値を答えてください:これに KVキャッシュ（2K〜8K コンテキストで約 0.1〜0.6 GB、モデル構成依存）と ____ が加わる。
+回答: ランタイム作業域 約 0.2〜0.4 GB
+
+Question: Fill in the blank with the correct value: 0.443 ≈ (1.52 + 0.83 + 0.24 + 0.39) × 0.443 ≈ ____ →
+Answer: 1.32 ms/tx
+
+Question: What is the Meaning of serving?
+Answer: The active generation
+
+Question: Tell me about Consensus demo vs production BFT
+Answer: fortress/network.py runs separate HTTP processes.
+
+Question: Tell me about Caps and capacities under (ii)
+Answer: The sync-page cap that made >70 tx/block unmeasurable in the
+
+質問: Hetzner Cloudのプランは何ですか
+回答: CX22（EU価格）
+
+質問: CPUとは何ですか
+回答: アイドルはほぼゼロだが、負荷は「同期・再プレイ・署名検証バースト」に集中する。
+
+質問: （参考）Gemma 4（Google、2026年）のライセンスは何ですか
+回答: Apache 2.0 に移行（二次情報）
+
+Question: What is the v1 of tx/block under 1,000,000 B cap?
+Answer: 80
+
+Question: What is the key in v1 sender auth of 20?
+Answer: yes
+
+質問: 次の文の空欄に入る数値や値を答えてください:- ____（1.5B: 3.08+0.5 ≒ 3.6 GB で予算内だが余裕小。1.7B は上限際どい）
+回答: FP16 推論: 〜1.5B が実用上限
+
+質問: 3Bの用途感は何ですか
+回答: バッチ・低頻度タスク向け
+
+Question: What is the (ii) registry, JSON+hex kept of guardian vote (each)?
+Answer: 6,688
+
+質問: Hetzner Cloudの円換算目安は何ですか
+回答: 約¥630
+
+Question: Fill in the blank with the correct value: - ____ Registration is staged and written only on overall tx
+Answer: D9
+
+Question: What is the kind of 30?
+Answer: amm_add_liquidity
+
+Question: What is the GB/day per node @ 100 TPS of (ii) registry?
+Answer: ≈69
+
+質問: 案D: バリデータ増設（5台/7台）の短所は何ですか
+回答: バリデータ集合の変更自体が別途オーナー承認と再ジェネシス級の作業を要する。本計画の範囲外（将来課題として §8 に記載）
+
+Question: What is the GB/day per node @ 100 TPS of (iii-b)?
+Answer: ≈36
+
+Question: What is the kind of 11?
+Answer: unstake
+
+質問: 帯域とは何ですか
+回答: BFT のゴシップはブロックと投票の交換で、現行トラフィック量では月間でも数GB級に収まる見込み。
+
+Question: Fill in the blank with the correct value: - Official selected initial supply: ____ on an explicitly created new research devnet only.
+Answer: 500,000,000 FYX
+
+Question: What is the kind of 13?
+Answer: delegate
+
+Question: What is the pk hex of ML-DSA-65 transfer + 1 guardian vote?
+Answer: 5,452/vote
+
+質問: さくらのVPSのvCPU / RAM / SSDは何ですか
+回答: 4 / 4GB / 200GB
+
+質問: 次の文の空欄に入る数値や値を答えてください:- 推論: Q4量子化で ____ 実行可能。実用速度が見込めるのは 0.6B〜1.7B級（約10〜40 tok/s）。3B〜4B級はバッチ・低頻度用途なら可。
+回答: 〜4B級まで
+
+Question: What is the v2 treatment of 25?
+Answer: auth → registry
+
+質問: モデル保存・読込のBurn（Tracel AI）は何ですか
+回答: ○（独自レコード形式 + safetensors/ONNX import あり）
+
+Question: What is the kind of 31?
+Answer: amm_remove_liquidity
+
+質問: 遅延増加の内容は何ですか
+回答: ホスト間 RTT が BFT ラウンドに加算され確定が遅くなる
+
+Question: What is the Gate of serving?
+Answer: —
+
+質問: 案0: 3+1（旧計画）の長所は何ですか
+回答: 追加費用ゼロで即着手可。侵害耐性も一歩前進
+
+Question: What is the v1 pool of Conservation?
+Answer: v_in = v_out + payout + fee, amounts < 2^32
+
+質問: VPS 実測スペックについて教えてください
+回答: 2026-11-28 21:06 JST、SSH 経由の読み取り専用コマンドで取得。
+
+質問: 案C: 4台独立（推奨の最終形）の長所は何ですか
+回答: ホスト単位の単一障害点を解消。プロバイダー分散で相関障害（同社全断）にも耐える。侵害時は1鍵のみ
+
+質問: 84aa1b4d… チェーン（genesis のみ）の保全先（VPS）は何ですか
+回答: ~/fortyx/old-chain-pre-ecdsa-20261128-201756/
+
+質問: 84aa1b4d… チェーン（genesis のみ）の内容は何ですか
+回答: ブロック0件（生産実績なし）
+
+Question: What is the key in v1 sender auth of 28?
+Answer: yes
+
+Question: Tell me about Genesis selection and dispatch
+Answer: fortress-core/src/core.rs) gains a keyword/parameter
+
+質問: Phase 4（任意）とは何ですか
+回答: node0 も移し、現行VPSはバリデータ役を引退（ダッシュボード/Explorer/EVM RPC 等のサービス役専用、または完全撤収）。
+
+Question: What is the v2 treatment of 22?
+Answer: as bridge_mint
+
+Question: What is the v1 pool of In-proof fee?
+Answer: yes (public)
+
+質問: LoRA 0.6Bの処理速度は何ですか
+回答: 約 20 tok/s（占有）/ 約 10 tok/s（共存）
+
+Question: Tell me about Domains (no cross-format replay)
+Answer: New constants, both languages, alongside the existing ones
+
+Question: Tell me about Admission (cheap pre-checks)
+Answer: Python fortress/admission.py::precheck_tx and Rust
+
+質問: ブロック番号の連続性とは何ですか
+回答: 新チェーンの height は旧チェーンの続きではない。
+
+Question: What is the total of ML-DSA-65 transfer + 2 guardian votes?
+Answer: 36,624
+
+質問: ノード RSS（アイドル時）の出典は何ですか
+回答: 2026-11-28 常駐実測（ps / 24h 安定性検証ベースライン）

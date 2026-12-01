@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/fai-guard",
+    "crates/fai-tokenizer",
+    "crates/fai-core",
+    "crates/fai-train",
+    "crates/fai-tokbench",
+]
+
+[profile.release]
+opt-level = 3

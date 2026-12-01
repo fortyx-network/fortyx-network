@@ -1,0 +1,19 @@
+{
+ "corpus": "UND",
+ "cases": [
+  {
+   "id": "u-live-return-program",
+   "corpus": "UND",
+   "kind": "program",
+   "program": "programs/u-live-return-program.json",
+   "producer": "mutation of c3-d3-program (PUT_RESOURCE removed from the returning branch; code_hash recomputed)",
+   "calls": [],
+   "expect": {
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "grounding": "UNDETERMINED (u-live-return): SPEC v0 does not state whether a verifier must reject a path that returns with a live resource local; all 4 compilers reject the equivalent source (see c5-d3-live-return) but no compiler can emit this program. Recorded only; NOT part of the standard.",
+   "notes": "record-only"
+  }
+ ]
+}

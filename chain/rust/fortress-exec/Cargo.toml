@@ -1,0 +1,20 @@
+[package]
+name = "fortress-exec"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX unified execution schedule (stage-2 Rust port of fortress/exec_engine.py + fortress/parallel_exec.py + the ShardedLedger receipt path): cross-shard receipt segments with synchronous settlement, key-level parallel wave segments, serial barriers. Outputs are byte-identical to canonical sequential execution with fortress-core::core::apply_tx. Research devnet only; Python remains the reference implementation."
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "fortress-exec-cli"
+path = "src/bin/fortress-exec-cli.rs"
+
+[dependencies]
+fortress-core = { path = "../fortress-core" }
+serde_json = "1"
+
+[profile.release]
+debug = false

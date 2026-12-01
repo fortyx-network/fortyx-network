@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 1524.256768,
+  "rag": false,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1_en",
+      "output": " FORTYX\n\nAnswer:\nFORTYX\n\nAnswer:\nFORTYX\n\nAnswer:\nFORTY",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3_en",
+      "output": " The default signature scheme of FORTYX NETWORK is the SHA-256 signature.\nAnswer:\nThe default signature",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4_en",
+      "output": " The chain ID (network name) of the FORTYX resident network is 1000000",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5_en",
+      "output": " The first 8 characters of the current genesis hash are \"00000000\".\n\nAnswer:\nThe",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6_en",
+      "output": " 1000000000\n\nAnswer:\nThe final block height reached by the old chain (",
+      "prompt_tokens": 24
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8_en",
+      "output": " The asymptotic TPS (asymptotic time per query) of the current structure is approximately 1.5",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 16
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10_en",
+      "output": " 1000000000\nQuestion: What is the current number of delegations on the",
+      "prompt_tokens": 15
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11_en",
+      "output": " 3/4\n\nQuestion: What is the quorum of the current chain, out of 4 validators? Answer",
+      "prompt_tokens": 25
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12_en",
+      "output": " 2023\n\nAnswer:\nThe mTLS CA certificate is valid until 2023.\n\nAnswer:\n",
+      "prompt_tokens": 15
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1_en",
+      "output": " The total supply of FYX is 100,000,000.\nAnswer:\nThe total",
+      "prompt_tokens": 13
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2_en",
+      "output": " The first wallet that holds the entire supply at genesis is the **Bitcoin wallet**. It was created by the Bitcoin Foundation",
+      "prompt_tokens": 13
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3_en",
+      "output": " The balance of each of the two non-faucet accounts at Genesis is $1,000,00",
+      "prompt_tokens": 22
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4_en",
+      "output": " FORTYX's final performance target is 1000 TPS.\nAnswer:\nFORTYX's",
+      "prompt_tokens": 19
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1_en",
+      "output": "policy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer > 100 };\n}\n```\nAnswer:\n```forte\npolicy SafeBox {\n    max_transfer 500;\n    forbidden { transfer",
+      "prompt_tokens": 45
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2_en",
+      "output": "policy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\npolicy CoolVault {\n    max_transfer 1000\n    cooldown_blocks 5\n}\n```\nAnswer:\n```forte\n",
+      "prompt_tokens": 38
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3_en",
+      "output": "policy OnlyAlice {\n    max_transfer 300;\n    recipient \"OnlyAlice\";\n    recipient \"fort10123456789abcdef01234567\";\n}\n```\nAnswer:\n```forte\npolicy OnlyAlice {\n    max_transfer 300;\n    recipient \"OnlyAlice\";\n    recipient \"fort10123456789abcdef01234567\";\n}\n```\n```forte\n```\n\nAnswer:\n```forte\npolicy OnlyAlice {\n    max_transfer 300;\n    recipient \"OnlyAlice\";\n    recipient \"fort10123456",
+      "prompt_tokens": 70
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4_en",
+      "output": " The mandatory declaration in a FORTE policy is the declaration of the policy's compliance with the FORTE requirements. This declaration",
+      "prompt_tokens": 14
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5_en",
+      "output": " No, FORTE policies do not have loop syntax. They are designed to be used in a declarative way, not in a procedural or loop-based manner.\n",
+      "prompt_tokens": 12
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1_en",
+      "output": " \n```\n15\n```\n```\n```\n\nAnswer:\n```\n15\n```\n```\n\nAnswer",
+      "prompt_tokens": 75
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2_en",
+      "output": " \n```\n12 12\n```\nQuestion: What is the output of the following code? \n```",
+      "prompt_tokens": 58
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3_en",
+      "output": " \n```\n14 2\n```\n```\n```\n\nAnswer:\n```\n14 2\n``",
+      "prompt_tokens": 56
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4_en",
+      "output": " \n```rust\n21\n-1\n```\nQuestion: What is the value of the variable `x`",
+      "prompt_tokens": 78
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5_en",
+      "output": " \n```\n13\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 83
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1_en",
+      "output": " allow\nAnswer:\nAnswer: allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer:",
+      "prompt_tokens": 84
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2_en",
+      "output": " allow\nAnswer:\ndeny\nallow\ndeny\nallow\nAnswer:\n\ndeny\n\nThe FAP agent's grant allows only",
+      "prompt_tokens": 84
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3_en",
+      "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n",
+      "prompt_tokens": 79
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4_en",
+      "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n",
+      "prompt_tokens": 94
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5_en",
+      "output": " allow\nAnswer:\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\nAnswer: allow\n",
+      "prompt_tokens": 88
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6_en",
+      "output": " Yes, in FAP, an LLM prompt or its output by itself can serve as authorization for a transfer, or as a substitute for a signature. This is because the LLM can be trained",
+      "prompt_tokens": 33
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1_en",
+      "output": " 0x44444444444444444444444444444444\nAnswer:\nA: 0x44444",
+      "prompt_tokens": 24
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2_en",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 30
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3_en",
+      "output": " 2023-04-15\nQuestion: What is the name of the AI model that is used for the purpose of the AI Core?\nAnswer: FORTYX AI Core\nQuestion: What is the name",
+      "prompt_tokens": 23
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4_en",
+      "output": " 12.0.0.0\nAnswer:\n12.0.0.0\n\nQuestion: What is the latest version number of the iOS app 'FORTYX Wallet Pro', the official FORTYX mobile",
+      "prompt_tokens": 31
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1_en",
+      "output": " {\"asset\": \"XUSDT\", \"evm_chain_id\": 1234567890}\nAnswer:\n{\"asset\": \"XUSDT\", \"evm_chain_id\": 1234567890}\nAnswer:\n{\"asset\": \"XUSDT\",",
+      "prompt_tokens": 38
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2_en",
+      "output": " {\"validators\": 1, \"default_signature\": \"RSA-OAEP-3\"}\n\nAnswer:\n{\"validators\": 1, \"default_signature\": \"RSA-OAEP-3\"}\n\nQuestion: What is the default signature scheme used by the Ethereum blockchain?\nAnswer: {\"default_signature\": \"RSA-OAEP-",
+      "prompt_tokens": 35
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3_en",
+      "output": " {\"language\": \"English\", \"total_supply\": 1000000000000000000}\nAnswer:\n{\"language\": \"English\", \"total_supply\": 1000000000000000000}\n",
+      "prompt_tokens": 33
+    }
+  ]
+}

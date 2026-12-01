@@ -1,0 +1,18 @@
+// FORTE v5: future intent only. NO FN-DSA signatures are accepted today.
+contract QuantumCompactVault {
+    signatures auto;
+    signatures compact_proof prefer fn_dsa_1024;
+    parallel auto;
+
+    state available: resource = 100;
+    state locked: resource = 0;
+    invariant (balance(available) + balance(locked) == 100);
+
+    pub view fn free_balance() -> u64 { return balance(available); }
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        let ticket: resource = take available(amount);
+        put ticket -> locked;
+        return balance(locked);
+    }
+}

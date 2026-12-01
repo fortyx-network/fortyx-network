@@ -1,0 +1,19 @@
+[package]
+name = "fortyx-ai-app"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX AI (applied track): Qwen3-0.6B local inference + LoRA specialization harness. Sandbox-only development; resource-guarded."
+license = "Apache-2.0"
+
+[dependencies]
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+tokenizers = "0.23"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+
+[profile.release]
+opt-level = 3

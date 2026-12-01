@@ -1,0 +1,50 @@
+[package]
+name = "fortress-node"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX validator node (stage-2/3 Rust port of fortress/network.py): wire-compatible BFT consensus + networking, mixed Python/Rust devnets, shadow mode, sustained bench. Research devnet only; Python remains the reference implementation."
+license = "MIT"
+
+[[bin]]
+name = "fortress-node"
+path = "src/main.rs"
+
+# v1.8.0: Ethereum JSON-RPC front end (separate process; shares the
+# validator/coordinator modules). See docs/EVM_V180_REPORT_20261118.md.
+[[bin]]
+name = "fortress-evm-rpc"
+path = "src/evm_rpc_main.rs"
+
+[[bin]]
+name = "fortress-zkx"
+path = "src/zkx_main.rs"
+
+[dependencies]
+fortress-core = { path = "../fortress-core" }
+fortress-exec = { path = "../fortress-exec" }
+fortress-evm = { path = "../fortress-evm" }
+fortress-p2p = { path = "../fortress-p2p" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+hex = "0.4"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+ml-dsa = "0.1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging"] }
+rustls-pemfile = "2"
+rcgen = "0.13"
+time = "0.3"
+serde_json = "1"
+aes-gcm = "0.10"
+scrypt = "0.11"
+rpassword = "7"
+zeroize = "1"
+
+[profile.release]
+debug = false
+
+# FORTYX v1.7.7: vendored libp2p-quic 0.14.0 with one transport change --
+# dial-only QUIC UDP sockets bind to the configured local address
+# (127.0.0.1 on loopback-only nodes) instead of 0.0.0.0. See
+# docs/P2P_QUIC_DIAL_BIND_20261118.md.
+[patch.crates-io]
+libp2p-quic = { path = "../vendor/libp2p-quic-0.14.0" }

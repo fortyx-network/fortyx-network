@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORTYX Explorer — FORTYX NETWORK</title>
+<meta name="description" content="FORTYX Explorer — FORTYX NETWORK research devnet のブロック・取引・アドレス・バリデータを閲覧できる専用エクスプローラー。">
+<link rel="canonical" href="https://fortyx-explorer.zerolayer-tools-01.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FORTYX NETWORK">
+<meta property="og:title" content="FORTYX Explorer — FORTYX NETWORK">
+<meta property="og:description" content="FORTYX Explorer — FORTYX NETWORK research devnet のブロック・取引・アドレス・バリデータを閲覧できる専用エクスプローラー。">
+<meta property="og:url" content="https://fortyx-explorer.zerolayer-tools-01.workers.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FORTYX Explorer — FORTYX NETWORK">
+<meta name="twitter:description" content="FORTYX Explorer — FORTYX NETWORK research devnet のブロック・取引・アドレス・バリデータを閲覧できる専用エクスプローラー。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FORTYX NETWORK","url":"https://fortyx-explorer.zerolayer-tools-01.workers.dev/","description":"FORTYX Explorer — FORTYX NETWORK research devnet のブロック・取引・アドレス・バリデータを閲覧できる専用エクスプローラー。","identifier":[{"@type":"PropertyValue","name":"chain_id","value":"fortress-local-devnet-10"},{"@type":"PropertyValue","name":"genesis_hash","value":"f3ff0538a119ad09b85ade47c9c96de85bc28e81da6fdc88a36c06c41cac4aa9"}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/explorer.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer navigation">
+    <div class="brand">
+      <img class="brand-logo" src="/assets/fortyx-coin.webp" alt="FORTYX coin">
+      <img class="brand-word" src="/assets/fortyx-wordmark.svg" alt="FORTYX NETWORK">
+      <small>DEDICATED EXPLORER</small>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group">
+        <div class="nav-group-head"><span data-i18n="exp.side.001">チェーン</span></div>
+        <a class="nav-item" href="#/" data-route="home"><span class="nav-icon">⌂</span><span data-i18n="exp.side.002">概要</span></a>
+        <a class="nav-item" href="#/blocks" data-route="blocks"><span class="nav-icon">▦</span><span data-i18n="exp.side.003">ブロック</span></a>
+        <a class="nav-item" href="#/txs" data-route="txs"><span class="nav-icon">⇄</span><span data-i18n="exp.side.004">トランザクション</span></a>
+        <a class="nav-item" href="#/address" data-route="address"><span class="nav-icon">◎</span><span data-i18n="exp.side.005">アドレス</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-head"><span data-i18n="exp.side.006">ネットワーク</span></div>
+        <a class="nav-item" href="#/validators" data-route="validators"><span class="nav-icon">♞</span><span data-i18n="exp.side.007">バリデータ / ステーキング</span></a>
+        <a class="nav-item" href="#/bridge" data-route="bridge"><span class="nav-icon">⛓</span><span data-i18n="exp.side.008">ブリッジ / STARKプール</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note">
+        <strong data-i18n="idx.common.006">研究用ネットワーク</strong>
+        <small data-i18n="exp.side.009">本番ネットではありません・実資産なし</small>
+      </div>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="sidebar" data-i18n-attr="aria-label:exp.top.001">☰</button>
+      <form class="searchbar" id="search-form" role="search">
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false" aria-label="ブロック高・ハッシュ・アドレス検索"
+               placeholder="ブロック高 / ハッシュ / アドレスで検索" data-i18n-attr="aria-label:exp.top.002;placeholder:exp.top.003">
+        <button type="submit" data-i18n="exp.top.004">検索</button>
+      </form>
+      <select id="lang-select" class="lang-select" aria-label="Language / 表示言語"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option></select>
+      <div class="top-status" id="top-status" data-i18n="exp.top.005">接続中…</div>
+    </header>
+    <div class="nogo-banner"><span data-i18n="exp.common.001">研究用ネットワークの専用エクスプローラーです。</span><span data-i18n="exp.common.002">本番ネットではないため、表示される資産・残高に実際の価値はありません。</span></div>
+    <main class="main" id="view" aria-live="polite">
+      <div class="loading"><div class="skl skl-lg"></div><div class="skl"></div><div class="skl"></div></div>
+    </main>
+    <footer class="footer" data-i18n="exp.footer.001">FORTYX NETWORK Dedicated Explorer — read-only, local snapshot index. Prover/秘密情報は表示しません。</footer>
+    <div class="footer-credit" data-i18n="exp.footer.002">Powered by FORTRESS</div>
+    <div class="footer-credit"><a href="/about">About / 概要（テキスト版）</a></div>
+  </div>
+</div>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/explorer.js"></script>
+</body>
+</html>

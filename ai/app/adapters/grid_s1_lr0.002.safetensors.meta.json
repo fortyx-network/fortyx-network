@@ -1,0 +1,25 @@
+{
+  "adapter_format": "F32 safetensors (LoRA A/B only, base frozen)",
+  "alpha": 16.0,
+  "base_model": "Qwen/Qwen3-0.6B (BF16 safetensors; block linears stored BF16 and cast per block at run time, embedding/norms F32 masters, all frozen)",
+  "best_eval_ppl": null,
+  "best_step": null,
+  "checksum": 14.517001867294312,
+  "eval_every": 0,
+  "lr": 0.002,
+  "rank": 8,
+  "seed": 42,
+  "seq_len": 64,
+  "steps": 8,
+  "target_modules": [
+    "q",
+    "k",
+    "v",
+    "o",
+    "gate",
+    "up",
+    "down"
+  ],
+  "train_loss_first": 4.274710655212402,
+  "train_loss_last": 3.978375196456909
+}

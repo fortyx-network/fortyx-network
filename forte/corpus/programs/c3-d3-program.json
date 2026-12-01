@@ -1,0 +1,83 @@
+{
+ "code_hash": "5ab7279a5ed893b00a1b97d71a07406468feb856ada16d5c3810014a6a7f43be",
+ "events": {},
+ "functions": {
+  "f": {
+   "code": [
+    [
+     "PUSH_UINT",
+     5
+    ],
+    [
+     "TAKE_RESOURCE",
+     "vault",
+     "t"
+    ],
+    [
+     "LOAD_ARG",
+     "flag"
+    ],
+    [
+     "IF",
+     [
+      [
+       "PUT_RESOURCE",
+       "t",
+       "other"
+      ],
+      [
+       "PUSH_UINT",
+       1
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     []
+    ],
+    [
+     "PUT_RESOURCE",
+     "t",
+     "other"
+    ],
+    [
+     "PUSH_UINT",
+     2
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "other",
+     "vault"
+    ],
+    "writes": [
+     "other",
+     "vault"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "flag": "bool"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [],
+ "name": "ProbeD3",
+ "state": {
+  "other": {
+   "initial": 0,
+   "type": "resource"
+  },
+  "vault": {
+   "initial": 10,
+   "type": "resource"
+  }
+ },
+ "version": 3
+}

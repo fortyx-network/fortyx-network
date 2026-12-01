@@ -1,0 +1,5160 @@
+{
+ "meta": {
+  "date": "2026-11-29",
+  "python": "Python 3.12.3",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "variant_sources_md5": {
+   "L1-1043": "db1124fe5f4ce02518f445115704ac0c",
+   "L1-1076": "0b66ceccfc947647477368d8e6c1e94e",
+   "SDK-1059": "887eee68bf45bb4bdab8d34171dffa47",
+   "SDK-2057": "e5b6bf0a25e1eedc155ae1a803686d4f",
+   "Rust-S forte.rs": "1b5d6533d787ebf8e2048a0a3a703e47",
+   "Rust-L forte.rs": "5cd9c597ebc0e2d50afa6db652589033",
+   "Rust-L json.rs": "8b0187923e7c35c88d811fcd0d6576cb"
+  },
+  "binaries_md5": {
+   "fortress-core-cli-rust-s": "a7cd69b456b8cb0bc07f9341d6a40665",
+   "forte-verify-l": "93276b539c6a16c68251f9b1373d8e8d",
+   "forte_runner": "99a3c8c480de65d688d832985969942c"
+  }
+ },
+ "cases": [
+  {
+   "id": "c1-secure-counter-v05",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "increment",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "L1-1076": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-1059": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-2057": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-S": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-L": "{\"events\":[],\"gas\":17,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": null,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "increment",
+     "expect": "fault",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "L1-1076": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-1059": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-2057": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-S": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-L": "{\"category\":\"require-failed\",\"status\":\"fault\"}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "L1-1076": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-1059": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-2057": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "Rust-S": {
+       "status": "fault",
+       "error": "{\"ok\":false,\"error\":\"require failed\"}"
+      },
+      "Rust-L": {
+       "status": "fault",
+       "error": "FORTE native VM: require failed"
+      }
+     }
+    },
+    {
+     "call": "set_paused",
+     "expect": "fault",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"category\":\"owner-only\",\"status\":\"fault\"}",
+      "L1-1076": "{\"category\":\"owner-only\",\"status\":\"fault\"}",
+      "SDK-1059": "{\"category\":\"owner-only\",\"status\":\"fault\"}",
+      "SDK-2057": "{\"category\":\"owner-only\",\"status\":\"fault\"}",
+      "Rust-S": "{\"category\":\"owner-only\",\"status\":\"fault\"}",
+      "Rust-L": "{\"category\":\"owner-only\",\"status\":\"fault\"}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "owner-only function"
+      },
+      "L1-1076": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "owner-only function"
+      },
+      "SDK-1059": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "owner-only function"
+      },
+      "SDK-2057": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "owner-only function"
+      },
+      "Rust-S": {
+       "status": "fault",
+       "error": "{\"ok\":false,\"error\":\"owner-only function\"}"
+      },
+      "Rust-L": {
+       "status": "fault",
+       "error": "FORTE native VM: owner-only function"
+      }
+     }
+    },
+    {
+     "call": "set_paused",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}",
+      "L1-1076": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}",
+      "SDK-1059": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}",
+      "SDK-2057": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}",
+      "Rust-S": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}",
+      "Rust-L": "{\"events\":[],\"gas\":2,\"return_value\":null,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":true}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": true
+       },
+       "gas": 2,
+       "return_value": null,
+       "events": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-linear-escrow-v08",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "available",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "L1-1076": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "SDK-1059": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "SDK-2057": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "Rust-S": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "Rust-L": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "escrow": 0,
+        "free": 100
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "escrow": 0,
+        "free": 100
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "L1-1076": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "SDK-1059": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "SDK-2057": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "Rust-S": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "Rust-L": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7}}],\"gas\":16,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "escrow": 7,
+        "free": 93
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "escrow": 7,
+        "free": 93
+       },
+       "gas": 16,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "fault",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "L1-1076": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-1059": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-2057": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-S": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-L": "{\"category\":\"require-failed\",\"status\":\"fault\"}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "L1-1076": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-1059": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-2057": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "Rust-S": {
+       "status": "fault",
+       "error": "{\"ok\":false,\"error\":\"require failed\"}"
+      },
+      "Rust-L": {
+       "status": "fault",
+       "error": "FORTE native VM: require failed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-forte-linear-v100",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "available",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "L1-1076": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "SDK-1059": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "SDK-2057": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "Rust-S": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}",
+      "Rust-L": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"escrow\":0,\"free\":100}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "escrow": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "escrow": 0,
+        "free": 100
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "escrow": 0,
+        "free": 100
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "L1-1076": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "SDK-1059": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "SDK-2057": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "Rust-S": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}",
+      "Rust-L": "{\"events\":[{\"event\":\"Locked\",\"fields\":{\"amount\":7,\"remaining\":93}}],\"gas\":18,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"escrow\":7,\"free\":93}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "escrow": 7
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "escrow": 7,
+        "free": 93
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "escrow": 7,
+        "free": 93
+       },
+       "gas": 18,
+       "return_value": 7,
+       "events": [
+        {
+         "event": "Locked",
+         "fields": {
+          "amount": 7,
+          "remaining": 93
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-forte-borrow-v130",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "supply",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}",
+      "L1-1076": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}",
+      "SDK-1059": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}",
+      "SDK-2057": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}",
+      "Rust-S": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}",
+      "Rust-L": "{\"events\":[],\"gas\":10,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"reserved\":0,\"total_calls\":0}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "reserved": 0,
+        "total_calls": 0
+       },
+       "gas": 10,
+       "return_value": 100,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}",
+      "L1-1076": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}",
+      "SDK-1059": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}",
+      "SDK-2057": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}",
+      "Rust-S": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}",
+      "Rust-L": "{\"events\":[],\"gas\":23,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"reserved\":7,\"total_calls\":1}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "reserved": 7,
+        "total_calls": 1
+       },
+       "gas": 23,
+       "return_value": 7,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "fault",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "L1-1076": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-1059": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-2057": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-S": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-L": "{\"category\":\"require-failed\",\"status\":\"fault\"}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "L1-1076": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-1059": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-2057": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "Rust-S": {
+       "status": "fault",
+       "error": "{\"ok\":false,\"error\":\"require failed\"}"
+      },
+      "Rust-L": {
+       "status": "fault",
+       "error": "FORTE native VM: require failed"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-forte-auto-v150",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "available",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}",
+      "L1-1076": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}",
+      "SDK-1059": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}",
+      "SDK-2057": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}",
+      "Rust-S": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}",
+      "Rust-L": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"free\":100,\"locked\":0}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "free": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}",
+      "L1-1076": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}",
+      "SDK-1059": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}",
+      "SDK-2057": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}",
+      "Rust-S": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}",
+      "Rust-L": "{\"events\":[],\"gas\":19,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"free\":93,\"locked\":7}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "free": 93,
+        "locked": 7
+       },
+       "gas": 19,
+       "return_value": 7,
+       "events": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-forte-compact-proof-v160",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "A0 survey §5: identical program JSON and code_hash across all 4 Python variants",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "free_balance",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}",
+      "L1-1076": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}",
+      "SDK-1059": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}",
+      "SDK-2057": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}",
+      "Rust-S": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}",
+      "Rust-L": "{\"events\":[],\"gas\":8,\"return_value\":100,\"status\":\"ok\",\"storage\":{\"available\":100,\"locked\":0}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "available": 100,
+        "locked": 0
+       },
+       "gas": 8,
+       "return_value": 100,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "lock",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}",
+      "L1-1076": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}",
+      "SDK-1059": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}",
+      "SDK-2057": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}",
+      "Rust-S": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}",
+      "Rust-L": "{\"events\":[],\"gas\":15,\"return_value\":7,\"status\":\"ok\",\"storage\":{\"available\":93,\"locked\":7}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "available": 93,
+        "locked": 7
+       },
+       "gas": 15,
+       "return_value": 7,
+       "events": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-guarded-treasury-v06",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "P1 corpus build measurement: all 4 Python compilers reject this example with 'invalid or reserved identifier balance' (the example names a function `balance`); consistent with A0 counting only 6 compilable L1 examples",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "invalid or reserved identifier balance",
+     "category": "identifier"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "invalid or reserved identifier balance",
+     "category": "identifier"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "invalid or reserved identifier balance",
+     "category": "identifier"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "invalid or reserved identifier balance at offset 372",
+     "category": "identifier"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c1-portable-counter",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "plain contract FORTE using only SPEC v0 core features; cross-variant agreement measured at P1 corpus build time",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "increment",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "L1-1076": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-1059": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-2057": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-S": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-L": "{\"events\":[{\"event\":\"Changed\",\"fields\":{\"halted\":false,\"value\":5}}],\"gas\":27,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "value": 5,
+          "halted": false
+         }
+        }
+       ]
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "value": 5,
+          "halted": false
+         }
+        }
+       ]
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "value": 5,
+          "halted": false
+         }
+        }
+       ]
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "value": 5,
+          "halted": false
+         }
+        }
+       ]
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "halted": false,
+          "value": 5
+         }
+        }
+       ]
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 27,
+       "return_value": 5,
+       "events": [
+        {
+         "event": "Changed",
+         "fields": {
+          "halted": false,
+          "value": 5
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "call": "increment",
+     "expect": "fault",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "L1-1076": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-1059": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "SDK-2057": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-S": "{\"category\":\"require-failed\",\"status\":\"fault\"}",
+      "Rust-L": "{\"category\":\"require-failed\",\"status\":\"fault\"}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "L1-1076": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-1059": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "SDK-2057": {
+       "status": "fault",
+       "error_type": "ContractFault",
+       "error": "FORTE require failed"
+      },
+      "Rust-S": {
+       "status": "fault",
+       "error": "{\"ok\":false,\"error\":\"require failed\"}"
+      },
+      "Rust-L": {
+       "status": "fault",
+       "error": "FORTE native VM: require failed"
+      }
+     }
+    },
+    {
+     "call": "increment",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "L1-1076": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-1059": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-2057": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-S": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-L": "{\"events\":[],\"gas\":17,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 17,
+       "return_value": 5,
+       "events": []
+      }
+     }
+    },
+    {
+     "call": "current",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "L1-1076": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-1059": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "SDK-2057": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-S": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}",
+      "Rust-L": "{\"events\":[],\"gas\":6,\"return_value\":5,\"status\":\"ok\",\"storage\":{\"count\":5,\"paused\":false}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "count": 5,
+        "paused": false
+       },
+       "gas": 6,
+       "return_value": 5,
+       "events": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-offline-asset-receiver",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "plain contract FORTE using only SPEC v0 core features; cross-variant agreement measured at P1 corpus build time",
+   "expect": {
+    "compile": "accept",
+    "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980",
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "0a8a322355e3b020606c7a8cb192c6761e1b94969333ee1d739d903b9046e980"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true,
+   "execute": [
+    {
+     "call": "total",
+     "expect": "ok",
+     "unanimous": true,
+     "outcomes": {
+      "L1-1043": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}",
+      "L1-1076": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}",
+      "SDK-1059": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}",
+      "SDK-2057": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}",
+      "Rust-S": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}",
+      "Rust-L": "{\"events\":[],\"gas\":6,\"return_value\":0,\"status\":\"ok\",\"storage\":{\"reserve\":0}}"
+     },
+     "detail": {
+      "L1-1043": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      },
+      "L1-1076": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      },
+      "SDK-1059": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      },
+      "SDK-2057": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      },
+      "Rust-S": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      },
+      "Rust-L": {
+       "status": "ok",
+       "storage": {
+        "reserve": 0
+       },
+       "gas": 6,
+       "return_value": 0,
+       "events": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1-offline-asset-sender",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "send source syntax exists only in SDK-2057 (SPEC v0 §11 E1); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "df41c8e3f4ce4008c0a177fe6c91d59c4c9ccd89bb9373b7aa6881da556f0303"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c1-portable-references",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "helper/reference types exist only in SDK-2057 (SPEC v0 §11 E3/E4); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c1-portable-mutable-state",
+   "corpus": "C1",
+   "kind": "source",
+   "grounding": "helper/reference types exist only in SDK-2057 (SPEC v0 §11 E3/E4); chain-standard acceptance of the emitted instructions is per FORTE_SPEC_V0 §9.2/§11",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got helper",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "83b76d6f491cb7423703bbd1559dccce50d6996ea08152709848840cc13e4602"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c3-secure-counter-v05",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-linear-escrow-v08",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-forte-linear-v100",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-forte-borrow-v130",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-forte-auto-v150",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-forte-compact-proof-v160",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "A0 §5 + SPEC v0 §5: canonical programs of versions 1-5 must verify on the chain standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-d1-program",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.3 D1: Rust-S rejects unreachable instructions; L1 compilers can emit such programs",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": false
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c3-d3-program",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.3 D3: resident chain accepts the relaxed branch-merge form",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c3-send-program",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.2/§11 E1: SEND_RESOURCE (v3) is part of the chain acceptance standard",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": false
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c3-tamper-codehash",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.2: verifiers recompute code_hash",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "compiled program hash mismatch",
+     "category": "other"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-tamper-missing-events-key",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §5: version 2 programs require the events key",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-tamper-version-up",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §5: version 2 requires events/invariants keys the v1 program does not carry",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "malformed program",
+     "category": "other"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-tamper-version-opcode",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.2: TAKE_RESOURCE is not a version-2 opcode",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "forbidden or malformed opcode",
+     "category": "opcode"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-tamper-recomputed-typebreak",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "SPEC v0 §9.2: with a valid code_hash the verifier's own type/stack simulation must still reject (STORE_STATE of a u64 value into a bool field)",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c3-recomputed-valid",
+   "corpus": "C3",
+   "kind": "program",
+   "grounding": "control case: proves the recompute procedure used for c3-tamper-recomputed-typebreak is correct",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c5-d1-straight",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §9.3 D1: the resident chain (Rust-S) rejects unreachable instructions; spec §9.1 code_hash identity is not the standard",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "93269409cb25b0875eefe21312cdfa5ba76a5ad89bedb3e71e3e7eb8a22616e9"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "93269409cb25b0875eefe21312cdfa5ba76a5ad89bedb3e71e3e7eb8a22616e9"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "unreachable statement after guaranteed return",
+     "category": "unreachable"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unreachable statement after guaranteed return",
+     "category": "unreachable"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c5-d1-branch",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §9.3 D1 (branch form)",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "ad8d4587df7cc4af245ac662130a37b5fa4bcd21153113faad202c159798bb9b"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "ad8d4587df7cc4af245ac662130a37b5fa4bcd21153113faad202c159798bb9b"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "unreachable statement after guaranteed return",
+     "category": "unreachable"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unreachable statement after guaranteed return",
+     "category": "unreachable"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "unreachable instruction after guaranteed return",
+     "category": "unreachable"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c5-d1-control",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "a statement after an if whose branch returns is reachable; `terminated` requires a guaranteed return on the path (Rust-S forte.rs)",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "8a6d5ad4a9b9e5a3e8a485abb95b3b089b8828feb34db29bc495e1d7e77132b3"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "8a6d5ad4a9b9e5a3e8a485abb95b3b089b8828feb34db29bc495e1d7e77132b3"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "8a6d5ad4a9b9e5a3e8a485abb95b3b089b8828feb34db29bc495e1d7e77132b3"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "8a6d5ad4a9b9e5a3e8a485abb95b3b089b8828feb34db29bc495e1d7e77132b3"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c5-d2-view-take",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §9.3 D2 + §2.5: view functions cannot take/move resources (all implementations reject; only the failing stage differs)",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "view cannot move assets",
+     "category": "view-restriction"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "view cannot move assets",
+     "category": "view-restriction"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "view function cannot take resources",
+     "category": "view-restriction"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "view function cannot take resources",
+     "category": "view-restriction"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-d2-view-move",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §2.5 view restrictions",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "view function cannot move resources",
+     "category": "view-restriction"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "view function cannot move resources",
+     "category": "view-restriction"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "view function cannot move resources",
+     "category": "view-restriction"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "view function cannot move resources",
+     "category": "view-restriction"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-d3-asym",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §9.3 D3: resident chain runs the relaxed branch-merge rule (first_continues)",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "linear resource must be consumed on all branches",
+     "category": "linear-branch-merge"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "linear resource must be consumed on all branches",
+     "category": "linear-branch-merge"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "5ab7279a5ed893b00a1b97d71a07406468feb856ada16d5c3810014a6a7f43be"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "linear branch ownership mismatch",
+     "category": "linear-branch-merge"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": false
+  },
+  {
+   "id": "c5-d3-sym",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "A0 §5 probe: accepted by all 4 variants with identical code_hash",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "8add769a6ba36026114d107f44af2772185a6213bed1681628828b01db0b824a"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "8add769a6ba36026114d107f44af2772185a6213bed1681628828b01db0b824a"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "8add769a6ba36026114d107f44af2772185a6213bed1681628828b01db0b824a"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "8add769a6ba36026114d107f44af2772185a6213bed1681628828b01db0b824a"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c5-send-source",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §11 E1: send syntax is SDK-2057 only; the emitted SEND_RESOURCE program is a chain-standard case (see C3)",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "unsupported statement send",
+     "category": "send-resource"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "12629acf3705763055e7f6319436919ff0366ea1f45588beaf18747056d52a77"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "effect manifest mismatch",
+     "category": "effects-mismatch"
+    }
+   },
+   "verify_unanimous": false
+  },
+  {
+   "id": "c5-linear-unconsumed",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §4.2: a function must not end with a live resource local",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-linear-double-put",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §4.2: a consumed local cannot be put twice",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "put must consume one live resource into resource state",
+     "category": "linear-double-consume"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "put must consume one live resource into resource state",
+     "category": "linear-double-consume"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "put must consume one live resource into resource state",
+     "category": "linear-double-consume"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "put must consume one live resource (unknown or already moved) at offset 172",
+     "category": "linear-double-consume"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-borrow-write-shared",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §4.1: writes are forbidden inside a shared borrow block",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "cannot mutate state while immutably borrowed: count",
+     "category": "borrow-rule"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "cannot mutate state while immutably borrowed: count",
+     "category": "borrow-rule"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "cannot mutate state while immutably borrowed: count",
+     "category": "borrow-rule"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "cannot mutate state while immutably borrowed: count",
+     "category": "borrow-rule"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-borrow-mut-view",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §4.1: view functions cannot use borrow_mut",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "view cannot take exclusive borrow",
+     "category": "view-restriction"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "view cannot take exclusive borrow",
+     "category": "view-restriction"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "view cannot take exclusive borrow",
+     "category": "view-restriction"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "view cannot take exclusive borrow",
+     "category": "view-restriction"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-missing-return",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §2.4: every path of a value-returning function must return",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "typed function must return on every path",
+     "category": "return-rule"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "typed function must return on every path",
+     "category": "return-rule"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "typed function must return on every path",
+     "category": "return-rule"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "typed function must return on every path",
+     "category": "return-rule"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-type-mismatch",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §3: state assignment is type-checked",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "state assignment type mismatch",
+     "category": "type-error"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "state assignment type mismatch at offset 87",
+     "category": "type-error"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-unknown-name",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "SPEC v0 §3: undeclared names are rejected",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "unknown identifier/literal missing",
+     "category": "unknown-name"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "unknown identifier/literal missing",
+     "category": "unknown-name"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "unknown identifier/literal missing",
+     "category": "unknown-name"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "unknown identifier/literal missing at offset 85",
+     "category": "unknown-name"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c5-d3-live-return",
+   "corpus": "C5",
+   "kind": "source",
+   "grounding": "UNDETERMINED: whether a path may return while a resource local is still live is not stated in SPEC v0 and was not measured in A0; recorded only, not part of the standard (see undetermined/u-live-return) ",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "linear resource must be consumed before return",
+     "category": "linear-unconsumed"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-fields-32",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: state fields <= 32",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "87c7574575804f7b66ba87f217bf4609c45f943819f110f35b236dd9cbb6cbe6"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "87c7574575804f7b66ba87f217bf4609c45f943819f110f35b236dd9cbb6cbe6"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "87c7574575804f7b66ba87f217bf4609c45f943819f110f35b236dd9cbb6cbe6"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "87c7574575804f7b66ba87f217bf4609c45f943819f110f35b236dd9cbb6cbe6"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-fields-33",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: state fields <= 32",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many state fields",
+     "category": "limit-fields"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many state fields",
+     "category": "limit-fields"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many state fields",
+     "category": "limit-fields"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many state fields",
+     "category": "limit-fields"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-functions-24",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: functions <= 24",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "ff9805001fcbe11214c6671ed398c4002955f3fb05bb907a943151fb62a3e34c"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "ff9805001fcbe11214c6671ed398c4002955f3fb05bb907a943151fb62a3e34c"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "ff9805001fcbe11214c6671ed398c4002955f3fb05bb907a943151fb62a3e34c"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "ff9805001fcbe11214c6671ed398c4002955f3fb05bb907a943151fb62a3e34c"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-functions-25",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: functions <= 24",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many functions",
+     "category": "limit-functions"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many functions",
+     "category": "limit-functions"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many functions",
+     "category": "limit-functions"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many functions",
+     "category": "limit-functions"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-params-8",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: params <= 8 per function",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "d4c0abe4f6b11cea1bf3ecfc2c249e8644ecac524c76e95c1d0e3cd07d377609"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "d4c0abe4f6b11cea1bf3ecfc2c249e8644ecac524c76e95c1d0e3cd07d377609"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "d4c0abe4f6b11cea1bf3ecfc2c249e8644ecac524c76e95c1d0e3cd07d377609"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "d4c0abe4f6b11cea1bf3ecfc2c249e8644ecac524c76e95c1d0e3cd07d377609"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-params-9",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: params <= 8 per function",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many parameters",
+     "category": "limit-params"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many parameters",
+     "category": "limit-params"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many parameters",
+     "category": "limit-params"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many parameters",
+     "category": "limit-params"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-events-16",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: events <= 16",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "4c965be82c275931939694304a0d718f73bef40980bbce3dc1fd1f31f6a33cf4"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "4c965be82c275931939694304a0d718f73bef40980bbce3dc1fd1f31f6a33cf4"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "4c965be82c275931939694304a0d718f73bef40980bbce3dc1fd1f31f6a33cf4"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "4c965be82c275931939694304a0d718f73bef40980bbce3dc1fd1f31f6a33cf4"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-events-17",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: events <= 16",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many event declarations",
+     "category": "limit-events"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many event declarations",
+     "category": "limit-events"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many event declarations",
+     "category": "limit-events"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many event declarations",
+     "category": "limit-events"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-event-fields-6",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: event fields <= 6",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "004857586d6010349b5ce6e1d3d3a065392c4fc72a8b1bbfab0e32b098608dd6"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "004857586d6010349b5ce6e1d3d3a065392c4fc72a8b1bbfab0e32b098608dd6"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "004857586d6010349b5ce6e1d3d3a065392c4fc72a8b1bbfab0e32b098608dd6"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "004857586d6010349b5ce6e1d3d3a065392c4fc72a8b1bbfab0e32b098608dd6"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-event-fields-7",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: event fields <= 6",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many event fields",
+     "category": "limit-events"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many event fields",
+     "category": "limit-events"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many event fields",
+     "category": "limit-events"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many event fields",
+     "category": "limit-events"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-invariants-16",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: invariants <= 16",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "2d8cdc8b648d5854d9b6109b86eca8ab204529e037a4d98da5a65fe9308c860f"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "2d8cdc8b648d5854d9b6109b86eca8ab204529e037a4d98da5a65fe9308c860f"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "2d8cdc8b648d5854d9b6109b86eca8ab204529e037a4d98da5a65fe9308c860f"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "2d8cdc8b648d5854d9b6109b86eca8ab204529e037a4d98da5a65fe9308c860f"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-invariants-17",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: invariants <= 16",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too many invariants",
+     "category": "limit-invariants"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too many invariants",
+     "category": "limit-invariants"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too many invariants",
+     "category": "limit-invariants"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too many invariants",
+     "category": "limit-invariants"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-nesting-5",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: nesting depth <= 5",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "625f5b1ed0dcb5730d2392f75b06a570064cd28c195b2cbe535b55b32ec6f082"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "625f5b1ed0dcb5730d2392f75b06a570064cd28c195b2cbe535b55b32ec6f082"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "625f5b1ed0dcb5730d2392f75b06a570064cd28c195b2cbe535b55b32ec6f082"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "625f5b1ed0dcb5730d2392f75b06a570064cd28c195b2cbe535b55b32ec6f082"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-nesting-6",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: nesting depth <= 5",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "too deeply nested",
+     "category": "limit-nesting"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "too deeply nested",
+     "category": "limit-nesting"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "too deeply nested",
+     "category": "limit-nesting"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "too deeply nested",
+     "category": "limit-nesting"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-ident-64",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: identifiers <= 64 chars",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "31f4d1785b7ade69fbdd08a54ede7d7f3505301934dc6844a079a7f006c4ccb6"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "31f4d1785b7ade69fbdd08a54ede7d7f3505301934dc6844a079a7f006c4ccb6"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "31f4d1785b7ade69fbdd08a54ede7d7f3505301934dc6844a079a7f006c4ccb6"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "31f4d1785b7ade69fbdd08a54ede7d7f3505301934dc6844a079a7f006c4ccb6"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-ident-65",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: identifiers <= 64 chars",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "invalid or reserved identifier fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "category": "identifier"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "invalid or reserved identifier fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "category": "identifier"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "invalid or reserved identifier fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "category": "identifier"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "invalid or reserved identifier fxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx at offset 23",
+     "category": "identifier"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-source-32768",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: source <= 32,768 bytes",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "1785ade9b17face0ea24d3868249a391c5b6ab0b4770b2b2d9fcfddac886c46c"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "1785ade9b17face0ea24d3868249a391c5b6ab0b4770b2b2d9fcfddac886c46c"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "1785ade9b17face0ea24d3868249a391c5b6ab0b4770b2b2d9fcfddac886c46c"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "1785ade9b17face0ea24d3868249a391c5b6ab0b4770b2b2d9fcfddac886c46c"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-source-32769",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: source <= 32,768 bytes",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "FORTE source too large",
+     "category": "source-size-limit"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "FORTE source too large",
+     "category": "source-size-limit"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "FORTE source too large",
+     "category": "source-size-limit"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "FORTE source too large",
+     "category": "source-size-limit"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-instructions-512",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: instructions <= 512 (calibrated count=512 via L1-1043)",
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "accept",
+     "code_hash": "b3823ee0e8bca87555631a9472183e9fc3ee4d81507836c9ba04a501535a9428"
+    },
+    "L1-1076": {
+     "status": "accept",
+     "code_hash": "b3823ee0e8bca87555631a9472183e9fc3ee4d81507836c9ba04a501535a9428"
+    },
+    "SDK-1059": {
+     "status": "accept",
+     "code_hash": "b3823ee0e8bca87555631a9472183e9fc3ee4d81507836c9ba04a501535a9428"
+    },
+    "SDK-2057": {
+     "status": "accept",
+     "code_hash": "b3823ee0e8bca87555631a9472183e9fc3ee4d81507836c9ba04a501535a9428"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-instructions-513",
+   "corpus": "C6",
+   "kind": "source",
+   "grounding": "SPEC v0 §10: instructions <= 512 (calibrated count=513 via L1-1043)",
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "instruction budget exceeded",
+     "category": "instruction-limit"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "instruction budget exceeded",
+     "category": "instruction-limit"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "instruction budget exceeded",
+     "category": "instruction-limit"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "instruction budget exceeded",
+     "category": "instruction-limit"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "c6-stack-64",
+   "corpus": "C6",
+   "kind": "program",
+   "grounding": "SPEC v0 §10: operand stack <= 64; fixture is a view function whose code pushes N values then folds them with ADD (effects manifest empty)",
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "accept"
+    },
+    "L1-1076": {
+     "status": "accept"
+    },
+    "SDK-1059": {
+     "status": "accept"
+    },
+    "SDK-2057": {
+     "status": "accept"
+    },
+    "Rust-S": {
+     "status": "accept"
+    },
+    "Rust-L": {
+     "status": "accept"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "c6-stack-65",
+   "corpus": "C6",
+   "kind": "program",
+   "grounding": "SPEC v0 §10: operand stack <= 64; fixture is a view function whose code pushes N values then folds them with ADD (effects manifest empty)",
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "stack overflow",
+     "category": "stack-limit"
+    }
+   },
+   "rust_s_matches_standard": true,
+   "verify_unanimous": true
+  },
+  {
+   "id": "policy-v04-guard",
+   "corpus": "POLICY",
+   "kind": "source",
+   "grounding": "policy FORTE (SPEC v0 §1.3) is a separate language profile; inclusion in conformance targets is undecided (survey G7 / decision J5). A0 §3.1: contract compilers reject policy syntax.",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer at offset 102",
+     "category": "unsupported-construct"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "policy-vault",
+   "corpus": "POLICY",
+   "kind": "source",
+   "grounding": "policy FORTE (SPEC v0 §1.3) is a separate language profile; inclusion in conformance targets is undecided (survey G7 / decision J5). A0 §3.1: contract compilers reject policy syntax.",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer at offset 101",
+     "category": "unsupported-construct"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "policy-allowlist-template",
+   "corpus": "POLICY",
+   "kind": "source",
+   "grounding": "policy FORTE (SPEC v0 §1.3) is a separate language profile; inclusion in conformance targets is undecided (survey G7 / decision J5). A0 §3.1: contract compilers reject policy syntax.",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer at offset 105",
+     "category": "unsupported-construct"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "policy-guardian-template",
+   "corpus": "POLICY",
+   "kind": "source",
+   "grounding": "policy FORTE (SPEC v0 §1.3) is a separate language profile; inclusion in conformance targets is undecided (survey G7 / decision J5). A0 §3.1: contract compilers reject policy syntax.",
+   "expect": {
+    "compile": null,
+    "code_hash": null,
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "compile": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer",
+     "category": "unsupported-construct"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "expected fn, got max_transfer at offset 190",
+     "category": "unsupported-construct"
+    }
+   },
+   "compile_program_identical": true,
+   "verify": {
+    "L1-1043": {
+     "status": "n/a"
+    },
+    "L1-1076": {
+     "status": "n/a"
+    },
+    "SDK-1059": {
+     "status": "n/a"
+    },
+    "SDK-2057": {
+     "status": "n/a"
+    },
+    "Rust-S": {
+     "status": "n/a"
+    },
+    "Rust-L": {
+     "status": "n/a"
+    }
+   },
+   "verify_unanimous": null
+  },
+  {
+   "id": "u-live-return-program",
+   "corpus": "UND",
+   "kind": "program",
+   "grounding": "UNDETERMINED (u-live-return): SPEC v0 does not state whether a verifier must reject a path that returns with a live resource local; all 4 compilers reject the equivalent source (see c5-d3-live-return) but no compiler can emit this program. Recorded only; NOT part of the standard.",
+   "expect": {
+    "verify_standard": null,
+    "unanimous": null
+   },
+   "verify": {
+    "L1-1043": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    },
+    "L1-1076": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    },
+    "SDK-1059": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    },
+    "SDK-2057": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    },
+    "Rust-S": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    },
+    "Rust-L": {
+     "status": "reject",
+     "error": "invalid return type",
+     "category": "return-rule"
+    }
+   },
+   "verify_unanimous": true
+  }
+ ]
+}

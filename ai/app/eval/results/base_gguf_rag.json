@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 2000.764928,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1",
+      "output": " そのティッカーは、FORTYX NETWORKのティッカー（ティッカー）です。\n\n---\n\n",
+      "prompt_tokens": 317
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2",
+      "output": " 2026-11-28\n\n---\nAfter starting and initializing the local network, deploy the policy",
+      "prompt_tokens": 313
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3",
+      "output": " そのネットワークは、**SHA-256**で署名方式进行します。\n\n回答: そのネット",
+      "prompt_tokens": 244
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4",
+      "output": " フォート ネットワーク（FORTYX NETWORK）（ネットワーク名）\n\n---\n\n### 6",
+      "prompt_tokens": 504
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5",
+      "output": " `f3ff0538`\n\n## 2. state_root\n| 世代 | state_root | ",
+      "prompt_tokens": 758
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6",
+      "output": " 1579\n\n### 質問: 旧チェーン（v1.8.1世代",
+      "prompt_tokens": 468
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7",
+      "output": " 1000000000\n\n### 2.1 現在の証",
+      "prompt_tokens": 344
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8",
+      "output": " 215 TPS\n\n## 3. 段階目標ごとの構造変更候補",
+      "prompt_tokens": 633
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9",
+      "output": " 1トランザクションあたり 1,000,000 バイト\n\n---\n\n回答",
+      "prompt_tokens": 455
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10",
+      "output": " 0\n\n### 1.4 計画 v2 の「投票力均等が前提」ゲ",
+      "prompt_tokens": 760
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11",
+      "output": " 3\n\n### 1.3 クォーラム観点の故障許容（前提の",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12",
+      "output": " 3650年\n\n### 6.3 mTLS 証明書の SAN 再�",
+      "prompt_tokens": 613
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1",
+      "output": " 500,000,000\n\n### 質問: FYXの総",
+      "prompt_tokens": 872
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2",
+      "output": " 3世代とも同一であるため、3ファイル（faucet / alice / bob）も両再ジェ",
+      "prompt_tokens": 913
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3",
+      "output": " 300,000,000\n\n### 質問の文の理解\n質",
+      "prompt_tokens": 759
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4",
+      "output": " 10,000 TPS\n\n---\n\n回答: 10,000 TPS\n\n---\n\n",
+      "prompt_tokens": 449
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1",
+      "output": "contract SafeBox {\n    max_transfer 500;\n    let max_safe_amount: u64 = 25;\n    let earliest_height: u64 = 2;\n    let enabled: bool = true;\n    require (enabled && amount <= max_transfer);\n    require (block_height >= earliest_height);\n    require (sender_balance >= amount && fee == 1);\n}\n```\n```forte\n```\n```forte\ncontract SafeBox {\n    max_transfer 500;\n    let max_safe_amount: u64 = 25;\n    let earliest_height: u64 = 2;\n    let enabled: bool = true;\n    require (",
+      "prompt_tokens": 310
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2",
+      "output": "contract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n    name \"CoolVault\";\n}\n```\n\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n    name \"CoolVault\";\n}\n```\n\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n    name \"CoolVault\";\n}\n```\n\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n    name \"CoolVault\";\n}\n```\n\n```forte\ncontract CoolVault {\n    max_transfer 1000",
+      "prompt_tokens": 246
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3",
+      "output": "max_transfer: 300\nguardian_threshold: 1000000000\nguardian: OnlyAlice\n```\n```forte\nmax_transfer: 300\nguardian_threshold: 1000000000\nguardian: OnlyAlice\n```\n```forte\nmax_transfer: 300\nguardian_threshold: 1000000000\nguardian: OnlyAlice\n```\n```forte\nmax_transfer: 300\nguardian_threshold: 1000000000\nguardian: OnlyAlice\n```\n",
+      "prompt_tokens": 268
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4",
+      "output": " その必須の宣言は「**「FORTYX AI」の独自ブランドを掲げる計画",
+      "prompt_tokens": 466
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5",
+      "output": " はい、ループ構文はFORTEポリシーに含まれています。\n理由: FORTEポリシーはループ構文を含",
+      "prompt_tokens": 467
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1",
+      "output": " __________\n___\n\nA: __________\n___\n\nA: __________\n___\n\nA: __________\n___\n\nA:",
+      "prompt_tokens": 255
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2",
+      "output": " 2 10\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 238
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3",
+      "output": " `14 2`\n```\n```\n```\n```\n```\n```\n```\n```\n```\n",
+      "prompt_tokens": 237
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4",
+      "output": " __________\n___\n\nA: ____\n___\n\nB: ____\n___\n\nC: ____\n___\n\nD: ____\n___\n\n",
+      "prompt_tokens": 324
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5",
+      "output": " __________\nAnswer:\n```\n30\n```\nAnswer:\n```\n30\n```\nAnswer:\n``",
+      "prompt_tokens": 329
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1",
+      "output": " 許可\n\n## 結論: FAPのエージェントのgrantは、対象",
+      "prompt_tokens": 803
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2",
+      "output": " 拒否\n\n## 回答: 拒否\n\n理由: その呼び出しは、エ",
+      "prompt_tokens": 381
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3",
+      "output": " もし\n\n---\n\n### 2. オーナー指示 2026-11-",
+      "prompt_tokens": 795
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4",
+      "output": " 「許可」\n\n## 1. FAPの完成を優先\n- 実LLMによるE2",
+      "prompt_tokens": 810
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5",
+      "output": " 拒否\n\n## 2. FAPのエージェントのgrantは、対象コ",
+      "prompt_tokens": 801
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6",
+      "output": " はい、FAPでは、LLMのプロンプトや出力そのものが、送金の承認や署名の代わりになります。\n質問: FAPでは",
+      "prompt_tokens": 728
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1",
+      "output": " 20261128-201756\n\n---\n\n**回答の説明**:\n- フォントのレイヤー2は、FORTYXの公式レイヤー1",
+      "prompt_tokens": 664
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2",
+      "output": " 1.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 982
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3",
+      "output": " 2023年10月29日\n\n### 2.3 モデル構成\n### 2.3 モデル構成\nモデル構成は以下の通りです。\n- モ",
+      "prompt_tokens": 666
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4",
+      "output": " 2.0.1.1\n### なぜその番号が2.0.1.1なのか？\nA. 2.0.1.1 は、FORTYXの公式モバイルアプリ",
+      "prompt_tokens": 611
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1",
+      "output": " {\"asset\": \"0x1234567890\", \"evm_chain_id\": 913702}\nAnswer:\n{\"asset\": \"0x1234567890\", \"evm_chain_id\": 913702}\n\n",
+      "prompt_tokens": 391
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2",
+      "output": " {\"validators\": 10, \"default_signature\": \"ecdsa\"}\n### 1.2 1.1 の記述の理解\n- 1.1 の記述の理解は、投票力の決まり方の理解に集中。\n- 1.2 の記述の理解は",
+      "prompt_tokens": 483
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3",
+      "output": " {\"language\": \"FORTE\", \"total_supply\": 500000000}\nAnswer:\n\n{\"language\": \"FORTE\", \"total_supply\": 500000000} \n\nAnswer:\n\n{\"language\": \"FORTE\", \"total_supply\": 500",
+      "prompt_tokens": 421
+    }
+  ]
+}

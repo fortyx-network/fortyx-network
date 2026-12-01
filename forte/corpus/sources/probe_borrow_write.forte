@@ -1,0 +1,8 @@
+contract ProbeBorrowWrite {
+  state count: u64 = 0;
+  pub fn f() {
+    borrow count {
+      set count = 1;
+    }
+  }
+}

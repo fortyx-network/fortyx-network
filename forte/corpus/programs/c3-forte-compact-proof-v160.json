@@ -1,0 +1,124 @@
+{
+ "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94",
+ "compact_proof": "prefer_fn_dsa_1024",
+ "events": {},
+ "functions": {
+  "free_balance": {
+   "code": [
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "available"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "available"
+    ],
+    "writes": []
+   },
+   "mode": "view",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "lock": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "TAKE_RESOURCE",
+     "available",
+     "ticket"
+    ],
+    [
+     "PUT_RESOURCE",
+     "ticket",
+     "locked"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "locked"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "available",
+     "locked"
+    ],
+    "writes": [
+     "available",
+     "locked"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [
+  [
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "available"
+   ],
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "locked"
+   ],
+   [
+    "ADD"
+   ],
+   [
+    "PUSH_UINT",
+    100
+   ],
+   [
+    "EQ"
+   ],
+   [
+    "REQUIRE"
+   ]
+  ]
+ ],
+ "name": "QuantumCompactVault",
+ "parallel": "auto",
+ "signatures": "auto",
+ "state": {
+  "available": {
+   "initial": 100,
+   "type": "resource"
+  },
+  "locked": {
+   "initial": 0,
+   "type": "resource"
+  }
+ },
+ "version": 5
+}

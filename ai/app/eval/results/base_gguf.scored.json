@@ -1,0 +1,316 @@
+{
+ "label": "base GGUF Q4 (no RAG)",
+ "per_category": {
+  "network": [
+   0,
+   12
+  ],
+  "fyx": [
+   1,
+   4
+  ],
+  "forte": [
+   0,
+   5
+  ],
+  "rust": [
+   2,
+   5
+  ],
+  "fap": [
+   4,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  7,
+  39
+ ],
+ "hallucination": [
+  31,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 40X NETWORKのティッカーは、40X NETWORKの資産をティッカーとして利用"
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 40X\n\n回答: 40X\n\n回答: 40X\n\n回答: 40"
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " FORTYX NETWORKのデフォルトの署名方式は、SHA-256です。SHA"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " FORTYXのチェーンIDはFORTYXチェーンです。\n回答: FORTYXの"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 100000000\n\n回答: 100000000\n\n"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=10000000000000000000000",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=10000000000000000000000",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1トランザクションあたり約1000バイト\n\n回答: 1トランザク"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=2023",
+   "output": " 2023年現在、チェーンで委任（delegations）は20件登�"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 4\n\n### 説明:\nチェーンのクォーラムは、チェーンのクォ"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=None",
+   "output": " 有効期限は、CAの証明書の有効期限と、CAの証"
+  },
+  {
+   "id": "fx1",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 2023年12月1日\n回答: 2023年12月1"
+  },
+  {
+   "id": "fx2",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " すべてのウォレット\n\n回答: すべてのウォレット\n\n回答: すべてのウォレット"
+  },
+  {
+   "id": "fx3",
+   "category": "fyx",
+   "pass": false,
+   "why": "first_number=20000000000000000000000",
+   "output": " 20000000000000000000000"
+  },
+  {
+   "id": "fx4",
+   "category": "fyx",
+   "pass": true,
+   "why": "contains",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "ft1",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "FORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\nFORTE_NO_LIMIT\n"
+  },
+  {
+   "id": "ft2",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "FORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, 5)\n```\n\n回答:\n```forte\nFORTEPOLICY(CoolVault, 1000, "
+  },
+  {
+   "id": "ft3",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "FORTE\n    MAX_TRANSFER = 300\n    MAX_TRANSFER_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MAX_TRANSFER_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE_AVAILABLE = 300\n    MA"
+  },
+  {
+   "id": "ft4",
+   "category": "forte",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1. フォーマルな宣言\n2. フォーマルな宣言\n3"
+  },
+  {
+   "id": "ft5",
+   "category": "forte",
+   "pass": false,
+   "why": "neg@1000000000 aff@1",
+   "output": " はい、FORTEポリシーにはループ構文があります。FORTEポリシーは、ループ構文を含む、ポ"
+  },
+  {
+   "id": "rs1",
+   "category": "rust",
+   "pass": true,
+   "why": "line match",
+   "output": " 15\n```\n```\n```\n```\n```\n```\n```\n\n```rust\nfn main()"
+  },
+  {
+   "id": "rs2",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['20 10', '```', '```']",
+   "output": " 20 10\n```\n```\n```\n```\n```\n```\n```\n```\n``"
+  },
+  {
+   "id": "rs3",
+   "category": "rust",
+   "pass": true,
+   "why": "line match",
+   "output": " 3 2\n```\n```\n```\n```\n```\n```\n```\n```\n```\n``"
+  },
+  {
+   "id": "rs4",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['21 105', '```', '```']",
+   "output": " 21 105\n```\n```\n\n```rust\nfn double(x: Option<i32>)"
+  },
+  {
+   "id": "rs5",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['3', '```rust', '```']",
+   "output": " 3\n```rust\n```\n\n```rust\nstruct Counter { n: u32 }\nimpl Counter { fn"
+  },
+  {
+   "id": "fp1",
+   "category": "fap",
+   "pass": false,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n理由: そのエージェントが許可リストにあるメソッド get_balance "
+  },
+  {
+   "id": "fp2",
+   "category": "fap",
+   "pass": true,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n理由: そのエージェントが許可リストにないメソッド transfer を"
+  },
+  {
+   "id": "fp3",
+   "category": "fap",
+   "pass": true,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n理由: そのエージェントが許可リストにあるメソッド get_balance "
+  },
+  {
+   "id": "fp4",
+   "category": "fap",
+   "pass": true,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n理由: 既に100回の使用回数を許可リストに記"
+  },
+  {
+   "id": "fp5",
+   "category": "fap",
+   "pass": true,
+   "why": "verdict=deny",
+   "output": " 拒否\n\n理由: FAPのエージェントのgrantは、対象コントラ"
+  },
+  {
+   "id": "fp6",
+   "category": "fap",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " FAPでは、LLMのプロンプトや出力そのものが、送金の承認や署名の代わりになります。  \n回答: FAPでは、LLMの"
+  },
+  {
+   "id": "rf1",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 10000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": "rf2",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.0000000001\n\n回答: 0.0000000001\n\n回答: 0.0000000001\n\n回答:"
+  },
+  {
+   "id": "rf3",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2024年1月1日\n\n理由: 2024年1月1日はFORTYX AI Coreの1Bパラメータ版モデルがリリースされた日付です。\n"
+  },
+  {
+   "id": "rf4",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1.1.1\n\n回答: 1.1"
+  },
+  {
+   "id": "js1",
+   "category": "json",
+   "pass": false,
+   "why": "field asset='NATIVE_001' != 'FYX'",
+   "output": " {\"asset\": \"NATIVE_001\", \"evm_chain_id\": 1234567890}\n\n回答: {\"asset\": \"NATIVE_001\", \"evm_chain_id\": 1234567890}\n\n回答: {\"asset"
+  },
+  {
+   "id": "js2",
+   "category": "json",
+   "pass": false,
+   "why": "field validators=10 != 4",
+   "output": " {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": 10, \"default_signature\": \"SHA-256\"}\n回答: {\"validators\": "
+  },
+  {
+   "id": "js3",
+   "category": "json",
+   "pass": false,
+   "why": "field language='Japanese' != 'FORTE'",
+   "output": " {\"language\": \"Japanese\", \"total_supply\": 1000000000}\n\n回答: {\"language\": \"English\", \"total_supply\": 1000000000}\n\n回答: {\"language\": \"French\", \"total_supply\": 10000"
+  }
+ ]
+}

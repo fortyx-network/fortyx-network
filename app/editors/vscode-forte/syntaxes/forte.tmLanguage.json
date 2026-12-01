@@ -1,0 +1,11 @@
+{
+  "scopeName": "source.forte",
+  "patterns": [
+    {"name":"comment.line.double-slash.forte", "match":"//.*$"},
+    {"name":"keyword.control.forte", "match":"\\b(contract|state|fn|pub|view|require|if|else|return|invariant|let|set|emit|event|take|put|move|invoke|borrow|borrow_mut)\\b"},
+    {"name":"storage.type.forte", "match":"\\b(u64|bool|address|resource)\\b"},
+    {"name":"constant.language.forte", "match":"\\b(true|false)\\b"},
+    {"name":"constant.numeric.forte", "match":"\\b[0-9]+\\b"},
+    {"name":"string.quoted.double.forte", "begin":"\"", "end":"\""}
+  ]
+}

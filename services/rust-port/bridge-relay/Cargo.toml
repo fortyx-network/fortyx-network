@@ -1,0 +1,29 @@
+[workspace]
+
+[package]
+name = "fortress-bridge-relay"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX Solana bridge public-relay services: the validator attestation service (loopback, policy-gated ML-DSA signing for the internal bridge) and the bridge relay (intent registry, lock/burn tracking, internal mint/release submission, Solana mint relay). Research devnet only -- no real assets."
+license = "MIT"
+
+[lib]
+name = "fortress_bridge_relay"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bridge-attester"
+path = "src/bin/bridge-attester.rs"
+
+[[bin]]
+name = "bridge-relay"
+path = "src/bin/bridge-relay.rs"
+
+[dependencies]
+fortress-core = { path = "../../../chain/rust/fortress-core" }
+fortress-bridge-tools = { path = "../bridge-tools" }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+
+[profile.release]
+debug = false

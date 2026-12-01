@@ -1,0 +1,22 @@
+[package]
+name = "fortyx-sepolia-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "Lab coordinator for the FORTYX <-> Ethereum Sepolia bridge (TESTNET ONLY). Observes finalized ETH locks, enforces the two-layer attestation policy, mints/burns wETH on the lab chain and submits attested releases."
+license = "MIT"
+
+[dependencies]
+k256 = { version = "0.13", features = ["ecdsa"] }
+sha3 = "0.10"
+ed25519-dalek = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-pemfile = "2"
+
+[[bin]]
+name = "sepolia-bridge"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

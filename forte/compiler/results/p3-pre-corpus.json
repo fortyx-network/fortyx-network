@@ -1,0 +1,200 @@
+{
+ "A1": [],
+ "A2": [],
+ "A3": [],
+ "A4": [],
+ "A6": [],
+ "differential": [
+  "c1-portable-references: status mine=reject sdk=accept",
+  "c1-portable-mutable-state: status mine=reject sdk=accept"
+ ],
+ "cases": {
+  "c1-secure-counter-v05": {
+   "p2_status": "accept"
+  },
+  "c1-linear-escrow-v08": {
+   "p2_status": "accept"
+  },
+  "c1-forte-linear-v100": {
+   "p2_status": "accept"
+  },
+  "c1-forte-borrow-v130": {
+   "p2_status": "accept"
+  },
+  "c1-forte-auto-v150": {
+   "p2_status": "accept"
+  },
+  "c1-forte-compact-proof-v160": {
+   "p2_status": "accept"
+  },
+  "c1-guarded-treasury-v06": {
+   "p2_status": "reject"
+  },
+  "c1-portable-counter": {
+   "p2_status": "accept"
+  },
+  "c1-offline-asset-receiver": {
+   "p2_status": "accept"
+  },
+  "c1-offline-asset-sender": {
+   "p2_status": "accept",
+   "differential": []
+  },
+  "c1-portable-references": {
+   "p2_status": "reject",
+   "differential": [
+    "status mine=reject sdk=accept"
+   ]
+  },
+  "c1-portable-mutable-state": {
+   "p2_status": "reject",
+   "differential": [
+    "status mine=reject sdk=accept"
+   ]
+  },
+  "c3-secure-counter-v05": {},
+  "c3-linear-escrow-v08": {},
+  "c3-forte-linear-v100": {},
+  "c3-forte-borrow-v130": {},
+  "c3-forte-auto-v150": {},
+  "c3-forte-compact-proof-v160": {},
+  "c3-d1-program": {},
+  "c3-d3-program": {},
+  "c3-send-program": {},
+  "c3-tamper-codehash": {},
+  "c3-tamper-missing-events-key": {},
+  "c3-tamper-version-up": {},
+  "c3-tamper-version-opcode": {},
+  "c3-tamper-recomputed-typebreak": {},
+  "c3-recomputed-valid": {},
+  "c5-d1-straight": {
+   "p2_status": "reject"
+  },
+  "c5-d1-branch": {
+   "p2_status": "reject"
+  },
+  "c5-d1-control": {
+   "p2_status": "accept"
+  },
+  "c5-d2-view-take": {
+   "p2_status": "reject"
+  },
+  "c5-d2-view-move": {
+   "p2_status": "reject"
+  },
+  "c5-d3-asym": {
+   "p2_status": "accept"
+  },
+  "c5-d3-sym": {
+   "p2_status": "accept"
+  },
+  "c5-send-source": {
+   "p2_status": "accept",
+   "differential": []
+  },
+  "c5-linear-unconsumed": {
+   "p2_status": "reject"
+  },
+  "c5-linear-double-put": {
+   "p2_status": "reject"
+  },
+  "c5-borrow-write-shared": {
+   "p2_status": "reject"
+  },
+  "c5-borrow-mut-view": {
+   "p2_status": "reject"
+  },
+  "c5-missing-return": {
+   "p2_status": "reject"
+  },
+  "c5-type-mismatch": {
+   "p2_status": "reject"
+  },
+  "c5-unknown-name": {
+   "p2_status": "reject"
+  },
+  "c5-d3-live-return": {
+   "p2_status": "reject",
+   "differential": []
+  },
+  "c6-fields-32": {
+   "p2_status": "accept"
+  },
+  "c6-fields-33": {
+   "p2_status": "reject"
+  },
+  "c6-functions-24": {
+   "p2_status": "accept"
+  },
+  "c6-functions-25": {
+   "p2_status": "reject"
+  },
+  "c6-params-8": {
+   "p2_status": "accept"
+  },
+  "c6-params-9": {
+   "p2_status": "reject"
+  },
+  "c6-events-16": {
+   "p2_status": "accept"
+  },
+  "c6-events-17": {
+   "p2_status": "reject"
+  },
+  "c6-event-fields-6": {
+   "p2_status": "accept"
+  },
+  "c6-event-fields-7": {
+   "p2_status": "reject"
+  },
+  "c6-invariants-16": {
+   "p2_status": "accept"
+  },
+  "c6-invariants-17": {
+   "p2_status": "reject"
+  },
+  "c6-nesting-5": {
+   "p2_status": "accept"
+  },
+  "c6-nesting-6": {
+   "p2_status": "reject"
+  },
+  "c6-ident-64": {
+   "p2_status": "accept"
+  },
+  "c6-ident-65": {
+   "p2_status": "reject"
+  },
+  "c6-source-32768": {
+   "p2_status": "accept"
+  },
+  "c6-source-32769": {
+   "p2_status": "reject"
+  },
+  "c6-instructions-512": {
+   "p2_status": "accept"
+  },
+  "c6-instructions-513": {
+   "p2_status": "reject"
+  },
+  "c6-stack-64": {},
+  "c6-stack-65": {},
+  "policy-v04-guard": {
+   "p2_status": "reject",
+   "differential": []
+  },
+  "policy-vault": {
+   "p2_status": "reject",
+   "differential": []
+  },
+  "policy-allowlist-template": {
+   "p2_status": "reject",
+   "differential": []
+  },
+  "policy-guardian-template": {
+   "p2_status": "reject",
+   "differential": []
+  },
+  "u-live-return-program": {}
+ }
+}

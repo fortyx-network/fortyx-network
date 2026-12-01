@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"function": "available", "args": {}, "return": 100, "state": {"free": 100, "locked": 0}},
+    {"function": "lock", "args": {"amount": 7}, "return": 7, "state": {"free": 93, "locked": 7}},
+    {"function": "available", "args": {}, "return": 93},
+    {"function": "lock", "args": {"amount": 100}, "expect_error": true, "error_contains": "require failed"},
+    {"function": "lock", "args": {"amount": 3}, "return": 10, "state": {"free": 90, "locked": 10}},
+    {"function": "available", "args": {}, "return": 90}
+  ]
+}

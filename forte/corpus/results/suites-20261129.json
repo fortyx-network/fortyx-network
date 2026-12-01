@@ -1,0 +1,68 @@
+{
+ "l1-97": {
+  "raw_tail": "\nE   RuntimeError: OpenSSL operation failed: Error initializing ML-DSA-65 context\nE   40776F0D92730000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)\n___________ test_offchain_pq_attestation_is_valid_and_purpose_bound ____________\ntests/test_forte_verified_v170.py:95: in test_offchain_pq_attestation_is_valid_and_purpose_bound\n    pq = new_wallet(ML)\n         ^^^^^^^^^^^^^^\nfortress/crypto.py:138: in new_wallet\n    private, public = _new_pq_wallet(algorithm)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\nfortress/crypto.py:94: in _new_pq_wallet\n    priv = _openssl([\"genpkey\", \"-algorithm\", algorithm], timeout=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nfortress/crypto.py:89: in _openssl\n    raise RuntimeError(\"OpenSSL operation failed: \" + result.stderr.decode(errors=\"replace\")[:300])\nE   RuntimeError: OpenSSL operation failed: Error initializing ML-DSA-65 context\nE   40778FACBC740000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)\n______________ test_verified_auto_uses_real_pq_concurrent_backend ______________\ntests/test_forte_verified_v170.py:128: in test_verified_auto_uses_real_pq_concurrent_backend\n    owners = [new_wallet(ML) for _ in range(4)]\n              ^^^^^^^^^^^^^^\nfortress/crypto.py:138: in new_wallet\n    private, public = _new_pq_wallet(algorithm)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\nfortress/crypto.py:94: in _new_pq_wallet\n    priv = _openssl([\"genpkey\", \"-algorithm\", algorithm], timeout=40)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nfortress/crypto.py:89: in _openssl\n    raise RuntimeError(\"OpenSSL operation failed: \" + result.stderr.decode(errors=\"replace\")[:300])\nE   RuntimeError: OpenSSL operation failed: Error initializing ML-DSA-65 context\nE   40379FB2BA7D0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)\n=========================== short test summary info ============================\nFAILED tests/test_forte_auto_v150.py::test_signer_identity_remains_pinned - R...\nFAILED tests/test_forte_auto_v150.py::test_v4_deploy_requires_pq_and_call_with_pq\nFAILED tests/test_forte_auto_v150.py::test_four_pq_transactions_auto_parallel_matches_serial\nFAILED tests/test_forte_auto_v150.py::test_auto_signed_transaction_keeps_account_identity_and_domain\nFAILED tests/test_forte_compact_v160.py::test_deploy_v5_requires_ml_signature_and_stores_manifest\nFAILED tests/test_forte_verified_v170.py::test_offchain_pq_attestation_is_valid_and_purpose_bound\nFAILED tests/test_forte_verified_v170.py::test_verified_auto_uses_real_pq_concurrent_backend\n7 failed, 166 passed in 5.82s\n\n",
+  "passed": 166,
+  "failed": 7,
+  "skipped": 0,
+  "errors": 0,
+  "failed_tests": [
+   {
+    "test": "tests/test_forte_auto_v150.py::test_signer_identity_remains_pinned",
+    "reason": "E   4067FEE5077C0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_auto_v150.py::test_v4_deploy_requires_pq_and_call_with_pq",
+    "reason": "E   40A766E0CE720000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_auto_v150.py::test_four_pq_transactions_auto_parallel_matches_serial",
+    "reason": "E   40E7E90144720000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_auto_v150.py::test_auto_signed_transaction_keeps_account_identity_and_domain",
+    "reason": "E   402789B2D37F0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_compact_v160.py::test_deploy_v5_requires_ml_signature_and_stores_manifest",
+    "reason": "E   40776F0D92730000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_verified_v170.py::test_offchain_pq_attestation_is_valid_and_purpose_bound",
+    "reason": "E   40778FACBC740000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   },
+   {
+    "test": "tests/test_forte_verified_v170.py::test_verified_auto_uses_real_pq_concurrent_backend",
+    "reason": "E   40379FB2BA7D0000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:../crypto/evp/evp_fetch.c:386:Global default library context, Algorithm (ML-DSA-65 : 0), Properties (<null>)",
+    "environment": true
+   }
+  ],
+  "env_failures": 7,
+  "semantic_failures": 0
+ },
+ "stage4-17": {
+  "raw_tail": ".................                                                        [100%]\n17 passed in 0.54s\n\n",
+  "passed": 17,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "failed_tests": [],
+  "env_failures": 0,
+  "semantic_failures": 0
+ },
+ "sdk-core": {
+  "raw_tail": "................................................................... [ 45%]\n............................................................... [ 87%]\n..................                                                       [100%]\n148 passed, 14 subtests passed in 3.24s\n\n",
+  "passed": 148,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "failed_tests": [],
+  "env_failures": 0,
+  "semantic_failures": 0
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "corpus": "C6",
+ "cases": [
+  {
+   "id": "c6-fields-32",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-fields-32.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: state fields <= 32",
+   "notes": ""
+  },
+  {
+   "id": "c6-fields-33",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-fields-33.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: state fields <= 32",
+   "notes": ""
+  },
+  {
+   "id": "c6-functions-24",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-functions-24.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: functions <= 24",
+   "notes": ""
+  },
+  {
+   "id": "c6-functions-25",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-functions-25.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: functions <= 24",
+   "notes": ""
+  },
+  {
+   "id": "c6-params-8",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-params-8.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: params <= 8 per function",
+   "notes": ""
+  },
+  {
+   "id": "c6-params-9",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-params-9.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: params <= 8 per function",
+   "notes": ""
+  },
+  {
+   "id": "c6-events-16",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-events-16.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: events <= 16",
+   "notes": ""
+  },
+  {
+   "id": "c6-events-17",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-events-17.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: events <= 16",
+   "notes": ""
+  },
+  {
+   "id": "c6-event-fields-6",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-event-fields-6.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: event fields <= 6",
+   "notes": ""
+  },
+  {
+   "id": "c6-event-fields-7",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-event-fields-7.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: event fields <= 6",
+   "notes": ""
+  },
+  {
+   "id": "c6-invariants-16",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-invariants-16.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: invariants <= 16",
+   "notes": ""
+  },
+  {
+   "id": "c6-invariants-17",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-invariants-17.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: invariants <= 16",
+   "notes": ""
+  },
+  {
+   "id": "c6-nesting-5",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-nesting-5.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: nesting depth <= 5",
+   "notes": ""
+  },
+  {
+   "id": "c6-nesting-6",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-nesting-6.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: nesting depth <= 5",
+   "notes": ""
+  },
+  {
+   "id": "c6-ident-64",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-ident-64.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: identifiers <= 64 chars",
+   "notes": ""
+  },
+  {
+   "id": "c6-ident-65",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-ident-65.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: identifiers <= 64 chars",
+   "notes": ""
+  },
+  {
+   "id": "c6-source-32768",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-source-32768.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: source <= 32,768 bytes",
+   "notes": ""
+  },
+  {
+   "id": "c6-source-32769",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-source-32769.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: source <= 32,768 bytes",
+   "notes": ""
+  },
+  {
+   "id": "c6-instructions-512",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-instructions-512.forte",
+   "calls": [],
+   "expect": {
+    "compile": "accept",
+    "code_hash": null,
+    "verify_standard": "accept",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: instructions <= 512 (calibrated count=512 via L1-1043)",
+   "notes": ""
+  },
+  {
+   "id": "c6-instructions-513",
+   "corpus": "C6",
+   "kind": "source",
+   "source": "sources/c6-instructions-513.forte",
+   "calls": [],
+   "expect": {
+    "compile": "reject",
+    "code_hash": null,
+    "verify_standard": "reject",
+    "unanimous": null
+   },
+   "initial_storage": null,
+   "grounding": "SPEC v0 §10: instructions <= 512 (calibrated count=513 via L1-1043)",
+   "notes": ""
+  },
+  {
+   "id": "c6-stack-64",
+   "corpus": "C6",
+   "kind": "program",
+   "program": "programs/c6-stack-64.json",
+   "producer": "hand-built fixture (builder)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "accept",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §10: operand stack <= 64; fixture is a view function whose code pushes N values then folds them with ADD (effects manifest empty)",
+   "notes": ""
+  },
+  {
+   "id": "c6-stack-65",
+   "corpus": "C6",
+   "kind": "program",
+   "program": "programs/c6-stack-65.json",
+   "producer": "hand-built fixture (builder)",
+   "calls": [],
+   "expect": {
+    "verify_standard": "reject",
+    "unanimous": true
+   },
+   "grounding": "SPEC v0 §10: operand stack <= 64; fixture is a view function whose code pushes N values then folds them with ADD (effects manifest empty)",
+   "notes": ""
+  }
+ ]
+}

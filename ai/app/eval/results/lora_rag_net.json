@@ -1,0 +1,93 @@
+{
+  "adapter": "adapters/final_qa.safetensors",
+  "backend": "lora",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 2250.6496,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1",
+      "output": " 0.500000000000000000000",
+      "prompt_tokens": 317
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2",
+      "output": " 0.5.1.1.1.1.1.1.1.1.1.1",
+      "prompt_tokens": 313
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3",
+      "output": " 次の文の空欄に入る数値や値を答えてください:- 1.4",
+      "prompt_tokens": 244
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4",
+      "output": " 0.0.0.0: 0.0.0.0: 0.0.0",
+      "prompt_tokens": 504
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5",
+      "output": " `f3ff0538a119ad09b85ade47c9c",
+      "prompt_tokens": 758
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6",
+      "output": " 1579 まで\n\n質問: チェーンの「トランジーナー」",
+      "prompt_tokens": 468
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7",
+      "output": " 1.5-2.5 TPS\n\n質問: 次の文の空欄に入る数",
+      "prompt_tokens": 344
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8",
+      "output": " 126 TPS\n\n質問: 次の文の空欄に入る数値や�",
+      "prompt_tokens": 633
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9",
+      "output": " 1バイト/トランザクション\n\n質問: 次の文の空欄に入る数",
+      "prompt_tokens": 455
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10",
+      "output": " 0件\n\n質問: チェーンの状態（2026-11-2",
+      "prompt_tokens": 760
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11",
+      "output": " 3台\n\n質問: フルフローアダプタの実装は何ですか\n回答",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12",
+      "output": " 2036-11-25\n\n質問: 次の文の空欄に入る",
+      "prompt_tokens": 613
+    }
+  ]
+}

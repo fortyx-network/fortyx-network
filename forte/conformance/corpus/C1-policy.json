@@ -1,0 +1,77 @@
+[
+ {
+  "id": "C1-POLICY-forte_v04_guard",
+  "corpus": "C1-policy",
+  "kind": "compile",
+  "basis": "SPEC v0 section 1(a): policy FORTE (v0.4) is a separate language; the contract compiler does not accept policy syntax (A0 measured). Owner decision J5: policy FORTE is a separate profile, not part of the contract corpus pass criteria.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "parse"
+  },
+  "source": "// FORTE v0.4: a typed, executable on-chain policy (not general EVM code)\ncontract ParallelSafe {\n    max_transfer 100;\n    let max_safe_amount: u64 = 25;\n    let earliest_height: u64 = 2;\n    let enabled: bool = true;\n    require (enabled && amount <= max_safe_amount);\n    require (block_height >= earliest_height);\n    require (sender_balance >= amount && fee == 1);\n}\n",
+  "tags": [
+   "policy-profile"
+  ]
+ },
+ {
+  "id": "C1-POLICY-guarded_treasury_v06",
+  "corpus": "C1-policy",
+  "kind": "compile",
+  "basis": "SPEC v0 section 1(a): policy FORTE (v0.4) is a separate language; the contract compiler does not accept policy syntax (A0 measured). Owner decision J5: policy FORTE is a separate profile, not part of the contract corpus pass criteria.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "parse"
+  },
+  "source": "// FORTE v0.6: typed return values, events, effect-safe views, invariants.\n// Never use this example for real money: it tracks only an internal counter.\ncontract GuardedTreasury {\n    state reserve: u64 = 100;\n    state maximum: u64 = 1000;\n    state paused: bool = false;\n\n    invariant (reserve <= maximum);\n\n    event Reduced(by: u64, remaining: u64);\n\n    pub view fn balance() -> u64 {\n        return reserve;\n    }\n\n    pub view fn is_paused() -> bool {\n        return paused;\n    }\n\n    pub fn reduce(by: u64) -> u64 {\n        require (!paused && by > 0 && reserve >= by);\n        set reserve = reserve - by;\n        emit Reduced(by, reserve);\n        return reserve;\n    }\n\n    fn pause() {\n        set paused = true;\n    }\n}\n",
+  "tags": [
+   "policy-profile"
+  ]
+ },
+ {
+  "id": "C1-POLICY-allowlist_template",
+  "corpus": "C1-policy",
+  "kind": "compile",
+  "basis": "SPEC v0 section 1(a): policy FORTE (v0.4) is a separate language; the contract compiler does not accept policy syntax (A0 measured). Owner decision J5: policy FORTE is a separate profile, not part of the contract corpus pass criteria.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "parse"
+  },
+  "source": "// Replace the sample address with a real devnet wallet's fort1 address.\ncontract RestrictedTreasury {\n  max_transfer 100;\n  allow_recipient \"fort10000000000000000000000000000000000000000\";\n}\n",
+  "tags": [
+   "policy-profile"
+  ]
+ },
+ {
+  "id": "C1-POLICY-guardian_template",
+  "corpus": "C1-policy",
+  "kind": "compile",
+  "basis": "SPEC v0 section 1(a): policy FORTE (v0.4) is a separate language; the contract compiler does not accept policy syntax (A0 measured). Owner decision J5: policy FORTE is a separate profile, not part of the contract corpus pass criteria.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "parse"
+  },
+  "source": "// Replace each PLACEHOLDER with the PUBLIC KEY hex of a newly generated wallet.\n// Do not paste your private keys. This template cannot compile until edited.\ncontract HighSecurityVault {\n  max_transfer 100;\n  guardian_threshold 2;\n  guardian ed25519-demo \"PASTE_GUARD1_PUBLIC_KEY_HEX\";\n  guardian ed25519-demo \"PASTE_GUARD2_PUBLIC_KEY_HEX\";\n  guardian ed25519-demo \"PASTE_GUARD3_PUBLIC_KEY_HEX\";\n}\n",
+  "tags": [
+   "policy-profile"
+  ]
+ },
+ {
+  "id": "C1-POLICY-vault",
+  "corpus": "C1-policy",
+  "kind": "compile",
+  "basis": "SPEC v0 section 1(a): policy FORTE (v0.4) is a separate language; the contract compiler does not accept policy syntax (A0 measured). Owner decision J5: policy FORTE is a separate profile, not part of the contract corpus pass criteria.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "parse"
+  },
+  "source": "// FORTE v0.2 -- restricted policy compiled into a metered deterministic VM\ncontract SecureVault {\n  max_transfer 250;\n  cooldown_blocks 2;\n}\n",
+  "tags": [
+   "policy-profile"
+  ]
+ }
+]

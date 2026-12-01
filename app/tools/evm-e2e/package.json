@@ -1,0 +1,16 @@
+{
+  "name": "fortyx-evm-e2e",
+  "version": "1.8.0",
+  "private": true,
+  "description": "FORTYX v1.8.0 EVM: MetaMask-equivalent ethers e2e against fortress-evm-rpc (local testnet only)",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "compile": "node compile.js",
+    "e2e": "node e2e_metamask_equiv.js"
+  },
+  "dependencies": {
+    "ethers": "6.17.0",
+    "solc": "0.8.28"
+  }
+}

@@ -1,0 +1,152 @@
+{
+ "code_hash": "03c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e",
+ "functions": {
+  "increment": {
+   "code": [
+    [
+     "LOAD_STATE",
+     "paused"
+    ],
+    [
+     "NOT"
+    ],
+    [
+     "SC_AND",
+     [
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ]
+     ]
+    ],
+    [
+     "SC_AND",
+     [
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "PUSH_UINT",
+       100
+      ],
+      [
+       "LE"
+      ]
+     ]
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_STATE",
+     "count"
+    ],
+    [
+     "LOAD_ARG",
+     "by"
+    ],
+    [
+     "ADD"
+    ],
+    [
+     "STORE_LOCAL",
+     "updated"
+    ],
+    [
+     "LOAD_LOCAL",
+     "updated"
+    ],
+    [
+     "STORE_STATE",
+     "count"
+    ]
+   ],
+   "params": {
+    "by": "u64"
+   },
+   "visibility": "public"
+  },
+  "reset": {
+   "code": [
+    [
+     "LOAD_STATE",
+     "count"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "IF",
+     [
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "STORE_STATE",
+       "count"
+      ]
+     ],
+     [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "EQ"
+      ],
+      [
+       "REQUIRE"
+      ]
+     ]
+    ]
+   ],
+   "params": {},
+   "visibility": "owner"
+  },
+  "set_paused": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "value"
+    ],
+    [
+     "STORE_STATE",
+     "paused"
+    ]
+   ],
+   "params": {
+    "value": "bool"
+   },
+   "visibility": "owner"
+  }
+ },
+ "name": "SecureCounter",
+ "state": {
+  "count": {
+   "initial": 0,
+   "type": "u64"
+  },
+  "paused": {
+   "initial": false,
+   "type": "bool"
+  }
+ },
+ "version": 1
+}

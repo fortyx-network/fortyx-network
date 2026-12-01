@@ -1,0 +1,6 @@
+// Restricted FORTE Bitcoin profile (Tapscript leaf only)
+bitcoin contract Vault {
+  pubkey 1111111111111111111111111111111111111111111111111111111111111111;
+  require signature;
+  require after 850000;
+}

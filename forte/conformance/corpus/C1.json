@@ -1,0 +1,194 @@
+[
+ {
+  "id": "C1-secure_counter_v05",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "// FORTE 0.5: safe state-changing smart contract. No dynamic calls or host I/O.\ncontract SecureCounter {\n  state count: u64 = 0;\n  state paused: bool = false;\n\n  // PUBLIC: anyone may call, but a caller cannot bypass the checks.\n  pub fn increment(by: u64) {\n    require (!paused && by > 0 && by <= 100);\n    let updated: u64 = count + by;\n    set count = updated;\n  }\n\n  // Owner-only by default (no 'pub').\n  fn set_paused(value: bool) {\n    set paused = value;\n  }\n\n  fn reset() {\n    if (count > 0) {\n      set count = 0;\n    } else {\n      require (count == 0);\n    }\n  }\n}\n",
+  "calls": [
+   {
+    "function": "increment",
+    "args": {
+     "by": 5
+    },
+    "caller": "other"
+   },
+   {
+    "function": "increment",
+    "args": {
+     "by": 3
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-linear_escrow_v08",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract LinearEscrow {\n    state free: resource = 100;\n    state escrow: resource = 0;\n\n    invariant (balance(free) + balance(escrow) == 100);\n\n    event Locked(amount: u64);\n\n    pub view fn available() -> u64 {\n        return balance(free);\n    }\n\n    pub fn lock(amount: u64) -> u64 {\n        require (amount > 0);\n        move free -> escrow (amount);\n        emit Locked(amount);\n        return balance(escrow);\n    }\n\n    fn release(amount: u64) {\n        move escrow -> free (amount);\n    }\n}\n",
+  "calls": [
+   {
+    "function": "available",
+    "args": {},
+    "caller": "other"
+   },
+   {
+    "function": "lock",
+    "args": {
+     "amount": 40
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-forte_linear_v100",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract LinearVault {\n    state free: resource = 100;\n    state escrow: resource = 0;\n    invariant (balance(free) + balance(escrow) == 100);\n\n    event Locked(amount: u64, remaining: u64);\n\n    pub view fn available() -> u64 {\n        return balance(free);\n    }\n\n    pub fn lock(amount: u64) -> u64 {\n        require (amount > 0);\n        let ticket: resource = take free(amount);\n        put ticket -> escrow;\n        emit Locked(amount, balance(free));\n        return balance(escrow);\n    }\n}\n",
+  "calls": [
+   {
+    "function": "available",
+    "args": {},
+    "caller": "other"
+   },
+   {
+    "function": "lock",
+    "args": {
+     "amount": 25
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-forte_borrow_v130",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "// New syntax: lexical borrow scopes; compiler erases markers after checking.\ncontract SafeEscrow {\n    state available: resource = 100;\n    state reserved: resource = 0;\n    state total_calls: u64 = 0;\n    invariant (balance(available) + balance(reserved) == 100);\n    pub view fn supply() -> u64 {\n        borrow available {\n            return balance(available) + balance(reserved);\n        }\n    }\n    pub fn lock(amount: u64) -> u64 {\n        borrow available {\n            require(amount > 0 && balance(available) >= amount);\n        }\n        let asset: resource = take available(amount);\n        put asset -> reserved;\n        borrow_mut total_calls {\n            set total_calls = total_calls + 1;\n        }\n        return balance(reserved);\n    }\n}\n",
+  "calls": [
+   {
+    "function": "supply",
+    "args": {},
+    "caller": "other"
+   },
+   {
+    "function": "lock",
+    "args": {
+     "amount": 10
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-forte_auto_v150",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "// FORTE v4: ML-DSA-65 now; FN-DSA later only after audited protocol activation.\n// Parallelism runs automatically only across non-conflicting txs/contracts.\ncontract QuantumParallelVault {\n    signatures auto;\n    parallel auto;\n\n    state free: resource = 100;\n    state locked: resource = 0;\n    invariant (balance(free) + balance(locked) == 100);\n\n    pub view fn available() -> u64 {\n        return balance(free);\n    }\n\n    pub fn lock(amount: u64) -> u64 {\n        require(amount > 0);\n        borrow free { require(balance(free) >= amount); }\n        let ticket: resource = take free(amount);\n        put ticket -> locked;\n        return balance(locked);\n    }\n}\n",
+  "calls": [
+   {
+    "function": "available",
+    "args": {},
+    "caller": "other"
+   },
+   {
+    "function": "lock",
+    "args": {
+     "amount": 7
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-forte_compact_proof_v160",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "A0 survey section 5 (measured): all 4 Python variants produce byte-identical program JSON and code_hash for the 6 compilable examples; SPEC v0 sections 5-8 fix version/code_hash/gas rules. Expected code_hash is the A0-confirmed consensus hash, re-measured by the builder from L1-1043 and cross-checked in the runner.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "// FORTE v5: future intent only. NO FN-DSA signatures are accepted today.\ncontract QuantumCompactVault {\n    signatures auto;\n    signatures compact_proof prefer fn_dsa_1024;\n    parallel auto;\n\n    state available: resource = 100;\n    state locked: resource = 0;\n    invariant (balance(available) + balance(locked) == 100);\n\n    pub view fn free_balance() -> u64 { return balance(available); }\n    pub fn lock(amount: u64) -> u64 {\n        require (amount > 0);\n        let ticket: resource = take available(amount);\n        put ticket -> locked;\n        return balance(locked);\n    }\n}\n",
+  "calls": [
+   {
+    "function": "free_balance",
+    "args": {},
+    "caller": "other"
+   },
+   {
+    "function": "lock",
+    "args": {
+     "amount": 9
+    },
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "example"
+  ]
+ },
+ {
+  "id": "C1-minimal-v1",
+  "corpus": "C1",
+  "kind": "execute",
+  "basis": "SPEC v0 section 5: version 1 = legacy, no extended features; version is chosen by used features.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 1
+  },
+  "source": "contract M { state x: u64 = 0; pub fn bump() { set x = x + 1; } }",
+  "calls": [
+   {
+    "function": "bump",
+    "args": {},
+    "caller": "other"
+   }
+  ],
+  "tags": [
+   "version-v1"
+  ]
+ }
+]

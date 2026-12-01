@@ -1,0 +1,17 @@
+[package]
+name = "fortress-stark"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental ZK-STARK shielded pool (spend/withdraw proofs, depth<=20) for FORTYX (research devnet only, unaudited, not production)"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+winterfell = "=0.13.1"
+winter-utils = "=0.13.1"
+serde_json = "1.0"
+
+[profile.release]
+debug = false

@@ -1,0 +1,189 @@
+{"q": "v1 / フルRust / Ed25519（demo）/ 40 txの10秒 TPS（中央値）は何ですか", "a": "375.4", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / フルRust / Ed25519（demo）/ 40 txの備考は何ですか", "a": "署名が軽い場合の参照値。レイテンシ律速", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / Python / ML-DSA-65 / 40 txの10秒 TPS（中央値）は何ですか", "a": "30.8", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / Python / ML-DSA-65 / 40 txの備考は何ですか", "a": "Python 実装の参照値", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 混合（Py×2+Rust×2）/ 40 txの10秒 TPS（中央値）は何ですか", "a": "70.8", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 混合（Py×2+Rust×2）/ 40 txの備考は何ですか", "a": "旧常駐構成の複製", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 70 tx（ブロックサイズ拡大）の10秒 TPS（中央値）は何ですか", "a": "122.5", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 70 tx（ブロックサイズ拡大）の60秒持続 TPSは何ですか", "a": "103.3", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 70 tx（ブロックサイズ拡大）の備考は何ですか", "a": "40→70 tx で +8% のみ（後述の上限に抵触）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 並列検証＋並列署名＋compute-once 合成 / 40 txの10秒 TPS（中央値）は何ですか", "a": "126.2", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 並列検証＋並列署名＋compute-once 合成 / 40 txの備考は何ですか", "a": "うちノード側の実利は並列検証の +6.5〜6.9%（§2参照）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 同合成 / 70 txの10秒 TPS（中央値）は何ですか", "a": "140.0", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v1 / 同合成 / 70 txの60秒持続 TPSは何ですか", "a": "113.3", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2（slim-v2）/ フルRust / ML-DSA-65 / 40 txの10秒 TPS（中央値）は何ですか", "a": "138.5", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2（slim-v2）/ フルRust / ML-DSA-65 / 40 txの備考は何ですか", "a": "現行フォーマット", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2 / 70 txの10秒 TPS（中央値）は何ですか", "a": "163.3", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2 / 70 txの60秒持続 TPSは何ですか", "a": "126.5", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2 / 70 txの備考は何ですか", "a": "現在の確定値（持続 ≒126 TPS）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2 / 100 txの10秒 TPS（中央値）は何ですか", "a": "測定不能", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "v2 / 100 txの備考は何ですか", "a": "初回登録 tx のバイト上限超過（プロトコル事実、§2.4）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "proposal_and_authのms/ブロックは何ですか", "a": "112", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "proposal_and_authの限界コスト（40→70 tx）は何ですか", "a": "+2.54 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "leader_and_votesのms/ブロックは何ですか", "a": "78", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "leader_and_votesの限界コスト（40→70 tx）は何ですか", "a": "+1.35 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "peer_validation_and_commitのms/ブロックは何ですか", "a": "35", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "peer_validation_and_commitの限界コスト（40→70 tx）は何ですか", "a": "+0.70 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "verified_peer_syncのms/ブロックは何ですか", "a": "24（60秒 run では 69 まで成長）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "verified_peer_syncの限界コスト（40→70 tx）は何ですか", "a": "+0.33 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "local_block_validationのms/ブロックは何ですか", "a": "7", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "local_block_validationの限界コスト（40→70 tx）は何ですか", "a": "+0.08 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "pending_journal_writeのms/ブロックは何ですか", "a": "4", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "pending_journal_writeの限界コスト（40→70 tx）は何ですか", "a": "+0.04 ms/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "固定費（サイズ非依存）のms/ブロックは何ですか", "a": "≈56 ms / 259 ms 中（約22%）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "署名検証の並列化の深化（proposal 以外の段階へ）の期待効果と根拠は何ですか", "a": "実測で +6.5〜6.9%（proposal 段階）。ただしコミット段階はキャッシュで温まっており伸びしろは限定的（実測）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "署名検証の並列化の深化（proposal 以外の段階へ）のリスクは何ですか", "a": "小さい（バイト等価を維持可能）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "楽観的受理＋不正申立て（optimistic acceptance）の期待効果と根拠は何ですか", "a": "検証 ~0.5–0.9 ms/tx をクリティカルパスから外し漸近 ~250（外挿、STARK 調査書 §4b）。単独では 1,000 に届かない", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "楽観的受理＋不正申立て（optimistic acceptance）のリスクは何ですか", "a": "ファイナリティが二層化する意味論変更。ロールバック機構が現行に存在せず新規構築が必要。オーナーの明示判断事項", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "状態管理の実ストア化（copy-on-write / KV 化の徹底）の期待効果と根拠は何ですか", "a": "Python 側プロファイルでは deepcopy が支配項だった実績があり、成長減衰（§2.5）の緩和に効く（根拠: SHARDING §6 の注記、CONTINUATION_RESULTS）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "状態管理の実ストア化（copy-on-write / KV 化の徹底）のリスクは何ですか", "a": "状態ルートのバイト等価維持が必須条件。差分ゲートの全面再実施", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "実シャーディング（バリデータ分割による並列確定）のリスクは何ですか", "a": "クロスシャード tx のオーバーヘッド約4.4倍（実測）。バリデータ分割にはマルチホスト化が前提。コンセンサス再設計級", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "コンセンサス改善（HotStuff 系・パイプライン BFT）の期待効果と根拠は何ですか", "a": "REQUEST_SPEEDUP_V2 で「別ブランチ・別テストネットで検証」とされた構造変更トラック。固定費と往復回数の削減が狙い（定量根拠は未測定＝推測）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "コンセンサス改善（HotStuff 系・パイプライン BFT）のリスクは何ですか", "a": "安全性の再検証、既存 BFT との互換喪失。再ジェネシス級の変更", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "シャーディング拡張（バリデータ 16 以上＋シャード並列確定）のリスクは何ですか", "a": "運用ノード数の確保（マルチホスト計画と連動）、分散配置なしでは耐障害性が伴わない", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "保存・同期の構造改革（プルーニング、スナップショット同期、ページ上限の見直し）のリスクは何ですか", "a": "履歴検証可能性（verified history）との両立設計が必要", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "table"}
+{"q": "Stage 4 投入時の隔離ベンチ 24 TPSとは何ですか", "a": "共有 1.5 CPU 環境（サンドボックス）＋並行ビルド下で採取された値であり、容量値として無効と判定済み（Stage 4 本番投入作業の記録、2026-11-28）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "性能最適化のクローズ（2026-11-18、オーナー判断）とは何ですか", "a": "「性能はここまで」。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "STARK バッチ検証 NO-GO（2026-11-18）とは何ですか", "a": "実現可能性調査で確定。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "L2 / ロールアップ却下（オーナー決定）とは何ですか", "a": "FORTYX は単層 L1 を維持する。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "ブロックサイズ拡大の限界（実測による棄却）とは何ですか", "a": "「大きなブロックで固定費を償却する」仮説は実測で棄却された（40→70 tx で +8%、漸近 ~197〜215）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "schedule（並列実行）経路の位置づけとは何ですか", "a": "転送負荷では sequential に劣ることがサンドボックス・VPS 実機の両方で確認済み。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "bold-def"}
+{"q": "VPS 実機ベンチ（主要な確定値）について教えてください", "a": "測定環境（共通）: オーナー VPS（4コア / RAM 7.9 GB）、隔離 bench home（常駐ネットと別ポート帯、常駐は無干渉を確認）、mTLS、repo sustained bench プロトコル（10 秒 ×3 中央値、60 秒持続は単発）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "段階別コスト内訳（v1、40 tx、10秒窓、ms/ブロック）について教えてください", "a": "出典: VPS_BENCH_BLOCKSIZE_20261118.md。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "シャーディング実行エンジンのベンチ（参考値であり BFT TPS ではない）について教えてください", "a": "出典: work/fortyx-v1.4-dev/docs/SHARDING_20261117.md §6。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "保存量（長期運用の律速として実測済み）について教えてください", "a": "出典: TX_SLIM_20261118.md、VPS_BENCH_BLOCKSIZE_20261118.md。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "BFT の固定ラウンド遅延（実測）について教えてください", "a": "ブロックあたり固定費は v1 フィットで ≈56 ms、v2 フィットでは ≈103 ms（固定項）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "tx あたり限界コスト ≈4.66 ms（v2、実測）について教えてください", "a": "支配項は ML-DSA 検証（~0.5 ms/件 × 複数段階での再検証）と、大きな tx（v1: 12,349 B / v2 参照 tx: 6,881 B）の canonical 直列化・ハッシュの繰り返し。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "全バリデータによる再実行（設計起因）について教えてください", "a": "各バリデータが prevote 時とコミット時に全ブロックを再実行する現行の検証設計。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "チェーン/状態成長に伴う減衰（実測）について教えてください", "a": "60 秒 run では 10 秒値から −16〜21% 減衰する。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "ストレージ（実測、§1.6）について教えてください", "a": "プルーニングなしで 7,982 B/tx が永続に増え続ける。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "実行エンジン（実測）について教えてください", "a": "統合実行エンジン（schedule 経路）は転送ワークロードでは sequential に勝てない（VPS 実機でも 0.90×）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "署名検証の STARK バッチ化は不可（調査済み NO-GO）について教えてください", "a": "ML-DSA-65 検証1件を STARK 内で証明するコストは約95–100秒/約5.3 GB（サンドボックス外挿）vs ネイティブ 0.48 ms で、約10^5 倍の差。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "段階目標ごとの構造変更候補（検討材料・実装しない）について教えてください", "a": "前提: 現構造の漸近は ~215 TPS（§1.1、再フィット待ち）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "目標 1,000 TPS（現行 126 から約8倍）について教えてください", "a": "必要なのは限界コスト 4.66 ms/tx の大幅削減と固定費 ~103 ms の削減の組み合わせ。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "目標 3,000 TPSについて教えてください", "a": "1,000 の施策に加え、単一チェーンの直列確定そのものが壁になる領域（推測を含む）。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "再測定が必要な項目と測定方法の提案について教えてください", "a": "1. 欠陥修正後の再フィット（最優先）: v1.7.7 のチェーン複製欠陥を含んだままの 126 / 215 フィットを、現行コード（all-Rust 常駐世代）で再測定する。", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ML-DSA-65 ネイティブ検証: ____（出典: PARALLEL_VERIFY 系の実測、STARK 調査書 §1 で整合確認済み）。検証コストの約2/3は ExpandA の Keccak/SHAKE。", "a": "約 0.48 ms/件", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 並列検証の効果（同一セッション内 A/B）: proposal_and_auth が 70 tx で −40.1 ms/ブロック、TPS で ____。コミット段階では検証キャッシュが温まっており効果は小さい（出典: SPEED_LEVERS Step A）。", "a": "+6.5〜6.9%", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:出典: work/fortyx-v1.4-dev/docs/SHARDING_20261117.md §6。____ で、BFT を経由していない。確定 TPS とは別物として扱う。", "a": "単一プロセス内・同一プロセス実行・best of 3", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: 共有 1.5 CPU 環境（サンドボックス）＋並行ビルド下で採取された値であり、容量値として無効と判定済み（Stage 4 本番投入作業の記録、2026-11-28）。環境が律速であり、チェーンの性能を示さない。", "a": "Stage 4 投入時の隔離ベンチ 24 TPS", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- v2: ____ 保存 → @100 TPS で ≈68.9 GB/日/ノード（v1 は 13.3–13.8 KB/tx、≈120 GB/日/ノード）。", "a": "7,982 B/tx", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ブロックバイト上限 1,000,000 B → v1 では ML-DSA tx は実質 80 件/ブロックが上限。v2 では定常時は件数上限（100 tx/ブロック）に移行したが、____だと carriage tx（12,349 B）のため再びバイト上限に当たる（出典: TX_SLIM_20261118、VPS_BENCH_BLOCKSIZE）。", "a": "同一ブロック内の初回登録が 81 件以上", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:60 秒 run では 10 秒値から −16〜21% 減衰する。verified_peer_sync が 24 → 69〜77 ms/ブロックへ成長するのが主因で、チェーン長・状態の成長に比例する項目が全体に増える。____という自己増殖構造（出典: VPS_BENCH_20261118、SPEED_LEVERS Step C）。", "a": "速くするほどチェーンが速く伸び、1ブロックのコストが上がる", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:前提: 現構造の漸近は ~215 TPS（§1.1、再フィット待ち）。____ことが実測で結論済み（REQUEST_SPEEDUP_V2_20261118: 「持続 200 TPS は現構造の漸近線とほぼ同値で、構造維持のままでは到達不能」）。以下は設計確定ではなく検討材料としての整理である。", "a": "構造維持のままでは 1,000 TPS には届かない", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: 「性能はここまで」。確定値（v2: 70 tx 10秒 163.3 / 60秒持続 126.5、漸近 ~215）をもって性能作業を終了し、残作業はブリッジ実往復・Dandelion++ 再計測・マルチホスト等の別トラックへ移した（出典: HANDOVER_20261118.md）。2026-11-28 の開発方針 §5 で「実装は再開せず整理のみ」と再確認された。", "a": "性能最適化のクローズ（2026-11-18、オーナー判断）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- ____: FORTYX は単層 L1 を維持する。TPS 目標は L1 の構造改善でのみ追う。", "a": "L2 / ロールアップ却下（オーナー決定）", "source": "PERFORMANCE_STATUS_20261128.md", "pattern": "cloze"}
+{"q": "node0のvalidator_id（registry キー）は何ですか", "a": "e8298f9ec6bd4a55e01a94c01bfd4a76", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0のバリデータアドレスは何ですか", "a": "fort1c8e972a5b083adf5f828cf571d9a7d5a1abaea75", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0の自己委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0の第三者委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0の実効重みは何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1のvalidator_id（registry キー）は何ですか", "a": "3f7d6078fd8803337b05a185b62a6aec", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1のバリデータアドレスは何ですか", "a": "fort1a8607c9b92e3302a77b9a92618d3d3e443cd0348", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1の自己委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1の第三者委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1の実効重みは何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2のvalidator_id（registry キー）は何ですか", "a": "f59b8acad3c684b782792b6a8c9f094a", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2のバリデータアドレスは何ですか", "a": "fort10ed0002352bc89cedf2cda72082759c748a60611", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2の自己委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2の第三者委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2の実効重みは何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3のvalidator_id（registry キー）は何ですか", "a": "e28c89527e5fe48dd35461dbb1ce7459", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3のバリデータアドレスは何ですか", "a": "fort1f88465632b6f4e5d3ea6444d02824c3d2a2630e1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3の自己委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3の第三者委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3の実効重みは何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "合計の自己委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "合計の第三者委任は何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "合計の実効重みは何ですか", "a": "0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1台停止の残存票数は何ですか", "a": "3", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1台停止のクォーラム 3 に対しては何ですか", "a": "3 ≥ 3 で到達", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1台停止の結果は何ですか", "a": "確定継続（f=1 を満たす）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "2台停止の残存票数は何ですか", "a": "2", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "2台停止のクォーラム 3 に対しては何ですか", "a": "2 < 3 で未達", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "2台停止の結果は何ですか", "a": "安全に停止（確定が止まるだけ。状態の破壊やフォークは起きない）。1台復帰すれば再開", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "100の総重みは何ですか", "a": "400", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "100のクォーラム floor(2T/3)+1は何ですか", "a": "267", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "100の1台停止時（残 3S）は何ですか", "a": "300 ≥ 267 → 継続", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "100の2台停止時（残 2S）は何ですか", "a": "200 < 267 → 停止", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1,000の総重みは何ですか", "a": "4,000", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1,000のクォーラム floor(2T/3)+1は何ですか", "a": "2,667", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1,000の1台停止時（残 3S）は何ですか", "a": "3,000 ≥ 2,667 → 継続", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "1,000の2台停止時（残 2S）は何ですか", "a": "2,000 < 2,667 → 停止", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ca.pemの種別は何ですか", "a": "CA 証明書", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ca.pemのSubjectは何ですか", "a": "CN = FORTRESS devnet CA（自己署名、EC P-256）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ca.pemの有効期間は何ですか", "a": "2026-11-27 → 2036-11-25", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ca.pemの備考は何ですか", "a": "SHA256 FP 23:0A:67:38:…:80:09。CA 秘密鍵ファイルは存在しない（§2.3 の設計どおり）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0.pem / node0.keyの種別は何ですか", "a": "リーフ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0.pem / node0.keyのSubjectは何ですか", "a": "CN = node0", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0.pem / node0.keyの有効期間は何ですか", "a": "同上（3650日）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node0.pem / node0.keyのSANは何ですか", "a": "DNS:localhost, IP:127.0.0.1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1.pem / node1.keyの種別は何ですか", "a": "リーフ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1.pem / node1.keyのSubjectは何ですか", "a": "CN = node1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node1.pem / node1.keyのSANは何ですか", "a": "DNS:localhost, IP:127.0.0.1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2.pem / node2.keyの種別は何ですか", "a": "リーフ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2.pem / node2.keyのSubjectは何ですか", "a": "CN = node2", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node2.pem / node2.keyのSANは何ですか", "a": "DNS:localhost, IP:127.0.0.1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3.pem / node3.keyの種別は何ですか", "a": "リーフ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3.pem / node3.keyのSubjectは何ですか", "a": "CN = node3", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "node3.pem / node3.keyのSANは何ですか", "a": "DNS:localhost, IP:127.0.0.1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "cli.pem / cli.keyの種別は何ですか", "a": "リーフ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "cli.pem / cli.keyのSubjectは何ですか", "a": "CN = cli", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "cli.pem / cli.keyのSANは何ですか", "a": "DNS:localhost, IP:127.0.0.1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "cli.pem / cli.keyの備考は何ですか", "a": "コーディネーター/CLI 用", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "フルバックアップ（ECDSA 再ジェネシス前）の場所は何ですか", "a": "~/fortyx-backups/pre-ecdsa-regenesis-20261128-201756/（419MB、権限 0700）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "フルバックアップ（Stage 4 再ジェネシス前）の内容・状態は何ですか", "a": "同構成（tar + sha256 マニフェスト + py6-orig/ + dump.pm2）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "フルバックアップ（EVM 再ジェネシス前）の場所は何ですか", "a": "~/fortyx-backups/pre-evm-regenesis-20261118-194224/（251MB）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "フルバックアップ（EVM 再ジェネシス前）の内容・状態は何ですか", "a": "同構成", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "旧チェーン保全（ホーム一式コピー）の内容・状態は何ですか", "a": "世代ごとの node0–3 ストア・network.json・ウォレット。系譜と照会方法は CHAIN_LINEAGE.md", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ロールバックスクリプト（ECDSA → Stage 4 世代）の場所は何ですか", "a": "~/fortyx/staging-ecdsa/vps_rollback_ecdsa.sh（TS=20261128-201756 で実行）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ロールバックスクリプト（ECDSA → Stage 4 世代）の内容・状態は何ですか", "a": "§3.2 ケース C 参照", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ロールバックスクリプト（Stage 4 → v1.8.1 世代）の場所は何ですか", "a": "~/fortyx/app/scripts/vps_rollback_stage4.sh（TS=20261128-194202 で実行）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ロールバックスクリプト（Stage 4 → v1.8.1 世代）の内容・状態は何ですか", "a": "§3.2 ケース C 参照", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "世代別バイナリの場所は何ですか", "a": "~/fortyx/bin/*.stage4.bak / *.v181.bak（fortress-node / evm-rpc / core-cli）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "世代別バイナリの内容・状態は何ですか", "a": "ロールバックスクリプトが参照する", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "再ジェネシス用スクリプト・生成記録の場所は何ですか", "a": "~/fortyx/staging-ecdsa/（vps_regen_ecdsa.sh、gen 入出力、検証スクリプト、バイナリ sha256）/ ~/fortyx/staging-stage4/", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "再ジェネシス用スクリプト・生成記録の内容・状態は何ですか", "a": "世代を前進させる側の資産", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "pm2 構成の場所は何ですか", "a": "~/fortyx/ecosystem.config.js + ~/.pm2/dump.pm2（2026-11-28 20:44 に save 済み）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "現行ホームの場所は何ですか", "a": "~/fortyx/home/（45MB）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "現行ホームの内容・状態は何ですか", "a": "node0–3 ストア、tls、ウォレット、network.json", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ディスク余量の場所は何ですか", "a": "/ 146GB 中 45GB 空き（68% 使用）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ディスク余量の内容・状態は何ですか", "a": "バックアップ世代の保持に当面の不足はないが、3.1GB 級のフルバックアップが増える前提では監視対象", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "現行 VPS のプロバイダー全損の落ちる台数は何ですか", "a": "1（node0）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "現行 VPS のプロバイダー全損のチェーンへの影響は何ですか", "a": "継続（残 3 台 = クォーラム）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "現行 VPS のプロバイダー全損の備考は何ですか", "a": "ただし node0 はダッシュボード等の参照先でもあるため、閲覧系は別途影響を受ける（計画 v2 §6.4）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "さくらの全損の落ちる台数は何ですか", "a": "1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "さくらの全損のチェーンへの影響は何ですか", "a": "継続", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "さくらの全損の備考は何ですか", "a": "さくらは石狩・東京・大阪の拠点選択肢があり、1 台だけなら拠点内障害でも同じ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ConoHa の全損の落ちる台数は何ですか", "a": "2", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ConoHa の全損のチェーンへの影響は何ですか", "a": "停止（残 2 台 < クォーラム 3。安全に止まる）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ConoHa の全損の備考は何ですか", "a": "推奨構成の弱点。ConoHa に 2 台を置くため、その 1 社の全断がそのままチェーン停止に直結する", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "リージョン障害（例: 東京一帯）の落ちる台数は何ですか", "a": "構成依存", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "リージョン障害（例: 東京一帯）のチェーンへの影響は何ですか", "a": "ConoHa は計画 v2 の表では東京拠点のみ記載。現行 VPS の拠点は未確認。東京に 3 台以上が集中する配分だと、リージョン障害 = 2 台以上の同時停止になりうる", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "リージョン障害（例: 東京一帯）の備考は何ですか", "a": "さくら分を大阪/石狩に置く等、契約時に拠点を分散させることで緩和できる", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ネットワーク分断（tailnet の 2 対 2 分断）の落ちる台数は何ですか", "a": "実質 2 + 2", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ネットワーク分断（tailnet の 2 対 2 分断）のチェーンへの影響は何ですか", "a": "両側とも停止（どちらも 3 台に届かない。安全性は保たれる）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "ネットワーク分断（tailnet の 2 対 2 分断）の備考は何ですか", "a": "1 対 3 の分断なら 3 台側は継続。Tailscale のコントロールプレーン障害時に既存セッションがどう振る舞うかは一般論の域を出ないため、移行後の検証項目（片系停止テストと併せて確認）とする", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "アカウント系障害（凍結・課金トラブル・誤操作による解約）の落ちる台数は何ですか", "a": "その会社の台数分", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "アカウント系障害（凍結・課金トラブル・誤操作による解約）のチェーンへの影響は何ですか", "a": "ConoHa 分なら 2 台停止 = チェーン停止", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "アカウント系障害（凍結・課金トラブル・誤操作による解約）の備考は何ですか", "a": "技術障害でなくても「1 社全損」と等価。支払い方法の自動更新・残高確認を運用要件に含めること", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "table"}
+{"q": "重大な注意 — 重み付きモードへの切り替わり条件とは何ですか", "a": "delegations に 1 件でも委任が入ると（重み合計 > 0）、チェーンは即座に重み付きモードに切り替わる。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "bold-def"}
+{"q": "現行構成では復旧手段がない。とは何ですか", "a": "フルバックアップ・旧チェーン保全・鍵のすべてが同一ホスト（同一ディスク）上にあり、ホスト喪失 = 資産喪失になる。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "bold-def"}
+{"q": "現在の実効クォーラムと停止シナリオについて教えてください", "a": "重み合計が 0 のため、チェーンは現在 等重みフォールバックで動作している（各バリデータ 1 票、クォーラム = 3/4）。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "計画 v2 の「投票力均等が前提」ゲートへの回答について教えてください", "a": "1. 移行着手の直前に delegations が空であることを再実測する（本書 §1.2 と同じ読み取り専用プローブで足りる）。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "現在の証明書棚卸し（2026-11-28 実測、~/fortyx/home/tls/）について教えてください", "a": "ディレクトリ権限 0700、全ファイル 0600。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "generate_transport の仕様と制約（コード出典: rust/fortress-node/src/tls.rs、Python 原典 fortress/transport.py）について教えてください", "a": "再発行の手順を考える前提として、実装の実態を明記する。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "ケース別復旧手順について教えてください", "a": "1. pm2 restart fortyx-node<i> で再起動する。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "前提構成（計画 v2 の推奨案・Phase 3 到達時点）について教えてください", "a": "計画 v2 §5.3 の推奨構成は「現行 VPS（node0 を保持）+ 新規 3 台（ConoHa 4GB ×2 + さくら 4GB ×1）」で、プロバイダーは 3 社、台数配分は 現行 VPS 1 台 / ConoHa 2 台 / さくら 1 台。", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "heading"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- genesis の voting_mode は ____（genesis JSON 実測、staging-ecdsa/gen_on.json）。", "a": "stake-weighted-v1", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- genesis 時点の delegations は {}（空）。____（state_kv 実測）。delegation_unbonding も 0 件。", "a": "現在も delegations は 0 件", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 4バリデータのアドレスはいずれも balances に____。つまり現時点でバリデータは手数料を払って自己委任する原資すら持っていない。", "a": "存在しない（残高 0）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 現時点ではゲート条件は満たされている。ただしその形は「均等にステークされている」ではなく「____」である。台数ベースの故障許容（1台停止 OK）はこの状態でのみ厳密に成り立つ。", "a": "全員の重みが 0 で、等重みフォールバックが効いている", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:3. 将来あえて重み付きモードで運用する場合は、全 4 バリデータに____を設定した状態でのみ有効化する。均等自己委任 S の場合の数値（参考）:", "a": "均等な自己委任（≥100 FYX）", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:均等であれば台数ベースと同じ f=1 になる。逆に不均等な例（1,000 / 100 / 100 / 100、総重み 1,300、クォーラム 867）では、大口の 1 台が止まると残り 300 < 867 で____する。移行順序（どのバリデータから移すか）は分布が変わった場合に再設計が必要、という計画 v2 の警告はこの数値のとおりである。", "a": "3 台生存でも停止", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:2. SAN の組み立て規則: 基本 SAN は DNS:localhost + IP:127.0.0.1。ノード証明書については、初期化引数 peer_hosts の自ノードのインデックスに対応する要素が IP アドレスとして解釈でき、かつ 127.0.0.1 でない場合に限り、その ____が IP SAN に追加される。", "a": "1 つ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 制約 A: 追加できる IP SAN は____。現行設計（各ノードは単一の Tailscale IP でダイヤルされる）では十分だが、1 台を複数アドレスで到達可能にする構成はこのコードでは表現できない。", "a": "ノードあたり 1 つだけ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:計画 v2 §6.3 の具体化。移行 Phase 1 の____行う。", "a": "前提作業として 1 回だけ", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:1. 対象ノードを停止し、プロセスが完全に死んだことを確認する（____。これは復旧作業でも同じ）。", "a": "同一バリデータを 2 プロセスで動かさない", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 計画 v2 の要件は「2 社以上への分散」だったが、片系プロバイダー全損でも継続まで求めるなら、条件は「____（1 社最大 1 台）」に強める必要がある。これは本書からのフィードバックとして明記する（計画 v2 自体の改訂は本書の範囲外）。", "a": "どの 1 社にも 2 台以上を置かない", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}
+{"q": "次の文の空欄に入る数値や値を答えてください:- 1 社 1 台配分の例（新規 3 台を 3 社に分散）: ConoHa 4GB ¥2,189 + さくら 4GB ¥3,520 + XServer VPS 4GB ¥2,640 = ____（計画 v2 §5.1 の単価による。推奨構成 約 ¥7,900/月 との差は月 約 ¥450）。この配分なら、どの 1 社の全損でも 1 台停止で済み、§1.3 の f=1 の範囲で確定が継続する。", "a": "約 ¥8,349/月", "source": "MULTIHOST_READINESS_20261128.md", "pattern": "cloze"}

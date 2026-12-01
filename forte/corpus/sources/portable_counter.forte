@@ -1,0 +1,29 @@
+contract PortableCounter {
+  state count: u64 = 0;
+  state paused: bool = false;
+  invariant (count <= 1000);
+  event Changed(value: u64, halted: bool);
+
+  pub fn increment(by: u64, guarded: bool) -> u64 {
+    require (!paused && (!guarded || by > 0));
+    if (by > 0) {
+      set count = count + by;
+      emit Changed(count, paused);
+      return count;
+    } else {
+      return count;
+    }
+  }
+
+  pub view fn current() -> u64 {
+    return count;
+  }
+
+  pub view fn safe_divide(by: u64) -> bool {
+    return by == 0 || (count / by > 0);
+  }
+
+  fn set_paused(value: bool) {
+    set paused = value;
+  }
+}

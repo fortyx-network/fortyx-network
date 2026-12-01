@@ -1,0 +1,23 @@
+// New syntax: lexical borrow scopes; compiler erases markers after checking.
+contract SafeEscrow {
+    state available: resource = 100;
+    state reserved: resource = 0;
+    state total_calls: u64 = 0;
+    invariant (balance(available) + balance(reserved) == 100);
+    pub view fn supply() -> u64 {
+        borrow available {
+            return balance(available) + balance(reserved);
+        }
+    }
+    pub fn lock(amount: u64) -> u64 {
+        borrow available {
+            require(amount > 0 && balance(available) >= amount);
+        }
+        let asset: resource = take available(amount);
+        put asset -> reserved;
+        borrow_mut total_calls {
+            set total_calls = total_calls + 1;
+        }
+        return balance(reserved);
+    }
+}

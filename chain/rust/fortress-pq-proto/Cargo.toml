@@ -1,0 +1,40 @@
+# fortress-pq-proto — RESEARCH PROTOTYPE (Task P4, 2026-11-17)
+#
+# Standalone measurement prototype for post-quantum key exchange on the
+# FORTYX P2P channel. NOT wired into fortress-node or fortress-p2p.
+# See docs/PQ_P2P_20261117.md for the full assessment.
+#
+# Everything here is built from published constructions only:
+#   * TLS 1.3 hybrid groups (X25519MLKEM768, group 0x11EC) via
+#     rustls 0.23 + the aws-lc-rs crypto provider (aws-lc-rs implements
+#     ML-KEM per FIPS 203; the hybrid framework is RFC 9954 /
+#     draft-ietf-tls-hybrid-design, the group is draft-ietf-tls-ecdhe-mlkem).
+#   * ML-KEM-768 (FIPS 203) via the RustCrypto `ml-kem` crate.
+#   * X-Wing hybrid KEM (draft-connolly-cfrg-xwing-kem) via the
+#     RustCrypto `x-wing` crate.
+#   * A TLS-style concatenation combiner (shared secrets concatenated
+#     into HKDF-SHA-256 with a transcript binding), mirroring the
+#     RFC 9954 hybrid pattern at the application layer.
+# No home-grown primitives: DH, KEM, HKDF, SHA-2/SHA-3 all come from
+# the crates below.
+
+[package]
+name = "fortress-pq-proto"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "std", "logging", "tls12"] }
+rcgen = "0.14"
+ml-kem = { version = "0.3", features = ["getrandom"] }
+x-wing = { version = "0.1", features = ["getrandom"] }
+kem = "0.3"
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+hkdf = "0.12"
+sha2 = "0.10"
+ml-dsa = "0.1"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+getrandom = "0.3"
+
+[profile.release]
+debug = false

@@ -1,0 +1,209 @@
+{
+ "K1": [],
+ "K2": [],
+ "K3": [],
+ "K4": [],
+ "K6": [],
+ "python_divergences": [
+  "c5-d1-straight: L1-1043=accept canonical=reject",
+  "c5-d1-straight: L1-1076=accept canonical=reject",
+  "c5-d1-branch: L1-1043=accept canonical=reject",
+  "c5-d1-branch: L1-1076=accept canonical=reject",
+  "c5-d3-asym: L1-1043=reject canonical=accept",
+  "c5-d3-asym: L1-1076=reject canonical=accept",
+  "c5-d3-asym: SDK-1059=reject canonical=accept"
+ ],
+ "record_only_differential": [
+  "c1-portable-references: status mine=reject sdk=accept",
+  "c1-portable-mutable-state: status mine=reject sdk=accept"
+ ],
+ "cases": {
+  "c1-secure-counter-v05": {
+   "canonical_status": "accept"
+  },
+  "c1-linear-escrow-v08": {
+   "canonical_status": "accept"
+  },
+  "c1-forte-linear-v100": {
+   "canonical_status": "accept"
+  },
+  "c1-forte-borrow-v130": {
+   "canonical_status": "accept"
+  },
+  "c1-forte-auto-v150": {
+   "canonical_status": "accept"
+  },
+  "c1-forte-compact-proof-v160": {
+   "canonical_status": "accept"
+  },
+  "c1-guarded-treasury-v06": {
+   "canonical_status": "reject"
+  },
+  "c1-portable-counter": {
+   "canonical_status": "accept"
+  },
+  "c1-offline-asset-receiver": {
+   "canonical_status": "accept"
+  },
+  "c1-offline-asset-sender": {
+   "canonical_status": "accept",
+   "differential": []
+  },
+  "c1-portable-references": {
+   "canonical_status": "reject",
+   "differential": [
+    "status mine=reject sdk=accept"
+   ]
+  },
+  "c1-portable-mutable-state": {
+   "canonical_status": "reject",
+   "differential": [
+    "status mine=reject sdk=accept"
+   ]
+  },
+  "c3-secure-counter-v05": {},
+  "c3-linear-escrow-v08": {},
+  "c3-forte-linear-v100": {},
+  "c3-forte-borrow-v130": {},
+  "c3-forte-auto-v150": {},
+  "c3-forte-compact-proof-v160": {},
+  "c3-d1-program": {},
+  "c3-d3-program": {},
+  "c3-send-program": {},
+  "c3-tamper-codehash": {},
+  "c3-tamper-missing-events-key": {},
+  "c3-tamper-version-up": {},
+  "c3-tamper-version-opcode": {},
+  "c3-tamper-recomputed-typebreak": {},
+  "c3-recomputed-valid": {},
+  "c5-d1-straight": {
+   "canonical_status": "reject"
+  },
+  "c5-d1-branch": {
+   "canonical_status": "reject"
+  },
+  "c5-d1-control": {
+   "canonical_status": "accept"
+  },
+  "c5-d2-view-take": {
+   "canonical_status": "reject"
+  },
+  "c5-d2-view-move": {
+   "canonical_status": "reject"
+  },
+  "c5-d3-asym": {
+   "canonical_status": "accept"
+  },
+  "c5-d3-sym": {
+   "canonical_status": "accept"
+  },
+  "c5-send-source": {
+   "canonical_status": "accept",
+   "differential": []
+  },
+  "c5-linear-unconsumed": {
+   "canonical_status": "reject"
+  },
+  "c5-linear-double-put": {
+   "canonical_status": "reject"
+  },
+  "c5-borrow-write-shared": {
+   "canonical_status": "reject"
+  },
+  "c5-borrow-mut-view": {
+   "canonical_status": "reject"
+  },
+  "c5-missing-return": {
+   "canonical_status": "reject"
+  },
+  "c5-type-mismatch": {
+   "canonical_status": "reject"
+  },
+  "c5-unknown-name": {
+   "canonical_status": "reject"
+  },
+  "c5-d3-live-return": {
+   "canonical_status": "reject",
+   "differential": []
+  },
+  "c6-fields-32": {
+   "canonical_status": "accept"
+  },
+  "c6-fields-33": {
+   "canonical_status": "reject"
+  },
+  "c6-functions-24": {
+   "canonical_status": "accept"
+  },
+  "c6-functions-25": {
+   "canonical_status": "reject"
+  },
+  "c6-params-8": {
+   "canonical_status": "accept"
+  },
+  "c6-params-9": {
+   "canonical_status": "reject"
+  },
+  "c6-events-16": {
+   "canonical_status": "accept"
+  },
+  "c6-events-17": {
+   "canonical_status": "reject"
+  },
+  "c6-event-fields-6": {
+   "canonical_status": "accept"
+  },
+  "c6-event-fields-7": {
+   "canonical_status": "reject"
+  },
+  "c6-invariants-16": {
+   "canonical_status": "accept"
+  },
+  "c6-invariants-17": {
+   "canonical_status": "reject"
+  },
+  "c6-nesting-5": {
+   "canonical_status": "accept"
+  },
+  "c6-nesting-6": {
+   "canonical_status": "reject"
+  },
+  "c6-ident-64": {
+   "canonical_status": "accept"
+  },
+  "c6-ident-65": {
+   "canonical_status": "reject"
+  },
+  "c6-source-32768": {
+   "canonical_status": "accept"
+  },
+  "c6-source-32769": {
+   "canonical_status": "reject"
+  },
+  "c6-instructions-512": {
+   "canonical_status": "accept"
+  },
+  "c6-instructions-513": {
+   "canonical_status": "reject"
+  },
+  "c6-stack-64": {},
+  "c6-stack-65": {},
+  "policy-v04-guard": {
+   "canonical_status": "reject",
+   "differential": []
+  },
+  "policy-vault": {
+   "canonical_status": "reject",
+   "differential": []
+  },
+  "policy-allowlist-template": {
+   "canonical_status": "reject",
+   "differential": []
+  },
+  "policy-guardian-template": {
+   "canonical_status": "reject",
+   "differential": []
+  },
+  "u-live-return-program": {}
+ }
+}

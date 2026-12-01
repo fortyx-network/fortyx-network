@@ -1,0 +1,14 @@
+contract ProbeD3Sym {
+  state vault: resource = 10;
+  state other: resource = 0;
+  pub fn f(flag: bool) -> u64 {
+    let t: resource = take vault(5);
+    if (flag) {
+      put t -> other;
+      return 1;
+    } else {
+      put t -> other;
+      return 2;
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORTE Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <header><h1>FORTE <span>Studio</span></h1><p>ローカル開発環境</p></header>
+  <main>
+    <section aria-labelledby="editor-title">
+      <div class="bar">
+        <h2 id="editor-title">ソースコード</h2>
+        <div class="actions">
+          <label class="button" for="open">開く</label>
+          <input id="open" type="file" accept=".forte,text/plain" class="file">
+          <button id="save">保存</button>
+        </div>
+      </div>
+      <textarea id="source" aria-label="FORTEソースコード" spellcheck="false" autocapitalize="off"></textarea>
+      <div class="bar controls">
+        <button id="check">構文検証</button>
+        <label>出力先
+          <select id="target">
+            <option value="fortyx">FORTYX</option>
+            <option value="ir">共通IR</option>
+            <option value="ethereum">Ethereum</option>
+            <option value="hyperevm">HyperEVM</option>
+            <option value="arc">Arc</option>
+            <option value="solana">Solana</option>
+            <option value="near">NEAR</option>
+          </select>
+        </label>
+        <button id="build" class="primary">ビルド</button>
+      </div>
+    </section>
+    <section aria-labelledby="vm-title">
+      <div class="bar"><h2 id="vm-title">ローカルVM</h2></div>
+      <div class="fields">
+        <label>関数名<input id="method" type="text" value="increment" spellcheck="false" autocapitalize="off"></label>
+        <label>引数（JSON）<input id="args" type="text" value='{"by":1}' spellcheck="false"></label>
+        <label>呼び出し元<input id="caller" type="text" placeholder="空欄でオーナー" spellcheck="false"></label>
+        <label>状態（JSON）<input id="storage" type="text" placeholder="空欄で初期状態" spellcheck="false"></label>
+      </div>
+      <div class="bar controls">
+        <label class="trace"><input id="trace" type="checkbox"> 命令トレース</label>
+        <button id="run" class="primary">実行</button>
+      </div>
+    </section>
+    <section class="output" aria-labelledby="output-title">
+      <div class="bar">
+        <h2 id="output-title">結果</h2>
+        <button id="download" disabled>成果物を保存</button>
+      </div>
+      <p id="status" role="status">実行結果やビルド成果物がここに表示されます。</p>
+      <pre id="result" tabindex="0" aria-label="実行結果"></pre>
+    </section>
+  </main>
+</body>
+</html>

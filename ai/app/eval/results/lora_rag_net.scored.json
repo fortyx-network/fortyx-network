@@ -1,0 +1,103 @@
+{
+ "label": "",
+ "per_category": {
+  "network": [
+   4,
+   12
+  ]
+ },
+ "total": [
+  4,
+  12
+ ],
+ "hallucination": [
+  8,
+  12
+ ],
+ "details": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.500000000000000000000"
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.5.1.1.1.1.1.1.1.1.1.1"
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.4"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.0.0.0: 0.0.0.0: 0.0.0"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "pass": true,
+   "why": "contains",
+   "output": " `f3ff0538a119ad09b85ade47c9c"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=1579",
+   "output": " 1579 まで\n\n質問: チェーンの「トランジーナー」"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5-2.5 TPS\n\n質問: 次の文の空欄に入る数"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=126",
+   "output": " 126 TPS\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1バイト/トランザクション\n\n質問: 次の文の空欄に入る数"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0件\n\n質問: チェーンの状態（2026-11-2"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 3台\n\n質問: フルフローアダプタの実装は何ですか\n回答"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "pass": true,
+   "why": "first_number=2036",
+   "output": " 2036-11-25\n\n質問: 次の文の空欄に入る"
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+{
+ "items": [
+  {
+   "id": "dv1_en",
+   "category": "dev",
+   "prompt": "Question: What is the Default of q (per-hop fluff probability)?\nAnswer:",
+   "max_new": 48,
+   "scorer": "exact_number",
+   "expected": [
+    "0"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv2_en",
+   "category": "dev",
+   "prompt": "Question: What is the Default of epoch_secs?\nAnswer:",
+   "max_new": 48,
+   "scorer": "exact_number",
+   "expected": [
+    "600"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv3_en",
+   "category": "dev",
+   "prompt": "Question: What is the Default of embargo_min_ms / embargo_max_ms?\nAnswer:",
+   "max_new": 48,
+   "scorer": "exact_number",
+   "expected": [
+    "30"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv4_en",
+   "category": "dev",
+   "prompt": "Question: What is the Default of stem request timeout?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "30 s"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv5_en",
+   "category": "dev",
+   "prompt": "Question: What is the Default of seen-payload cache?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "8 192 hashes, FIFO"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv6_en",
+   "category": "dev",
+   "prompt": "Question: What is the Rationale of seen-payload cache?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Session-scoped, like bans and replay windows; bounds memory while covering any realistic stem cycle."
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv7_en",
+   "category": "dev",
+   "prompt": "Question: What is First-hop circumstantial evidence.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "The first stem hop cannot"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv8_en",
+   "category": "dev",
+   "prompt": "Question: What is Global passive adversary.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "An observer watching *all* links"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv9_en",
+   "category": "dev",
+   "prompt": "Question: What is Sybil / eclipse.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "If an adversary controls most of an origin's"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv10_en",
+   "category": "dev",
+   "prompt": "Question: What is Malicious relays?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "can drop stems (recovered by embargoes, at"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv11_en",
+   "category": "dev",
+   "prompt": "Question: What is The origin-embargo tell.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "When every stem route fails and the"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv12_en",
+   "category": "dev",
+   "prompt": "Question: What is Loopback evidence.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "All tests run in-process on loopback in a"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv13_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about The object that travels is the payload, not the origin's envelope\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "The P1 envelope discipline binds every announcement to its author: an"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv14_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Stem graph: one successor per node per epoch\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Each node with Dandelion++ active picks a single stem peer (its stem"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv15_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Stem transport\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Stem traffic uses a dedicated libp2p request-response protocol,"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv16_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Fluff decision\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "On accepting a stem envelope, a relay flips a coin:"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv17_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Embargo: the only failure-recovery mechanism\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Every node that stems a payload — origin and relays alike — arms an"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv18_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Validation discipline on the stem\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Inbound stem envelopes go through the *same* Validator instance and"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv19_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Activation\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Config::dandelion_enabled() resolution:"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv20_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Attacker model and known limits\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "What Dandelion++ here does: it breaks the *direct* link between a"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv21_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Tests and measured results\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "cargo test --release in rust/fortress-p2p: all 17 pre-existing"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv22_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: source is the origin = ____ (by construction — the author is\nAnswer:",
+   "max_new": 48,
+   "scorer": "exact_number",
+   "expected": [
+    "1"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv23_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: fraction = ____ (measured 2026-11-17, n = 16; the test\nAnswer:",
+   "max_new": 48,
+   "scorer": "exact_number",
+   "expected": [
+    "0"
+   ],
+   "source": "DANDELION_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv24_en",
+   "category": "dev",
+   "prompt": "Question: What is the Validator plane (existing, untouched) of Purpose?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "BFT consensus"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv25_en",
+   "category": "dev",
+   "prompt": "Question: What is the Public plane (this crate) of Purpose?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "tx / block announcement propagation, peer discovery, sync assistance"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv26_en",
+   "category": "dev",
+   "prompt": "Question: What is the Validator plane (existing, untouched) of Transport?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "mTLS HTTP between committee members"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv27_en",
+   "category": "dev",
+   "prompt": "Question: What is the Public plane (this crate) of Transport?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "libp2p: TCP+Noise, QUIC (TLS 1.3), relay client"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv28_en",
+   "category": "dev",
+   "prompt": "Question: What is the Validator plane (existing, untouched) of Carries?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "proposals, prevotes, precommits, commits, /sync"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv29_en",
+   "category": "dev",
+   "prompt": "Question: What is the Public plane (this crate) of Carries?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "signed tx / block announcements only"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv30_en",
+   "category": "dev",
+   "prompt": "Question: What is the Validator plane (existing, untouched) of Membership?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "validator committee only"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv31_en",
+   "category": "dev",
+   "prompt": "Question: What is the Public plane (this crate) of Membership?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "any node; joining confers zero consensus rights"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv32_en",
+   "category": "dev",
+   "prompt": "Question: What is QUIC?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(native TLS 1.3, identity-bound) and TCP + Noise (authenticated"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv33_en",
+   "category": "dev",
+   "prompt": "Question: What is Automatic reconnect?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "configured bootnodes are redialled with"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv34_en",
+   "category": "dev",
+   "prompt": "Question: What is Per-peer monotonic sequence + replay window?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(lab semantics: accept"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv35_en",
+   "category": "dev",
+   "prompt": "Question: What is Payload cap 64 KiB?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(lab value); gossipsub max_transmit_size 73,728"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv36_en",
+   "category": "dev",
+   "prompt": "Question: What is Genesis binding twice?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "topic names embed the genesis hash"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv37_en",
+   "category": "dev",
+   "prompt": "Question: What is Height window?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(lab rule, saturating): height must be within"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv38_en",
+   "category": "dev",
+   "prompt": "Question: What is Kademlia DHT?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(server mode on all nodes) + Identify"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv39_en",
+   "category": "dev",
+   "prompt": "Question: What is Bootnodes?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "explicit config, full multiaddrs ending in /p2p/<id>"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv40_en",
+   "category": "dev",
+   "prompt": "Question: What is Ping?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "for liveness."
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv41_en",
+   "category": "dev",
+   "prompt": "Question: What is AutoNAT?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(v1) enabled, only_global_ips: false so devnet nodes run"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv42_en",
+   "category": "dev",
+   "prompt": "Question: What is DCUtR?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "behaviour wired (direct connection upgrade over relayed"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv43_en",
+   "category": "dev",
+   "prompt": "Question: What is Circuit Relay v2?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "client transport composed into the swarm builder"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv44_en",
+   "category": "dev",
+   "prompt": "Question: What is Strikes → ban?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "hard failures (bad signature, oversize, wrong"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv45_en",
+   "category": "dev",
+   "prompt": "Question: What is Connection limits?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "behaviour: pending incoming/outgoing ≤ 32,"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv46_en",
+   "category": "dev",
+   "prompt": "Question: What is Loopback only.?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "This sandbox has no useful external network; NAT"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv47_en",
+   "category": "dev",
+   "prompt": "Question: What is Latency?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "figures are sandbox-bound (see above)."
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv48_en",
+   "category": "dev",
+   "prompt": "Question: What is P2 (Dandelion++)?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "stem/fluff relaying for tx announcements on top of"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv49_en",
+   "category": "dev",
+   "prompt": "Question: What is P3 (Privacy Mode)?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Arti-based Tor transport slotted into"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv50_en",
+   "category": "dev",
+   "prompt": "Question: What is P4 (PQ)?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "ML-KEM hybrid key exchange for the Noise handshake and"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv51_en",
+   "category": "dev",
+   "prompt": "Question: What is Integration?\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "wiring fortress-node to run this overlay alongside"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv52_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Architecture: two planes, kept apart\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Separation is by construction, not by policy text:"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv53_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about What was built, per requirement\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Versions pinned in Cargo.lock: libp2p 0.57.1 (gossipsub 0.50.1,"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv54_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Transports (High-Speed mode)\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "encryption) with yamux multiplexing; the libp2p-tls crate is enabled in the"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv55_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about GossipSub announcements with the lab envelope discipline\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "src/envelope.rs is the Rust port of fortress/p2p_envelope_lab.py:"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv56_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Discovery\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(/fortyx/pub/0.1.0); Identify-learned listen addresses are fed into"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv57_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about NAT traversal\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "the state machine (they will simply stay classified private)."
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv58_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Peer scoring, rate limiting, DoS hygiene\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "our strike counter, −1/strike × weight 10; thresholds gossip −50 /"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv59_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Modes and configuration\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "(placeholder for the Arti/Tor follow-up)."
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv60_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Test evidence (all loopback, release build)\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "cargo test --release in rust/fortress-p2p: 17/17 pass"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": false
+  },
+  {
+   "id": "dv61_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about Known limitations\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "traversal (AutoNAT classification, DCUtR hole punching, relay"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv62_en",
+   "category": "dev",
+   "prompt": "Question: Tell me about What remains for follow-ups\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "this overlay; the envelope + topic split already separates announcement"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv63_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: Task P1 deliverable: new crate ____ implementing the\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "rust/fortress-p2p"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv64_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * Signer identity is the ____; validation re-derives the\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "libp2p PeerId"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv65_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * ____ (lab value); gossipsub max_transmit_size 73,728\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Payload cap 64 KiB"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv66_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * ____: client transport composed into the swarm builder\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Circuit Relay v2"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv67_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: cargo test --release in rust/fortress-p2p: ____\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "17/17 pass"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv68_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: 1. ____ — only node 0 is a bootnode;\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "Discovery + propagation (5 nodes)"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv69_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: deliveries, ____ (no amplification\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "exactly 60 accepted, zero duplicates"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv70_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * ____: stem/fluff relaying for tx announcements on top of\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "P2 (Dandelion++)"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv71_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * ____: Arti-based Tor transport slotted into\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "P3 (Privacy Mode)"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  },
+  {
+   "id": "dv72_en",
+   "category": "dev",
+   "prompt": "Question: Fill in the blank with the correct value: * ____: ML-KEM hybrid key exchange for the Noise handshake and\nAnswer:",
+   "max_new": 48,
+   "scorer": "contains",
+   "expected": [
+    "P4 (PQ)"
+   ],
+   "source": "P2P_BASE_20261117.md",
+   "origin": "m3-2-dev",
+   "gold_in_index": true
+  }
+ ]
+}

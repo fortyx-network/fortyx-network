@@ -1,0 +1,30 @@
+[workspace]
+
+[package]
+name = "fortress-bridge-tools"
+version = "0.3.0"
+edition = "2021"
+description = "FORTYX bridge off-chain tools (Rust port of fortress/solana_bridge.py, fortress/near_bridge.py, the deterministic core of fortress/bridge.py, fortress/external_bridge_watch.py, fortress/interop.py, fortress/svm_transfer_lab.py and fortress/bridge_receipt_lab.py): instruction construction, cross-chain message formats, serialisation, JSON-RPC clients (transport-injected), coordinators, in-process mock RPCs, and the Solana relayer / program deployer (plan phase 4). Research devnet/testnet only -- no real assets. Signing takes caller-supplied seeds / wallet records; keypair files are read only by the phase-4 operational layer, mirroring the Python scripts."
+license = "MIT"
+
+[lib]
+name = "fortress_bridge_tools"
+path = "src/lib.rs"
+
+[dependencies]
+sha2 = "0.10"
+sha3 = "0.10"
+ed25519-dalek = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "0.26"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[dev-dependencies]
+serde_json = "1"
+sha2 = "0.10"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+debug = false

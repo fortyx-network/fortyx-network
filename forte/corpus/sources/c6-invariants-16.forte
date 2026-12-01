@@ -1,0 +1,20 @@
+contract Gen {
+  state count: u64 = 0;
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  invariant (count >= 0);
+  pub view fn get() -> u64 { return count; }
+}

@@ -1,0 +1,1382 @@
+[
+ {
+  "id": "ARCHITECTURE.md#0",
+  "source": "ARCHITECTURE.md",
+  "text": "# FORTRESS v0.5.0 architecture update\n# FORTRESS v0.5.0 architecture update\nThe base ledger and quorum model are still experimental. New FORTE typed contract calls are state transitions protected by signed transactions and full on-chain bytecode verification. `state.contracts[contract_address]` stores contract code, immutable owner and mutable typed storage. All contract writes are included in global state root and logical shard roots. The account-aware scheduler includes contract addresses in conflict detection, ensuring same-contract transactions have a deterministic order; independent contract state changes may be executed in parallel on one host."
+ },
+ {
+  "id": "ARCHITECTURE.md#1",
+  "source": "ARCHITECTURE.md",
+  "text": "**Protocol incompatibility:** v0.5 uses `fortress-local-devnet-2` and a new genesis state layout. It does not import v0.4 chain directories. No production Byzantine liveness protocol, real execution shards, native-asset contract withdrawals, formal verification proof, or permissionless mainnet has been added. See `FORTE_CONTRACT_V050.md` for the updated contract toolchain.\n---"
+ },
+ {
+  "id": "ARCHITECTURE.md#2",
+  "source": "ARCHITECTURE.md",
+  "text": "# FORTRESS v0.3.0 architecture\n```text\nUntrusted wallets / dApps / AI bots\n            │\n     signed transaction + nonce + chain ID\n            │\n            ▼\n    [signature scheme dispatch]\n        Ed25519 (demo-only)\n        ML-DSA-65 (OpenSSL >=3.5)\n        SLH-DSA-SHA2-128s (OpenSSL >=3.5)\n            │\n            ▼\n   [optional guardian m-of-n signatures]\n            │\n            ▼\n    [delegated AI permission validation]\n        max_transfer, max_total, expiry, allowlist\n            │\n            ▼\n        [FORTE v0.2 VM]\n        amount, allowlist, cooldown\n        restricted bytecode, gas cap, no host IO\n            │\n            ▼\n          [deterministic conflict DAG]\n        acc"
+ },
+ {
+  "id": "ARCHITECTURE.md#3",
+  "source": "ARCHITECTURE.md",
+  "text": "ount dependencies -> execution waves\n             /          |          \\\n          worker 0    worker 1    worker N\n          sparse isolated account snapshots\n             \\          |          /\n          [deterministic state delta merge]\n        balance, nonce, fee pool, total supply\n            │\n            ▼\n        [proposal and commitments]\n       SHA3 state hash, 4 logical shard roots,\n       independently hash large shard buckets,\n       Merkle transaction root\n            │\n            ▼\n       [localhost validator node 0,1,2,3]\n       own private keys, own disk state\n       one-vote-per-height durable locks\n            │\n       Signed quorum certificate (3 of 4)\n            │\n  "
+ },
+ {
+  "id": "ARCHITECTURE.md#4",
+  "source": "ARCHITECTURE.md",
+  "text": "          ▼\n       append-only verified local chain\n            │\n     [Explorer / Merkle proof / monitoring]\n```"
+ },
+ {
+  "id": "ARCHITECTURE.md#5",
+  "source": "ARCHITECTURE.md",
+  "text": "## Consensus demo vs production BFT\n## Consensus demo vs production BFT\n`fortress/network.py` runs **separate HTTP processes**. The coordinator constructs a deterministic candidate, asks each validator to independently validate and sign, verifies signature membership and a 2/3+1 quorum, persists a pending certificate, then broadcasts a block. Validators independently re-execute, verify the quorum certificate and persist state. On restart, they retain a durable one-vote-per-height lock. Offline nodes can catch up by verifying an append-only sync with an identical trusted genesis and prefix."
+ },
+ {
+  "id": "ARCHITECTURE.md#6",
+  "source": "ARCHITECTURE.md",
+  "text": "**Not production BFT:** No proposer leader rotation, round changes, pre-vote/pre-commit BFT phases, fork-choice, peer discovery, anti-eclipse protection, gossip/mesh topology, untrusted internet RPC, or protocol liveness under Byzantine scheduling. A malicious proposer can cause halted progress by wasting the locked round. Local HTTP can be sniffed/abused by local privileged processes. Running processes on the same machine does not create multiple trust domains."
+ },
+ {
+  "id": "ARCHITECTURE.md#7",
+  "source": "ARCHITECTURE.md",
+  "text": "## Crypto interfaces\n- `ed25519-demo` is not resistant to future large-scale quantum computers.\n- `ML-DSA-65` uses OpenSSL `genpkey` / `pkeyutl` via subprocess. `SLH-DSA-SHA2-128s` is an alternative PQ signature scheme and has also been smoke-tested.\n- OpenSSL key **type** is explicitly checked to prevent an Ed25519 PEM key being accepted by `pkeyutl` under an ML-DSA label.\n- Signatures are bound to separate transaction, guardian, and block-vote domains; domains all include FORTRESS version labels.\n- The prototype uses temporary files for OpenSSL key operations. This is unsuitable for hardened signing, key isolation or regulated custody. Test passwords are encrypted with scrypt/AES-GCM only "
+ },
+ {
+  "id": "ARCHITECTURE.md#8",
+  "source": "ARCHITECTURE.md",
+  "text": "when explicitly locked.\n- **FN-DSA not implemented.** A standard and reviewed implementation is required before it may become enabled. Do not replace it with homemade Falcon cryptography.\n- **ML-KEM not wired to transport.** HTTP loopback is not quantum-resistant transport."
+ },
+ {
+  "id": "ARCHITECTURE.md#9",
+  "source": "ARCHITECTURE.md",
+  "text": "## FORTE v0.2 language\n## FORTE v0.2 language\nAccepted declarations inside `contract ContractName { ... }`:\n- `max_transfer <uint>;` mandatory\n- `allow_recipient \"<fort1...>\";` 0 to 32\n- `cooldown_blocks <uint>;` optional, 0 to 1,000,000\n- `guardian_threshold <uint>;` optional, 1 to number of guardians\n- `guardian <algorithm> \"<hex public key>\";` 1 to 5 if guardians enabled"
+ },
+ {
+  "id": "ARCHITECTURE.md#10",
+  "source": "ARCHITECTURE.md",
+  "text": "Parser validates static schema, generates immutable policy and a bounded instruction list. The stack VM only executes `LOAD`, `PUSH_UINT`, `PUSH_ALLOWLIST`, `LE`, `IN`, `REQUIRE`, and `HALT`; no recursion, loops, external calls, unbounded allocation, disk/network access or clock calls. It is **not** a general-purpose smart contract language. Any future generalized VM should use capability isolation, resource ownership, compiler verification, memory safety and deterministic gas."
+ },
+ {
+  "id": "ARCHITECTURE.md#11",
+  "source": "ARCHITECTURE.md",
+  "text": "## Guardians vs MPC\nGuardian multi-signature approvals are **separate, individually verifiable signatures**. The private key is not split and there is no threshold-signature/MPC protocol. Existing guardian approval remains mandatory for every transfer, agent action and policy update, including attempts to remove the requirement. Guardians cannot be the owner itself and duplicates do not count twice."
+ },
+ {
+  "id": "ARCHITECTURE.md#12",
+  "source": "ARCHITECTURE.md",
+  "text": "## Merkle and shards\nThe block commits to `tx_root` and four `shard_roots`. Merkle proofs prove inclusion in the transaction list, but are **not zero knowledge**. `partition_roots` constructs four deterministic logical account commitments; all accounts are still executed by one monolithic state machine, not by parallel shard workers. Real NEAR-like sharding requires data-availability, cross-shard receipts, atomicity and separate verification."
+ },
+ {
+  "id": "ARCHITECTURE.md#13",
+  "source": "ARCHITECTURE.md",
+  "text": "## External interoperability\n`fortress/interop.py` exposes a fail-closed design registry for EVM, NEAR, Solana and Bitcoin. No live bridge, token mint, remote RPC, NEAR Intents integration, EVM bytecode execution or chain-signature mechanism is included. This ensures the prototype cannot claim to transfer external user funds."
+ },
+ {
+  "id": "ARCHITECTURE.md#14",
+  "source": "ARCHITECTURE.md",
+  "text": "## v0.3.0 account-conflict execution engine\n## v0.3.0 account-conflict execution engine\n`fortress/parallel.py` builds a deterministic dependency DAG by reserving *both*\n`tx.sender` and `tx.recipient` for each transaction (including administrative and\nAI-agent transactions). It assigns a wave to each transaction one greater than\nits latest predecessor touching either account. Consequently all conflicted\nstate operations preserve transaction-list order, while independent ones may\nexecute concurrently."
+ },
+ {
+  "id": "ARCHITECTURE.md#15",
+  "source": "ARCHITECTURE.md",
+  "text": "Every worker gets only the isolated, deeply copied state submaps for its two\naccounts. It performs full on-chain signature and policy checks, nonce checks,\namount checks, and balance updates via the *same* `core.apply_tx` as serial\nexecution. The global `fee_pool` is accumulated as an integer sum during merge.\nDeltas are merged in ascending original transaction order. An exception in any\nworker discards the unpublished candidate and rejects the whole block. A strict\nstate schema check prevents future state fields from silently bypassing conflict\ndeclarations."
+ },
+ {
+  "id": "ARCHITECTURE.md#16",
+  "source": "ARCHITECTURE.md",
+  "text": "Supports `auto`, `serial`, `thread` or `process` execution. Process mode uses\nspawn and has nontrivial startup costs; it is intended for experimenting with\nCPU-heavy workloads. Each validator independently obtains the same block hash\nregardless of mode or worker count, and the trusted chain replay executes the\nsame consensus logic. **This does not make 4 independent consensus shards.**\nValidator HTTP vote requests and commit broadcasts happen concurrently but\ncertificates are assembled in fixed port order. Consensus remains the same\nsingle-round 3/4 quorum experiment; concurrency is not a BFT protocol upgrade."
+ },
+ {
+  "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0",
+  "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md",
+  "text": "# FORTYX NETWORK · FYX native asset · Rust-native UI integration"
+ },
+ {
+  "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+  "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md",
+  "text": "## Name and identity\n- Name: **FORTYX NETWORK**. Native unit: **FYX**. Independent language: **FORTE**.\n- Official selected initial supply: **500,000,000 FYX** on an explicitly created **new research devnet** only.\n- FYX is the L1 native balance, **not** an ERC-20 token. No real issuance, chain deployment, airdrop, external transfer or liquidity event was performed.\n- This release imports the prior blackletter metallic-F UI onto the user's latest Rust-native core; Rust and VM sources are taken from the supplied 2026-11-17 ZIP, not overwritten by older UI code."
+ },
+ {
+  "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+  "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md",
+  "text": "## New genesis vs existing network\n- Run `START_FORTYX_NETWORK.bat` (Windows) / `bash START_FORTYX_NETWORK.sh` (Linux/macOS) from the project root.\n- The launcher uses an **isolated**, fresh `.fortyx-fyx-devnet` directory with mutual TLS, 4 validators, BFT lab and `--fyx-profile`.\n- `--fyx-profile` activates genesis allocation **500m native units** and commits `native_symbol: FYX` into the new genesis hash. Initially all 500m are controlled by a **disposable development faucet account** — **not** the final treasury/team/community allocation. No tokenomics distribution plan has been finalized.\n- The internal chain identifier `fortress-local-devnet-10`, existing addresses beginning `fort1`, EV"
+ },
+ {
+  "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#3",
+  "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md",
+  "text": "M consensus chain ID 913702, Python package/module names, hash domains and protocol are **not changed**. A distinct genesis hash separates FYX development history from legacy history.\n- Legacy `.fortress-dashboard-v19` / `.fortress-network` data and keys are never modified by the new start scripts. Existing genesis snapshots are replayed without native-symbol metadata for backwards compatibility.\n- UI transparently marks legacy balances as legacy instead of silently reinterpreting them as FYX.\n- Current ledger balances are integer native units; decimal denominations and final monetary policy are not yet standardized. They must not be represented as 18-decimal Ethereum units."
+ },
+ {
+  "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#4",
+  "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md",
+  "text": "## Scope and safety\n- Dashboard UI exposes read-only verified data and cannot send tokens or reveal keys. EVM wallet connect obtains public address only.\n- UI menu includes Explorer, native account inspection, FORTE editor, node status, agent grants, logical shards, crypto and EVM lab.\n- Rust native VM, revm, ZK, physical distributed BFT and full 10,000 TPS claims are not altered or certified by this UI rebrand. Mainnet remains **NO-GO**.\n- Historical FORTRESS docs are retained for implementation details; the public-facing name is FORTYX."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#0",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "> ※ 本書は FYX Services v1.3 時点の実装記録です。現行リリースは **FORTYX NETWORK v1.4**（2026-11-17、README.md 参照）。"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#1",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "# FORTYX NETWORK FYX Services v1.3 — implementation & limitations\n**Research devnet only. MAINNET NO-GO. Do not use real assets.** The previous v1.2 four-node code, FYX branding and Rust source are retained; no claim of a freshly compiled Rust VM. v1.3 changes FYX genesis state and consensus transaction kinds; initialize a **new, empty** `.fortyx-fyx-v13-devnet`. It does **not** migrate the old FYX ledger. Core internal CHAIN_ID remains `fortress-local-devnet-10`, and production chain identity remains unresolved."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#2",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "## Try the locally opt-in web services\n## Try the locally opt-in web services\nRun `bash START_FORTYX_SERVICES_LOCAL.sh` or `START_FORTYX_SERVICES_LOCAL.bat`; browse to `http://127.0.0.1:8765`. This initializes disposable 500,000,000 FYX genesis, four localhost mTLS/BFT-lab validators, and an Explorer at loopback only. **Default** `START_FORTYX_NETWORK` remains read-only. The services wrapper explicitly enables the web relay and faucet. This is **NOT** an internet-facing deployment: no CAPTCHA/human verification, no reverse proxy trust model, no abuse-resistant identity, no WAF/edge authentication, no audited HSM, no secure user recovery, no mobile-remote access."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#3",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "**Browser wallet:** `crypto.subtle.generateKey('Ed25519', false, ...)` generates non-extractable private keys saved in IndexedDB by origin + genesis hash. Public address derived server-side from the public key; private keys are never POSTed. The signed `transfer`/`delegate`/`undelegate`/`withdraw_delegated`/`claim_staking_rewards` message is submitted to `/api/transactions/submit` only after explicit confirmation. The payload's fixed `chain_id`, nonce, fee, policy and signature are verified by the underlying canonical Python ledger. Keys in IndexedDB have **no backup/recovery**; clearing browser data can destroy them. The browser wallet is **Ed25519 DEMO only, not PQC or production-hardened*"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#4",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "*, and an XSS/compromised device can still cause unauthorized signing. HTTP Origin/Host checks, JSON limits, nonce/signature validation, loopback binding and default-disabled writes reduce but do not remove risk."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#5",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "**Faucet:** `/api/faucet/claim` grants a fixed 100 test FYX (only after explicit operator enablement) from the confirmed-origin faucet wallet. SQLite reservation survives process restart, rejects a repeat address, enforces three claims per IP per rolling 24h and 60-second cooldown, ignores forwarded-IP headers, and also checks certified source history. Any ambiguous transaction outcome remains `manual-review` instead of auto-refunding/reissuing. These limits **do not prevent Sybil/bot abuse**, and public internet exposure must remain disabled until additional infrastructure and review exist."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#6",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "**Delegation:** New `delegate`, `undelegate`, `withdraw_delegated`, `distribute_staking_rewards`, `claim_staking_rewards`, `slash_equivocation` consensus transaction kinds. Only validators in the signed FYX genesis registry are valid delegation targets; there is a 12-block unbonding lock. Fee-funded distributions (never minted FYX) are explicitly triggered at least 10 blocks apart, allocating at most half of previously collected fees pro rata by active delegated principal with integer rounding. Rewards are separately escrowed until a signed owner claim. Slashing requires a verifiable signed conflicting BFT vote pair at the same height/round/phase on **this genesis**, and applies a 5% rounded"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#7",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "-up penalty on active/queued stake that moves to the fee pool. The same evidence cannot be replayed. This does **not** change the fixed committee, voting weight, or production validator economics. APR/APY UI is only a calculator using hypothetical annual rewards; it is not a network quote or guarantee. All FYX v1.3 blocks use conservative serial state execution.\nCLI (second terminal, with the devnet running):"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#8",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "```bash\npython -m fortress.network --home .fortyx-fyx-v13-devnet wallet alice\npython -m fortress.network --home .fortyx-fyx-v13-devnet delegate --from-wallet alice --validator-id <from /api/staking> --amount 100\npython -m fortress.network --home .fortyx-fyx-v13-devnet undelegate --from-wallet alice --validator-id <id> --amount 30\npython -m fortress.network --home .fortyx-fyx-v13-devnet withdraw-delegated --from-wallet alice\npython -m fortress.network --home .fortyx-fyx-v13-devnet distribute-rewards --from-wallet faucet\npython -m fortress.network --home .fortyx-fyx-v13-devnet claim-rewards --from-wallet alice\npython -m fortress.network --home .fortyx-fyx-v13-devnet slash-evidence --from-walle"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#9",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "t faucet --file <double-vote-evidence.json>\n```\nNote: `wallet` in this CLI reads a pre-created **local** wallet file; it does not import the browser's non-extractable key. The browser wallet can use its own pre-generated public address and independently claim test FYX."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#10",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "**Bridge:** `python -m fortress.external_bridge_watch --rpc-a https://... --rpc-b https://... --chain-id 11155111 --contract 0x... --topic0 0x... --tx-hash 0x... --log-index N`. It connects READ-ONLY to two independently configured HTTPS RPC hosts, enforces the expected chain ID, matching finalized-head hash, source block hash, successful transaction receipt, exact allowlisted contract and event topic, and persists unique observed log IDs in SQLite. Finalized-tag consensus from RPC nodes is **NOT cryptographic Ethereum finality or a light-client proof**. No source event ABI decoding/security audit, token lock contract, destination mint, burn, redemption, external signing, release, or asset-m"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#11",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "ovement automation is enabled. Never treat these observations as authorization to mint or unlock."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#12",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "## Verification, as actually executed\n- 436 Python tests + four unittest subtests passed in separate/unified runs as recorded in `docs/TEST_RESULTS_V130.md` (see actual log). Rust binaries were **not** compiled in this environment.\n- A four-validator **same-host** mTLS/BFT run finalized faucet claim → signed FYX native transfer → validator delegation in three blocks, with 4/4 same head, state and FYX supply.\n- Node WebCrypto Ed25519 signature verified by the Python native transaction core; demonstrates cross-language signing compatibility, not a production browser's full security.\n- HTTPS external endpoints were exercised with mocked RPC responses; **no live external Ethereum provider was co"
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#13",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "ntacted** and no real asset bridging was attempted."
+ },
+ {
+  "id": "FYX_SERVICES_V130.md#14",
+  "source": "FYX_SERVICES_V130.md",
+  "text": "## Remaining blockers\nPublic testnet faucet hardening, human verification/anti-Sybil and abuse controls; audited browser wallet recovery/backup, secure origin deployment and PQ signature support; formal staking economics, validator voting-power update, real slashing governance and performance; audited external light client, escrow/mint/burn/return contracts and cross-chain relayer; independent multi-host fault testing, 10k TPS/60 seconds and external security audit. **Production readiness remains NO-GO.**"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#0",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "# FORTYX native AMM (swap) — 2026-11-18\nResearch devnet only. Unaudited. This document describes the native\nconstant-product AMM added as `fortress/amm.py` with the tx kinds\n`amm_create_pool`, `amm_add_liquidity`, `amm_remove_liquidity` and\n`amm_swap`. No existing tx kind, consensus rule or genesis was changed;\nthe kinds are additive, follow the core conventions (fixed `MIN_FEE`\ntx fee, sequential nonce, ML-DSA-65 / Ed25519-demo signatures via the\nusual `apply_tx` auth path), execute through the normal block pipeline,\nand are registered as serial barriers in `parallel_exec` and in the\nadmission allowlist, exactly like the bridge and STARK-pool kinds."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#1",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "## 1. Asset investigation — what can actually be pooled\n## 1. Asset investigation — what can actually be pooled\nA native (ledger-level) AMM can only pool assets that exist as ledger\nbalances. The investigation found exactly **two** native fungible\nassets:\n| Asset | Ledger | Accounts | How it is funded |\n|---|---|---|---|\n| FYX | `state[\"balances\"]` | `fort1…` native accounts | genesis supply, transfers, faucet |\n| WFYX | `state[\"evm_balances\"]` | `0x…` EVM accounts on the EVM sub-ledger (chain 913702) | `evm_fund` (locks native FYX 1:1), `bridge_mint` |\nEverything else is **not** a ledger asset and cannot be pooled:"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#2",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "- FORTE contract tokens keep balances inside contract storage\n  (`state[\"contracts\"][addr][\"storage\"]`). Native value transfer to\n  contracts is disabled in `core.apply_tx`, contract code cannot move\n  ledger balances, and there is no token-standard interface — so a\n  contract token cannot be escrowed by a pool account.\n- The bridge's \"wrapped\" accounting (`bridge_escrow` / `bridge_wrapped`)\n  is the same WFYX on the EVM sub-ledger, not a separate asset class.\n- There is no native multi-asset issuance / token registry\n  (`fortress/forte_remaining.py` lists multi-asset issuance as a\n  missing research item)."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#3",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "**Design consequence.** The AMM keeps an explicit asset registry\n(`fortress/amm.py: ASSETS`) mapping each asset to the ledger that holds\nit, and pool creation is **generic over registered asset pairs**: any\ntwo distinct registered assets can be pooled, in either order (the pair\nis stored sorted). Today only the FYX/WFYX pair can be created; when a\nfuture native asset registry lands, new assets pair with FYX (and each\nother) by adding one registry entry — no AMM changes needed. Each\nledger gets its own deterministic pool account, so a pool's reserves\nare always real balances on the respective ledgers."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#4",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "The FYX/WFYX pair is economically a wrapped/unwrapped pair (WFYX is\nbacked 1:1 by locked FYX via `evm_fund`), so its \"price\" should hover\nat 1:1 minus fees; the pool exists to prove the mechanism end-to-end\nand to be ready for genuinely distinct native assets. This is stated\nplainly rather than dressed up as a market."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#5",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### Pool identity and reserves\n- `pool_id = digest({\"fortyx\": \"amm-pair/v1\", asset_a, asset_b})` over\n  the sorted pair — one pool per pair, deterministic.\n- Pool accounts are derived, keyless addresses (nobody can sign for\n  them, so reserves can only move through the AMM tx kinds):\n  native `fort1 + digest({\"fortyx\": \"amm-pool/v1\", pool})[:40]`,\n  EVM `0x + digest({\"fortyx\": \"amm-pool-evm/v1\", pool})[:40]`.\n- **Reserves are read live from the pool accounts' ledger balances**,\n  never shadow-tracked in the pool record. The pool record\n  (`state[\"amm_pools\"][pool_id]`) holds only the pair, `total_shares`\n  and the per-provider share balances. Any direct transfer to a pool\n  account is a dona"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#6",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "tion to all LPs (it raises reserves without minting\n  shares) — the same semantics as Uniswap v2.\n- Because reserves sit in `balances` / `evm_balances`, the existing\n  supply-conservation check in `core.commit` covers the AMM with no\n  changes: pool value is neither created nor destroyed by any AMM tx."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#7",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### Curve and fee\n### Curve and fee\nConstant product `x · y = k` with a **0.3% swap fee** (997/1000),\nmatching the Uniswap v2 convention; no pre-existing trade-fee\nconvention existed in the codebase to match (the only core fee is the\nfixed `MIN_FEE = 1` transaction fee, which AMM txs also pay). The fee\nis not skimmed to a separate account: the input leg is credited in\nfull and the output is computed on 99.7% of the input, so the fee\n**stays in the pool** and accrues to LPs pro-rata. `apply_amm`\nadditionally asserts `k` does not decrease across a swap."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#8",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "All state-transition arithmetic is integer-exact (floor division,\n`math.isqrt`); no floats anywhere in `fortress/amm.py`. Quotes are the\nstandard exact forms:\n- `amount_out = (in · 997 · reserve_out) // (reserve_in · 1000 + in · 997)`\n- `amount_in = (reserve_in · out · 1000) // ((reserve_out − out) · 997) + 1`\n`get_amount_out` / `get_amount_in` are exported for wallets and the\ndashboard; executed swaps use the identical functions, so a quote is\nexactly what execution delivers at the same state (verified by tests)."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#9",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### Liquidity shares\n- First deposit: `shares = isqrt(amount_a · amount_b) − MIN_LIQUIDITY`,\n  with `MIN_LIQUIDITY = 1000` shares locked forever under the pool's\n  own native account (classic first-deposit inflation-attack guard; it\n  also means a pool can never be fully drained, so the ratio always\n  exists).\n- Later deposits must **match the pool ratio exactly**\n  (`amount_b · reserve_a == amount_a · reserve_b`) and mint\n  `min(amount_a · total // reserve_a, amount_b · total // reserve_b)`.\n  An off-ratio deposit is rejected rather than silently donating the\n  excess leg to the other LPs (Uniswap v2's router refunds via a\n  second asset transfer; a single native tx cannot, so rejection is\n"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#10",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "  the honest rule). Callers quote the exact leg with `spot_price` /\n  the dashboard before submitting.\n- Removal pays pro-rata floors on both legs:\n  `out = shares · reserve // total_shares` per leg.\n- Share balances are claims recorded in the pool record; they are not\n  transferable tokens (no share-transfer tx kind)."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#11",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### Slippage and deadline\n- `amm_swap` policy carries `min_out`, enforced in-state against the\n  computed output; violation rejects the tx and leaves state\n  byte-identical (the module mutates a draft copy, the core convention\n  shared with the bridge and STARK modules), and the nonce is not\n  consumed, so the sender can retry at the same nonce.\n- Optional `max_height` in the swap policy is a block-height deadline:\n  the tx rejects if it lands in a later block.\n- `amm_add_liquidity` carries `min_shares`; `amm_remove_liquidity`\n  carries `min_a` / `min_b` — the same in-state slippage pattern.\n- Price impact needs no separate parameter: it is implicit in the\n  curve, and is exposed for display"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#12",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### EVM-leg account binding\n### EVM-leg account binding\nNative senders are `fort1` accounts; WFYX legs move an `0x` account.\nFollowing the bridge module's precedent (`bridge_burn` debits the\n`dest_evm` recorded at lock time), the AMM records a per-sender binding\n`state[\"amm_evm_links\"][sender] = evm_address`: the first AMM tx that\ntouches the EVM ledger records the `evm_address` from its policy, and\nevery later tx must present the same address. A tx whose pool has no\nEVM leg never needs the binding."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#13",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "**Known devnet limitation (documented, not hidden):** the first link\nis first-come — an attacker who links a victim's EVM address to the\nattacker's own native account before the victim's first AMM tx could\nspend that EVM balance through the AMM. This mirrors the trust the\nbridge already places in lock-time destination binding. A production\nversion must prove EVM-account ownership (an ECDSA signature from the\n`0x` account over the binding, verified in-state) before this ships\nbeyond the devnet."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#14",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### Router convenience (module-level, not tx kinds)\n`find_pool`, `quote_path` (chains `get_amount_out` across a path;\ntoday only single-hop paths and same-pool round trips exist, because\nonly one pair exists), `spot_price` (exact rational pair),\n`price_impact_bps`. Multi-hop execution is **not** a tx kind: a swap\ntx names exactly one pool. If more native assets arrive, multi-hop\nexecution should be added as chained single-pool swaps or a dedicated\nrouter kind — deliberately not built now."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#15",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "### CLI and dashboard\n- CLI: `amm-create-pool`, `amm-add-liquidity`, `amm-remove-liquidity`,\n  `amm-swap` subcommands in `fortress/network.py`, following the stake\n  subcommand pattern (self-addressed, policy-carried parameters).\n- Dashboard API: `GET /api/amm` (pool list with live reserves, total\n  shares, spot prices, fee) and `GET /api/amm/quote`\n  (`asset_a, asset_b, asset_in, amount_in` or `mode=exact_out` +\n  `amount_out` → exact quote + price impact). Read-only, like the\n  other panels.\n- UI: a \"Swap\" view (sidebar, assets group) with pool table, stats,\n  quote preview against `/api/amm/quote`, and a swap form that\n  generates the signed-CLI command (the dashboard never signs, per the"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#16",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "\n  established pattern). Full i18n: 27 new keys × JA/EN/ZH/KO,\n  `scripts/check_i18n.py` passes (801 keys × 4 languages)."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#17",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "## 3. The price-keeper question\nZERONYTH ran an off-chain price keeper that pushed reference prices\nfor its AMM. **FORTYX does not need one for the AMM itself: the AMM's\nspot price *is* the price** — it is derived from on-chain reserves by\nthe curve, and quotes are computed from the same state transitions\nthat execute. A keeper would only be needed to publish a reference\nprice to *external* consumers (other contracts, a future lending\nmarket, an index page), and any such consumer should be aware that a\ndevnet pool's spot price is trivially manipulable within a block (see\nMEV below), so a keeper/TWAP is a requirement for those consumers,\nnot for swaps. No keeper was built."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#18",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "## 4. Risks and scope limits\n- **Impermanent loss** is inherent to constant-product pools: LPs can\n  withdraw less value than holding, especially on a wrapped pair whose\n  ratio is pushed around by arbitrage against `evm_fund`'s fixed 1:1.\n- **MEV / sandwiching:** txs are announced over the public P2P plane\n  (gossip announcements) before inclusion, so ordering games are\n  possible in principle: a searcher who sees a large swap can front-run\n  it. `min_out` and `max_height` bound the damage a victim accepts,\n  but do not prevent extraction. Dandelion++ origin privacy does not\n  hide tx *contents* once announced. No MEV mitigation (batch auctions,\n  commit-reveal, private orderflow) is built;"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#19",
+  "source": "AMM_SWAP_20261118.md",
+  "text": " this is a research\n  devnet with valueless assets.\n- **First-link race** on the EVM-account binding (see §2) — devnet\n  limitation, production blocker.\n- **Donations / ratio skew:** direct transfers to pool accounts raise\n  reserves without minting shares; the exact-ratio deposit rule means\n  a skewed pool demands skewed deposits. Acceptable at devnet scope.\n- **Single pair:** only FYX/WFYX exists; the pair is a wrapped pair\n  whose economic spread is fees only. The AMM proves mechanism, not a\n  market.\n- Unaudited, research devnet only, no real assets."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#20",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "## 5. NOT built (deliberately)\n- Limit orders, stop orders, TWAP orders.\n- Concentrated liquidity (Uniswap v3-style ranges), multiple fee tiers.\n- Cross-chain swaps (Solana/NEAR bridges are lock/mint gateways; no\n  AMM routing across them).\n- Multi-hop swap execution as a single tx.\n- Transferable LP tokens.\n- A price keeper / oracle (see §3).\n- EVM-side (Solidity) AMM on the sub-ledger — the native AMM covers\n  the sub-ledger's asset (WFYX) from the native side."
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#21",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "## 6. Tests\n`tests/test_amm_20261118.py` (15 tests): pool creation + registry\nrules, first-liquidity share math incl. the locked `MIN_LIQUIDITY`,\nadd/remove proportionality, swap exactness vs the quote functions in\nboth directions, fee accrual to LPs (post-swap removal exceeds the\nno-swap pro-rata), slippage rejection with state-root unchanged and\nnonce reusable, `max_height` deadline, zero-liquidity/dust edges,\nunauthorized attempts (non-LP removal, EVM-link mismatch, insufficient\nlegs), overflow attempts in policy fields, quote round-trip rounding\nproperties, conservation + reserve/share invariants across a seeded\nrandom 48-op sequence (on top of `core.commit`'s own conservation\ncheck), de"
+ },
+ {
+  "id": "AMM_SWAP_20261118.md#22",
+  "source": "AMM_SWAP_20261118.md",
+  "text": "terministic state roots across two independent executions\nwith `verify_chain`, a full ML-DSA-65-signed flow, and the dashboard\n`/api/amm` + `/api/amm/quote` endpoints."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#0",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "# TX-SLIM — Transaction Format v2 (pubkey registry) — DESIGN\n# TX-SLIM — Transaction Format v2 (pubkey registry) — DESIGN\nDate: 2026-11-18. Status: **design only** (owner approved the direction\n2026-11-18; implementation phases are separate tasks). This document is\nwritten to be sufficient for an implementer: every format decision is\nmade here. Where a decision was forced by the existing code, the code\nreference is given."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#1",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Scope: a new transaction format, **v2 (\"slim-v2\")**, for NEW chains,\nselected by genesis config. Existing v1 chains — including the resident\nVPS network — keep verifying and replaying byte-identically to today.\nNo migration of existing chain data. No change to `CHAIN_ID`, block\nformat, BFT, vote/proposal domains, or the EVM sub-ledger.\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#2",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 1. Why: the measured v1 cost structure\n## 1. Why: the measured v1 cost structure\nOne ML-DSA-65 transfer tx, canonical JSON (measured on this tree,\n`create_signed_tx`, amount=100, nonce=1; totals move ±a few bytes with\nthe digit counts of `amount`/`nonce`):\n| component | bytes | note |\n|---|---:|---|\n| `auth.signature` (hex) | 6,618 | raw signature 3,309 B (FIPS 204, irreducible) |\n| `auth.public_key` (hex) | 5,452 | hex of the **PEM text** (2,726 B), not of the raw key |\n| everything else | 281 | field names, chain_id, kind, 2× addresses (45 ch), `\"algorithm\":\"ML-DSA-65\"`, numbers, JSON syntax |\n| **total** | **12,351** | briefs cite 12,349 (2-digit amount); same tx |"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#3",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Correction to earlier estimates: the carried public key in this\ncodebase is the hex encoding of the PEM (SubjectPublicKeyInfo) text —\n`fortress/crypto.py::address()` requires the PEM form for PQ\nalgorithms — so the field costs **5,452** chars, not the 3,904 that the\nraw 1,952 B key size would suggest. The public key is the single\nlargest *removable* component, larger than the removable part of\nanything else; the signature hex is larger still but only its\n*encoding* is removable (§4).\nOther measured v1 sizes (same method):"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#4",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "| tx | total | pk hex | sig hex |\n|---|---:|---:|---:|\n| ML-DSA-65 transfer | 12,351 | 5,452 | 6,618 |\n| ML-DSA-65 transfer + 1 guardian vote | +12,126 per vote | 5,452/vote | 6,618/vote |\n| ML-DSA-65 transfer + 2 guardian votes | 36,624 | — | — |\n| Ed25519 (demo) transfer | 476 | 64 | 128 |\n| SLH-DSA-SHA2-128s transfer | 16,245 | 244 | 15,712 |"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#5",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Stored cost (block-size bench, docs/VPS_BENCH_BLOCKSIZE_20261118.md):\n13.3–13.8 KB/tx per node ≈ canonical + ~1.05 KB/tx of block\nheader/certificate overhead at 70 tx/block; ≈120 GB/day per node at\n~103 TPS sustained. Node-side TPS fit after the speed levers\n(docs/SPEED_LEVERS_20261118.md): L(N) ≈ 89 ms + 4.73 ms/tx,\nasymptote ≈210 TPS. proposal_and_auth is ~177 ms at 70 tx, dominated\nby canonical serialization of the ~0.87 MB proposal; every validator\nre-executes and re-serializes the same 12.3 KB/tx values at prevote\nand again at commit."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#6",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "The v2 design attacks exactly one thing: **stop carrying, in every\ntransaction, key material that the ledger state already knows or can\nlearn exactly once.**\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#7",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.1 Genesis selection and dispatch\n- `make_genesis` (Python `fortress/core.py`, Rust\n  `fortress-core/src/core.rs`) gains a keyword/parameter\n  `tx_format: str | None = None`.\n  - `None` (default): genesis and state are **byte-identical to\n    today**. No new keys anywhere. All existing chains, corpora and\n    goldens are unaffected.\n  - `\"slim-v2\"`: the genesis block gains `\"tx_format\": \"slim-v2\"` and\n    the genesis state gains `\"tx_format\": \"slim-v2\"` and\n    `\"keys\": {...}` (§2.2). Any other value raises\n    `ValueError`/`Reject` at genesis construction.\n  - Independent of `native_symbol`: v2 is legal with or without FYX\n    (the bench and differential corpora use non-FYX geneses).\n-"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#8",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " `verify_chain` (both implementations) threads the flag through its\n  genesis reconstruction exactly as it already threads\n  `native_symbol`: `tx_format=g.get(\"tx_format\")` (Python\n  `core.py::verify_chain`; Rust `core.rs` replay path, the\n  `make_genesis(initial, &validators, supply, native_symbol)` call).\n- **Dispatch predicate** (single source of truth, both languages):\n  a chain is v2 iff `state.get(\"tx_format\") == \"slim-v2\"` in the\n  state the transaction is applied against. If the `tx_format` key is\n  present in state with any other value, `apply_tx` raises\n  `Reject(\"unknown tx format\")` (fail closed; such a state cannot be\n  produced by `make_genesis` and fails genesis-tamper verific"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#9",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ation\n  anyway).\n  - Rationale for dispatching on state, not on the genesis block:\n    `apply_tx(state, tx, …)` already receives state on every path\n    (core, executors, admission, gateway, Rust core/exec/node), and\n    the codebase already gates features this way (`'registry' in\n    state` gates staking/bridge; `fyx_gateway.submit` checks it too).\n    No signature of `apply_tx` changes.\n- Network creation: `fortress/network.py::initialize(...)` gains\n  `tx_format=None`, passes it to `make_genesis`, and records\n  `\"tx_format\": tx_format` in `network.json` (alongside the existing\n  `native_symbol` record). The Rust node's home creation reads the\n  same field from the home config it already l"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#10",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "oads. CLI demo genesis\n  (`fortress/cli.py`) passes the flag through (default v1).\n- `CHAIN_ID` is **unchanged** (`\"fortress-local-devnet-10\"`). Chain\n  separation is provided by the genesis hash (which changes, since\n  genesis content changes) and by the v2 signature domains (§2.4).\n  This follows the `EVM_RULES_VERSION` / `voting_mode` precedent:\n  rule changes ride in genesis, fresh devnet required, chain id\n  string stable."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#11",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.2 The key registry: `state[\"keys\"]`\n### 2.2 The key registry: `state[\"keys\"]`\nState layout (identical in the Python dict-state and the Rust\n`Json`-map state):\n```json\n\"keys\": {\n  \"<fort1 address>\": {\"algorithm\": \"<alg>\", \"public_key\": \"<hex, same representation as everywhere else>\"},\n  …\n}\n```"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#12",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- The record shape `{\"algorithm\", \"public_key\"}` is deliberately the\n  same shape as genesis validator records, policy guardian records\n  and staking-registry records, and `public_key` is the same string\n  representation used today in `auth` (hex of PEM for PQ algorithms,\n  hex of raw bytes for Ed25519). A base64-of-DER representation was\n  considered and rejected: address derivation is *defined* over the\n  PEM bytes (`crypto.address()`), every other key record in the\n  system stores this representation, and a second representation\n  would add a conversion (and a parity surface) at every verify.\n- **State-root inclusion**: `state_root(state) = digest(state)`\n  (sha3-256 of the canonical JSON"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#13",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " of the whole state) in both\n  implementations, so `keys` and `tx_format` are committed by the\n  state root with no new code. Supply conservation in `commit()` is\n  unaffected (it enumerates balance-like keys only).\n- **Shard roots**: `partition_roots` (Python `fortress/sharding.py`,\n  Rust `fortress-core/src/merkle.rs`) is extended, gated on\n  `'keys' in state` so v1 shard roots are byte-identical:\n  (a) `state[\"keys\"]` joins the account-collection set when building\n  the account universe; (b) each account record gains\n  `\"key\": state[\"keys\"].get(address)` under the same presence gate\n  as the staking fields (`'registry' in state` pattern); (c) the\n  flat-record fast path is disabled for re"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#14",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "cords carrying a key entry\n  (a key record is not scalar), mirroring the existing\n  policy/agent/contract condition. Rationale: shard roots are the\n  per-account commitments of sharding Phase 0; leaving the registry\n  out would make key registrations unprovable from shard proofs even\n  though the state root commits to them.\n- **Genesis content**: on a v2 genesis, `keys` is born containing\n  one entry per genesis validator:\n  `keys[address(v.algorithm, v.public_key)] = {\"algorithm\": …,\n  \"public_key\": …}`. This is deterministic from `make_genesis`\n  inputs (validator records are already in the genesis block), so\n  every replay path reproduces it. The genesis allocation address\n  (`initial_add"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#15",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ress`) is **not** pre-registered — its public key is\n  not a `make_genesis` input — it registers via its first\n  transaction (§2.3), which is also the faucet path on new networks.\n- **Registration is the only writer.** Entries are never modified or\n  deleted by any v2 rule (no key rotation exists in v1 — §6.4 — and\n  v2 does not add one). An address maps to exactly one\n  `(algorithm, public_key)` for the life of the chain; this is\n  already forced by the address derivation\n  (`address = \"fort1\" + sha3-256(alg ‖ \":\" ‖ key-bytes)[:40]`), and\n  the registry merely records it."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#16",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.3 Transaction and auth shapes in v2\n### 2.3 Transaction and auth shapes in v2\nThe tx envelope is unchanged: the same 9 fields\n(`chain_id, kind, sender, recipient, amount, nonce, fee, policy,\nauth`), the same `policy` payloads, the same field-set validation.\nOnly `auth` changes, and the domains it signs (§2.4).\n`auth` key sets in v2 (exact-set validation, mirroring v1):\n| case | auth keys |\n|---|---|\n| normal (registered signer) | `{\"algorithm\", \"signature\"}` |\n| registration carriage | `{\"algorithm\", \"public_key\", \"signature\"}` |\n| either of the above + guardian approvals | `…, \"guardian_votes\"` |"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#17",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Guardian vote objects in v2: `{\"address\": \"<guardian fort1\naddress>\", \"signature\": \"<hex>\"}` (exact set). The guardian's key is\nresolved from the sender's *current policy* in state (§2.5).\nAgent kinds (`agent_transfer`, `agent_call_contract`): auth is\n`{\"algorithm\", \"signature\"}` (plus optional `guardian_votes`); a\n`public_key` field in an agent-kind auth is rejected as\n`invalid auth structure`. The agent key is already in state\n(`state[\"agents\"][sender]`, written by `grant_agent`) and is the\nresolution source (§2.5)."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#18",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "`evm_raw_transfer` is **not** affected: its envelope\n`{\"chain_id\",\"kind\",\"raw\"}` and its ECDSA self-authentication are\nunchanged, and it bypasses the native auth path in both formats."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#19",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.4 Domains (no cross-format replay)\n### 2.4 Domains (no cross-format replay)\nNew constants, both languages, alongside the existing ones\n(`fortress/core.py`, `rust/fortress-core/src/core.rs`):\n```\nDOMAIN_TX_V2      = b\"FORTRESS/DEVNET/TX/V2\\0\"\nDOMAIN_GUARDIAN_V2 = b\"FORTRESS/DEVNET/GUARDIAN/V2\\0\"\n```"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#20",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- v2 sender signatures sign `DOMAIN_TX_V2 ‖ canonical(tx without\n  auth)`; v2 guardian votes sign `DOMAIN_GUARDIAN_V2 ‖\n  canonical(tx without auth)`. The signed payload construction\n  (tx minus `auth`, canonical JSON) is unchanged.\n- Vote/proposal/BFT domains (`DOMAIN_VOTE`, `DOMAIN_PROPOSAL`, the\n  BFT certificate domain in `fortress/bft.py`) are **unchanged**:\n  they sign block hashes, which are format-independent.\n- Cross-format behaviour falls out of the shape + domain rules, and\n  is pinned by tests (§7): a v1 tx submitted to a v2 chain either\n  fails the v2 resolution rules or fails signature verification\n  under `DOMAIN_TX_V2` (`invalid signature`); a v2 tx submitted to a\n  v1 chain "
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#21",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "fails v1's auth shape check (`invalid auth structure`,\n  because `public_key` is absent) — or, if it carries a key, fails\n  verification under `DOMAIN_TX`. There is no code path in which a\n  signature made for one format verifies in the other."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#22",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.5 Key resolution and application algorithm (v2 branch of `apply_tx`)\n### 2.5 Key resolution and application algorithm (v2 branch of `apply_tx`)\nThe v2 branch replaces v1 steps \"auth shape → derive signer →\nverify sender signature → guardian flow\" (Python `core.py::apply_tx`\nhead; Rust `core.rs::apply_tx` head). Everything after the guardian\nflow (recipient format, int/fee checks, nonce, policy checks, kind\ndispatch, fee/nonce finalization) is **shared with v1 and\nunchanged**, except that every internal use of the carried auth\nidentity is replaced by the *resolved identity* defined here:"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#23",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "1. **Shape.** `auth` must match one of the §2.3 key sets; guardian\n   votes, if present, must be a list of exact\n   `{\"address\",\"signature\"}` objects. Else\n   `Reject(\"invalid auth structure\")` / `\"malformed guardian\n   approval\"` as applicable (v1 strings reused).\n2. **Resolve the sender key** → `(alg, pk)` and a resolved signer\n   address:\n   - *Agent kinds*: `grant = state[\"agents\"].get(sender)`; if\n     absent → `Reject(\"AI agent key not authorized\")` (deliberate\n     v2 ordering difference from v1, where the grant comparison\n     happens in the kind handler after verification against the\n     carried key; in v2 there is no carried key, so the check is\n     forced here — pinned by the v2"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#24",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " corpora). `(alg, pk) =\n     (grant[\"algorithm\"], grant[\"public_key\"])`; resolved signer\n     address = `address(alg, pk)`. `auth[\"algorithm\"]` must equal\n     `alg`, else `Reject(\"invalid sender/public key\")`.\n   - *Carriage* (`public_key` present in auth, non-agent kinds):\n     `signer = address(auth.algorithm, auth.public_key)` (invalid\n     key material → `Reject(\"invalid sender/public key\")`, as v1);\n     `sender != signer` → `Reject(\"public key does not own sender\n     address\")` (v1 string). Then compare with the registry:\n     `entry = state[\"keys\"].get(sender)`:\n     - `entry is None` → this tx is a **registration**:\n       `pending_registration = (sender, auth.algorithm,\n       aut"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#25",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "h.public_key)`.\n     - `entry == (auth.algorithm, auth.public_key)` → idempotent\n       re-carriage; no state write. (Clients may therefore always\n       carry the key on an account's first transaction without\n       needing to know whether genesis pre-registered it.)\n     - otherwise → `Reject(\"public key does not match registered\n       key\")` (new string; unreachable by construction — a different\n       key derives a different address and fails the binding check\n       first — kept as defence in depth).\n   - *No carriage* (non-agent kinds): `entry =\n     state[\"keys\"].get(sender)`; if `None` →\n     `Reject(\"sender key not registered\")` (new string).\n     `auth[\"algorithm\"] != entry[\"algor"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#26",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ithm\"]` →\n     `Reject(\"algorithm does not match registered key\")` (new\n     string). `(alg, pk) = entry`; resolved signer address =\n     `sender`.\n   The `algorithm` field is kept in v2 auth (cost ≈27 B) rather\n   than dropped: it keeps the auth shape uniform across all cases\n   and turns algorithm confusion into an explicit rejection instead\n   of a silent registry override.\n3. **Verify** `verify(alg, pk, DOMAIN_TX_V2 ‖ canonical(tx \\\n   auth), auth.signature)`; failure → `Reject(\"invalid\n   signature\")` (v1 string).\n4. **Guardian flow** (only if the sender's current policy has\n   `guardian_threshold > 0`; if votes are present while no\n   threshold is configured → `Reject(\"unexpected guard"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#27",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ian\n   approvals\")`, as v1): for each vote, find the guardian record in\n   `current_policy[\"guardians\"]` whose derived address equals\n   `vote[\"address\"]`; no match or duplicate address →\n   `Reject(\"unauthorized or duplicate guardian\")` (v1 string,\n   identity is the address in v2). Verify with that record's\n   `(algorithm, public_key)` over `DOMAIN_GUARDIAN_V2 ‖ payload`;\n   failure → `Reject(\"invalid guardian signature\")`. Threshold\n   counting as v1.\n5. **Dispatch** — unchanged v1 code, with resolved-identity\n   substitutions:\n   - `set_policy`: the \"owner cannot also be its own guardian\" check\n     compares the *resolved* `(alg, pk)` against the new policy's\n     guardian set.\n   - agen"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#28",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "t kind handlers: the `(auth.algorithm, auth.public_key) !=\n     grant` comparisons become comparisons against the resolved\n     identity (true by construction); expiry/limit checks unchanged.\n     `agent_call_contract`'s `caller` remains the resolved signer\n     address.\n   - all other kinds never read `auth` beyond this point in v1 and\n     do not in v2.\n6. **Commit of registration.** If `pending_registration` is set, it\n   is written to `state[\"keys\"]` **only on overall success** of the\n   tx. Implementation requirement (both languages): restructure\n   `apply_tx` into a common prefix (steps 1–4 + the shared\n   recipient/int/fee/nonce/policy checks) and a dispatch tail, with\n   the public e"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#29",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ntry point writing the pending registration after\n   the tail returns Ok. This preserves v1's invariant that a\n   rejected tx has **no** effects — including against the\n   draft-swap sub-appliers (staking/bridge/stark/amm), which deep-\n   copy state at dispatch time: the write happens after their swap,\n   into the final state. A registration whose tx is rejected (bad\n   nonce, insufficient funds, …) leaves no trace, and the account\n   simply registers on its first *successful* tx."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#30",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Within a block, registrations take effect for later txs of the same\nblock (sequential candidate-state application, as today). The\nparallel executors inherit this: same-sender txs are already ordered\nby the nonce dependency, and a registration rides on its own tx's\napplication. §7 pins this with a dedicated corpus case."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#31",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.6 Admission (cheap pre-checks)\n### 2.6 Admission (cheap pre-checks)\nPython `fortress/admission.py::precheck_tx` and Rust\n`rust/fortress-node/src/admission.rs::precheck_tx` get a v2 branch\nselected by the same state predicate. Ordering contract (cheap\nchecks strictly before any signature verification) is preserved:"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#32",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- Steps 1–3 (size, schema, chain/kind) unchanged. Step 4 accepts\n  the §2.3 auth shapes (types only).\n- Step 5 (sender binding) becomes resolution-without-crypto:\n  carriage → derive + binding as v1; no carriage → registry lookup\n  in state (absent → reject, reason code `unregistered`); agent\n  kinds → grant presence check. All O(1) state lookups — cheaper\n  than v1's per-tx key hashing of a 2,726 B PEM.\n- **Batch overlay**: `precheck_transactions` (and its Rust\n  counterpart wherever batches are prechecked) maintains a\n  batch-local overlay of registrations from carriage txs earlier in\n  the same batch, consulted by step 5 in order — the exact analogue\n  of the existing in-batch nonce progr"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#33",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ession. Without it, a valid\n  block whose first tx registers a new account and whose second tx\n  spends from it would be false-rejected at the proposal guard.\n- DoS posture is unchanged in kind (analysis in §6.3): the rate\n  limiter still keys on `sender`; all cheap state checks (nonce\n  window, balance) still precede the one ML-DSA verification."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#34",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.7 Parallel signature pre-verification (PAR-VERIFY interplay)\n### 2.7 Parallel signature pre-verification (PAR-VERIFY interplay)\n`signature_jobs` (Rust `fortress-core/src/core.rs`) derives verify\njobs from tx contents alone in v1, because every key is carried.\nFor v2 chains a sibling derivation `signature_jobs_v2(state, txs)`\nis used (v1 path untouched), resolving keys as follows:"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#35",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- sender keys: from the **pre-block** registry, updated by an\n  in-block overlay built by walking the block's txs in order and\n  applying carriage registrations as encountered (carriages are\n  explicit in the tx bytes, so this is exact);\n- agent keys: from the pre-block `state[\"agents\"]`;\n- guardian keys: from the pre-block `state[\"policies\"]` of each\n  sender."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#36",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "A `set_policy` earlier in the same block is deliberately **not**\nreflected in guardian job derivation. This is safe because the\npre-pass is performance-only (docs/PARALLEL_VERIFY_20261118.md): a\nverify-cache entry attests only \"this signature verifies under this\nkey for this message\", which is context-free; `apply_tx` performs\nall membership/threshold checks itself and simply misses the cache\nfor any job the pre-pass did not warm. Jobs that cannot be resolved\nat all (unregistered sender) are skipped — `apply_tx` will reject\ndeterministically.\nPython has no equivalent pre-pass (its verify cache is populated by\n`apply_tx` itself); nothing changes there."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#37",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 2.8 What does not change\nBlock header/roots computation (other than the gated\n`partition_roots` extension), block caps (1,000,000 B / 100 tx),\nsync page cap (8,000,000 B), chain-store format (blocks are still\ncanonical-JSON records in the same KV layout), `tx_hash =\ndigest(tx)`, the EVM sub-ledger and `evm_raw_transfer`, FORTE\ncontracts, both STARK pools, the AMM, bridge internals (§5 note),\nP2P envelope rules, and every v1 code path when the predicate is\nfalse.\n\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#38",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 3. Encoding sub-decision\n## 3. Encoding sub-decision\nThree options for a plain ML-DSA-65 transfer, all including the §2\nregistry (except (i), the status quo). Byte budgets use the measured\nv1 components of §1; totals vary ±a few bytes with integer digit\ncounts."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#39",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "| component | (i) v1 as-is | (ii) registry, JSON+hex kept | (iii-a) registry + base64 signature | (iii-b) registry + full binary envelope |\n|---|---:|---:|---:|---:|\n| sender public key | 5,467 (field + hex PEM) | 0 (state) | 0 | 0 |\n| signature | 6,618 (hex) | 6,618 (hex) | 4,412 (base64) | 3,309 (raw) |\n| addresses | 90 (2× fort1 string) | 90 | 90 | 40 (2× 20 B) |\n| other fields + syntax | 194 | 176 | 176 | ≈22 (kind/chain tags, u64 amount/nonce, fee, empty-policy marker) |\n| **total / tx** | **12,351** | **6,884** | **4,678** | **≈3,371** |\n| vs v1 | — | −44.3% | −62.1% | −72.7% |\n| guardian vote (each) | 12,126 | 6,688 | 4,482 | ≈3,356 |\n| Ed25519 transfer | 476 | 397 | 341 | ≈200 |\n| SL"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#40",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "H-DSA transfer | 16,245 | 15,990 | 10,753 | ≈7,920 |\nThe floor: an ML-DSA-65 signature is 3,309 raw bytes. No encoding\ndesign goes below ≈3,371 B for a transfer without changing the\nsignature scheme itself. Note where each option's remaining mass\nsits: in (ii), 96% of the tx is the signature's hex; in (iii-a),\n94% is the signature's base64. The registry removes the *key*\nredundancy completely in all three; the options differ only in how\nthe *signature* (and, for (iii-b), everything) is encoded."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#41",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 3.1 What (iii-a) would additionally change"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#42",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 3.1 What (iii-a) would additionally change\nBase64 for `auth.signature` (and guardian vote signatures) only;\nthe signed payload stays canonical JSON (the signature is not part\nof its own payload), block/state/sync formats stay JSON. New parity\nsurface: a strict canonical base64 decoder (reject whitespace,\nnon-alphabet chars, bad/missing padding, non-zero trailing bits)\nimplemented identically in Python, Rust and the JS wallet — hex\ntoday is the codebase's *only* byte encoding (addresses, hashes,\nkeys, signatures; `crypto.sign`/`verify` speak hex), so this\nintroduces a second encoding for exactly one field, permanently.\nEvery constructor/inspector of `auth.signature` changes: Python +\nRust"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#43",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " core, admission shape checks, the JS wallet, gateway,\nexplorer display. Estimated additional gain over (ii): −32% tx\nbytes, ≈+50 TPS on the asymptote estimate (§4)."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#44",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 3.2 What (iii-b) would additionally change"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#45",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 3.2 What (iii-b) would additionally change\nA binary tx cannot ride inside a JSON block without base64\n(3,371 raw → 4,495 base64 chars — *worse* than (iii-a)), so (iii-b)\nonly pays if the **block format, sync wire format and chain-store\nformat all become binary too**. That replaces: canonical-JSON\nblock hashing and `tx_root` construction; `sjson` as the Rust node\nparser; the 8 MB sync-page protocol in `network.py`/`node.rs`;\n`chain_store` KV block records; `verify_chain` in both languages;\nthe explorer/dashboard decoders; and the entire Python↔Rust\ndifferential apparatus, which is built on canonical-JSON equality.\nState would remain JSON (`state_root = digest(state)`), so the\nsystem would"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#46",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " run two canonical formats forever. This is a\ndifferent project from TX-SLIM, with a parity surface an order of\nmagnitude larger than the registry change itself."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#47",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 3.3 Recommendation\n### 3.3 Recommendation\n**Adopt (ii) — registry + JSON + hex — as transaction format v2.**"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#48",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Reasoning: (1) the registry is the only consensus-novel element;\nit should be gated, benched and attributed on its own. (2) (ii)\ncaptures the entire key redundancy and 44% of tx bytes with a\nparity surface confined to auth resolution — both cores, both\nadmissions, one wallet function. (3) Hex is the codebase's\nuniversal encoding; (iii-a)'s second encoding buys a further 32%\nbut can be adopted later as its own genesis-selected step\n(\"slim-v2 + base64 auth\") if the (ii) bench shows serialization\nstill dominating — the decision point and its numbers are recorded\nhere. (4) (iii-b) is rejected for now: its incremental gain over\n(iii-a) (≈1,300 B/tx) does not justify replacing the block/sync/\nstor"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#49",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "e stack. The signature's 3,309 B is the floor under all\noptions; going below it is a signature-scheme question (batch\nverification does not shrink stored signatures; aggregation for\nML-DSA is not available), explicitly out of scope.\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#50",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 4. Impact estimates (ESTIMATES — arithmetic shown; the §7 bench decides)"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#51",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 4.1 Caps and capacities under (ii)\n| quantity | v1 | v2 (option ii) | driver |\n|---|---:|---:|---|\n| tx/block under 1,000,000 B cap | 80 | 145 → **count cap 100 binds** | 1,000,000 / 6,884 = 145.3 |\n| block size at 100 tx | (unreachable) | 688 KB | 100 × 6,884 |\n| tx per 8,000,000 B sync page | 648 | 1,162 | 8,000,000 / 6,884 |\n| blocks of 100 per sync page | — | ≈11 (5.5 MB per 8-block page in the bench harness) | page cap stops binding |\n\nThe sync-page cap that made >70 tx/block unmeasurable in the\nblock-size bench stops binding at every legal block size."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#52",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 4.2 Stage costs and the TPS asymptote\n### 4.2 Stage costs and the TPS asymptote\nBaseline (combined configuration, docs/SPEED_LEVERS_20261118.md):\nstage sums at 70 tx/block — proposal_and_auth 177.2 ms,\nleader_and_votes 129.7 ms, peer_validation_and_commit 56.4 ms,\nverified_peer_sync 38.7 ms; fit L(N) ≈ 89 ms + 4.73 ms/tx."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#53",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Method: assume a byte-proportional share of each stage scales with\nthe tx-byte ratio r = 6,884 / 12,349 = 0.557 (a 44.3% reduction).\nAssumed byte-proportional shares (stated so the bench can refute\nthem): proposal_and_auth 60% (canonical serialization of the\nproposal on coordinator and leader + fan-out bytes; the rest is\nper-round auth signatures, state application, verification),\nleader_and_votes 45% (per-round re-hash/re-serialization of block\nbytes; the rest is prevote processing and quorum wait),\npeer_validation_and_commit 30% (re-execution dominates; signature\nverification is byte-independent), verified_peer_sync 70% (page\ntransfer + canonicalization; the rest is catch-up application)."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#54",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Per-tx savings: (2.53×0.60 + 1.85×0.45 + 0.81×0.30 + 0.55×0.70) ×\n0.443 ≈ (1.52 + 0.83 + 0.24 + 0.39) × 0.443 ≈ **1.32 ms/tx** →\nmarginal ≈ 3.41 ms/tx → **asymptote ≈ 290 TPS** (from ≈210;\n±⅓ error on the shares gives 255–330). At N=70 the fit implies\nL ≈ 328 ms ≈ 213 TPS instantaneous (today's fit implies 167; the\nmeasured combined bench number, generator-inclusive, was 140 — the\n§7 bench produces the comparable v2 number). For reference, the\nsame arithmetic gives (iii-a) ≈ 347 TPS and (iii-b) ≈ 380–450 TPS\nasymptotes — the encoding options buy less than the registry does."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#55",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "What does **not** improve: ML-DSA verify ≈0.5 ms/sig (unchanged,\nalready parallel-warmed), BFT round count and quorum wait, ×4\nreplicated re-execution, block-certificate overhead (~73.6 KB/block\nof validator votes, which carry their own keys — slimming\ncertificates is a BFT-layer change, out of scope here, and its\nper-tx weight *falls* as blocks grow: 736 B/tx at 100 tx/block)."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#56",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 4.3 Storage\n### 4.3 Storage\nStored bytes/tx ≈ canonical + block overhead. Measured overhead at\n70 tx/block ≈ 1.05 KB/tx (73.6 KB/block header+certificate,\namortized, plus KV/state effects); it shrinks toward ≈0.75 KB/tx\nat 100 tx/block. Planning figures use +1.05 KB:\n| option | stored / tx | GB/day per node @ 100 TPS | ×4 nodes on one host |\n|---|---:|---:|---:|\n| (i) v1 | ≈13.4 KB (measured 13.3–13.8) | ≈116 (measured ≈120) | ≈465–507 |\n| (ii) registry | ≈7.93 KB | **≈69** | ≈274 |\n| (iii-a) | ≈5.73 KB | ≈50 | ≈198 |\n| (iii-b) | ≈4.2 KB | ≈36 | ≈144 |"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#57",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Registry's own storage: one state entry ≈5,540 B per ML-DSA\naccount (address 45 + record JSON with the 5,452-char key), ≈150 B\nper Ed25519 account — paid **once per account**, against 5,467 B\nsaved on **every** non-registration tx. An account breaks even on\nits second transaction. (The state is also re-serialized for every\nstate root — existing behaviour for all state — so a very large\nregistry taxes root computation proportionally; §7's bench\nre-measures the 60 s growth decay with the registry present.)\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#58",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 5. Per-kind treatment (all 32 native kinds + `evm_raw_transfer`)"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#59",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 5. Per-kind treatment (all 32 native kinds + `evm_raw_transfer`)\nUniform rules first: **every** native kind's *sender auth* follows\n§2.5 (registry / carriage / agent resolution) — no kind is exempt.\n*Guardian votes* can accompany any native kind when the sender's\npolicy sets a threshold and follow §2.5 step 4 uniformly. What\ndiffers per kind is only whether the **policy payload** itself\nembeds key material, and payload-embedded keys follow one principle:\n*keys that define state* (a guardian set, an agent grant) are data\nbeing written to the ledger and stay verbatim; *keys that merely\nre-present state* (sender auth, guardian votes) are slimmed."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#60",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "| # | kind | key in v1 sender auth | key material in policy payload (v1) | v2 treatment |\n|---|---|---|---|---|\n| 1 | transfer | yes | none | auth → registry |\n| 2 | set_policy | yes | **guardian set**: list of `{algorithm, public_key}` — a definition written to state | auth → registry; payload **unchanged** (it *creates* the guardian records §2.5 resolves against) |\n| 3 | grant_agent | yes | **agent record** `{algorithm, public_key, …}` — a definition written to state | auth → registry; payload **unchanged** (it creates `state[\"agents\"][sender]`) |\n| 4 | revoke_agent | yes | none | auth → registry |\n| 5 | agent_transfer | yes (agent key) | none | auth resolved from `state[\"agents\"][sender]`"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#61",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "; never carries a key |\n| 6 | agent_call_contract | yes (agent key) | none | as agent_transfer |\n| 7 | deploy_contract | yes | program (no keys) | auth → registry |\n| 8 | call_contract | yes | function/args (no keys) | auth → registry |\n| 9 | evm_fund | yes | `evm_address` (not a key) | auth → registry |\n| 10 | stake | yes | none | auth → registry |\n| 11 | unstake | yes | none | auth → registry |\n| 12 | withdraw_stake | yes | none | auth → registry |\n| 13 | delegate | yes | `validator_id` (a digest, not a key) | auth → registry |\n| 14 | undelegate | yes | as delegate | auth → registry |\n| 15 | withdraw_delegated | yes | none | auth → registry |\n| 16 | distribute_staking_rewards | yes | none "
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#62",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "| auth → registry |\n| 17 | claim_staking_rewards | yes | none | auth → registry |\n| 18 | slash_equivocation | yes | **evidence**: two BFT vote objects `{algorithm, public_key, signature}` | auth → registry; evidence **unchanged** — it is transcribed from block certificates, its keys are validator keys already in genesis + staking registry, and self-contained evidence is a feature (§6.2 exception) |\n| 19 | bridge_lock | yes | `dest_evm` (not a key) | auth → registry |\n| 20 | bridge_mint | yes | **attestations**: list of `{algorithm, public_key, signature}` by staking-registry members | auth → registry; attestations **unchanged in v2** (see note) |\n| 21 | bridge_burn | yes | `lock_id` referenc"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#63",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "e | auth → registry |\n| 22 | bridge_release | yes | **attestations**, as bridge_mint | as bridge_mint |\n| 23 | stark_deposit | yes | note commitment (no key) | auth → registry |\n| 24 | stark_spend | yes | proof + nullifier (no key) | auth → registry (saving is minor next to the ~57 KB proof) |\n| 25 | stark_withdraw | yes | proof (no key) | auth → registry |\n| 26 | stark_v2_deposit | yes | note commitment | auth → registry |\n| 27 | stark_v2_transfer | yes | proof (no key) | auth → registry (minor vs ~63 KB proof) |\n| 28 | stark_v2_withdraw | yes | proof | auth → registry |\n| 29 | amm_create_pool | yes | asset ids (no keys) | auth → registry |\n| 30 | amm_add_liquidity | yes | amounts / `evm_ad"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#64",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "dress` link | auth → registry |\n| 31 | amm_remove_liquidity | yes | amounts | auth → registry |\n| 32 | amm_swap | yes | amounts / `evm_address` link | auth → registry |\n| — | evm_raw_transfer | **no native auth** (self-contained ECDSA EVM envelope) | — | **unchanged**; bypasses the native auth path in both formats |"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#65",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "Bridge attestation note: each ML-DSA attestation record costs\n≈12.1 KB (key 5,452 + signature 6,618 + syntax), and a quorum of 3\nmakes a `bridge_mint`/`bridge_release` policy ≈36 KB of key+sig\nhex — the largest removable redundancy left after v2. The\nattestors are exactly `state[\"registry\"]` members, so a reference\nform (`{\"validator_id\", \"signature\"}`) is possible in principle.\nIt is **not** in v2: the attestation record is the bridge module's\nown format (its own domain `FORTRESS/BRIDGE-ATTEST/V1\\0`, its own\ncoordinators in `solana_bridge.py`/`near_bridge.py` producing and\nconsuming it), and changing it couples TX-SLIM to a bridge-format\nversioning decision. Recorded here as the top follow-"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#66",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "up candidate\n(\"attestation slimming\"), to be decided separately with the bridge\nowners' flows in view.\nEVM kinds: `evm_raw_transfer` is untouched (above). The EVM\nsub-ledger's own accounts/keys are ECDSA and live outside the\nnative registry entirely.\nSLH-DSA accounts: registry works identically (record stores the\nSLH PEM hex, 244 chars). The saving per SLH tx is small (§3 table)\nbecause SLH's cost is its 7,856 B signature, not its key — stated\nplainly so nobody expects v2 to fix SLH tx size.\nEd25519 (demo) accounts: identical mechanism; saving is 79 B/tx.\nv2 is algorithm-agnostic — the registry stores whatever\n`(algorithm, public_key)` the address commits to.\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#67",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.1 Registration flow — wallet and gateway impact"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#68",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.1 Registration flow — wallet and gateway impact\n- **Client rule** (the only rule a client needs): *include\n  `public_key` in auth iff the account is not yet registered;\n  never include it otherwise — except that including it when the\n  registered value is identical is always accepted (§2.5), so a\n  client that cannot tell may include it on the account's first\n  transaction unconditionally.* An account is registered iff it was\n  a genesis validator or has had one successful tx on the v2\n  chain. A client can always determine this locally: **an account\n  whose next nonce is 1 and which is not a genesis validator is\n  unregistered.** (Receiving funds does not register an account;\n  regist"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#69",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ration happens on its first *sent* tx, which is exactly\n  when the key is needed.)\n- **FYX browser wallet** (`fortress/ui/fyx_wallet_v13.js`,\n  `signAndSend`): two changes, both small — (a) the signing domain\n  is selected from the chain profile it already fetches\n  (`FORTRESS/DEVNET/TX/V2\\0` when the profile reports\n  `tx_format: \"slim-v2\"`, else the v1 domain); (b) `auth` omits\n  `public_key` when the account is registered. To make (b) explicit\n  rather than nonce-inferred, the dashboard account endpoint gains\n  `key_registered: bool` and the profile gains `tx_format`\n  (both read from the verified chain state/genesis the dashboard\n  already serves). Vault, key derivation and the fixed tes"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#70",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "t vector\n  are untouched — address derivation does not change.\n- **Gateway** (`fortress/fyx_gateway.py`): browser-submitted txs\n  are verified by the same `precheck_tx` + `apply_tx`, so they work\n  unchanged once the cores land. The gateway's own signing (faucet\n  `claim()` via `create_signed_tx`, and the operator send paths in\n  `fortress/network.py` ~lines 1358/1518) must become\n  format-aware: read the format from the loaded chain's genesis and\n  call the v2 constructor with `include_public_key = sender not in\n  state[\"keys\"]`. The faucet wallet on a fresh v2 network registers\n  with its first claim — no operator step.\n- **Other constructors**: `create_signed_tx` gains a v2 sibling\n  (§7)"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#71",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " rather than a format flag smeared through call sites; every\n  caller that signs against a *live* chain (network operator paths,\n  gateway, bridge coordinators' lock submission, sustained-bench\n  harness `fortress/sustained_bench_v200.py`) selects the\n  constructor from the target chain's format. Pure-demo callers\n  (CLI local demo) keep v1 unless their genesis is v2.\n- **Failure mode if a client gets it wrong**: a tx from an\n  unregistered account without a carried key is rejected with\n  `sender key not registered` — visible, deterministic, and\n  recoverable by resubmitting with the key. No funds risk: a\n  rejected tx has no effects (§2.5 step 6)."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#72",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.2 Loss of standalone tx verifiability\n### 6.2 Loss of standalone tx verifiability\nIn v1, a tx is self-contained: anyone holding the tx bytes can\nverify its signature forever. In v2, verifying a non-carriage tx\nrequires the registry entry **as of the parent state** of its\nblock. Consequences and required mitigations:"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#73",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- The block header's `state_root` commits to the registry, so the\n  evidence chain is: block header (state root of the parent) →\n  registry entry under that root → signature verifies. Any verifier\n  must obtain the entry *under the committed root*, not from a\n  live tip (a live-tip lookup would be wrong in principle even\n  though entries are immutable in practice — immutability is a\n  v2 rule, and verifiers should not have to trust it).\n- `verify_chain` is unaffected (it replays from genesis and\n  rebuilds every state, registry included).\n- **Explorer / indexer requirement** (functional, for phase 4):\n  the explorer already indexes blocks from verified replay\n  (`fortress/explorer_service.py"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#74",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "`, `txs` table keyed by\n  `digest(tx)`). It must additionally maintain a `keys` index —\n  `(address, algorithm, public_key, first_height)` — populated by\n  diffing `state[\"keys\"]` across consecutive verified states\n  during indexing (genesis registrations land at height 0; this\n  also captures them, which a tx-scan could not). The tx detail\n  view resolves the signer key from the verified state at the\n  tx's parent height and labels it with that state root. The\n  dashboard's account view shows registration status from the\n  same source.\n- Deliberate exception: `slash_equivocation` evidence keeps its\n  self-contained votes (§5) — evidence is precisely the artifact\n  whose verifiability must n"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#75",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.3 Admission / DoS analysis\n### 6.3 Admission / DoS analysis\nv1 admission derives the sender from the carried key (a hash) and\nrate-limits on it before any signature work. In v2 the sender\nfield is self-asserted and the key comes from state. Does an\nattacker gain anything? No new class:"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#76",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "- All cheap checks (schema, nonce window against the *asserted*\n  sender's state, balance precheck, per-sender rate limit) still\n  run before the single ML-DSA verification, in the same order.\n- The worst case — a garbage tx naming a real, funded account with\n  the correct next nonce, burning one ~0.5 ms verification before\n  rejection — exists identically in v1: the victim's public key is\n  public (it appears in every v1 tx they ever sent), so an attacker\n  can already construct exactly that probe today.\n- v1's \"generate unlimited fresh keys to Sybil the rate limiter\"\n  is likewise unchanged: in v2, unregistered asserted senders are\n  rejected at the registry lookup (cheaper than v1's deriv"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#77",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "ation),\n  and registered senders are rate-limited per address as today.\n- Guardian-vote flooding: votes are only examined when the\n  sender's policy has a threshold, are capped by the guardian\n  count (≤5), and each vote's address lookup is O(1) — strictly\n  cheaper than v1's per-vote key hashing."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#78",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.4 Key rotation\nThere is none in v1 and v2 does not add one: an account *is* its\nkey (the address is a hash commitment to `(algorithm,\npublic_key)`), so \"rotation\" has always meant \"new account, move\nthe funds\" — for owner keys and, via `grant_agent`/`revoke_agent`,\nfor agent keys (the one rotatable key class, unchanged). The\nregistry's immutability is therefore not a new restriction; it\nrecords a fact the address already enforces. Guardian sets remain\nrotatable via `set_policy`, as today, and v2 guardian resolution\nreads the *current* policy, so guardian rotation works exactly as\nin v1."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#79",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.5 Registry growth and state-size tax"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#80",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.5 Registry growth and state-size tax\nCovered quantitatively in §4.3: ≈5.54 KB of state per ML-DSA\naccount, once, against 5,467 B saved per tx. Two honest caveats:\n(1) the registry is part of the state that is fully re-serialized\nfor every block's state root (true of all state today), so\nregistry growth adds to the per-block root cost and to the\nverified-sync state transfer — the same growth axis that already\nproduces the 60 s TPS decay; the §7 bench measures it rather than\nassuming it away. (2) Accounts that register and never transact\nagain are pure cost (~5.5 KB each) — at devnet scale this is\nnoise; at hypothetical mainnet scale it is the standard\nstate-rent discussion, out of scope"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#81",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "### 6.6 What v2 does not fix\nSignature size (3,309 B raw floor), ML-DSA verification cost,\nBFT round structure and quorum wait, ×4 replicated re-execution,\nblock-certificate size, STARK proof sizes, and the absence of\nhistory pruning. v2 is a constant-factor improvement (estimated\nasymptote ~210 → ~290 TPS; storage ~120 → ~69 GB/day/node at 100\nTPS), not a path to 10,000 TPS — consistent with the structural\nanalysis already on record. Its strategic value beyond the\nnumbers: it removes the per-tx key redundancy *before* any future\nencoding step (§3.1), and it makes the 100 tx/block count cap —\nnot the byte cap — the binding block limit for the first time.\n\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#82",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 7. Implementation plan\n## 7. Implementation plan\nEach phase lands Python + Rust together or not at all; the\ndifferential is the gate at every step. No phase touches a v1\nchain's behaviour: the predicate (§2.1) is false there and the v1\ncorpora must pass **unchanged**."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#83",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "**Phase 1 — Python core.**\n`fortress/core.py`: `DOMAIN_TX_V2`/`DOMAIN_GUARDIAN_V2`;\n`make_genesis(tx_format=…)` (+ state keys, validator\npre-registration); `apply_tx` prefix/tail restructure with the v2\nbranch (§2.5); `create_signed_tx_v2(wallet, …, include_public_key,\nguardian_wallets)` producing §2.3 shapes and v2 guardian votes;\n`verify_chain` flag threading. `fortress/sharding.py`:\n`partition_roots` gated extension (§2.2). `fortress/admission.py`:\nv2 branch + batch overlay (§2.6). Unit tests:\n`tests/test_tx_slim_v2_20261118.py` (registration lifecycle,\nidempotent re-carriage, wrong-key carriage, unregistered sender,\nalgorithm mismatch, cross-format rejects both directions, agent\nflows, g"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#84",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "uardian flows incl. rotation via set_policy, in-block\nregister→spend, rejected-registration-leaves-no-trace).\n**Phase 2 — Rust core + core differential.**\nMirror in `rust/fortress-core/src/core.rs` (same restructure),\n`merkle.rs` (partition roots), `crypto.rs` unchanged.\n`signature_jobs_v2` (§2.7) wired into `preverify_block_signatures`\ndispatch by state predicate. Extend\n`tests/test_rust_core_differential.py`: all 537 v1 checks stay\ngreen **and** a new v2 corpus (target ≥120 checks mirroring the\nPhase-1 unit list, incl. byte-identical state roots after mixed\nv2 blocks and identical Reject strings) reaches 0 failures."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#85",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "**Phase 3 — Exec, node, admission, bench.**\n`rust/fortress-exec`: no dispatch changes (it applies through\nfortress-core with state in hand); extend\n`tests/test_rust_exec_differential.py` with a v2 corpus (≥60\nchecks, incl. register→spend in one block under the schedule\nroute) at 0 failures on top of the existing 461.\n`rust/fortress-node/src/admission.rs`: v2 branch mirror.\nConfig threading: `network.py::initialize(tx_format=…)` +\n`network.json`; fortress-node reads the home config as today.\n`rust/fortress-node/src/bench.rs`: `create_signed_tx_v2` in the\nsigning path — the coordinator marks each sender's **first** job\n`include_public_key` (job construction already assigns per-sender\nnonces in"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#86",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": " order, so \"first\" is exact); the faucet's first funding\ntx registers the faucet; a bench-home env flag\n`FORTYX_BENCH_TX_FORMAT=slim-v2` selects v2 genesis for bench\nhomes. Mixed-devnet gate: new\n`tests/test_tx_slim_gate_20261118.py` modeled on\n`tests/test_rust_port_gate_20261118.py` — Python×2 + Rust×2,\nML-DSA, v2 genesis; registration tx, plain transfers, a\nguardian-threshold transfer, an agent transfer, one AMM swap and\none STARK v2 transfer all finalize with identical\nheight/hash/state on all four nodes."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#87",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "**Phase 4 — Wallet, gateway, dashboard, explorer.**\nAs §6.1/§6.2: wallet domain selection + conditional `public_key`;\ndashboard `tx_format` in profile and `key_registered` in the\naccount response; gateway/network operator signing paths\nformat-aware; explorer `keys` index + signer resolution at parent\nheight. Wallet crosschecks (incl. the fixed address vector) and\nthe i18n/UI test suites stay green; the wallet's v1 mode against a\nv1 chain is exercised explicitly."
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#88",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "**Phase 5 — VPS bench (proof or refutation of §4).**\nIsolated bench homes on the VPS (resident net untouched), v2 FYX\ngenesis, full-Rust ML-DSA-65, sequential exec, parallel verify at\ndefault: block sizes **40 / 70 / 100**, repo protocol (10 s ×3,\nmedian), plus one 60 s run at the best size; stage breakdowns\nrecorded per size; home sizes measured before cleanup → stored\nB/tx. Success criteria, fixed in advance: measured TPS at 70\nwithin ±20% of the §4.2 projection band and stored B/tx within\n±10% of §4.3; the 60 s decay re-measured with the registry\npresent. Results in `docs/TX_SLIM_BENCH_20261118.md` (or dated\nsuccessor), including a verdict on each §4 assumption. Release\nzip + resident-net"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#89",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "work redeploy on v2 are **separate** owner-gated\nsteps after the bench (the redeploy follows the v1.7.3\nre-genesis pattern: old home backed up, Tailscale-only exposure\nunchanged).\n**Regression invariants for every phase**: full pytest at the\n740-passed baseline (known multi-process flakes aside), cargo\nsuites green, v1 differentials 537/461 at 0 failures, wallet\ncrosschecks pass, i18n 807 keys unchanged (v2 adds no UI strings\nin phases 1–3; phase 4 strings, if any, go through the i18n\nsystem as usual).\n---"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#90",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 8. Decision log (everything an implementer needs, in one place)"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#91",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "## 8. Decision log (everything an implementer needs, in one place)\n- **D1** Format name/flag value: `\"slim-v2\"` in `genesis[\"tx_format\"]`\n  and `state[\"tx_format\"]`; absent = v1. Independent of\n  `native_symbol`. (§2.1)\n- **D2** Dispatch predicate: `state.get(\"tx_format\") == \"slim-v2\"`;\n  unknown present value → `Reject(\"unknown tx format\")`. (§2.1)\n- **D3** `CHAIN_ID` unchanged; separation via genesis hash + domains. (§2.1)\n- **D4** Registry: `state[\"keys\"]: {address → {\"algorithm\",\n  \"public_key\"}}`, values in the existing hex representation;\n  born at v2 genesis with validators pre-registered; allocation\n  address not pre-registered; entries immutable, never deleted. (§2.2)\n- **D5** Regis"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#92",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "try committed via `state_root` (automatic) and via\n  the gated `partition_roots` extension. (§2.2)\n- **D6** Domains: `FORTRESS/DEVNET/TX/V2\\0`,\n  `FORTRESS/DEVNET/GUARDIAN/V2\\0`; vote/proposal/BFT domains\n  unchanged. (§2.4)\n- **D7** Auth keeps `algorithm`; drops `public_key` except on\n  registration carriage; agent kinds never carry it. (§2.3, §2.5)\n- **D8** Guardian votes reference the guardian by **address**,\n  resolved against the sender's current policy. (§2.3, §2.5)\n- **D9** Registration is staged and written only on overall tx\n  success (prefix/tail restructure of `apply_tx` in both cores). (§2.5)\n- **D10** New Reject strings (exact, pinned by corpora):\n  `\"sender key not registered\"`"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#93",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": ", `\"public key does not match\n  registered key\"`, `\"algorithm does not match registered key\"`,\n  `\"unknown tx format\"`. All other v2 rejections reuse v1 strings.\n  (§2.5, §2.1)\n- **D11** Agent-kind key resolution is forced to the head of\n  `apply_tx` in v2 (grant absence → `\"AI agent key not\n  authorized\"` before signature verification) — a deliberate,\n  documented ordering difference from v1. (§2.5)\n- **D12** Payload-embedded key *definitions* (set_policy guardians,\n  grant_agent record, slash evidence, bridge attestations) are\n  unchanged in v2; only re-presented keys (sender auth, guardian\n  votes) are slimmed. Bridge attestation slimming is a separate\n  future decision. (§5)\n- **D13** En"
+ },
+ {
+  "id": "TX_SLIM_DESIGN_20261118.md#94",
+  "source": "TX_SLIM_DESIGN_20261118.md",
+  "text": "coding: option (ii) — JSON + hex kept. Base64 auth\n  (iii-a) is the recorded next decision point; full binary (iii-b)\n  is rejected for now. (§3)\n- **D14** Client registration rule: carry the key iff\n  unregistered; identical re-carriage is always accepted, so\n  first-tx carriage is unconditionally safe. (§6.1)\n- **D15** Admission gains a batch-local registration overlay;\n  preverify gains `signature_jobs_v2` with pre-block state +\n  in-block carriage overlay (policies/agents from pre-block state\n  only — cache-miss-only divergence, never a verdict change).\n  (§2.6, §2.7)"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#0",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "# FORTYX STARK Pool v2 — Hidden-Amount Transfers (2026-11-18)\n# FORTYX STARK Pool v2 — Hidden-Amount Transfers (2026-11-18)\nRESEARCH DEVNET ONLY — UNAUDITED, NO REAL ASSETS. This document\nrecords the design and implementation of the FORTYX shielded-pool\n**v2**: a 1-in / 2-out STARK statement with hidden transfer amounts,\nliving **alongside** the v1 pool (`docs/ZK_STARK_DESIGN_20261117.md`,\n`docs/ZK_STARK_IMPL_20261117.md`). The v1 pool, its AIR, its tx\nkinds and its tests are unchanged."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#1",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "The design is a port of the ZERONYTH pool-v2 design\n(`POOL-V2-DESIGN.md`, written for a Cairo/EVM stack) to FORTYX's own\nstack — Rescue-Prime hashing, the Winterfell prover, the existing\nv1 note structure, and the Python pool layer. No ZERONYTH code was\ncopied; the design (statement shape, mode mux, conservation\nargument, privacy boundary) was re-implemented fresh, with the\nadaptations in §4 where the two stacks genuinely differ.\n---"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#2",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 1. What v2 adds over v1\n| | v1 pool | v2 pool |\n|---|---|---|\n| Spend shape | 1-in / 1-out | **1-in / 2-out** (payee + change) |\n| Payee | same owner only (AIR binds output to input `sk`) | **any owner key** |\n| Transfer amounts | public (`v_out`, `payout`, `fee` are public inputs) | **hidden** — no amount in any public output |\n| Conservation | `v_in = v_out + payout + fee`, amounts < 2^32 | `v_in = amt_payee + amt_change` over the **integers**, amounts < field modulus (≈ 2^64) |\n| In-proof fee | yes (public) | **none** (exact identity; the ledger `MIN_FEE` still applies per tx) |\n| Withdraw | payout + change note in one proof | full-amount payout, **no** change note (`aux2` pinned to ze"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#3",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "ro) |\n| Pool state | `state[\"stark_pool\"]` | `state[\"stark_pool_v2\"]` (own tree / nullifiers / account) |\n| Tx kinds | `stark_deposit/spend/withdraw` | `stark_v2_deposit/transfer/withdraw` |"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#4",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 2. The v2 statement\n## 2. The v2 statement\nOne AIR, two modes, following the reference design's six-output\ndiscipline. Public inputs (20 field elements):\n```\n(mode, root, nullifier, out_amount, aux1, aux2, recipient, depth)\n   1     4        4          1        4     4        1        1\n```\n* **Transfer (mode 1)** — `out_amount = 0`, `recipient = 0`,\n  `aux1 = C_payee`, `aux2 = C_change`. The two output commitments\n  are the *only* trace of the split; neither amount is public.\n* **Withdraw (mode 2)** — `out_amount = v_in` (the note's full\n  value, public), `aux1 = (recipient_id, 0, 0, 0)`,\n  `aux2 = (0, 0, 0, 0)` pinned. A withdraw can never create a note."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#5",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "Proven in the AIR (`rust/fortress-stark/src/air_v2.rs`):"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#6",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "1. **Membership + nullifier** (as v1): the input commitment\n   `C = H(DOM_C, sk, r, v_in)` (Rescue-Prime Rp64_256, the existing\n   v1 note hash — no change) is a leaf of the tree with the public\n   root at the public depth; the public nullifier is\n   `H(DOM_N, sk, leaf_index)`.\n2. **Both output commitments computed unconditionally**:\n   `C_payee = H(DOM_C, sk_payee, r_payee, amt_payee)` and\n   `C_change = H(DOM_C, sk_change, r_change, amt_change)` are\n   evaluated as full Rescue blocks in the trace for prover-chosen\n   owner keys. The mode mux `t = 2 − mode` (a boolean constant\n   column, pinned by assertion to the public `mode`) then selects\n   what the public aux outputs must equal: transf"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#7",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "er → the two\n   commitments; withdraw → `(recipient, 0, 0, 0)` and the zero\n   digest. Because the commitments are computed either way, the\n   withdraw prover convention of the reference design applies:\n   `amt_payee = v_in`, `amt_change = 0`, outputs discarded by the mux.\n3. **Integer conservation** `v_in = amt_payee + amt_change`,\n   proven by the ripple-carry adder of §4.2 — *not* by bare field\n   equality.\n4. **Out-amount mux**: `out_amount = v_in · (1 − t)`, i.e. exactly\n   0 for a transfer and exactly the full note value for a withdraw."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#8",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "Nullifier freshness and root freshness remain pool-state checks on\nthe public values (same as v1); the pool additionally enforces the\nmode discipline (a transfer proof cannot be submitted as a withdraw\nor vice versa — and the mode is bound into the proof itself, so\nflipping it in the public inputs fails verification)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#9",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 3. Design mapping (reference → FORTYX)"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#10",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 3. Design mapping (reference → FORTYX)\n| Reference (POOL-V2-DESIGN.md) | FORTYX v2 |\n|---|---|\n| Note `(amount, sk, r)`, `npk = H(sk, r)`, `C = H(amount, npk)` | FORTYX v1 note structure kept verbatim: `C = H(DOM_C, sk, r, v)` (Rescue-Prime). No `npk` layer exists in this codebase; the commitment scheme was never the leak (see §4.1 for the consequence at deposit time) |\n| `nf = H(sk, leaf_index)` | identical: `H(DOM_N, sk, leaf_index)` |\n| Six public outputs `(mode, root, nf, out_amount, aux1, aux2)` | identical discipline; this codebase's conventions add `recipient` (the withdraw binding v1 already used) and `depth` (selects the AIR layout) as public inputs |\n| Mode 1: `out_amount = 0`, "
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#11",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "aux = (C_payee, C_change) | identical |\n| Mode 2: `out_amount` public, aux1 = recipient, aux2 = 0 | identical (aux1 = `(recipient_id, 0, 0, 0)` in digest form) |\n| Conservation as field equality + range checks `< 2^64` | **adapted** — ripple-carry adder proving integer equality (§4.2); the reference's field argument does not hold in Goldilocks |\n| Cairo `range_check` builtin | Winterfell has no such builtin → bit-decomposition columns + carry chain in the AIR (§4.2) |\n| Deposits/withdrawals public-amount (shielding boundary) | identical |\n| Soundness by induction back to public deposits | identical argument (§6), with the deposit caveat of §6.1 |\n| §8 migration: v1 stays live, withdraw → dep"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#12",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "osit, no in-pool conversion | identical (§7) |"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#13",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 4.1 Hash and note structure: Rescue stays\nThe reference is stated over an algebraic (Poseidon-style) hash.\nFORTYX's existing choice is Rescue-Prime Rp64_256 over Goldilocks,\nshared by the v1 pool, the Python tree implementation\n(`fortress/rescue.py`) and the Rust prover; v2 reuses it and the\nv1 note/nullifier formulas unchanged, so the Python tree code,\nroot computation and cross-verification carry over directly (the\nv2 pool reuses v1's `_insert` / `_subtree_root` / digest helpers)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#14",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 4.2 Range enforcement: why a ripple-carry adder (the important one)\n### 4.2 Range enforcement: why a ripple-carry adder (the important one)\nThe reference argues: range-check both summands to `< 2^64`; then\ntheir sum is `< 2^65 ≪ p` (its field has `p ≈ 2^251`), so field\nequality `amt_payee + amt_change = v_in` *is* integer equality and\nno wraparound minting is possible.\n**That argument fails in this crate's field.** FORTYX uses\nGoldilocks, `p = 2^64 − 2^32 + 1 < 2^64`. Two consequences:"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#15",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "* Every field element is `< 2^64` automatically, so a \"64-bit\n  decomposition\" of a summand proves nothing by itself.\n* Bare field equality admits the wraparound split\n  `amt_payee + amt_change = v_in + p` (e.g. payee `p − 500_000`,\n  change `v_in + 500_000`): the commitments are well-formed, the\n  field identity holds, and the pool's public balance checks do\n  not save it — the phantom change note can be split again and\n  withdrawn against real deposits. This is a concrete mint, not a\n  theoretical one; the Rust test-suite carries it as a regression\n  test (`wraparound_split_cannot_produce_a_verifying_proof`)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#16",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "The sound Winterfell substitute implemented here is a **ripple-carry\nadder segment** in the AIR (Winterfell has no range-check builtin):\n* three bit columns decompose `amt_payee`, `amt_change`, `v_in`\n  bit-by-bit (LSB first), each bit boolean-constrained;\n* three weighted accumulators reconstruct the amounts from the bits\n  against a cycle-64 power-of-two periodic column and are checked\n  against link columns carrying the amounts from their commitment\n  blocks — so the decomposed values *are* the committed values;\n* a carry column chains `a_j + b_j + carry_j = v_j + 2·carry_{j+1}`\n  for all 64 bits, with carry-in asserted 0 and the final carry-out\n  asserted 0."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#17",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "Bit equality at every position plus zero carry-out is exactly\ninteger equality of the canonical representatives. Amounts are\nfield elements, hence `< p` by construction, and witness validation\nrejects anything `≥ p` before proving."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#18",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "**Cost of the technique** (measured, §5): the adder needs 64 rows\nand 9 extra columns (3 bits, 3 accumulators, carry, plus the link\nand mux columns the 2-out shape needs anyway). The trace *length*\ndoes not grow — the segment runs under the dummy-permutation blocks\nthe v1 layout already carries (the segment start is aligned to the\ncycle-64 column) — so the cost lands in trace *width*: 25 → 39\ncolumns (+56%), assertions 29 → 34, constraints 22 → 37. Prove time\ngrows ~10–20%, proof size ~5–10% (§5). Note the v1 AIR already used\na (weaker) version of this idea — 4 MSB-first range segments of 33\nrows for its 32-bit checks; v2's segment replaces that pattern for\nthe 64-bit integer-equality statem"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#19",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 4.3 The §5 wei-cap does not bind for FYX\nThe reference's §5 flags that a 2^64 cap is a real constraint for\nwei-denominated assets (2^64 − 1 wei ≈ 18.45 ZNYT), forcing deposit\nsplitting. FYX pool amounts are plain integers and the total FYX\nsupply is 500,000,000 ≪ 2^64, so no realistic note approaches the\nbound; the effective per-note cap here is the field modulus minus\none (`2^64 − 2^32`), enforced at deposit\n(`MAX_NOTE_VALUE_V2 = MODULUS − 1`). No deposit-splitting UX is\nneeded."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#20",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 4.4 No in-proof fee in v2\nv1's statement carries a public in-proof `fee`\n(`v_in = v_out + payout + fee`). The reference design's statement\nhas no fee, and v2 follows it exactly: conservation is the pure\nidentity `v_in = amt_payee + amt_change`. Fees are not lost — the\nledger-level `MIN_FEE` is charged to the transaction sender's\npublic balance at dispatch, as for every v1 operation — but no\nvalue leaves a note as a fee inside a v2 proof. The pool invariant\nsimplifies accordingly (§5 of the pool description below)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#21",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 5. Pool layer (Python)\n## 5. Pool layer (Python)\n`fortress/stark_pool_v2.py`, a sibling module; v1's module is\nuntouched. The v2 pool has its own state key\n(`state[\"stark_pool_v2\"]`), tree, nullifier set, roots window and\npool account (`fort1…` derived from `{\"fortyx\": \"stark-pool/v2\"}`),\ninitialized by `init_pool_v2` at devnet setup exactly like v1's\n`init_pool` (never in `make_genesis`).\nOperations:"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#22",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "* `stark_v2_deposit` — public amount moves from the sender into the\n  pool account; the depositor's commitment is inserted.\n  `total_in += amount`.\n* `stark_v2_transfer` — verifies a mode-1 proof (fail-closed Rust\n  bridge, as v1), records the nullifier, inserts `aux1` then\n  `aux2`. **No balance and no total changes.**\n* `stark_v2_withdraw` — verifies a mode-2 proof, checks\n  `aux1 = (recipient_id(account), 0, 0, 0)`, `aux2 = 0`,\n  `recipient = recipient_id(account)`, records the nullifier and\n  pays `out_amount` to the bound account. `total_out += out_amount`.\nAccounting invariant, asserted after every operation:\n```\nbalances[pool_v2_address] == total_in − total_out\n```"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#23",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "Transfers move no value across the pool boundary, so the identity\nstays exact *without the pool learning anything about transfer\namounts* — this is the reference design's accounting property,\npreserved.\nWiring (additive only): the three kinds were added to the\n`core.apply_tx` kind whitelist and dispatch (routing to\n`apply_stark_v2`), to `admission._KINDS`, and to\n`parallel_exec._BARRIER_KINDS` (pool ops stay serial barriers, as\nin v1). The unified exec engine routes through the same lists."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#24",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 6. Security argument\n**Conservation (no minting).** By induction over pool history.\nBase: the only way value enters is a deposit, which moves a public\namount from a public balance into the pool account and inserts one\ncommitment. Step: a transfer consumes one note (nullifier) and\ncreates two whose values sum *over the integers* to the consumed\nvalue (the AIR's adder + membership + commitment binding); a\nwithdraw consumes one note and pays out exactly its value\n(`out_amount = v_in` is in the statement, and the pool checks the\npool balance covers it). Hence the sum of all live note values\nnever exceeds `total_in − total_out = balances[pool]`, and no\nwithdraw can pay out more than was deposi"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#25",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "ted. The Goldilocks\nwraparound of §4.2 is excluded by the carry chain, not by field\narithmetic.\n**No double-spend.** A note's nullifier is determined by\n`(sk, leaf_index)`; the pool records it on first use and rejects\nany second presentation, in either mode (tested both ways)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#26",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "**Mode binding.** `mode` is a public input bound into the AIR via\nthe mux column (`t = 2 − mode` asserted at row 0, booleanity\nconstraining `mode ∈ {1, 2}`); flipping the mode in the public\ninputs fails verification, and the pool independently rejects a\nproof whose mode does not match the operation. The withdraw shape\nis pinned twice: in the AIR (mux forces `aux2 = 0`,\n`aux1 = (recipient, 0, 0, 0)`) and in the pool's own checks.\n**Recipient binding.** A withdraw pays only the account whose\n`recipient_id` the proof carries in both `recipient` and `aux1`;\nthe pool recomputes the id from the claimed account."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#27",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 6.1 Known limitation (inherited from v1): deposit commitments are depositor-supplied"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#28",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "### 6.1 Known limitation (inherited from v1): deposit commitments are depositor-supplied\nThe pool cannot verify that a deposited commitment actually\nencodes the deposited amount: the commitment\n`H(DOM_C, sk, r, v)` hides `(sk, r, v)` by design, and this\ncodebase's note structure has no public `npk`-style component the\npool could recompute the commitment from (the reference design's\n`C = H(amount, npk)` with a public `npk` is precisely what makes\nits deposit binding checkable). The induction in §6 therefore\nstarts from *honestly formed* deposit commitments — the same\nproperty the v1 pool has. A malicious depositor can overstate a\nnote's value at deposit; the damage is bounded by the pool bala"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#29",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "nce\nat withdraw time, and the pool-balance check prevents paying out\nmore than the pool holds, but other depositors' funds are not\nprotected against it. Fixing this requires the two-level commitment\n(a note-structure change) or a deposit proof, both out of scope\nhere; it is recorded so the devnet threat model is honest."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#30",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 7. What v2 does NOT hide\n## 7. What v2 does NOT hide\nFollowing the reference's §6, stated for this implementation:"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#31",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "* **Deposit and withdrawal amounts are public** — that is the\n  shielding boundary, inherent to the design.\n* **Transfer existence and timing are public**: every transfer is a\n  visible transaction appending exactly two commitments and one\n  nullifier. Counts and timing leak; amounts and the payee/change\n  split do not.\n* **The anonymity set is the set of notes under one accepted root**\n  — small on a devnet; a transfer among few notes is weakly\n  anonymous regardless of the cryptography.\n* **Boundary linkability is reduced, not eliminated**: depositing 5\n  and later withdrawing 2 from a small pool is suggestive even\n  though no public data connects them.\n* **Metadata** (who submits transact"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#32",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "ions, network-level observers)\n  is out of scope for the pool; see the P2P privacy work for that\n  layer's (separate, limited) guarantees.\n* The sender of a v2 transaction pays the public `MIN_FEE` from a\n  public account, so the *submitter* is public (relaying is not\n  implemented)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#33",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 8. Migration (mirrors reference §8)\nThe v1 pool stays live and unchanged. There is **no in-pool\nconversion**: migration is withdraw-from-v1 (public amount, v1\nrules — including v1's change note and fee shape) followed by\ndeposit-to-v2 (public amount). The boundary crossing is public, as\nin the reference. The two pools' proofs are not interchangeable:\ndifferent AIRs, different runner ops (`prove`/`verify` vs\n`prove_v2`/`verify_v2`), different state keys, pool accounts and tx\nkinds."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#34",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 9. Measured costs (v1 vs v2)\n## 9. Measured costs (v1 vs v2)\nSame prover options, hash and coin for both (v2 reuses v1's\n`default_options`: 48 queries, blowup 16, quadratic extension, FRI\nfolding 8). Depth 20 (the pool depth), this sandbox (1.5 shared\nvCPUs — relative figures only). Proof sizes are exact; times are\nmedians (quiet run: median of 3; loaded run, taken during a full\ntest-suite pass: median of 5)."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#35",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "| | v1 spend | v1 withdraw | v2 transfer | v2 withdraw |\n|---|---|---|---|---|\n| Trace | 512 × 25 | 512 × 25 | **512 × 39** | **512 × 39** |\n| Assertions / constraints | 29 / 22 | 29 / 22 | 34 / 37 | 34 / 37 |\n| Proof size | 57,092 B | 56,993 B | **62,942 B (+10.2%)** | **59,891 B (+4.9%)** |\n| Prove (quiet) | 89 ms | — | 109 ms | 101 ms |\n| Prove (loaded) | 195–207 ms | 194–195 ms | 183–215 ms | 169–222 ms |\n| Verify | 1.6–1.9 ms | 1.7–1.9 ms | 1.7 ms | 1.7–1.9 ms |"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#36",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "Reading: the 2-out hidden-amount statement costs roughly a tenth\nmore proof size and prove time than the 1-out public-amount\nstatement, at the same trace length and the same ~120-bit-class\nconjectured security parameters. Verify time is unchanged in\npractice. As with v1, a ~60 KB proof bounds how many pool proofs\nfit a 1 MB block (≈ 16), a devnet-acceptable rate."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#37",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 10. Files\n## 10. Files\nRust (`rust/fortress-stark/`, all additive — no v1 file changed\nexcept `lib.rs` re-exports and the runner's op table):\n* `src/air_v2.rs` — `PoolV2Air`, `LayoutV2` (512×39 trace, adder\n  segment, mode mux).\n* `src/note_v2.rs` — `WitnessV2`, `PoolV2PublicInputs`, trace\n  construction, witness validation, demo witnesses.\n* `src/prover_v2.rs` — `SpendV2Prover`, `prove_spend_v2`,\n  `verify_spend_v2`.\n* `src/bin/stark_runner.rs` — new ops `prove_v2`, `verify_v2`,\n  `bench_v2`, `demo_witness_v2` (v1 ops untouched).\n* `tests/spend_v2_proof.rs` — 8 Rust tests.\nPython:"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#38",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "* `fortress/stark_pool_v2.py` — the v2 pool (new module).\n* `fortress/stark_lab.py` — `prove_v2` / `verify_proof_v2` /\n  `bench_v2` / `demo_witness_v2` wrappers (additive).\n* `fortress/core.py`, `fortress/admission.py`,\n  `fortress/parallel_exec.py` — the three new tx kinds added to the\n  kind lists / dispatch (additive).\n* `tests/test_stark_pool_v2_20261118.py` — 10 Python tests."
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#39",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "## 11. Test results\n* Rust: `cargo test --release` in `rust/fortress-stark` — v1 suite\n  18/18 and v2 suite 8/8 green. The v2 suite covers: transfer and\n  withdraw prove+verify at depth 8 and 20; trace public cells;\n  tampered `aux1`/`aux2`/`out_amount`/`recipient` rejected; **mode\n  confusion rejected both directions**; **unbalanced split**\n  (`payee + change = v_in + 1`) produces no verifying proof even\n  when witness validation is bypassed; **wraparound split**\n  (`payee + change = v_in + p`) likewise; out-of-field amounts\n  rejected.\n* Python: `tests/test_stark_pool_v2_20261118.py` — 10/10 green:\n  the §-described E2E (deposit 3 + 5 → hidden transfer of the\n  5-note paying 2 to a differe"
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#40",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "nt owner with 3 change → withdraw of\n  the 2-note with exact +2 balance delta; pool total unchanged by\n  the transfer; two commitments appended; v1 pool untouched in the\n  same state); the privacy check (the transfer's scalar public\n  inputs are exactly `{mode 1, out_amount 0, recipient 0, depth\n  20}` — neither 2 nor 3 appears — and the state diff moves no\n  balance and no total); negatives (unbalanced split unprovable,\n  amounts ≥ 2^64 rejected at prover and pool, double-spend in both\n  modes, mode confusion at pool and crypto layers, tampered proof,\n  stale/unknown root, verifier-bridge failure fails closed); the\n  real `core.apply_tx` dispatch for all three new kinds.\n* Full regression: "
+ },
+ {
+  "id": "STARK_POOL_V2_20261118.md#41",
+  "source": "STARK_POOL_V2_20261118.md",
+  "text": "solo full-suite run — **736 passed / 1\n  skipped / 1 failed**, where the single failure\n  (`test_parallel_network.py::test_batch_quorum_explorer_and_parallel_cli`,\n  a multi-process timing test) passes in isolation (2.8 s) and is\n  the known sandbox-contention flake class, unrelated to this\n  change; the v1 pool suite is among the passing. (An earlier\n  background run executed concurrently with other suites showed 6\n  failures in the same multi-process timing tests; every one of\n  them was re-run in isolation and passed.)"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#0",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "> v0.4の**送金ポリシー言語**の説明です。\n> v0.5で追加された状態変更型スマートコントラクト言語は [`FORTE_CONTRACT_V050.md`](FORTE_CONTRACT_V050.md) を参照。"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#1",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "# FORTE v0.4 — language and deterministic bytecode\nFORTE is an **original, intentionally restricted smart-account policy language**, not a general-purpose language, complete smart-contract platform, or EVM. The VM is written in Python. The *FORTE source* is separate from Python and executes only its limited, statically checked opcodes in every node's consensus state transition. Existing v0.2 policies remain valid."
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#2",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "## Example\n## Example\n```forte\ncontract ParallelSafe {\n    max_transfer 100;\n    let max_safe_amount: u64 = 25;\n    let earliest_height: u64 = 2;\n    let enabled: bool = true;\n    require (enabled && amount <= max_safe_amount);\n    require (block_height >= earliest_height);\n    require (sender_balance >= amount && fee == 1);\n}\n```\nCompile/check:\n```sh\npython -m fortress.network --home .fortress-network forte check examples/forte_v04_guard.forte\n```"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#3",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "After starting and initializing the local network, deploy the policy to your **local test faucet**. The `set_policy` transaction signs the complete, validated bytecode-bearing policy. Every node validates the same bounded instructions before permitting subsequent transfers.\n```sh\npython -m fortress.network --home .fortress-network forte deploy examples/forte_v04_guard.forte --owner faucet\n```"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#4",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "### Static types and contextual fields\n- `u64`: unsigned 64-bit constant; `0..18446744073709551615`. Runtime chain amount and balance currently cap at `2^63-1`.\n- `bool`: literal `true` or `false`.\n- `address`: a quoted `fort1` address with 40 lowercase hexadecimal characters.\n- `let name: TYPE = LITERAL;` — immutable compile-time constant, maximum 16 declarations. Not mutable storage.\n- Runtime fields: `amount: u64`, `block_height: u64`, `sender_balance: u64`, `fee: u64`, `recipient: address`, `cooldown_ok: bool`.\n- Operators: `!`, `<`, `<=`, `>`, `>=` on u64, `==`, `!=` on same types, `&&`, `||` on bool, and parentheses. `&&` and `||` evaluate both operands: both are side-effect-free.\n- `r"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#5",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "equire (BOOLEAN_EXPR);` emits statically type-checked, deterministic bytecode. Failing requirements reject the transaction.\n- Existing policy declarations `max_transfer`, `cooldown_blocks`, `allow_recipient`, `guardian_threshold`, and `guardian` remain supported. `max_transfer` is mandatory."
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#6",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "### Syntax and safety limits\n- Maximum 64KB source, 64 statements, 16 constants, 8 require expressions, 128 custom instructions, 32 stack slots and 256 executed instructions in total per policy check (gas limit).\n- No loops, recursion, mutable locals, arbitrary Python calls, imports, arbitrary host IO, `eval`, time-of-day, randomness, floating point or cross-contract calls.\n- Every bytecode instruction in the signed policy is independently checked for opcode, arity, type safety and stack depth by the chain. Unknown or malformed opcodes fail closed.\n- Policy bytecode is part of the transaction payload and state commitment. Proof of verification occurs by all nodes replaying the same determini"
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#7",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "stic rules — **not formal mathematical verification**.\n- `require` evaluates during transfers after signature, guardian approval and nonce validation. It reads current ledger state, not outside AI output.\n- The runtime VM interpreter is **Python**, so this is not yet a native FORTE compiler executable, standalone virtual machine, general-purpose smart-contract runtime or independent language used for the whole blockchain implementation."
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#8",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "### Design boundaries / planned language roadmap\n1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).\n2. Syntax tree with limited function definitions, explicit resource ownership types, total execution guarantees.\n3. Capability tokens and programmable state only after model checking and differential/fuzz testing.\n4. Separate bytecode runtime (e.g. Rust), secure serialization, consensus migration and independent security audit before any public deployment."
+ },
+ {
+  "id": "FORTE_LANGUAGE.md#9",
+  "source": "FORTE_LANGUAGE.md",
+  "text": "### Compatibility\nThis change extends accepted transaction policy shapes and thus **changes consensus validation**. It is suitable only for fresh, local devnets. It does not silently update an existing v0.3 public network, and consensus upgrades would need an explicit activation mechanism before use across independently operated nodes."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#0",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "# Continual Learning — Design\nStatus: **design only (2026-11-28), not implemented.** Applies to both\nFORTYX AI tracks:\n\n- **FORTYX AI** (`app/`): open-weight base + LoRA adapters.\n- **FORTYX AI Core** (`core/`): fully original small LMs trained from\n  random initialization.\n\nThe shared principle: **a model in production is never modified in\nplace.** New knowledge produces a new *generation*; generations are\nevaluated, approved by a human, and switched explicitly; the previous\ngeneration stays deployable for instant rollback.\n\n---"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#1",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 1. Verified-data accumulation flow\n## 1. Verified-data accumulation flow\nRaw material becomes training data only through a gated pipeline.\nNothing flows from \"collected\" to \"trained on\" automatically.\n```\ncollect ──> quarantine ──> rights & provenance check ──> dedup / decontaminate\n                                                              │\n                                        human review (sampled) │\n                                                              v\n                                              verified dataset (immutable,\n                                              content-hashed, versioned)\n```\nRules:"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#2",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "1. **Provenance is mandatory.** Every dataset version carries a record:\n   source, rights basis (owner-held / public domain / explicitly\n   training-permitted license), collection date, and a content hash.\n   No record → the dataset cannot be referenced by a training job.\n   (Milestone-1 precedent: `core/data/DATASET.md`.)\n2. **No GPT/LLM-generated, scored, or selected data** enters the\n   pipeline (standing owner rule). Automated filters are deterministic\n   (hash dedup, format checks, n-gram decontamination against eval\n   sets), never model-judged.\n3. **Datasets are immutable once verified.** Corrections create a new\n   dataset version; training jobs pin an exact version + hash.\n4. **Trai"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#3",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "n/eval separation is mechanical**: block-level content-hash\n   split (as implemented in Core milestone 1), with an asserted empty\n   hash intersection, re-checked at job start.\n5. Quarantined data is stored separately and is never visible to\n   training or tokenizer jobs."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#4",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 2. Training-candidate management\n## 2. Training-candidate management\nA *candidate* is a (dataset version, base generation, hyperparameter\nset, resource envelope) tuple. Candidates are cheap to register and\nexpensive to promote — deliberately."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#5",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "| Stage | Meaning | Gate |\n|---|---|---|\n| `proposed` | Registered with dataset hash, base generation, expected resource use | — |\n| `approved-to-train` | A human approved this specific run | **owner approval (standing rule for long jobs)** |\n| `training` | Running under fai-guard envelope (RSS/CPU limits, auto-stop) | guard trip = automatic abort |\n| `trained` | Finished; checkpoints + training log preserved | — |\n| `evaluated` | Fixed eval suite run (see §3) | — |\n| `approved-to-serve` | Human approved promotion | **owner approval** |\n| `serving` | The active generation | — |\n| `retired` | No longer serving; artifacts retained | — |\nAdditional rules:"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#6",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "- Short smoke runs (minutes, inside the sandbox envelope) may be\n  `proposed → training` without the long-job gate; anything resembling\n  a real training run (hours, or on the VPS) requires the\n  report-then-approve flow: measured resource consumption from prior\n  runs is reported first.\n- Every run records: code version, spec file (Core) / adapter config\n  (App), dataset hash, seed, wall time, peak RSS, final train/eval\n  loss. A run without a complete record cannot be evaluated.\n- Failed or guard-tripped runs are kept as records, not deleted —\n  they are the evidence base for resource estimates."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#7",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 3. Model generation registry\n## 3. Model generation registry\nOne registry serves both tracks. A *generation* is:\n- App track: (base model id + weights hash, adapter id + weights hash,\n  tokenizer id).\n- Core track: (checkpoint hash, spec file hash, tokenizer hash).\nRegistry entry fields: generation id (monotonic per track), parent\ngeneration, candidate id that produced it, dataset versions trained\non, eval results, approval record (who/when), status\n(`candidate / serving / retired / rejected`), artifact locations +\nhashes.\n**Promotion flow (the only way a generation starts serving):**"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#8",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "```\ncandidate ──> fixed eval suite ──> comparison vs serving generation\n          ──> human approval ──> explicit switch (registry pointer flip)\n```"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#9",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "- The eval suite is fixed per track (held-out perplexity, task probes,\n  generation samples, memorization/overlap checks of the kind run in\n  Core milestone 1) and is versioned itself; changing the suite is a\n  reviewed change, not a runtime option.\n- The switch is a single explicit registry operation. Serving code\n  (FAP provider, dashboard) reads only the registry's `serving`\n  pointer — there is no path by which a training job can alter what\n  is served (**no automatic production rollout**, standing rule).\n- At most one generation per track is `serving` at any time."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#10",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 4. Rollback on performance regression\n## 4. Rollback on performance regression\nBecause generations are immutable and the previous generation is\nnever deleted at switch time, rollback is a pointer flip, not a\nrestore-from-backup:"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#11",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "1. **Detection**: post-switch monitoring compares live metrics\n   (error rate, eval-probe perplexity on a fixed canary set, user\n   reports) against the pre-switch baseline recorded in the registry.\n2. **Trigger**: regression beyond a per-track threshold, or any\n   integrity problem (corrupt artifacts, provenance dispute), marks\n   the serving generation `suspect`.\n3. **Action**: an operator flips the registry `serving` pointer back\n   to the previous generation. For the App track this means the\n   previous adapter set; the base model is unchanged. For Core, the\n   previous checkpoint set.\n4. **Aftermath**: the regressed generation is marked `rejected` (or\n   `retired` with a note) and canno"
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#12",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "t be re-promoted without a new\n   candidate cycle and a fresh approval. The incident (metrics,\n   decision, timing) is appended to the registry entry.\n5. **Retention**: keep at least the last two non-serving generations\n   per track so rollback never depends on retraining."
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#13",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 5. Track-specific notes\n- **App (LoRA)**: generations are adapter sets against a pinned base;\n  rollback never requires touching the base model, and several\n  adapter generations can be evaluated against the identical base.\n  Adapter training data follows the same pipeline (§1) — FORTE / FAP\n  specialization corpora must be owner-held or permitted, with the\n  same no-LLM-generated-data rule.\n- **Core**: \"continual learning\" means a new run initialized from the\n  previous generation's checkpoint with new verified data mixed with\n  a replay slice of earlier data (catastrophic-forgetting control).\n  The replay ratio is part of the candidate definition. A from-scratch\n  run is a new lineage, "
+ },
+ {
+  "id": "CONTINUAL_LEARNING_DESIGN.md#14",
+  "source": "CONTINUAL_LEARNING_DESIGN.md",
+  "text": "## 6. What is deliberately out of scope (for now)\n- Automated promotion of any kind.\n- Online learning from live user traffic (data must pass §1 first).\n- Cross-track weight sharing (App adapters and Core checkpoints are\n  unrelated artifacts; only the registry and pipeline are shared)."
+ },
+ {
+  "id": "DANDELION_20261117.md#0",
+  "source": "DANDELION_20261117.md",
+  "text": "# Dandelion++ for the FORTYX Public Plane — 2026-11-17\nTask P2 deliverable: Dandelion++ origin obfuscation for **locally\noriginated tx announcements** on the public plane, implemented in\n`rust/fortress-p2p` (`src/dandelion.rs` + driver wiring in\n`src/node.rs`) on top of the P1 overlay. Additive: no changes to\n`fortress-node`, `fortress-core`, or any Python file; chain id, genesis,\nsignature specs and consensus rules are unchanged. Block announcements,\nthe validator plane, and the disabled-Dandelion code path are untouched."
+ },
+ {
+  "id": "DANDELION_20261117.md#1",
+  "source": "DANDELION_20261117.md",
+  "text": "### 1.1 The object that travels is the payload, not the origin's envelope\n### 1.1 The object that travels is the payload, not the origin's envelope\nThe P1 envelope discipline binds every announcement to its author: an\nenvelope is signed by the announcing peer, gossipsub authorship must\nequal the envelope author, and receivers enforce it. Two consequences\ndrive the design:"
+ },
+ {
+  "id": "DANDELION_20261117.md#2",
+  "source": "DANDELION_20261117.md",
+  "text": "* A relay **cannot** fluff somebody else's envelope — gossipsub would\n  author the message as the relay and every receiver would reject it\n  as a peer mismatch.\n* Forwarding the origin's signed envelope verbatim along a stem would\n  print the origin's PeerId in the `peer` field for every stem hop to\n  read — the stem would obfuscate nothing at the identity level.\nSo the stem phase uses the construction the envelope discipline forces,\nwhich is also the faithful Dandelion one: **the origin-independent\nobject is the tx payload; every transmission is an ordinary signed\nenvelope authored by the transmitting node.**"
+ },
+ {
+  "id": "DANDELION_20261117.md#3",
+  "source": "DANDELION_20261117.md",
+  "text": "* The origin signs its envelope (author = origin) and sends it over\n  the stem protocol to its stem peer.\n* A stem relay validates the incoming envelope with the *same* gate\n  used for gossip (see §3), then discards it and authors a **fresh\n  envelope under its own identity** carrying the same payload. That\n  envelope is what it stems onward or fluffs.\n* The fluff phase is the unchanged GossipSub broadcast of the fluffing\n  node's own envelope."
+ },
+ {
+  "id": "DANDELION_20261117.md#4",
+  "source": "DANDELION_20261117.md",
+  "text": "A receiver of a stem envelope therefore sees a self-authored envelope\nfrom its predecessor — exactly what an originator's envelope looks\nlike. Nothing in the protocol data distinguishes \"predecessor\noriginated this payload\" from \"predecessor is relaying it\": both are\nthe same wire object. The origin's identity appears in an envelope\nonly on the first stem hop (transport-level: the first hop knows who\nsent it, as any direct peer does) and, in the failure case, in the\norigin's own embargo fluff (§2). It never appears downstream."
+ },
+ {
+  "id": "DANDELION_20261117.md#5",
+  "source": "DANDELION_20261117.md",
+  "text": "### 1.2 Stem graph: one successor per node per epoch\n### 1.2 Stem graph: one successor per node per epoch\nEach node with Dandelion++ active picks a single stem peer (its stem\nsuccessor) per **epoch**:"
+ },
+ {
+  "id": "DANDELION_20261117.md#6",
+  "source": "DANDELION_20261117.md",
+  "text": "* Candidates = currently connected peers, minus banned peers, minus\n  peers that refused/failed stem traffic earlier in the epoch.\n* Candidates are ranked by `H(epoch ‖ self ‖ candidate)` (FNV-1a fold\n  + splitmix64 finaliser; the ranking needs only intra-process,\n  intra-epoch stability, not cross-node agreement) and the\n  best-ranked candidate wins.\n* Ranking is consistent-hashing style: removing a candidate that was\n  not chosen does not change the choice; removing the chosen one\n  falls through to the next-ranked. A peer that dies mid-epoch\n  therefore perturbs the stem graph minimally.\n* A relay never stems straight back to its predecessor: it takes the\n  best-ranked candidate *other th"
+ },
+ {
+  "id": "DANDELION_20261117.md#7",
+  "source": "DANDELION_20261117.md",
+  "text": "an* the predecessor, and fluffs if\n  none exists. This kills 2-cycles by construction; longer cycles are\n  terminated by the seen-payload rule (§3).\n* Epochs rotate the successor (default 600 s), so over time an\n  origin's first hops are spread across its peers."
+ },
+ {
+  "id": "DANDELION_20261117.md#8",
+  "source": "DANDELION_20261117.md",
+  "text": "### 1.3 Stem transport\n### 1.3 Stem transport\nStem traffic uses a dedicated libp2p request-response protocol,\n`/fortyx/stem/0.1.0`, with a raw-bytes codec: the request is the\nsender's envelope in the same JSON wire form gossip carries; the\nresponse is a single code byte:\n| Code | Meaning | Sender's reaction |\n|---|---|---|\n| 0 | accepted (relayed or fluffed by the receiver) | done; embargo stays armed as a safety net |\n| 1 | invalid envelope / throttled | embargo stays armed |\n| 2 | receiver has Dandelion++ disabled | peer marked stem-unavailable for the epoch; embargo stays armed |\n| 3 | receiver already knows this payload | embargo cancelled — the payload is already spreading |"
+ },
+ {
+  "id": "DANDELION_20261117.md#9",
+  "source": "DANDELION_20261117.md",
+  "text": "Stem traffic is thus distinguishable from fluff traffic *internally*\n(different protocol, explicit responses) while a stem frame itself\ncarries no origin marker, no hop count, and no path information — a\nhop count would leak path position to every relay, so there is none.\nThe behaviour is composed into every node (even Dandelion-disabled\nones) precisely so a disabled node answers with code 2 instead of\nleaving the sender to a protocol timeout: refusals are fast and\nexplicit in a mixed-version network."
+ },
+ {
+  "id": "DANDELION_20261117.md#10",
+  "source": "DANDELION_20261117.md",
+  "text": "### 1.4 Fluff decision\nOn accepting a stem envelope, a relay flips a coin:\n\n* with probability `q` it **fluffs**: publishes its own envelope via\n  the existing GossipSub path;\n* with probability `1 − q` it **stems onward** to its own stem peer.\n\nIf the fluff publish fails (no gossip mesh yet), the relay arms its\nembargo instead (§2) — the announcement is never dropped on the\nfloor. The origin never coin-flips: when it has a stem candidate it\nalways stems first. If it has no stem candidate at all (isolated\nnode) it fluffs its own envelope immediately — there is nobody to\nhide behind and delay would buy nothing."
+ },
+ {
+  "id": "DANDELION_20261117.md#11",
+  "source": "DANDELION_20261117.md",
+  "text": "## 2. Embargo: the only failure-recovery mechanism\n## 2. Embargo: the only failure-recovery mechanism\nEvery node that stems a payload — origin and relays alike — arms an\n**embargo** for it: `(payload hash → own envelope, deadline)`, the\ndeadline being `now + U[embargo_min, embargo_max]` (default\n30–60 s). The embargo is cancelled when the payload is seen back via\nfluff (any author's gossip copy, including the node's own stemmed\nenvelope returning as a duplicate). If the deadline expires first,\nthe node fluffs its own envelope itself."
+ },
+ {
+  "id": "DANDELION_20261117.md#12",
+  "source": "DANDELION_20261117.md",
+  "text": "There is deliberately **no stem retry**. A stem request that fails\n(peer killed mid-stem, connection drop, protocol timeout), is refused\n(code 2), or is rejected (code 1) leaves the embargo armed, and the\nembargo is what recovers the announcement. This is the Dandelion++\ndesign point: stems are expected to fail sometimes, and a single,\nsimple, randomised recovery timer is harder to fingerprint than\nimmediate retry behaviour. Consequences worth stating plainly:"
+ },
+ {
+  "id": "DANDELION_20261117.md#13",
+  "source": "DANDELION_20261117.md",
+  "text": "* A stem peer killed before relaying cannot lose the tx: the\n  origin's (and any earlier relay's) embargo fires and fluffs it.\n  Tested both by refusal injection and by an actual mid-scenario\n  kill (`stem_peer_killed_delivery`).\n* The embargo trades latency for cover: worst-case delivery of an\n  announcement whose stem path died is one embargo window.\n* If the **origin's** embargo fires, the fluff copy is authored by\n  the origin — the failure case partially de-obfuscates that one\n  announcement (see §5). Relay embargoes usually fire first (they are\n  armed on the same schedule and any relay's fluff cancels the\n  origin's embargo), so the origin's own embargo firing is the\n  last-resort pat"
+ },
+ {
+  "id": "DANDELION_20261117.md#14",
+  "source": "DANDELION_20261117.md",
+  "text": "## 3. Validation discipline on the stem\n## 3. Validation discipline on the stem\nInbound stem envelopes go through the *same* `Validator` instance and\nthe same ordering as gossip messages: structure → genesis → topic →\npayload cap → signer/author binding → signature → height window →\nper-author rate limit → per-author monotonic sequence/replay gate.\nHard failures strike the sender and feed the same ban path\n(`penalise`) as gossip abuse. Notes specific to the stem:"
+ },
+ {
+  "id": "DANDELION_20261117.md#15",
+  "source": "DANDELION_20261117.md",
+  "text": "* Stem is tx-only. A block envelope over the stem protocol is a\n  protocol violation (hard failure): blocks are never stemmed.\n* The sequence gate keys on the envelope author, and a stem envelope\n  is always authored by its transmitter, so the gate works unchanged\n  — a relay cannot burn a third party's sequence space.\n* A stem envelope for a payload the node already knows (seen via\n  fluff or stem) is answered with code 3 and dropped. This terminates\n  stem cycles and prevents re-stemming public payloads.\n* The mirror race — a node stem-accepts envelope *E*, and *E* itself\n  later arrives via fluff (its author's embargo fired) — is handled\n  explicitly: `(author, seq)` pairs accepted via st"
+ },
+ {
+  "id": "DANDELION_20261117.md#16",
+  "source": "DANDELION_20261117.md",
+  "text": "em are remembered,\n  and a gossip copy matching one is reported **Accept** to gossipsub\n  (so the fluff forwards onward through this node), cancels the local\n  embargo for the payload, and is delivered to the application —\n  instead of being misread by the sequence gate as a replay (which\n  would have struck an honest peer)."
+ },
+ {
+  "id": "DANDELION_20261117.md#17",
+  "source": "DANDELION_20261117.md",
+  "text": "## 4. Activation\n`Config::dandelion_enabled()` resolution:\n\n* `Mode::Privacy` — ON by default (origin obfuscation is part of what\n  Privacy mode means). Privacy mode still fails closed at startup\n  until the Arti/Tor transport lands (P3); the Dandelion layer does\n  not weaken that gate, and its tests here exercise the HighSpeed\n  route plus the unit-level mode matrix.\n* `Mode::HighSpeed` — OFF by default; explicit opt-in via\n  `Config::dandelion = Some(true)` or `FORTYX_P2P_DANDELION=on`.\n  With it off, `publish_tx` takes the pre-existing direct-gossip\n  path and every Dandelion code path in the driver is inert — the\n  P1 test suite (17 tests) passes unmodified as the regression proof."
+ },
+ {
+  "id": "DANDELION_20261117.md#18",
+  "source": "DANDELION_20261117.md",
+  "text": "## 5. Attacker model and known limits\n## 5. Attacker model and known limits\nWhat Dandelion++ here does: it breaks the *direct* link between a\ntx announcement's network origin and the announcement that the public\nnetwork sees. The fluff copy is authored by a relay several hops\nremoved from the origin; the origin's identity is exposed only to\nits first stem hop (as its transport peer — unavoidable for any\nfirst hop in any protocol) and in the origin-embargo failure case.\nWhat it does **not** do — stated as plainly as the claims:"
+ },
+ {
+  "id": "DANDELION_20261117.md#19",
+  "source": "DANDELION_20261117.md",
+  "text": "* **It is announcement-layer origin obfuscation, not transaction\n  anonymity.** The tx payload itself is unchanged and public once\n  fluffed. Nothing here hides the transaction graph, amounts,\n  sender/recipient chain addresses, or links a wallet to a payload\n  beyond the announcement-origin question.\n* **First-hop circumstantial evidence.** The first stem hop cannot\n  *prove* its predecessor is the origin (protocol data is identical\n  for originators and relays, §1.1), but a first hop that receives a\n  payload it has never seen anywhere, at the moment of the payload's\n  first appearance network-wide, has strong circumstantial evidence.\n  Dandelion++ raises the bar from \"proof by authorship\""
+ },
+ {
+  "id": "DANDELION_20261117.md#20",
+  "source": "DANDELION_20261117.md",
+  "text": " to\n  \"inference under uncertainty\"; it does not make the first hop\n  blind. An origin whose stem peer is malicious should assume the\n  stem peer can *guess* it originated the payloads it stems first —\n  with the guess's confidence falling as the payload's prior\n  circulation rises.\n* **Global passive adversary.** An observer watching *all* links\n  with precise timing can correlate the stem path (stem traffic is a\n  distinct protocol; its timing chain is visible to someone who sees\n  every connection). Dandelion++ is designed against, and evaluated\n  here against, a *local* observer (a peer or a few peers), not a\n  global one. Timing correlation is reduced — randomised embargoes,\n  geometric"
+ },
+ {
+  "id": "DANDELION_20261117.md#21",
+  "source": "DANDELION_20261117.md",
+  "text": " stem lengths, epoch rotation — not eliminated.\n* **Sybil / eclipse.** If an adversary controls most of an origin's\n  connected peers, the stem peer is probably adversarial and relays\n  may be too; no stem construction survives the origin being\n  surrounded. Peer diversity is an operational property, not\n  something this module can manufacture.\n* **Malicious relays** can drop stems (recovered by embargoes, at\n  latency cost), delay them (ditto), or fluff immediately (turning\n  that announcement's obfuscation off for that tx — indistinguishable\n  from an honest `q` roll, so undetectable in principle; bounded by\n  choosing `q` small and by the fact that only the *first* relay's\n  behaviour mat"
+ },
+ {
+  "id": "DANDELION_20261117.md#22",
+  "source": "DANDELION_20261117.md",
+  "text": "ters most).\n* **The origin-embargo tell.** When every stem route fails and the\n  origin's own embargo fires, the resulting gossip copy is authored\n  by the origin. This is the price of guaranteed delivery; the\n  alternative (silent drop) loses transactions.\n* **Loopback evidence.** All tests run in-process on loopback in a\n  shared-CPU sandbox, like P1. The observer fractions in §6 are\n  harness measurements of this construction, **not** an anonymity\n  proof and not a prediction for a wide-area deployment with real\n  latency distributions and churn."
+ },
+ {
+  "id": "DANDELION_20261117.md#23",
+  "source": "DANDELION_20261117.md",
+  "text": "## 6. Tests and measured results\n## 6. Tests and measured results\n`cargo test --release` in `rust/fortress-p2p`: all 17 pre-existing\nP1 tests pass unmodified; new unit tests cover the activation matrix,\nstem-choice stability/rotation/consistent-ranking, embargo\narm/expire/cancel and jitter bounds, and the coin distribution.\nNew integration tests (`tests/dandelion.rs`):"
+ },
+ {
+  "id": "DANDELION_20261117.md#24",
+  "source": "DANDELION_20261117.md",
+  "text": "1. **Stem path taken** (`stem_path_before_gossip`): 5 nodes,\n   `q = 0`, embargo 300 s. Six originated txs produce zero gossip\n   publishes by the origin and zero origin-authored announcements\n   anywhere; every tx traverses ≥ 1 stem hop, at least one traverses\n   ≥ 2.\n2. **Fluff delivers to all** (`fluff_delivers_to_all`): `q = 0.25`,\n   embargo 2–4 s. Every non-origin node learns the tx; ≥ 2 receive\n   it as a public `Announcement` (fluff really happened).\n3. **Embargo vs refused stem** (`embargo_recovers_refused_stem`):\n   the origin's epoch-selected stem peer is a Dandelion-disabled\n   node that refuses (code 2). The origin's embargo fires\n   (`embargo_fluffed ≥ 1`) and the origin's own "
+ },
+ {
+  "id": "DANDELION_20261117.md#25",
+  "source": "DANDELION_20261117.md",
+  "text": "fluff delivers the tx\n   to all nodes, refuser included.\n4. **Embargo vs killed stem peer** (`stem_peer_killed_delivery`):\n   the origin's probed stem peer is aborted mid-scenario and a tx is\n   originated immediately; all survivors learn it. When the stem\n   provably went to the killed peer, the origin's embargo is\n   asserted to have fired.\n5. **Epoch rotation** (`stem_peer_rotates_across_epochs`): 1 s\n   epochs; the selection takes ≥ 2 distinct values, and txs\n   originated in two epochs with different selections are observed\n   arriving from the origin at two different first hops.\n6. **Observer fractions** (`observer_first_seen_fractions`): a\n   full-mesh observer node records the first-"
+ },
+ {
+  "id": "DANDELION_20261117.md#26",
+  "source": "DANDELION_20261117.md",
+  "text": "seen source of 16\n   originated txs (stem sender for stem copies, envelope author for\n   gossip copies). Direct gossip: fraction of txs whose first-seen\n   source is the origin = **1.000** (by construction — the author is\n   the origin). Dandelion++ (`q = 0.2`, epochs 2 s, embargo 2–5 s):\n   fraction = **0.312** (measured 2026-11-17, n = 16; the test\n   asserts ≤ 0.5 and strictly below the direct-gossip fraction).\n   Reported as a harness result\n   under the §5 attacker model, not as an anonymity guarantee."
+ },
+ {
+  "id": "DANDELION_20261117.md#27",
+  "source": "DANDELION_20261117.md",
+  "text": "## 7. Parameters\n| Parameter | Default | Rationale |\n|---|---|---|\n| `q` (per-hop fluff probability) | 0.15 | In the 0.1–0.2 band used by Dandelion++ deployments; geometric stem length, mean ≈ 5.7 hops before fluff (in practice bounded by the connected set), so the fluff point is typically several hops from the origin while embargo recovery stays rare. |\n| `epoch_secs` | 600 | Stem-successor stability within an epoch (the stem graph is a per-epoch structure, as in Dandelion++); rotation across epochs spreads first-hop exposure. |\n| `embargo_min_ms` / `embargo_max_ms` | 30 000 / 60 000 | Far above normal stem+fluff latency (sub-second to seconds), so embargoes signal failure rather than racin"
+ },
+ {
+  "id": "DANDELION_20261117.md#28",
+  "source": "DANDELION_20261117.md",
+  "text": "g honest diffusion; the uniform jitter keeps the recovery time from becoming a fingerprint. |\n| stem request timeout | 30 s | Transport-level backstop only; the embargo is the designed recovery path and normally fires on its own schedule. |\n| seen-payload cache | 8 192 hashes, FIFO | Session-scoped, like bans and replay windows; bounds memory while covering any realistic stem cycle. |"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#0",
+  "source": "P2P_BASE_20261117.md",
+  "text": "# FORTYX Public-Plane P2P Base (rust-libp2p) — 2026-11-17\nTask P1 deliverable: new crate **`rust/fortress-p2p`** implementing the\n*public plane* overlay on rust-libp2p. Additive only — no changes to\n`fortress-node`, `fortress-core`, or any Python file; chain id, genesis,\nsignature specs and consensus rules are unchanged."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#1",
+  "source": "P2P_BASE_20261117.md",
+  "text": "## 1. Architecture: two planes, kept apart\n## 1. Architecture: two planes, kept apart\n| | Validator plane (existing, untouched) | Public plane (this crate) |\n|---|---|---|\n| Purpose | BFT consensus | tx / block announcement propagation, peer discovery, sync assistance |\n| Transport | mTLS HTTP between committee members | libp2p: TCP+Noise, QUIC (TLS 1.3), relay client |\n| Carries | proposals, prevotes, precommits, commits, /sync | signed `tx` / `block` announcements only |\n| Membership | validator committee only | any node; **joining confers zero consensus rights** |\nSeparation is by construction, not by policy text:"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#2",
+  "source": "P2P_BASE_20261117.md",
+  "text": "* The public-plane behaviour set contains no consensus protocol at all.\n* The envelope gate's topic set is exactly `{tx, block}`. Vote-shaped\n  topics (`vote`, `receipt`, `prevote`, `precommit`) are rejected at parse\n  time (unit + integration tested).\n* Nothing received on the public plane is ever acceptable as a vote: the\n  validator plane only accepts votes over its own mTLS channels, and this\n  crate exposes no API that could inject one."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#3",
+  "source": "P2P_BASE_20261117.md",
+  "text": "## 2. What was built, per requirement\nVersions pinned in `Cargo.lock`: libp2p 0.57.1 (gossipsub 0.50.1,\nkad 0.49.0, quic 0.14.0 / quinn 0.11.12, noise 0.47.0, relay 0.22.0,\nautonat 0.16.0, dcutr 0.15.0, identity 0.3.1), tokio 1.54.1."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#4",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### Transports (High-Speed mode)\n* **QUIC** (native TLS 1.3, identity-bound) and **TCP + Noise** (authenticated\n  encryption) with yamux multiplexing; the libp2p-tls crate is enabled in the\n  feature set. On dial, QUIC addresses are ordered first and the swarm races\n  two attempts (`dial_concurrency_factor = 2`), so QUIC wins when available\n  and TCP is the fallback.\n* Connection reuse via the swarm; idle timeout 120 s kept warm by Ping.\n* **Automatic reconnect**: configured bootnodes are redialled with\n  exponential backoff (base configurable, doubling to a 300 s cap, reset on\n  connect). Kademlia bootstrap is re-run periodically while the routing\n  table is thin (< 3 known peers)."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#5",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### GossipSub announcements with the lab envelope discipline\n### GossipSub announcements with the lab envelope discipline\n`src/envelope.rs` is the Rust port of `fortress/p2p_envelope_lab.py`:"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#6",
+  "source": "P2P_BASE_20261117.md",
+  "text": "* Every announcement is a signed envelope: domain separator\n  `FORTRESS/P2P-GOSSIP/V1\\0` (versioned separately from the lab domain so\n  neither signature space can be replayed into the other), fields\n  `{genesis, height, seq, topic, payload, peer, public_key, signature}`.\n* Signer identity is the **libp2p PeerId**; validation re-derives the\n  PeerId from the carried public key and requires it to equal both the\n  envelope's `peer` field and the gossipsub-authenticated author. The\n  signer, the message author and the Noise/QUIC-authenticated channel peer\n  are therefore the same principal.\n* **Per-peer monotonic sequence + replay window** (lab semantics: accept\n  iff `seq > last_accepted`); re"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#7",
+  "source": "P2P_BASE_20261117.md",
+  "text": "plays are hard rejects.\n* **Payload cap 64 KiB** (lab value); gossipsub `max_transmit_size` 73,728\n  leaves room for framing.\n* **Genesis binding twice**: topic names embed the genesis hash\n  (`fortyx/tx/<genesis[..8] hex>`, `fortyx/block/<…>`) and the envelope\n  itself carries the full genesis hash, dropped on mismatch.\n* **Height window** (lab rule, saturating): height must be within\n  `max_height_gap` of the local tip. The lab used 32 for a pre-synced\n  committee; the public-plane default is 4096 because public nodes join\n  unsynced — the host feeds its tip via block announcements /\n  `NodeHandle::set_height`. Documented deviation, configurable.\n* Validation is **strict and pre-forwarding"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#8",
+  "source": "P2P_BASE_20261117.md",
+  "text": "**: gossipsub runs in\n  `ValidationMode::Strict`; every message is reported\n  Accept / Reject / Ignore only after envelope validation, so invalid\n  traffic is not relayed."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#9",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### Discovery\n* **Kademlia DHT** (server mode on all nodes) + **Identify**\n  (`/fortyx/pub/0.1.0`); Identify-learned listen addresses are fed into\n  Kademlia. Discovered peers are dialled automatically\n  (QUIC addresses first).\n* **Bootnodes**: explicit config, full multiaddrs ending in `/p2p/<id>`\n  (a bootnode without the peer-id component is a hard config error —\n  fail-closed). Bootnodes seed both Kademlia and the dialler.\n* **Ping** for liveness."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#10",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### NAT traversal\n* **AutoNAT** (v1) enabled, `only_global_ips: false` so devnet nodes run\n  the state machine (they will simply stay classified private).\n* **DCUtR** behaviour wired (direct connection upgrade over relayed\n  connections).\n* **Circuit Relay v2**: client transport composed into the swarm builder\n  (so `/p2p-circuit` addresses are dialable) and the relay *server*\n  behaviour is present on every node, so a bootnode can double as a relay."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#11",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### Peer scoring, rate limiting, DoS hygiene"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#12",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### Peer scoring, rate limiting, DoS hygiene\n* gossipsub peer scoring enabled (application-specific component driven by\n  our strike counter, −1/strike × weight 10; thresholds gossip −50 /\n  publish −100 / graylist −200).\n* Per-peer **token-bucket rate limit** on announcements (default burst 100,\n  refill 20/s), applied *before* the sequence gate so floods of valid\n  envelopes cannot burn sequence state. Rate-limited messages are reported\n  `Ignore` (throttled, not treated as attacks).\n* **Strikes → ban**: hard failures (bad signature, oversize, wrong\n  genesis, bad topic, peer mismatch, undecodable bytes, replay) increment\n  a per-peer strike counter; at the limit (default 5) the peer is\n  "
+ },
+ {
+  "id": "P2P_BASE_20261117.md#13",
+  "source": "P2P_BASE_20261117.md",
+  "text": "disconnected and banned for the session, and re-connections are dropped\n  on sight.\n* **Connection limits** behaviour: pending incoming/outgoing ≤ 32,\n  established incoming/outgoing ≤ 96, per-peer ≤ 4; plus an application\n  soft cap `max_peers` (default 50). Swarm-level handshake/negotiation\n  timeouts are the libp2p defaults; idle connections are reaped at 120 s."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#14",
+  "source": "P2P_BASE_20261117.md",
+  "text": "### Modes and configuration\n* `Mode` enum in code: `HighSpeed` (implemented) and `Privacy`\n  (placeholder for the Arti/Tor follow-up). Selecting Privacy **fails\n  closed at startup** — there is no silent fallback to direct transports.\n  Transport selection is isolated in `node::build_swarm`, the single slot\n  where the Tor transport will land.\n* Env config (`Config::from_env`): `FORTYX_P2P=off|on` (**default off**\n  until the integration task), `FORTYX_P2P_LISTEN`,\n  `FORTYX_P2P_BOOTNODES`, `FORTYX_P2P_GENESIS`,\n  `FORTYX_P2P_MODE=highspeed|privacy`, `FORTYX_P2P_HEIGHT`.\n  Malformed values are hard errors.\n* CLI: `fortress-p2p-node` binary — JSON-line event output on stdout,\n  stdin commands"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#15",
+  "source": "P2P_BASE_20261117.md",
+  "text": " `tx <hex>`, `block <height> <hex>`, `peers`, `stats`,\n  `quit`."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#16",
+  "source": "P2P_BASE_20261117.md",
+  "text": "## 3. Test evidence (all loopback, release build)\n## 3. Test evidence (all loopback, release build)\n`cargo test --release` in `rust/fortress-p2p`: **17/17 pass**\n(10 unit + 7 integration), integration suite wall time ≈ 7–10 s.\nUnit tests (envelope gate): sign/verify roundtrip, replay (incl.\nolder-after-newer), bad signature, tampered payload, peer mismatch,\nconsensus topics rejected, wrong genesis, oversize, height window,\ntoken-bucket rate limiting incl. refill."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#17",
+  "source": "P2P_BASE_20261117.md",
+  "text": "Integration tests (`tests/overlay.rs`, real swarms in-process):\n1. **Discovery + propagation (5 nodes)** — only node 0 is a bootnode;\n   every other node is configured with node 0's addresses only. All nodes\n   reach 4 connected peers via Kademlia (no manual mesh), then a tx\n   announcement from node 4 and a block announcement (height 100) from\n   node 1 are received by all other nodes with correct payload/height.\n2. **Restart** — node killed and restarted with the same identity: it\n   rediscovers both peers and receives a subsequent announcement.\n3. **Negative paths + ban** — replay delivered exactly once then rejected\n   (`replay` counted); bad signature, wrong-genesis envelope and a\n   `v"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#18",
+  "source": "P2P_BASE_20261117.md",
+  "text": "ote`-titled envelope each rejected and counted\n   (`bad_signature`, `wrong_genesis`, `bad_topic`), none delivered; the\n   5th hard failure bans the attacker at the victim\n   (`stats.banned ≥ 1`); honest traffic from a fourth node is still\n   accepted afterwards.\n4. **Flood** — victim configured burst 20 / refill 2 s⁻¹; 200 valid\n   envelopes from one peer: accepted ≤ 60 (observed within bound),\n   `rate_limited ≥ 100`, victim stays alive and accepts honest traffic\n   after the flood.\n5. **Oversize** — correctly-signed 69,696-byte-payload envelope (gossipsub\n   transmit cap raised to 300,000 for this test so the envelope gate is\n   what fires): rejected as `oversize`, not delivered.\n6. **Late"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#19",
+  "source": "P2P_BASE_20261117.md",
+  "text": "ncy / amplification** — 20 announcements × 3 receivers = 60\n   deliveries, **exactly 60 accepted, zero duplicates** (no amplification\n   storm). Latency: **median 647 ms, p95 1,195 ms, max 1,195 ms**.\n   Context: 4 swarms in one process on 1.5 shared vCPUs with a 500 ms\n   gossipsub heartbeat and 50 ms test-side drain polling — these numbers\n   characterise the sandbox harness, not libp2p on real hardware; they are\n   reported because they were measured, not as a performance claim.\n7. **Privacy mode** — `spawn` with `Mode::Privacy` returns an error\n   (fail-closed placeholder)."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#20",
+  "source": "P2P_BASE_20261117.md",
+  "text": "Binary smoke test (two real processes): `FORTYX_P2P=off` exits 0 with the\ndisabled message; node B joins via node A's bootnode addresses\n(TCP + QUIC), B's `tx deadbeefcafe` stdin command produces an\n`announcement` JSON line on A's stdout with matching payload, topic and\nsequence."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#21",
+  "source": "P2P_BASE_20261117.md",
+  "text": "## 4. Known limitations\n* **Loopback only.** This sandbox has no useful external network; NAT\n  traversal (AutoNAT classification, DCUtR hole punching, relay\n  reservations) is wired and the behaviours run, but none of it is\n  verified against real NATs or a public relay. A multi-host devnet run\n  remains necessary before any claim about reachability.\n* **Latency** figures are sandbox-bound (see above).\n* The envelope identity is the libp2p PeerId. Binding announcements to a\n  *chain* identity (FYX wallet key) — e.g. for validator-originated block\n  announcements — is a future attestation step; today any public-plane\n  node can announce, and announcements are informational only.\n* Bans and r"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#22",
+  "source": "P2P_BASE_20261117.md",
+  "text": "eplay windows are in-memory (session-scoped), like the lab.\n* The dependency tree is large (364 locked packages) and a cold release\n  build of this crate takes ~7 minutes on this 1.5-vCPU sandbox.\n* One cosmetic warning remains: the `NetworkBehaviour` derive emits a\n  spurious \"unreachable call\" warning in generated code (upstream macro\n  artefact, not from crate code)."
+ },
+ {
+  "id": "P2P_BASE_20261117.md#23",
+  "source": "P2P_BASE_20261117.md",
+  "text": "## 5. What remains for follow-ups\n* **P2 (Dandelion++)**: stem/fluff relaying for tx announcements on top of\n  this overlay; the envelope + topic split already separates announcement\n  kinds, and stem routing can reuse the connected-peer table.\n* **P3 (Privacy Mode)**: Arti-based Tor transport slotted into\n  `node::build_swarm` behind `Mode::Privacy`, TCP-only over Tor\n  (no QUIC over Tor), fail-closed if no Tor path is available.\n* **P4 (PQ)**: ML-KEM hybrid key exchange for the Noise handshake and\n  ML-DSA transport identity are research items — Noise/QUIC here are\n  classical (X25519 / TLS 1.3) and are **not** claimed to be\n  quantum-resistant; only the chain's transaction/finality signat"
+ },
+ {
+  "id": "P2P_BASE_20261117.md#24",
+  "source": "P2P_BASE_20261117.md",
+  "text": "ures are\n  PQ today.\n* **Integration**: wiring `fortress-node` to run this overlay alongside\n  the validator plane (host feeds chain tip + block announcements, gossiped\n  tx announcements feed the mempool as *untrusted hints* requiring full\n  local validation), flipping `FORTYX_P2P` default, README/SECURITY\n  updates in the integration task."
+ }
+]

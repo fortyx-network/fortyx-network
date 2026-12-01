@@ -1,0 +1,35 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.ruff_cache/
+target/
+.venv/
+*.egg-info/
+.fortress-devnet/
+.fortress-demo/
+*.wallet.json
+validators-DEMO-PRIVATE.json
+.fortress-network/
+.fortress-*/
+*.secret
+*.pem
+*.key
+*.log
+pending.json
+validator.json
+wallets/
+locks.json
+
+# v1.4 local EVM research / private runtime state
+.evm-lab-state/
+.fortress-*/
+*.log
+*.pid
+*.pem
+*.key
+
+# FORTYX FYX isolated research network (disposable keys; never commit)
+.fortyx-fyx-devnet/
+
+.fortyx-fyx-v13-devnet/
+*.sqlite3*

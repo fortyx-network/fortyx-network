@@ -1,0 +1,38 @@
+[package]
+name = "fortress-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "FORTYX deterministic ledger/execution core (stage-1 Rust port of fortress/core.py). Research devnet only; Python remains the reference implementation."
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "fortress-core-cli"
+path = "src/bin/fortress-core-cli.rs"
+
+[dependencies]
+fortress-engine = { path = "../fortress-engine" }
+# STARK v2 proof verification is in-process (prover_v2::verify_spend_v2);
+# fortress-stark depends only on winterfell/winter-utils/serde_json, so
+# there is no cycle. Same Winterfell pins as fortress-stark so the
+# Proof / BaseElement types unify.
+fortress-stark = { path = "../fortress-stark" }
+winterfell = "=0.13.1"
+winter-utils = "=0.13.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha3 = "0.10"
+ed25519-dalek = "2"
+k256 = { version = "0.13", features = ["ecdsa"] }
+ml-dsa = "0.1"
+slh-dsa = "0.2.0-rc.5"
+hex = "0.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+# v1.8.0: in-process EVM (revm =43.0.3, Cancun) for `evm_raw_contract`.
+fortress-evm = { path = "../fortress-evm" }
+
+[profile.release]
+debug = false

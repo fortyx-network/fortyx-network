@@ -1,0 +1,12 @@
+[package]
+name = "forte-compiler"
+version = "0.1.0"
+edition = "2021"
+
+# FORTE dedicated Rust compiler (P2 port).
+# Zero external dependencies: canonical JSON and SHA3-256 are implemented
+# in-tree so the byte-level behaviour is fully under our control and the
+# build never needs network access.
+
+[profile.release]
+opt-level = 2

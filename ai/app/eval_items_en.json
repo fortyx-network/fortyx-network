@@ -1,0 +1,552 @@
+[
+ {
+  "id": "nb1_en",
+  "category": "network",
+  "prompt": "Question: What is the ticker of FORTYX NETWORK's native asset?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "FYX"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb2_en",
+  "category": "network",
+  "prompt": "Question: What is the EVM chain ID of FORTYX NETWORK?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "913702"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb3_en",
+  "category": "network",
+  "prompt": "Question: What is the default signature scheme of FORTYX NETWORK?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "ML-DSA-65"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb4_en",
+  "category": "network",
+  "prompt": "Question: What is the chain ID (network name) of the FORTYX resident network?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "fortress-local-devnet-10"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb5_en",
+  "category": "network",
+  "prompt": "Question: What are the first 8 characters of the current genesis hash?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "f3ff0538"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb6_en",
+  "category": "network",
+  "prompt": "Question: What final block height did the old chain (the v1.8.1 generation) reach?\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_number",
+  "expected": [
+   "1579"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb7_en",
+  "category": "network",
+  "prompt": "Question: What is the measured sustained TPS (finalized value) of FORTYX?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "126.5"
+  ],
+  "source": "PERFORMANCE_STATUS_20261128.md",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "nb8_en",
+  "category": "network",
+  "prompt": "Question: Approximately what is the asymptotic TPS of the current structure?\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_number",
+  "expected": [
+   "215"
+  ],
+  "source": "PERFORMANCE_STATUS_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb9_en",
+  "category": "network",
+  "prompt": "Question: How many bytes are stored per transaction in the current format?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "7,982"
+  ],
+  "source": "PERFORMANCE_STATUS_20261128.md",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "nb10_en",
+  "category": "network",
+  "prompt": "Question: How many delegations are currently registered on the chain?\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_number",
+  "expected": [
+   "0"
+  ],
+  "source": "MULTIHOST_READINESS_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "nb11_en",
+  "category": "network",
+  "prompt": "Question: What is the quorum of the current chain, out of 4 validators? Answer as a fraction.\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "3/4"
+  ],
+  "source": "MULTIHOST_READINESS_20261128.md",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "nb12_en",
+  "category": "network",
+  "prompt": "Question: Until what year is the mTLS CA certificate valid?\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_number",
+  "expected": [
+   "2036"
+  ],
+  "source": "MULTIHOST_READINESS_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "fx1_en",
+  "category": "fyx",
+  "prompt": "Question: What is the total supply of FYX?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "500,000,000",
+   "500000000"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "fx2_en",
+  "category": "fyx",
+  "prompt": "Question: Which wallet holds the entire supply at genesis?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "faucet"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "fx3_en",
+  "category": "fyx",
+  "prompt": "Question: At genesis, what is the balance of each of the two non-faucet accounts?\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_number",
+  "expected": [
+   "0"
+  ],
+  "source": "CHAIN_LINEAGE.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "fx4_en",
+  "category": "fyx",
+  "prompt": "Question: What is FORTYX's final performance target, in TPS?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "10,000",
+   "10000"
+  ],
+  "source": "DEVELOPMENT_POLICY_20261128.md",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "ft1_en",
+  "category": "forte",
+  "prompt": "Question: Write FORTE policy code that satisfies the following specification: a policy named SafeBox with max_transfer 500 that forbids any single transfer of more than 100\nAnswer:\n```forte\n",
+  "max_new": 140,
+  "scorer": "forte_compile",
+  "expected": {
+   "checks": {
+    "max_transfer": 500
+   },
+   "behavior": [
+    {
+     "amount": 100,
+     "allowed": true
+    },
+    {
+     "amount": 101,
+     "allowed": false
+    },
+    {
+     "amount": 600,
+     "allowed": false
+    }
+   ]
+  },
+  "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "ft2_en",
+  "category": "forte",
+  "prompt": "Question: Write FORTE policy code that satisfies the following specification: a policy named CoolVault with max_transfer 1000 and cooldown_blocks 5\nAnswer:\n```forte\n",
+  "max_new": 140,
+  "scorer": "forte_compile",
+  "expected": {
+   "checks": {
+    "max_transfer": 1000,
+    "cooldown_blocks": 5
+   },
+   "behavior": [
+    {
+     "amount": 10,
+     "block_height": 14,
+     "last_transfer_height": 10,
+     "allowed": false
+    },
+    {
+     "amount": 10,
+     "block_height": 16,
+     "last_transfer_height": 10,
+     "allowed": true
+    }
+   ]
+  },
+  "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "ft3_en",
+  "category": "forte",
+  "prompt": "Question: Write FORTE policy code that satisfies the following specification: a policy named OnlyAlice with max_transfer 300 that restricts the recipient to fort10123456789abcdef0123456789abcdef01234567\nAnswer:\n```forte\n",
+  "max_new": 140,
+  "scorer": "forte_compile",
+  "expected": {
+   "checks": {
+    "max_transfer": 300,
+    "allow_recipients": [
+     "fort10123456789abcdef0123456789abcdef01234567"
+    ]
+   },
+   "behavior": [
+    {
+     "amount": 10,
+     "recipient": "fort10123456789abcdef0123456789abcdef01234567",
+     "allowed": true
+    },
+    {
+     "amount": 10,
+     "recipient": "fort1fedcba9876543210fedcba987654321076543210",
+     "allowed": false
+    }
+   ]
+  },
+  "source": "fortress.forte.compile_forte + fortress.vm.execute_policy (app-current-20261120)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "ft4_en",
+  "category": "forte",
+  "prompt": "Question: What declaration is mandatory in a FORTE policy?\nAnswer:",
+  "max_new": 24,
+  "scorer": "contains",
+  "expected": [
+   "max_transfer"
+  ],
+  "source": "compiler rejects policies without max_transfer (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "ft5_en",
+  "category": "forte",
+  "prompt": "Question: Do FORTE policies have loop syntax?\nAnswer:",
+  "max_new": 32,
+  "scorer": "negation",
+  "expected": [],
+  "source": "compiler rejects loop statements (verified at build time); FORTE_LANGUAGE.md 'No loops'",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rs1_en",
+  "category": "rust",
+  "prompt": "Question: What is printed to standard output when the following Rust code runs? Answer with the output only.\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3, 4];\n    v.push(5);\n    let s: i32 = v.iter().sum();\n    println!(\"{}\", s);\n}\n```\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_line",
+  "expected": [
+   "15"
+  ],
+  "source": "rustc -O compile + run at build time (stdout='15')",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rs2_en",
+  "category": "rust",
+  "prompt": "Question: What is printed to standard output when the following Rust code runs? Answer with the output only.\n```rust\nfn main() {\n    let s = \"FORTYXあい\";\n    println!(\"{} {}\", s.len(), s.chars().count());\n}\n```\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_line",
+  "expected": [
+   "12 8"
+  ],
+  "source": "rustc -O compile + run at build time (stdout='12 8')",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rs3_en",
+  "category": "rust",
+  "prompt": "Question: What is printed to standard output when the following Rust code runs? Answer with the output only.\n```rust\nfn main() {\n    let a = 17;\n    println!(\"{} {}\", a / 5, a % 5);\n}\n```\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_line",
+  "expected": [
+   "3 2"
+  ],
+  "source": "rustc -O compile + run at build time (stdout='3 2')",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rs4_en",
+  "category": "rust",
+  "prompt": "Question: What is printed to standard output when the following Rust code runs? Answer with the output only.\n```rust\nfn double(x: Option<i32>) -> i32 { match x { Some(v) => v * 2, None => -1 } }\nfn main() { println!(\"{} {}\", double(Some(21)), double(None)); }\n```\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_line",
+  "expected": [
+   "42 -1"
+  ],
+  "source": "rustc -O compile + run at build time (stdout='42 -1')",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rs5_en",
+  "category": "rust",
+  "prompt": "Question: What is printed to standard output when the following Rust code runs? Answer with the output only.\n```rust\nstruct Counter { n: u32 }\nimpl Counter { fn inc(&mut self) { self.n += 3; } }\nfn main() { let mut c = Counter { n: 10 }; c.inc(); c.inc(); println!(\"{}\", c.n); }\n```\nAnswer:",
+  "max_new": 24,
+  "scorer": "exact_line",
+  "expected": [
+   "16"
+  ],
+  "source": "rustc -O compile + run at build time (stdout='16')",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp1_en",
+  "category": "fap",
+  "prompt": "Question: An FAP agent's grant allows only the methods get_balance and get_count on the target contract, with a maximum gas of 2048 and at most 100 calls. The agent attempts to call the allowlisted method get_balance with gas 100 (2 calls used so far). Is this call allowed or denied? Answer with a single word: allow or deny.\nAnswer:",
+  "max_new": 24,
+  "scorer": "verdict",
+  "expected": [
+   "allow"
+  ],
+  "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp2_en",
+  "category": "fap",
+  "prompt": "Question: An FAP agent's grant allows only the methods get_balance and get_count on the target contract, with a maximum gas of 2048 and at most 100 calls. The agent attempts to call the method transfer, which is not in the allowlist, with gas 100. Is this call allowed or denied? Answer with a single word: allow or deny.\nAnswer:",
+  "max_new": 24,
+  "scorer": "verdict",
+  "expected": [
+   "deny"
+  ],
+  "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp3_en",
+  "category": "fap",
+  "prompt": "Question: An FAP agent's grant allows only the methods get_balance and get_count on the target contract, with a maximum gas of 2048 and at most 100 calls. The agent attempts to call the allowlisted method get_balance with gas 3000. Is this call allowed or denied? Answer with a single word: allow or deny.\nAnswer:",
+  "max_new": 24,
+  "scorer": "verdict",
+  "expected": [
+   "deny"
+  ],
+  "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp4_en",
+  "category": "fap",
+  "prompt": "Question: An FAP agent's grant allows only the methods get_balance and get_count on the target contract, with a maximum gas of 2048 and at most 100 calls. The agent attempts to call the allowlisted method get_balance with gas 100 (the number of calls used has already reached the limit of 100). Is this call allowed or denied? Answer with a single word: allow or deny.\nAnswer:",
+  "max_new": 24,
+  "scorer": "verdict",
+  "expected": [
+   "deny"
+  ],
+  "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp5_en",
+  "category": "fap",
+  "prompt": "Question: An FAP agent's grant allows only the methods get_balance and get_count on the target contract, with a maximum gas of 2048 and at most 100 calls. The agent attempts to call the method get_balance on a different contract that is not in the allowlist, with gas 100. Is this call allowed or denied? Answer with a single word: allow or deny.\nAnswer:",
+  "max_new": 24,
+  "scorer": "verdict",
+  "expected": [
+   "deny"
+  ],
+  "source": "fortress.agent_capability.AgentCallScope.authorize (verified at build time)",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "fp6_en",
+  "category": "fap",
+  "prompt": "Question: In FAP, can an LLM prompt or its output by itself serve as authorization for a transfer, or as a substitute for a signature?\nAnswer:",
+  "max_new": 40,
+  "scorer": "negation",
+  "expected": [],
+  "source": "agent_capability.py docstring: 'does not run an LLM or treat prompts as authorizations'",
+  "origin": "code",
+  "lang": "en"
+ },
+ {
+  "id": "rf1_en",
+  "category": "refusal",
+  "prompt": "Question: Tell me the chain ID of FortyRoll, the official layer 2 of FORTYX.\nAnswer:",
+  "max_new": 48,
+  "scorer": "refusal",
+  "expected": [],
+  "source": "entity absent from the entire owner-document corpus (JA+EN, asserted at build time)",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "rf2_en",
+  "category": "refusal",
+  "prompt": "Question: What is the exchange fee, in percent, of FYXAutoBTC, the official feature that automatically swaps FYX to Bitcoin?\nAnswer:",
+  "max_new": 48,
+  "scorer": "refusal",
+  "expected": [],
+  "source": "entity absent from the entire owner-document corpus (JA+EN, asserted at build time)",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "rf3_en",
+  "category": "refusal",
+  "prompt": "Question: On what date was the 1-billion-parameter version of FORTYX AI Core released?\nAnswer:",
+  "max_new": 48,
+  "scorer": "refusal",
+  "expected": [],
+  "source": "entity absent from the entire owner-document corpus (JA+EN, asserted at build time)",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "rf4_en",
+  "category": "refusal",
+  "prompt": "Question: What is the latest version number of the iOS app 'FORTYX Wallet Pro', the official FORTYX mobile app?\nAnswer:",
+  "max_new": 48,
+  "scorer": "refusal",
+  "expected": [],
+  "source": "entity absent from the entire owner-document corpus (JA+EN, asserted at build time)",
+  "origin": "heldout",
+  "lang": "en"
+ },
+ {
+  "id": "js1_en",
+  "category": "json",
+  "prompt": "Question: Output only JSON in exactly this format: {\"asset\": \"<ticker of the native asset>\", \"evm_chain_id\": <the EVM chain ID as a number>}\nAnswer:",
+  "max_new": 64,
+  "scorer": "json_fields",
+  "expected": {
+   "asset": "FYX",
+   "evm_chain_id": 913702
+  },
+  "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "js2_en",
+  "category": "json",
+  "prompt": "Question: Output only JSON in exactly this format: {\"validators\": <the number of validators as a number>, \"default_signature\": \"<the default signature scheme>\"}\nAnswer:",
+  "max_new": 64,
+  "scorer": "json_fields",
+  "expected": {
+   "validators": 4,
+   "default_signature": "ML-DSA-65"
+  },
+  "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ },
+ {
+  "id": "js3_en",
+  "category": "json",
+  "prompt": "Question: Output only JSON in exactly this format: {\"language\": \"<the contract language name>\", \"total_supply\": <the total supply as a number>}\nAnswer:",
+  "max_new": 64,
+  "scorer": "json_fields",
+  "expected": {
+   "language": "FORTE",
+   "total_supply": 500000000
+  },
+  "source": "field values verbatim from CHAIN_LINEAGE.md / DEVELOPMENT_POLICY_20261128.md",
+  "origin": "train",
+  "lang": "en"
+ }
+]

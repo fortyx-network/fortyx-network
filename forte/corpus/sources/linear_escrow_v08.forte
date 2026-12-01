@@ -1,0 +1,23 @@
+contract LinearEscrow {
+    state free: resource = 100;
+    state escrow: resource = 0;
+
+    invariant (balance(free) + balance(escrow) == 100);
+
+    event Locked(amount: u64);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        move free -> escrow (amount);
+        emit Locked(amount);
+        return balance(escrow);
+    }
+
+    fn release(amount: u64) {
+        move escrow -> free (amount);
+    }
+}

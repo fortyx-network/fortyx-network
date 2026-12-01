@@ -1,0 +1,4 @@
+contract Gen {
+  state count: u64 = 0;
+  pub fn f() { if (count >= 0) { if (count >= 0) { if (count >= 0) { if (count >= 0) { if (count >= 0) { if (count >= 0) { set count = count; } } } } } } }
+}

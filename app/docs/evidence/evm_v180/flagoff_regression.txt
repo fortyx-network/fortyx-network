@@ -1,0 +1,28 @@
+# v1.8.0 flag-off regression (generated 2026-11-18 17:04 JST)
+# OLD = v1.7.7 baseline build (git c9b9633), NEW = v1.8.0 build
+## A. Python-generated flag-off corpus (scripts/evm_v180_flagoff_corpus.py): ok blocks sha256(state_roots)[:16] final_state_digest
+flagoff_fyx_slimv2.json OLD True 4 dc762d7080248646 75f2738faccae9bc7a320b554324469177f23c67e673c02d056455a51c40a464 
+flagoff_fyx_slimv2.json NEW True 4 dc762d7080248646 75f2738faccae9bc7a320b554324469177f23c67e673c02d056455a51c40a464 
+flagoff_fyx_slimv2.json OLD-python verify_chain True 75f2738faccae9bc7a320b554324469177f23c67e673c02d056455a51c40a464
+flagoff_slimv2.json OLD True 4 ece3c04222e6eaa0 2af0d706aebb48af92a88840fff4cb0e63e8147ce20e8e8000d8467504c0adc8 
+flagoff_slimv2.json NEW True 4 ece3c04222e6eaa0 2af0d706aebb48af92a88840fff4cb0e63e8147ce20e8e8000d8467504c0adc8 
+flagoff_slimv2.json OLD-python verify_chain True 2af0d706aebb48af92a88840fff4cb0e63e8147ce20e8e8000d8467504c0adc8
+flagoff_v1.json OLD True 4 03c0ed45eefad894 5e7356d5440af3d06ba2ea42174f3add86ae52d7f79f0fa477ca2d57f42a3872 
+flagoff_v1.json NEW True 4 03c0ed45eefad894 5e7356d5440af3d06ba2ea42174f3add86ae52d7f79f0fa477ca2d57f42a3872 
+flagoff_v1.json OLD-python verify_chain True 5e7356d5440af3d06ba2ea42174f3add86ae52d7f79f0fa477ca2d57f42a3872
+## B. v1.7.7 Rust core on a v1.8.0 flag-ON chain (fail-closed check)
+OLD: {"error":"genesis tampered","ok":false}
+## C. Mixed-version 4-node flag-off network (ML-DSA-65, FYX, mTLS, ports 47920-47923)
+## node0,node1 = v1.7.7 binary; node2,node3 = v1.8.0 binary; genesis created by v1.7.7 init.
+## Blocks 1-9: alternating `fortress-node send` coordinated by the v1.7.7 and v1.8.0 binaries;
+## blocks 10-18: `fortress-node bench --seconds 3 --target-tps 50` (v1.8.0 coordinator, 140 confirmed txs, 0 failed).
+## Every committed block reported quorum_committed=true with all 4 nodes in nodes_committed.
+## Final verify-chain of each node's persisted store with BOTH cores (re-run on the stopped homes):
+node0 v1.7.7-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node0 v1.8.0-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node1 v1.7.7-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node1 v1.8.0-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node2 v1.7.7-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node2 v1.8.0-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node3 v1.7.7-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 
+node3 v1.8.0-core True 18 d1d21b325bc6fe4ea8c5a452900cb62e3267bb9851e784228574b2890e470952 

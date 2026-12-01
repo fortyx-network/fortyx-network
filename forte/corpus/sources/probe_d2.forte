@@ -1,0 +1,9 @@
+contract ProbeD2 {
+  state vault: resource = 10;
+  state other: resource = 0;
+  pub view fn peek() -> u64 {
+    let t: resource = take vault(1);
+    put t -> other;
+    return balance(other);
+  }
+}

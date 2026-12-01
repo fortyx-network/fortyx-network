@@ -1,0 +1,19 @@
+// FORTE AI model definition — FORTYX AI Core, 10M-class research LM.
+// Architecture is driven entirely by this file; the runtime hardcodes
+// nothing about the model's size, so scaling up means editing numbers
+// here (and re-checking the resource envelope), not changing code.
+model fortyx_core {
+    vocab_size: 1024
+    d_model: 320
+    n_head: 8
+    n_layer: 8
+    d_ff: 1280
+    max_seq_len: 128
+    init_std: 0.02
+}
+
+train {
+    lr: 0.003
+    batch: 4
+    grad_clip: 1.0
+}

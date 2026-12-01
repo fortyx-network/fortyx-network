@@ -1,0 +1,5 @@
+// FORTE v0.2 -- restricted policy compiled into a metered deterministic VM
+contract SecureVault {
+  max_transfer 250;
+  cooldown_blocks 2;
+}

@@ -1,0 +1,43 @@
+contract PortableCounter {
+  state count: u64 = 0;
+  state paused: bool = false;
+  invariant (count <= 1000);
+  event Changed(value: u64, halted: bool);
+
+  helper fn same(n: ref u64) -> ref u64 { return n; }
+  helper fn same_mut(n: ref mut u64) -> ref mut u64 { return n; }
+  helper fn add(cell: ref mut u64, amount: u64) {
+    set cell = read(cell) + amount;
+  }
+  pub fn increment(by: u64, guarded: bool) -> u64 {
+    require (!paused && (!guarded || by > 0));
+    if (by > 0) {
+      let input: ref u64 = ref by;
+      let amount: ref u64 = call same(input);
+      let delta = 0;
+      borrow_mut delta as pending {
+        let selected: ref mut u64 = call same_mut(pending);
+        set selected = read(amount);
+      }
+      borrow_mut count as cell {
+        call add(cell, delta);
+      }
+      emit Changed(count, paused);
+      return count;
+    } else {
+      return count;
+    }
+  }
+
+  pub view fn current() -> u64 {
+    return count;
+  }
+
+  pub view fn safe_divide(by: u64) -> bool {
+    return by == 0 || (count / by > 0);
+  }
+
+  fn set_paused(value: bool) {
+    set paused = value;
+  }
+}

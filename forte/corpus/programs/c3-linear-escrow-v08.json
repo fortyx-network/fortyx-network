@@ -1,0 +1,164 @@
+{
+ "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78",
+ "events": {
+  "Locked": [
+   [
+    "amount",
+    "u64"
+   ]
+  ]
+ },
+ "functions": {
+  "available": {
+   "code": [
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "free"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "free"
+    ],
+    "writes": []
+   },
+   "mode": "view",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "lock": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "MOVE_RESOURCE",
+     "free",
+     "escrow"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "EMIT",
+     "Locked",
+     1
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "escrow"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [
+     "Locked"
+    ],
+    "reads": [
+     "escrow",
+     "free"
+    ],
+    "writes": [
+     "escrow",
+     "free"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "release": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "MOVE_RESOURCE",
+     "escrow",
+     "free"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "escrow",
+     "free"
+    ],
+    "writes": [
+     "escrow",
+     "free"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": null,
+   "visibility": "owner"
+  }
+ },
+ "invariants": [
+  [
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "free"
+   ],
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "escrow"
+   ],
+   [
+    "ADD"
+   ],
+   [
+    "PUSH_UINT",
+    100
+   ],
+   [
+    "EQ"
+   ],
+   [
+    "REQUIRE"
+   ]
+  ]
+ ],
+ "name": "LinearEscrow",
+ "state": {
+  "escrow": {
+   "initial": 0,
+   "type": "resource"
+  },
+  "free": {
+   "initial": 100,
+   "type": "resource"
+  }
+ },
+ "version": 2
+}

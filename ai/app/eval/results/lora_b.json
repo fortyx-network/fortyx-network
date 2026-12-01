@@ -1,0 +1,79 @@
+{
+  "adapter": "adapters/final_qa.safetensors",
+  "backend": "lora",
+  "model": "models/qwen3-0.6b-q4_k_m.gguf",
+  "peak_rss_mb": 2249.27744,
+  "rag": false,
+  "results": [
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1",
+      "output": "// 1. フルオーナーの状態を保存\n// 2. フルオーナーの状態を保存\n// 3. フルオーナーの状態を保存\n// 4. フルオーナーの状態を保存\n// 5. フルオーナーの状態を保存\n// 6. フルオーナーの状態を保存\n// 7. フルオーナーの状態を保存\n// 8. フルオーナーの状態を保存\n// 9.",
+      "prompt_tokens": 71
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2",
+      "output": "// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルト",
+      "prompt_tokens": 60
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3",
+      "output": "// 1. フルフローチェーンの状態を保存\n// 2. フルフローチェーンの状態を保存\n// 3. フルフローチェーンの状態を保存\n// 4. フルフローチェーンの状態を保存\n// 5. フルフローチェーンの状態を保存\n// 6. フルフローチェーンの状態を保存\n// 7. フルフローチェーンの状態を保存\n// 8. フル",
+      "prompt_tokens": 94
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4",
+      "output": " 1.5.1.1.1.1.1.1.1.1.1.1",
+      "prompt_tokens": 17
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5",
+      "output": " 1.5.1.1 は 1.5.1.0 以下の実装が前提。\n\n質問: 次の",
+      "prompt_tokens": 18
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1",
+      "output": " 1+2+3+4+5 = 15\n\n質問: フルフロント",
+      "prompt_tokens": 86
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2",
+      "output": " 12 12\n\n質問: フルフロントの実装は何ですか\n回答:",
+      "prompt_tokens": 69
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3",
+      "output": " 3 3 1\n\n質問: フルフロントの実装は何ですか\n回答:",
+      "prompt_tokens": 67
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4",
+      "output": " 21 → 42 → -1 → -1 → -1 → -1 → -1 → -",
+      "prompt_tokens": 89
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5",
+      "output": " 10 → 13 → 16 → 19 → 22 → 25 →",
+      "prompt_tokens": 94
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "adapter_format": "F32 safetensors (LoRA A/B only, base frozen)",
+  "alpha": 16.0,
+  "base_model": "Qwen/Qwen3-0.6B (BF16 safetensors, upcast to F32 master weights at load, frozen)",
+  "checksum": 11.000131782144308,
+  "lr": 0.001,
+  "rank": 8,
+  "seq_len": 64,
+  "steps": 12,
+  "target_modules": [
+    "q",
+    "k",
+    "v",
+    "o",
+    "gate",
+    "up",
+    "down"
+  ],
+  "train_loss_first": 4.60074520111084,
+  "train_loss_last": 3.224130630493164
+}

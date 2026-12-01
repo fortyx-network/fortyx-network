@@ -1,0 +1,44 @@
+{
+ "code_hash": "93269409cb25b0875eefe21312cdfa5ba76a5ad89bedb3e71e3e7eb8a22616e9",
+ "events": {},
+ "functions": {
+  "get": {
+   "code": [
+    [
+     "LOAD_STATE",
+     "count"
+    ],
+    [
+     "RETURN"
+    ],
+    [
+     "LOAD_STATE",
+     "count"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "count"
+    ],
+    "writes": []
+   },
+   "mode": "write",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [],
+ "name": "ProbeD1",
+ "state": {
+  "count": {
+   "initial": 0,
+   "type": "u64"
+  }
+ },
+ "version": 2
+}

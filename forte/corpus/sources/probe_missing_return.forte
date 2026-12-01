@@ -1,0 +1,8 @@
+contract ProbeMissingReturn {
+  state count: u64 = 0;
+  pub fn get(flag: bool) -> u64 {
+    if (flag) {
+      return count;
+    }
+  }
+}

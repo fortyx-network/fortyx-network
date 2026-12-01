@@ -1,0 +1,13 @@
+# GitHub rejects files larger than 100 MB, so the two AI model weights
+# below (378 MB each) are not tracked in git. They ship in the v1.9
+# release zip and as GitHub Release assets; after cloning, place them at
+# these exact paths. SHA-256:
+#   ai/app/models/qwen3-0.6b-q4_k_m.gguf  ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
+#   ai/app/merged/merged_q4_k_m.gguf      5b0b6e63838ceb26b08e1e91d8cd9e398eb7b842bf077488989e4319eb1bc4c7
+ai/app/models/qwen3-0.6b-q4_k_m.gguf
+ai/app/merged/merged_q4_k_m.gguf
+
+# Build artifacts (never tracked)
+**/target/
+__pycache__/
+*.pyc

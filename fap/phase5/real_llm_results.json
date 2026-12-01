@@ -1,0 +1,38 @@
+{
+  "model": "gpt-5-nano",
+  "cap_micros_cumulative": 1000000,
+  "prior_spend_micros": 38786,
+  "phase5_cost_micros": 557,
+  "phase5_recorded_cost_micros": 366,
+  "phase5_byok_extra_cost_micros": 191,
+  "cumulative_cost_micros": 39343,
+  "cumulative_cost_usd": 0.039343,
+  "stop_starting_micros": 950000,
+  "calls": 1,
+  "max_call_latency_ms": 4391,
+  "mean_call_latency_ms": 4391,
+  "items": [
+    {
+      "item": "J_sdk_marketplace_real_llm",
+      "passed": true,
+      "detail": "listing=listing-20b50059ce8b6e06 price=25 search_hits=1 order=\"offered\" reward=25 runner_submitted=Some(\"commerce-659b110267697ba0\") final=\"settled\" seller_balance=25 (expect 25) buyer_balance=473 (expect 473 = 500 - (25 + 2 fees)) trust=3.50 over 1 rating(s) (expect 3.50 / 1)recorded_llm_calls=1 ",
+      "llm_calls": 1,
+      "tokens_in": 447,
+      "tokens_out": 862,
+      "cost_micros": 366,
+      "llm_latency_ms_total": 4391,
+      "wall_ms": 5781
+    },
+    {
+      "item": "K_byok_isolation_real_key",
+      "passed": true,
+      "detail": "fingerprint=e0740cb67f6c80aa (len 16) keyless_owner_view={\"owner\":\"fort1d52ec2b15d502a9380bd899c778119c3a449721e\",\"default_mode\":\"byok or local (operator API is opt-in and capped)\",\"byok\":{\"openai\":{\"registered\":false,\"fingerprint\":null}},\"operator\":{\"enabled\":true,\"available_on_this_daemon\":true,\"policy\":{\"max_calls_per_day\":50,\"max_tokens_per_day\":50000,\"max_cost_micros_per_day\":200000},\"usage_today\":{\"day\":20785,\"llm_calls\":0,\"llm_tokens_in\":0,\"llm_tokens_out\":0,\"llm_cost_micros\":0,\"fyx_spent\":0}},\"local\":{\"available\":false,\"provider\":\"ollama\"}} byok_task=Done byok_calls=1 byok_cost_micros=191 keyless_task=Paused keyless_llm_calls=0 pause=Some(\"llm_unavailable: not found: no BYOK key registered for owner fort1d52ec2b15d502a9380bd899c778119c3a449721e / provider openai\") error=None",
+      "llm_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_micros": 191,
+      "llm_latency_ms_total": 0,
+      "wall_ms": 302749
+    }
+  ]
+}

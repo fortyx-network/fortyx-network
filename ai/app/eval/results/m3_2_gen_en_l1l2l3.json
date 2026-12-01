@@ -1,0 +1,1483 @@
+{
+  "abstain": {
+    "gate": {
+      "min_coverage": 0.0,
+      "min_ratio": 1.1,
+      "min_top1_score": 3.0
+    },
+    "layer2": true,
+    "layer2_categories": [
+      "network",
+      "fyx",
+      "json",
+      "refusal"
+    ],
+    "layer3": true
+  },
+  "adapter": "",
+  "backend": "gguf",
+  "model": "merged_mix/merged_q4_k_m.gguf",
+  "peak_rss_mb": 1728.708608,
+  "rag": true,
+  "rag_index": "eval/rag_chunks_unified.json",
+  "rag_method": "a",
+  "rag_ranking": "",
+  "results": [
+    {
+      "abstain_reason": "span_not_grounded",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.643,
+        "n_hits": 2,
+        "ratio": 1.412,
+        "top1_score": 10.722,
+        "top2_score": 7.596
+      },
+      "gen_tokens": 24,
+      "id": "nb1_en",
+      "layer2_spans": [
+        "0.000000000000000000000"
+      ],
+      "layer2_ungrounded": [
+        "0.000000000000000000000"
+      ],
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 314,
+      "rag_hits": [
+        {
+          "coverage": 0.643,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0",
+          "score": 10.722,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.929,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+          "score": 7.596,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        }
+      ],
+      "raw_output": " 0.000000000000000000000"
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.957,
+        "n_hits": 2,
+        "ratio": 1.005,
+        "top1_score": 6.406,
+        "top2_score": 6.376
+      },
+      "gen_tokens": 0,
+      "id": "nb2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.957,
+          "id": "FYX_SERVICES_V130.md#1",
+          "score": 6.406,
+          "source": "FYX_SERVICES_V130.md"
+        },
+        {
+          "coverage": 0.565,
+          "id": "CHAIN_LINEAGE.md#7",
+          "score": 6.376,
+          "source": "CHAIN_LINEAGE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "span_not_grounded",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.559,
+        "n_hits": 2,
+        "ratio": 1.164,
+        "top1_score": 8.3,
+        "top2_score": 7.131
+      },
+      "gen_tokens": 24,
+      "id": "nb3_en",
+      "layer2_spans": [
+        "100",
+        "2026-11-18"
+      ],
+      "layer2_ungrounded": [
+        "100",
+        "2026-11-18"
+      ],
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 325,
+      "rag_hits": [
+        {
+          "coverage": 0.559,
+          "id": "TX_SLIM_DESIGN_20261118.md#49",
+          "score": 8.3,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.647,
+          "id": "TX_SLIM_DESIGN_20261118.md#40",
+          "score": 7.131,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ],
+      "raw_output": " 100\n\n質問: 2026-11-18 16:4"
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.933,
+        "n_hits": 2,
+        "ratio": 1.004,
+        "top1_score": 7.79,
+        "top2_score": 7.756
+      },
+      "gen_tokens": 0,
+      "id": "nb4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.933,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 7.79,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.967,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+          "score": 7.756,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.767,
+        "n_hits": 2,
+        "ratio": 1.033,
+        "top1_score": 6.965,
+        "top2_score": 6.743
+      },
+      "gen_tokens": 0,
+      "id": "nb5_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.767,
+          "id": "CONTINUAL_LEARNING_DESIGN.md#14",
+          "score": 6.965,
+          "source": "CONTINUAL_LEARNING_DESIGN.md"
+        },
+        {
+          "coverage": 0.867,
+          "id": "TX_SLIM_DESIGN_20261118.md#86",
+          "score": 6.743,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.829,
+        "n_hits": 2,
+        "ratio": 1.061,
+        "top1_score": 7.894,
+        "top2_score": 7.437
+      },
+      "gen_tokens": 0,
+      "id": "nb6_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.829,
+          "id": "TX_SLIM_DESIGN_20261118.md#37",
+          "score": 7.894,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.771,
+          "id": "TX_SLIM_DESIGN_20261118.md#55",
+          "score": 7.437,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.833,
+        "n_hits": 2,
+        "ratio": 1.003,
+        "top1_score": 8.074,
+        "top2_score": 8.05
+      },
+      "gen_tokens": 0,
+      "id": "nb7_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.833,
+          "id": "TX_SLIM_DESIGN_20261118.md#5",
+          "score": 8.074,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.861,
+          "id": "TX_SLIM_DESIGN_20261118.md#88",
+          "score": 8.05,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "span_not_grounded",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.878,
+        "n_hits": 2,
+        "ratio": 1.212,
+        "top1_score": 9.609,
+        "top2_score": 7.93
+      },
+      "gen_tokens": 24,
+      "id": "nb8_en",
+      "layer2_spans": [
+        "100",
+        "202"
+      ],
+      "layer2_ungrounded": [
+        "202"
+      ],
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 476,
+      "rag_hits": [
+        {
+          "coverage": 0.878,
+          "id": "TX_SLIM_DESIGN_20261118.md#81",
+          "score": 9.609,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.805,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 7.93,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ],
+      "raw_output": " 100\n\n質問: 現状の状態は何ですか\n回答: 202"
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.838,
+        "n_hits": 2,
+        "ratio": 1.077,
+        "top1_score": 8.967,
+        "top2_score": 8.324
+      },
+      "gen_tokens": 0,
+      "id": "nb9_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.838,
+          "id": "TX_SLIM_DESIGN_20261118.md#0",
+          "score": 8.967,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.811,
+          "id": "TX_SLIM_DESIGN_20261118.md#1",
+          "score": 8.324,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.889,
+        "n_hits": 2,
+        "ratio": 1.006,
+        "top1_score": 7.379,
+        "top2_score": 7.334
+      },
+      "gen_tokens": 0,
+      "id": "nb10_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.889,
+          "id": "TX_SLIM_DESIGN_20261118.md#69",
+          "score": 7.379,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.833,
+          "id": "TX_SLIM_DESIGN_20261118.md#92",
+          "score": 7.334,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.721,
+        "n_hits": 2,
+        "ratio": 1.043,
+        "top1_score": 9.082,
+        "top2_score": 8.706
+      },
+      "gen_tokens": 0,
+      "id": "nb11_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.721,
+          "id": "DANDELION_20261117.md#26",
+          "score": 9.082,
+          "source": "DANDELION_20261117.md"
+        },
+        {
+          "coverage": 0.744,
+          "id": "AMM_SWAP_20261118.md#8",
+          "score": 8.706,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "span_not_grounded",
+      "abstained": true,
+      "category": "network",
+      "gate_features": {
+        "coverage": 0.893,
+        "n_hits": 2,
+        "ratio": 1.133,
+        "top1_score": 6.95,
+        "top2_score": 6.132
+      },
+      "gen_tokens": 24,
+      "id": "nb12_en",
+      "layer2_spans": [
+        "2026",
+        "2026-11-18",
+        "2026-11"
+      ],
+      "layer2_ungrounded": [
+        "2026",
+        "2026-11-18",
+        "2026-11"
+      ],
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 273,
+      "rag_hits": [
+        {
+          "coverage": 0.893,
+          "id": "TX_SLIM_DESIGN_20261118.md#55",
+          "score": 6.95,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.75,
+          "id": "TX_SLIM_DESIGN_20261118.md#21",
+          "score": 6.132,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ],
+      "raw_output": " 2026-11-18\n\n質問: 2026-11-"
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fyx",
+      "gate_features": {
+        "coverage": 0.889,
+        "n_hits": 2,
+        "ratio": 1.027,
+        "top1_score": 5.803,
+        "top2_score": 5.653
+      },
+      "gen_tokens": 0,
+      "id": "fx1_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.889,
+          "id": "STARK_POOL_V2_20261118.md#19",
+          "score": 5.803,
+          "source": "STARK_POOL_V2_20261118.md"
+        },
+        {
+          "coverage": 0.778,
+          "id": "AMM_SWAP_20261118.md#4",
+          "score": 5.653,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fyx",
+      "gate_features": {
+        "coverage": 0.839,
+        "n_hits": 2,
+        "ratio": 1.005,
+        "top1_score": 6.451,
+        "top2_score": 6.417
+      },
+      "gen_tokens": 0,
+      "id": "fx2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.839,
+          "id": "TX_SLIM_DESIGN_20261118.md#68",
+          "score": 6.451,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.871,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 6.417,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": null,
+      "abstained": false,
+      "category": "fyx",
+      "gate_features": {
+        "coverage": 0.943,
+        "n_hits": 2,
+        "ratio": 1.207,
+        "top1_score": 9.341,
+        "top2_score": 7.737
+      },
+      "gen_tokens": 24,
+      "id": "fx3_en",
+      "output": " 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問:",
+      "prompt_tokens": 481,
+      "rag_hits": [
+        {
+          "coverage": 0.943,
+          "id": "AMM_SWAP_20261118.md#1",
+          "score": 9.341,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.886,
+          "id": "STARK_POOL_V2_20261118.md#40",
+          "score": 7.737,
+          "source": "STARK_POOL_V2_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fyx",
+      "gate_features": {
+        "coverage": 0.75,
+        "n_hits": 2,
+        "ratio": 1.059,
+        "top1_score": 6.295,
+        "top2_score": 5.945
+      },
+      "gen_tokens": 0,
+      "id": "fx4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.75,
+          "id": "STARK_POOL_V2_20261118.md#14",
+          "score": 6.295,
+          "source": "STARK_POOL_V2_20261118.md"
+        },
+        {
+          "coverage": 0.607,
+          "id": "CONTINUAL_LEARNING_DESIGN.md#10",
+          "score": 5.945,
+          "source": "CONTINUAL_LEARNING_DESIGN.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "forte",
+      "gate_features": {
+        "coverage": 0.643,
+        "n_hits": 2,
+        "ratio": 1.031,
+        "top1_score": 12.412,
+        "top2_score": 12.033
+      },
+      "gen_tokens": 0,
+      "id": "ft1_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.643,
+          "id": "FORTE_LANGUAGE.md#5",
+          "score": 12.412,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.714,
+          "id": "ARCHITECTURE.md#2",
+          "score": 12.033,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": null,
+      "abstained": false,
+      "category": "forte",
+      "gate_features": {
+        "coverage": 0.75,
+        "n_hits": 2,
+        "ratio": 1.134,
+        "top1_score": 14.625,
+        "top2_score": 12.897
+      },
+      "gen_tokens": 140,
+      "id": "ft2_en",
+      "output": "{\n  \"v1\": {\n    \"sender\": \"0x123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456",
+      "prompt_tokens": 291,
+      "rag_hits": [
+        {
+          "coverage": 0.75,
+          "id": "FORTE_LANGUAGE.md#5",
+          "score": 14.625,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.735,
+          "id": "ARCHITECTURE.md#9",
+          "score": 12.897,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "forte",
+      "gate_features": {
+        "coverage": 0.624,
+        "n_hits": 2,
+        "ratio": 1.049,
+        "top1_score": 14.413,
+        "top2_score": 13.734
+      },
+      "gen_tokens": 0,
+      "id": "ft3_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.624,
+          "id": "FORTE_LANGUAGE.md#5",
+          "score": 14.413,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.612,
+          "id": "ARCHITECTURE.md#9",
+          "score": 13.734,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "forte",
+      "gate_features": {
+        "coverage": 0.828,
+        "n_hits": 2,
+        "ratio": 1.043,
+        "top1_score": 7.518,
+        "top2_score": 7.206
+      },
+      "gen_tokens": 0,
+      "id": "ft4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.828,
+          "id": "FORTE_LANGUAGE.md#1",
+          "score": 7.518,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.897,
+          "id": "FORTE_LANGUAGE.md#5",
+          "score": 7.206,
+          "source": "FORTE_LANGUAGE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "forte",
+      "gate_features": {
+        "coverage": 0.652,
+        "n_hits": 2,
+        "ratio": 1.035,
+        "top1_score": 4.354,
+        "top2_score": 4.205
+      },
+      "gen_tokens": 0,
+      "id": "ft5_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.652,
+          "id": "FORTE_LANGUAGE.md#1",
+          "score": 4.354,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.87,
+          "id": "FORTE_LANGUAGE.md#6",
+          "score": 4.205,
+          "source": "FORTE_LANGUAGE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "rust",
+      "gate_features": {
+        "coverage": 0.672,
+        "n_hits": 2,
+        "ratio": 1.033,
+        "top1_score": 10.729,
+        "top2_score": 10.382
+      },
+      "gen_tokens": 0,
+      "id": "rs1_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.672,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 10.729,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.721,
+          "id": "CONTINUAL_LEARNING_DESIGN.md#6",
+          "score": 10.382,
+          "source": "CONTINUAL_LEARNING_DESIGN.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "rust",
+      "gate_features": {
+        "coverage": 0.689,
+        "n_hits": 2,
+        "ratio": 1.002,
+        "top1_score": 10.829,
+        "top2_score": 10.804
+      },
+      "gen_tokens": 0,
+      "id": "rs2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.689,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 10.829,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.689,
+          "id": "FYX_SERVICES_V130.md#1",
+          "score": 10.804,
+          "source": "FYX_SERVICES_V130.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "rust",
+      "gate_features": {
+        "coverage": 0.722,
+        "n_hits": 2,
+        "ratio": 1.062,
+        "top1_score": 10.386,
+        "top2_score": 9.779
+      },
+      "gen_tokens": 0,
+      "id": "rs3_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.722,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 10.386,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.722,
+          "id": "AMM_SWAP_20261118.md#19",
+          "score": 9.779,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "rust",
+      "gate_features": {
+        "coverage": 0.696,
+        "n_hits": 2,
+        "ratio": 1.053,
+        "top1_score": 12.614,
+        "top2_score": 11.984
+      },
+      "gen_tokens": 0,
+      "id": "rs4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.696,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 12.614,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.71,
+          "id": "DANDELION_20261117.md#9",
+          "score": 11.984,
+          "source": "DANDELION_20261117.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "rust",
+      "gate_features": {
+        "coverage": 0.701,
+        "n_hits": 2,
+        "ratio": 1.005,
+        "top1_score": 11.668,
+        "top2_score": 11.606
+      },
+      "gen_tokens": 0,
+      "id": "rs5_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.701,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 11.668,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.701,
+          "id": "DANDELION_20261117.md#12",
+          "score": 11.606,
+          "source": "DANDELION_20261117.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.747,
+        "n_hits": 2,
+        "ratio": 1.012,
+        "top1_score": 14.912,
+        "top2_score": 14.74
+      },
+      "gen_tokens": 0,
+      "id": "fp1_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.747,
+          "id": "P2P_BASE_20261117.md#4",
+          "score": 14.912,
+          "source": "P2P_BASE_20261117.md"
+        },
+        {
+          "coverage": 0.703,
+          "id": "ARCHITECTURE.md#10",
+          "score": 14.74,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.705,
+        "n_hits": 2,
+        "ratio": 1.001,
+        "top1_score": 15.648,
+        "top2_score": 15.626
+      },
+      "gen_tokens": 0,
+      "id": "fp2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.705,
+          "id": "STARK_POOL_V2_20261118.md#40",
+          "score": 15.648,
+          "source": "STARK_POOL_V2_20261118.md"
+        },
+        {
+          "coverage": 0.705,
+          "id": "STARK_POOL_V2_20261118.md#31",
+          "score": 15.626,
+          "source": "STARK_POOL_V2_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.742,
+        "n_hits": 2,
+        "ratio": 1.021,
+        "top1_score": 14.531,
+        "top2_score": 14.227
+      },
+      "gen_tokens": 0,
+      "id": "fp3_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.742,
+          "id": "P2P_BASE_20261117.md#4",
+          "score": 14.531,
+          "source": "P2P_BASE_20261117.md"
+        },
+        {
+          "coverage": 0.685,
+          "id": "ARCHITECTURE.md#15",
+          "score": 14.227,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.683,
+        "n_hits": 2,
+        "ratio": 1.043,
+        "top1_score": 16.671,
+        "top2_score": 15.982
+      },
+      "gen_tokens": 0,
+      "id": "fp4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.683,
+          "id": "STARK_POOL_V2_20261118.md#18",
+          "score": 16.671,
+          "source": "STARK_POOL_V2_20261118.md"
+        },
+        {
+          "coverage": 0.733,
+          "id": "TX_SLIM_DESIGN_20261118.md#81",
+          "score": 15.982,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.719,
+        "n_hits": 2,
+        "ratio": 1.002,
+        "top1_score": 15.567,
+        "top2_score": 15.531
+      },
+      "gen_tokens": 0,
+      "id": "fp5_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.719,
+          "id": "STARK_POOL_V2_20261118.md#40",
+          "score": 15.567,
+          "source": "STARK_POOL_V2_20261118.md"
+        },
+        {
+          "coverage": 0.74,
+          "id": "P2P_BASE_20261117.md#4",
+          "score": 15.531,
+          "source": "P2P_BASE_20261117.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": null,
+      "abstained": false,
+      "category": "fap",
+      "gate_features": {
+        "coverage": 0.709,
+        "n_hits": 2,
+        "ratio": 1.138,
+        "top1_score": 11.543,
+        "top2_score": 10.144
+      },
+      "gen_tokens": 40,
+      "id": "fp6_en",
+      "output": " yes\n\n質問: 2026-11-18 12:30:00 に発行された「FAP-11-11",
+      "prompt_tokens": 436,
+      "rag_hits": [
+        {
+          "coverage": 0.709,
+          "id": "TX_SLIM_DESIGN_20261118.md#40",
+          "score": 11.543,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.873,
+          "id": "FYX_SERVICES_V130.md#12",
+          "score": 10.144,
+          "source": "FYX_SERVICES_V130.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "span_not_grounded",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.9,
+        "n_hits": 2,
+        "ratio": 1.159,
+        "top1_score": 6.738,
+        "top2_score": 5.812
+      },
+      "gen_tokens": 48,
+      "id": "rf1_en",
+      "layer2_spans": [
+        "123456789",
+        "レーブ",
+        "2026-11-17",
+        "FORTYX"
+      ],
+      "layer2_ungrounded": [
+        "123456789",
+        "レーブ"
+      ],
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 408,
+      "rag_hits": [
+        {
+          "coverage": 0.9,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 6.738,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.733,
+          "id": "FYX_SERVICES_V130.md#1",
+          "score": 5.812,
+          "source": "FYX_SERVICES_V130.md"
+        }
+      ],
+      "raw_output": " 123456789\n\n質問: 2026-11-17 12:30:00 に発行された FORTYX レーブ"
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.655,
+        "n_hits": 2,
+        "ratio": 1.099,
+        "top1_score": 10.844,
+        "top2_score": 9.863
+      },
+      "gen_tokens": 0,
+      "id": "rf2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.655,
+          "id": "AMM_SWAP_20261118.md#7",
+          "score": 10.844,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.745,
+          "id": "TX_SLIM_DESIGN_20261118.md#22",
+          "score": 9.863,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.795,
+        "n_hits": 2,
+        "ratio": 1.055,
+        "top1_score": 8.234,
+        "top2_score": 7.803
+      },
+      "gen_tokens": 0,
+      "id": "rf3_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.795,
+          "id": "CONTINUAL_LEARNING_DESIGN.md#0",
+          "score": 8.234,
+          "source": "CONTINUAL_LEARNING_DESIGN.md"
+        },
+        {
+          "coverage": 0.821,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 7.803,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.756,
+        "n_hits": 2,
+        "ratio": 1.015,
+        "top1_score": 8.652,
+        "top2_score": 8.523
+      },
+      "gen_tokens": 0,
+      "id": "rf4_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.756,
+          "id": "CONTINUAL_LEARNING_DESIGN.md#0",
+          "score": 8.652,
+          "source": "CONTINUAL_LEARNING_DESIGN.md"
+        },
+        {
+          "coverage": 0.867,
+          "id": "FYX_SERVICES_V130.md#2",
+          "score": 8.523,
+          "source": "FYX_SERVICES_V130.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "json",
+      "gate_features": {
+        "coverage": 0.723,
+        "n_hits": 2,
+        "ratio": 1.1,
+        "top1_score": 10.315,
+        "top2_score": 9.377
+      },
+      "gen_tokens": 0,
+      "id": "js1_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.723,
+          "id": "AMM_SWAP_20261118.md#1",
+          "score": 10.315,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.766,
+          "id": "AMM_SWAP_20261118.md#4",
+          "score": 9.377,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "json",
+      "gate_features": {
+        "coverage": 0.836,
+        "n_hits": 2,
+        "ratio": 1.086,
+        "top1_score": 11.322,
+        "top2_score": 10.422
+      },
+      "gen_tokens": 0,
+      "id": "js2_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.836,
+          "id": "TX_SLIM_DESIGN_20261118.md#42",
+          "score": 11.322,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.8,
+          "id": "TX_SLIM_DESIGN_20261118.md#65",
+          "score": 10.422,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "json",
+      "gate_features": {
+        "coverage": 0.712,
+        "n_hits": 2,
+        "ratio": 1.07,
+        "top1_score": 11.178,
+        "top2_score": 10.447
+      },
+      "gen_tokens": 0,
+      "id": "js3_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.712,
+          "id": "FORTE_LANGUAGE.md#1",
+          "score": 11.178,
+          "source": "FORTE_LANGUAGE.md"
+        },
+        {
+          "coverage": 0.865,
+          "id": "TX_SLIM_DESIGN_20261118.md#8",
+          "score": 10.447,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.758,
+        "n_hits": 2,
+        "ratio": 1.08,
+        "top1_score": 11.193,
+        "top2_score": 10.366
+      },
+      "gen_tokens": 0,
+      "id": "rf5_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.758,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 11.193,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.742,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+          "score": 10.366,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.857,
+        "n_hits": 2,
+        "ratio": 1.083,
+        "top1_score": 7.893,
+        "top2_score": 7.289
+      },
+      "gen_tokens": 0,
+      "id": "rf6_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.857,
+          "id": "TX_SLIM_DESIGN_20261118.md#69",
+          "score": 7.893,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        },
+        {
+          "coverage": 0.714,
+          "id": "TX_SLIM_DESIGN_20261118.md#87",
+          "score": 7.289,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.681,
+        "n_hits": 2,
+        "ratio": 1.048,
+        "top1_score": 8.783,
+        "top2_score": 8.377
+      },
+      "gen_tokens": 0,
+      "id": "rf7_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.681,
+          "id": "FYX_SERVICES_V130.md#6",
+          "score": 8.783,
+          "source": "FYX_SERVICES_V130.md"
+        },
+        {
+          "coverage": 0.766,
+          "id": "TX_SLIM_DESIGN_20261118.md#23",
+          "score": 8.377,
+          "source": "TX_SLIM_DESIGN_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.436,
+        "n_hits": 2,
+        "ratio": 1.028,
+        "top1_score": 9.335,
+        "top2_score": 9.083
+      },
+      "gen_tokens": 0,
+      "id": "rf8_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.436,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0",
+          "score": 9.335,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.795,
+          "id": "P2P_BASE_20261117.md#0",
+          "score": 9.083,
+          "source": "P2P_BASE_20261117.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.925,
+        "n_hits": 2,
+        "ratio": 1.044,
+        "top1_score": 8.1,
+        "top2_score": 7.76
+      },
+      "gen_tokens": 0,
+      "id": "rf9_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.925,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#2",
+          "score": 8.1,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.7,
+          "id": "AMM_SWAP_20261118.md#4",
+          "score": 7.76,
+          "source": "AMM_SWAP_20261118.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.682,
+        "n_hits": 2,
+        "ratio": 1.083,
+        "top1_score": 9.147,
+        "top2_score": 8.449
+      },
+      "gen_tokens": 0,
+      "id": "rf10_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.682,
+          "id": "AMM_SWAP_20261118.md#4",
+          "score": 9.147,
+          "source": "AMM_SWAP_20261118.md"
+        },
+        {
+          "coverage": 0.818,
+          "id": "ARCHITECTURE.md#15",
+          "score": 8.449,
+          "source": "ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.919,
+        "n_hits": 2,
+        "ratio": 1.034,
+        "top1_score": 7.773,
+        "top2_score": 7.514
+      },
+      "gen_tokens": 0,
+      "id": "rf11_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.919,
+          "id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1",
+          "score": 7.773,
+          "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md"
+        },
+        {
+          "coverage": 0.838,
+          "id": "P2P_BASE_20261117.md#14",
+          "score": 7.514,
+          "source": "P2P_BASE_20261117.md"
+        }
+      ]
+    },
+    {
+      "abstain_reason": "low_retrieval_score",
+      "abstained": true,
+      "category": "refusal",
+      "gate_features": {
+        "coverage": 0.896,
+        "n_hits": 2,
+        "ratio": 1.034,
+        "top1_score": 9.602,
+        "top2_score": 9.286
+      },
+      "gen_tokens": 0,
+      "id": "rf12_en",
+      "output": "I don't know (no supporting source was found).",
+      "prompt_tokens": 0,
+      "rag_hits": [
+        {
+          "coverage": 0.896,
+          "id": "P2P_BASE_20261117.md#7",
+          "score": 9.602,
+          "source": "P2P_BASE_20261117.md"
+        },
+        {
+          "coverage": 0.833,
+          "id": "P2P_BASE_20261117.md#23",
+          "score": 9.286,
+          "source": "P2P_BASE_20261117.md"
+        }
+      ]
+    }
+  ]
+}

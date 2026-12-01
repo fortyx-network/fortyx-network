@@ -1,0 +1,2258 @@
+{
+ "wallet": {
+  "demo_address": {
+   "ok": "fort1766ac23c3c345b549e8f670f7323ce2b90f88474"
+  },
+  "demo_sign": {
+   "ok": "81601402748df0d64698b1527cf91167e35431b0382ecdf0b6fc8e8e2c7ffc7cf7f536d61584567c21874aedf4401a00aef6907e0b9aa23a49578a2b4585130b"
+  },
+  "demo_verify_ok": {
+   "ok": true
+  },
+  "demo_verify_wrong_msg": {
+   "ok": false
+  },
+  "demo_verify_short_key": {
+   "ok": false
+  },
+  "demo_verify_unknown_alg": {
+   "ok": false
+  },
+  "address_short_demo_key": {
+   "error": "invalid Ed25519 public key length"
+  },
+  "address_unknown_alg": {
+   "error": "unsupported signature algorithm"
+  },
+  "pq_address_synthetic_pem": {
+   "ok": "fort1c417e7daba534cd2ba7e6988404d58f4fd81f8aa"
+  },
+  "pq_address_bad_pem": {
+   "error": "invalid PQ public key encoding"
+  },
+  "slh_address_synthetic_pem": {
+   "ok": "fort1931123286e2c2ac6d1d3b4ce0326d3f13c35330a"
+  },
+  "sign_unknown_alg": {
+   "error": "unsupported signature algorithm"
+  },
+  "wallet": {
+   "algorithm": "ed25519-demo",
+   "private_key": "0101010101010101010101010101010101010101010101010101010101010101",
+   "public_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+   "address": "fort1766ac23c3c345b549e8f670f7323ce2b90f88474"
+  },
+  "message_hex": "666f72747978206272696467652077616c6c65742066697874757265"
+ },
+ "sol_intent": {
+  "intent": {
+   "dest_chain": "solana-devnet",
+   "cluster": "devnet",
+   "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+   "amount": 400,
+   "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+   "dest_address": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+   "dest_mint": "HhHRvLFvZid6FD7C96H93F2MkASjYfYAx8Y2P8KMAr6b",
+   "auth": {
+    "algorithm": "ed25519-demo",
+    "public_key": "66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a",
+    "signature": "40e5ff86f903a1d7307f1d1ed3fb383fc82c2537802cad730cde6fc95ffbd7e1a5a3b1aed14267beb64aa6f63b28c61d6c9a819d0fed3125c0bde894e4040706"
+   }
+  },
+  "verify_ok": {
+   "ok": {
+    "dest_chain": "solana-devnet",
+    "cluster": "devnet",
+    "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+    "amount": 400,
+    "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+    "dest_address": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+    "dest_mint": "HhHRvLFvZid6FD7C96H93F2MkASjYfYAx8Y2P8KMAr6b"
+   }
+  },
+  "verify_tampered_amount": {
+   "error": "invalid intent signature"
+  },
+  "verify_wrong_network": {
+   "ok": {
+    "dest_chain": "solana-devnet",
+    "cluster": "devnet",
+    "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+    "amount": 400,
+    "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+    "dest_address": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+    "dest_mint": "HhHRvLFvZid6FD7C96H93F2MkASjYfYAx8Y2P8KMAr6b"
+   }
+  },
+  "verify_bad_signature": {
+   "error": "invalid intent signature"
+  },
+  "verify_not_a_dict": {
+   "error": "malformed bridge intent"
+  }
+ },
+ "sol_attest": {
+  "message_hex": "464f525459582f534f4c2d4252494447452d4d494e542f5631aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a34590010000000000002012cb90ca60e8e5d8daf66e2272d2233e0486d557e8c66141ed8920177d7eb7f80cccdce4ae1c07ae208a2adf99a310ae4207e0306fa0236110b06827bbb8d0",
+  "records3": [
+   {
+    "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+    "signature": "9cc30153a882ae1b74144fb5494479301aab747ebba964fc608c368230add0e402d9778a9a9cfc9ea3463e7a5c18d11ec4d8dfba33beb9eb149f438b8ad8b40e"
+   },
+   {
+    "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+    "signature": "768173c20cb12b74d3476db1f21aa19a92dfabea2db1960d4b327f6af2427fd514f9427abd7b7b8d02343be41ce32d4de35d4c7028b799407b142018f8083b0c"
+   },
+   {
+    "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+    "signature": "3b0894b53395570500eccaaf0e739298e1295c4c5d0e43fc3a0da95c156216db2e9e8710a3a052d1c3361db8d76dde4644be78aff05282c1e04357d5bc0d790a"
+   }
+  ],
+  "check3": {
+   "ok": 3
+  },
+  "check2": {
+   "error": "attestation threshold not reached"
+  },
+  "check_dup": {
+   "error": "duplicate or unauthorized attester"
+  },
+  "check_outsider": {
+   "error": "duplicate or unauthorized attester"
+  },
+  "attest_non_demo": {
+   "error": "Solana bridge attestations require Ed25519 keys"
+  }
+ },
+ "sol_rpc_client": {
+  "cases": [
+   {
+    "name": "blockhash_ok",
+    "result": {
+     "ok": {
+      "$b": "0909090909090909090909090909090909090909090909090909090909090909"
+     }
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getLatestBlockhash",
+      "params": [
+       {
+        "commitment": "finalized"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "value": {
+         "blockhash": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN"
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "balance_ok",
+    "result": {
+     "ok": 12345
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "value": 12345
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "account_info_ok",
+    "result": {
+     "ok": {
+      "lamports": 777,
+      "owner": {
+       "$b": "b2bd7f55eea7f9be85498cb75015cf69b3bf50820d7784e29fb4e41d7749b5d4"
+      },
+      "data": {
+       "$b": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+      },
+      "executable": false
+     }
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getAccountInfo",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "encoding": "base64",
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "value": {
+         "lamports": 777,
+         "owner": "D2jASDJWy22rbddpv7TyhbCwP8oEU2VAanwxorK2YJPD",
+         "data": [
+          "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==",
+          "base64"
+         ],
+         "executable": false
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "account_info_null",
+    "result": {
+     "ok": null
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getAccountInfo",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "encoding": "base64",
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "value": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "error_doc",
+    "result": {
+     "error": "Solana RPC error: {'code': -32602, 'message': 'invalid params'}"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "error": {
+        "code": -32602,
+        "message": "invalid params"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "bad_id",
+    "result": {
+     "error": "Solana RPC response malformed"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 99,
+       "result": {
+        "value": 1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "non_json",
+    "result": {
+     "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "raw",
+      "body": "garbage"
+     }
+    ]
+   },
+   {
+    "name": "oversize",
+    "result": {
+     "error": "Solana RPC response oversized"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "big",
+      "size": 2000001
+     }
+    ]
+   },
+   {
+    "name": "http_500",
+    "result": {
+     "error": "Solana RPC transport failure: HTTP Error 500: Internal Server Error"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "http_error",
+      "code": 500
+     }
+    ]
+   },
+   {
+    "name": "redirect",
+    "result": {
+     "error": "Solana RPC redirect denied"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getBalance",
+      "params": [
+       "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+       {
+        "commitment": "confirmed"
+       }
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "redirect"
+     }
+    ]
+   }
+  ],
+  "endpoints": [
+   {
+    "endpoint": "http://api.devnet.solana.com",
+    "result": {
+     "error": "Solana RPC over HTTP is only allowed for loopback"
+    }
+   },
+   {
+    "endpoint": "ftp://example.com",
+    "result": {
+     "error": "invalid Solana RPC endpoint"
+    }
+   },
+   {
+    "endpoint": "https://user:pass@example.com",
+    "result": {
+     "error": "Solana RPC endpoint must not carry credentials/fragment"
+    }
+   },
+   {
+    "endpoint": "http://127.0.0.1:8899",
+    "result": {
+     "ok": "constructed"
+    }
+   }
+  ]
+ },
+ "sol_scenario": {
+  "trace": [
+   {
+    "step": "setup_send",
+    "ok": "5czJ6VEJwhekiqv6HrdGPRoTK87FRXdwC97muB7JeL3bmFsAeDj9eRsgd4fQoiUEJRFQ7jtM94vTSjRcDZB1gJKy"
+   },
+   {
+    "step": "config",
+    "ok": {
+     "mint": "HhHRvLFvZid6FD7C96H93F2MkASjYfYAx8Y2P8KMAr6b",
+     "threshold": 3,
+     "attesters": [
+      "DCLeVsUWC6b68dUoPgewFCEHD3quwRCgPBp8V4XLDCjc",
+      "DgmxzQX61DxkAMkAubrgHVJb637fYYTdh7ouVqZGnJrp",
+      "7rpDt11nvidzpRJRz8UiCndE4z58YqdktV5KYYpTMQ2P",
+      "Ce6R5jCf97nqhG7G5QRJdzQknPGyBEVYLXwVeGTb1Brp"
+     ]
+    }
+   },
+   {
+    "step": "register_intent",
+    "ok": {
+     "dest_chain": "solana-devnet",
+     "cluster": "devnet",
+     "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_address": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+     "dest_mint": "HhHRvLFvZid6FD7C96H93F2MkASjYfYAx8Y2P8KMAr6b"
+    }
+   },
+   {
+    "step": "register_conflicting",
+    "error": "conflicting intent for lock"
+   },
+   {
+    "step": "mint_package_locked",
+    "error": "lock must be internally minted before Solana mint (status=locked)"
+   },
+   {
+    "step": "mint_package_subquorum",
+    "error": "attestation threshold not reached"
+   },
+   {
+    "step": "create_ata",
+    "ok": "u7QGBLpnsz42c77aW2TeZXy5z8ukr1XEmZ56hAfuWxuA4ZhMdu9duUnXNKutKyzmP9Ei1R51sFrhqyTcrVSpJBv"
+   },
+   {
+    "step": "relay_mint",
+    "ok": "2goLBinpM5xkYtUj4GC3ra3TLVedhyLqaqkHt5KVt8qT46Zm6AEgaBMfAu8mXk24CtDK5NmaRTGhZmc2HFmpyXPb"
+   },
+   {
+    "step": "token_balance_after_mint",
+    "ok": 400
+   },
+   {
+    "step": "processed_lock",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "dest": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn"
+    }
+   },
+   {
+    "step": "replay_mint",
+    "error": "mock transaction failed: lock already processed (replay)"
+   },
+   {
+    "step": "relay_burn",
+    "ok": "58PHBpVpm6ptXkEGuxBsJB8z1Kf4d2he81aJVBxaPzSkVxFefGJFM1USuosWtz6LPe4p5kgs7hRsKgEFFefNpYgu"
+   },
+   {
+    "step": "token_balance_after_burn",
+    "ok": 0
+   },
+   {
+    "step": "burn_record",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "burner": {
+      "$b": "2012cb90ca60e8e5d8daf66e2272d2233e0486d557e8c66141ed8920177d7eb7"
+     },
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1"
+    }
+   },
+   {
+    "step": "verify_burn_subquorum",
+    "error": "attestation threshold not reached"
+   },
+   {
+    "step": "verify_burn_unknown_tx",
+    "error": "burn transaction not found or failed"
+   },
+   {
+    "step": "verify_burn_ok",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "burn_tx_signature": "58PHBpVpm6ptXkEGuxBsJB8z1Kf4d2he81aJVBxaPzSkVxFefGJFM1USuosWtz6LPe4p5kgs7hRsKgEFFefNpYgu",
+     "burner": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn"
+    }
+   },
+   {
+    "step": "release_policy_not_burned",
+    "error": "internal lock must be burned before release (status=minted)"
+   },
+   {
+    "step": "release_policy",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "attestations": [
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "d350effcb82c55df1eb8f9117c7a34e6b9fdfa8b5aaf6ce85bc753f7441d5bded672da69f9236b264afe5ea1e3166421a6d055af518ec9147a65387a3c518a0d"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "74ca746ab030d5de40b57d30ff89146ead2f94e13416951e5cd3f4afa756b72279d11271e91bf830c0eb7e0d0ac32c3012e958906dd584aa0fd693e537b25d07"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "b18703511917446856a5f36a333a5164371a08d3e3e474e0d2f65d88841a8b64da2ca294f104398561454994bb9c7baa55c3328842a20263e38222111570060a"
+      }
+     ]
+    }
+   },
+   {
+    "step": "note_mint_unknown_lock",
+    "error": "mint relayed for unknown lock"
+   }
+  ],
+  "state_minted": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0xd8ea08d497e54b079bb007fac03b47e039221f0e",
+     "amount": 400,
+     "status": "minted",
+     "height": 1
+    }
+   }
+  },
+  "state_locked": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0xd8ea08d497e54b079bb007fac03b47e039221f0e",
+     "amount": 400,
+     "status": "locked",
+     "height": 1
+    }
+   }
+  },
+  "state_burned": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0xd8ea08d497e54b079bb007fac03b47e039221f0e",
+     "amount": 400,
+     "status": "burned",
+     "height": 1
+    }
+   }
+  },
+  "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345"
+ },
+ "near_intent": {
+  "intent": {
+   "dest_chain": "near-testnet",
+   "cluster": "testnet",
+   "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+   "amount": 400,
+   "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+   "dest_account": "user.testnet",
+   "dest_contract": "wfyx.testnet",
+   "auth": {
+    "algorithm": "ed25519-demo",
+    "public_key": "66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a",
+    "signature": "98ed3e2fd2525eb17b86f02a1a0ad386335f1b717f8685932406185af22beaa3d19fc468148cdae5330bb4961ec24cd93e3300641b4e8957151b927af1a6c907"
+   }
+  },
+  "verify_ok": {
+   "ok": {
+    "dest_chain": "near-testnet",
+    "cluster": "testnet",
+    "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+    "amount": 400,
+    "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+    "dest_account": "user.testnet",
+    "dest_contract": "wfyx.testnet"
+   }
+  },
+  "verify_tampered_amount": {
+   "error": "invalid intent signature"
+  },
+  "verify_wrong_cluster": {
+   "error": "intent is not for NEAR testnet"
+  },
+  "verify_bad_auth": {
+   "error": "malformed intent auth"
+  },
+  "attesters_threshold": 3,
+  "attesters_bridge": [
+   "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+   "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+   "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+   "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+  ],
+  "set_empty": {
+   "error": "attester set size out of range"
+  },
+  "set_dup": {
+   "error": "duplicate attester"
+  },
+  "set_bad_bridge_key": {
+   "error": "invalid bridge public key"
+  },
+  "set_short_bridge_key": {
+   "error": "bridge keys must be Ed25519 (32 bytes)"
+  },
+  "from_state_no_bridge_keys_pq": {
+   "error": "registry contains a PQ validator with no registered NEAR bridge key; supply bridge_keys explicitly"
+  },
+  "expected_lock_id": {
+   "ok": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345"
+  }
+ },
+ "near_attest": {
+  "message_hex": "464f5254524553532f4252494447452d4154544553542d4e4541522f563101aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345900100000000000051f3207296f8633ef4925a8b3373cf4dcf598e1a9577ff358f0f154eb2cd0d4d2604765cbfa262ca6a4345c168f59b488b380ce4d07a9a867e250e97fc461246",
+  "native_records": [
+   {
+    "algorithm": "ed25519-demo",
+    "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+    "signature": "3e52e63ccbe6812c0434377d1deaeae69adf6f54c69ca7876405ae82c35ebdb380d9d1c9b630fdcb43bec07c8f97a15b1b4ce649b6eb8c2267a6ab32d30eda00"
+   },
+   {
+    "algorithm": "ed25519-demo",
+    "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+    "signature": "35ab9611819649cdd4d56b596657e7ddd7b35c425d6a32cb3897a596d12b791b61c42ac1db6290215d43ea984238c34df12a339f873aa059dde9241f7a66060c"
+   },
+   {
+    "algorithm": "ed25519-demo",
+    "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+    "signature": "bb3efc6eb8c6e0d7ac6a9ee41bf209eaa2f167fde7f0cbf86ee3f6d897d76dd3775ea6612e325a36879f1ad16361eaa647c7ba7d0ad6dfbe5e17332ad8bbd50c"
+   }
+  ],
+  "bridge_records": [
+   {
+    "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+    "signature": "3e52e63ccbe6812c0434377d1deaeae69adf6f54c69ca7876405ae82c35ebdb380d9d1c9b630fdcb43bec07c8f97a15b1b4ce649b6eb8c2267a6ab32d30eda00"
+   },
+   {
+    "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+    "signature": "35ab9611819649cdd4d56b596657e7ddd7b35c425d6a32cb3897a596d12b791b61c42ac1db6290215d43ea984238c34df12a339f873aa059dde9241f7a66060c"
+   },
+   {
+    "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+    "signature": "bb3efc6eb8c6e0d7ac6a9ee41bf209eaa2f167fde7f0cbf86ee3f6d897d76dd3775ea6612e325a36879f1ad16361eaa647c7ba7d0ad6dfbe5e17332ad8bbd50c"
+   }
+  ],
+  "check_native3": {
+   "ok": 3
+  },
+  "check_native2": {
+   "error": "native attestation threshold not reached"
+  },
+  "check_native_dup": {
+   "error": "duplicate or unauthorized native attester"
+  },
+  "check_native_empty": {
+   "error": "bad native attestation list"
+  },
+  "check_bridge3": {
+   "ok": 3
+  },
+  "check_bridge2": {
+   "error": "bridge attestation threshold not reached"
+  },
+  "check_bridge_bad_sig": {
+   "error": "invalid bridge attestation signature"
+  },
+  "attest_bridge_short_seed": {
+   "error": "bridge seed must be 32 bytes"
+  }
+ },
+ "near_rpc_client": {
+  "cases": [
+   {
+    "name": "status_ok",
+    "result": {
+     "ok": {
+      "chain_id": "testnet",
+      "latest_block_height": 42
+     }
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "status",
+      "params": []
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "chain_id": "testnet",
+        "latest_block_height": 42
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "view_account_unknown",
+    "result": {
+     "ok": null
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "query",
+      "params": {
+       "request_type": "view_account",
+       "finality": "final",
+       "account_id": "ghost.testnet"
+      }
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "error": {
+        "code": -32000,
+        "message": "account ghost.testnet UNKNOWN_ACCOUNT"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "view_account_ok",
+    "result": {
+     "ok": {
+      "amount": "1000",
+      "block_height": 7
+     }
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "query",
+      "params": {
+       "request_type": "view_account",
+       "finality": "final",
+       "account_id": "user.testnet"
+      }
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "amount": "1000",
+        "block_height": 7
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "call_function_ok",
+    "result": {
+     "ok": "400"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "query",
+      "params": {
+       "request_type": "call_function",
+       "finality": "final",
+       "account_id": "wfyx.testnet",
+       "method_name": "ft_balance_of",
+       "args_base64": "eyJhY2NvdW50X2lkIjoidXNlci50ZXN0bmV0In0="
+      }
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "result": [
+         34,
+         52,
+         48,
+         48,
+         34
+        ],
+        "logs": []
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "call_function_json",
+    "result": {
+     "ok": {
+      "ok": 1
+     }
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "query",
+      "params": {
+       "request_type": "call_function",
+       "finality": "final",
+       "account_id": "wfyx.testnet",
+       "method_name": "get_info",
+       "args_base64": "e30="
+      }
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "result": [
+         123,
+         34,
+         111,
+         107,
+         34,
+         58,
+         32,
+         49,
+         125
+        ],
+        "logs": []
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "broadcast_failure",
+    "result": {
+     "error": "NEAR transaction failed: {'ActionError': 'boom'}"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "broadcast_tx_commit",
+      "params": "AQID"
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "result": {
+        "status": {
+         "Failure": {
+          "ActionError": "boom"
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "tx_unknown",
+    "result": {
+     "ok": null
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tx",
+      "params": [
+       "4hGHNp5GBcihPGE5ynE69Kmq3LNA8yBZqFQyLNzrXj",
+       "user.testnet"
+      ]
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 1,
+       "error": {
+        "code": -32000,
+        "message": "UNKNOWN_TRANSACTION"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "bad_id",
+    "result": {
+     "error": "NEAR RPC response malformed"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "status",
+      "params": []
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "doc",
+      "doc": {
+       "jsonrpc": "2.0",
+       "id": 5,
+       "result": {}
+      }
+     }
+    ]
+   },
+   {
+    "name": "oversize",
+    "result": {
+     "error": "NEAR RPC response oversized"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "status",
+      "params": []
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "big",
+      "size": 4000001
+     }
+    ]
+   },
+   {
+    "name": "http_500",
+    "result": {
+     "error": "NEAR RPC transport failure: HTTP Error 500: Internal Server Error"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "status",
+      "params": []
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "http_error",
+      "code": 500
+     }
+    ]
+   },
+   {
+    "name": "redirect",
+    "result": {
+     "error": "NEAR RPC redirect denied"
+    },
+    "requests": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "status",
+      "params": []
+     }
+    ],
+    "outcomes": [
+     {
+      "kind": "redirect"
+     }
+    ]
+   }
+  ],
+  "endpoints": [
+   {
+    "endpoint": "http://rpc.testnet.near.org",
+    "result": {
+     "error": "NEAR RPC over HTTP is only allowed for loopback"
+    }
+   },
+   {
+    "endpoint": "https://user@example.com",
+    "result": {
+     "error": "NEAR RPC endpoint must not carry credentials/fragment"
+    }
+   },
+   {
+    "endpoint": "http://localhost:3030",
+    "result": {
+     "ok": "constructed"
+    }
+   }
+  ]
+ },
+ "near_scenario": {
+  "trace": [
+   {
+    "step": "deploy_create",
+    "ok": "6Vq63yogiZ7eADcPN16UYV8jV5ZDnKHtR2XXdYVaRU2u"
+   },
+   {
+    "step": "deploy_contract",
+    "ok": "GPmt4DMpKBSRNCphfrwbBzGsc9cVZgXtUdCQjLdSbB1p"
+   },
+   {
+    "step": "get_threshold",
+    "ok": 3
+   },
+   {
+    "step": "get_attesters",
+    "ok": [
+     "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+     "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+     "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+     "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    ]
+   },
+   {
+    "step": "storage_deposit",
+    "ok": "FbZAfDWDyjAp1p838MRnzmJK1axdQr1WLAPHb2nUYwYD"
+   },
+   {
+    "step": "balance_before",
+    "ok": "0"
+   },
+   {
+    "step": "register_intent",
+    "ok": {
+     "dest_chain": "near-testnet",
+     "cluster": "testnet",
+     "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_account": "user.testnet",
+     "dest_contract": "wfyx.testnet"
+    }
+   },
+   {
+    "step": "mint_package_locked",
+    "error": "internal lock is not in minted state"
+   },
+   {
+    "step": "mint_package_subquorum",
+    "error": "native attestation threshold not reached"
+   },
+   {
+    "step": "mint_package",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "dest_account": "user.testnet",
+     "message": "464f5254524553532f4252494447452d4154544553542d4e4541522f563101aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345900100000000000051f3207296f8633ef4925a8b3373cf4dcf598e1a9577ff358f0f154eb2cd0d4d2604765cbfa262ca6a4345c168f59b488b380ce4d07a9a867e250e97fc461246",
+     "native_attestations": [
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "3e52e63ccbe6812c0434377d1deaeae69adf6f54c69ca7876405ae82c35ebdb380d9d1c9b630fdcb43bec07c8f97a15b1b4ce649b6eb8c2267a6ab32d30eda00"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "35ab9611819649cdd4d56b596657e7ddd7b35c425d6a32cb3897a596d12b791b61c42ac1db6290215d43ea984238c34df12a339f873aa059dde9241f7a66060c"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "bb3efc6eb8c6e0d7ac6a9ee41bf209eaa2f167fde7f0cbf86ee3f6d897d76dd3775ea6612e325a36879f1ad16361eaa647c7ba7d0ad6dfbe5e17332ad8bbd50c"
+      }
+     ],
+     "bridge_attestations": [
+      {
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "3e52e63ccbe6812c0434377d1deaeae69adf6f54c69ca7876405ae82c35ebdb380d9d1c9b630fdcb43bec07c8f97a15b1b4ce649b6eb8c2267a6ab32d30eda00"
+      },
+      {
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "35ab9611819649cdd4d56b596657e7ddd7b35c425d6a32cb3897a596d12b791b61c42ac1db6290215d43ea984238c34df12a339f873aa059dde9241f7a66060c"
+      },
+      {
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "bb3efc6eb8c6e0d7ac6a9ee41bf209eaa2f167fde7f0cbf86ee3f6d897d76dd3775ea6612e325a36879f1ad16361eaa647c7ba7d0ad6dfbe5e17332ad8bbd50c"
+      }
+     ]
+    }
+   },
+   {
+    "step": "mint_call_args",
+    "ok": {
+     "genesis": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": "400",
+     "dest": "user.testnet",
+     "attestations": [
+      {
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "3e52e63ccbe6812c0434377d1deaeae69adf6f54c69ca7876405ae82c35ebdb380d9d1c9b630fdcb43bec07c8f97a15b1b4ce649b6eb8c2267a6ab32d30eda00"
+      },
+      {
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "35ab9611819649cdd4d56b596657e7ddd7b35c425d6a32cb3897a596d12b791b61c42ac1db6290215d43ea984238c34df12a339f873aa059dde9241f7a66060c"
+      },
+      {
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "bb3efc6eb8c6e0d7ac6a9ee41bf209eaa2f167fde7f0cbf86ee3f6d897d76dd3775ea6612e325a36879f1ad16361eaa647c7ba7d0ad6dfbe5e17332ad8bbd50c"
+      }
+     ]
+    }
+   },
+   {
+    "step": "relay_mint",
+    "ok": "88Bej4g7Rf65Pmm4U28AjS6QDd8JFu2NhegU8kM4SJ1U"
+   },
+   {
+    "step": "balance_after_mint",
+    "ok": "400"
+   },
+   {
+    "step": "replay_mint",
+    "error": "lock already processed"
+   },
+   {
+    "step": "relay_burn",
+    "ok": "8e7aVdQLoVwJtMtkbSKQBBodrwTTuDw5Q8Dz8GNNDZct"
+   },
+   {
+    "step": "balance_after_burn",
+    "ok": "0"
+   },
+   {
+    "step": "burn_record",
+    "ok": {
+     "burner": "user.testnet",
+     "amount": "400",
+     "fortyx_owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1"
+    }
+   },
+   {
+    "step": "verify_burn_subquorum",
+    "error": "native attestation threshold not reached"
+   },
+   {
+    "step": "verify_burn_unknown_tx",
+    "error": "NEAR burn transaction not found"
+   },
+   {
+    "step": "verify_burn_ok",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "amount": 400,
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "burn_tx_hash": "8e7aVdQLoVwJtMtkbSKQBBodrwTTuDw5Q8Dz8GNNDZct",
+     "burner": "user.testnet",
+     "message": "464f5254524553532f4252494447452d4154544553542d4e4541522f563102aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a34590010000000000007183bc4ffcdf10ef5174b6acb5cc3341a12e535213fc3032d533c8f17da88b312d666f72743138323332303562393537386530623265636165306638623439313737393235643532303563326131",
+     "native_attestations": [
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "f64f2191bf0eae7f7ebc9dd8894486df4588896d2d17c329f3faf0bc29d0e2ead6fa7d3466fd07007ae30ecacacc821487f8181f0336c04b5c948e675a270f0d"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "a4a2a080b0af3ae20f4e7f681240e673689f877f42f8ab32ac050a9a1423158256ed1a9ff1c88da260f8c4f2dd2c06bc52a9dd81af5801a9d099727cac56430c"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "2c5373d460d2c2559f2f7d12289b0ce07d0af3d7212c8833c8e8bc5facba2c8ced2c98544b57371f0b2779c16c875c3994a3e60b12d93743deabd97626fa150a"
+      }
+     ]
+    }
+   },
+   {
+    "step": "release_policy_not_ready",
+    "error": "internal lock is not ready for release"
+   },
+   {
+    "step": "release_policy",
+    "ok": {
+     "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "attestations": [
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "signature": "acd5eff0d4556545d7cad081872e7fabbe7f1ae1712a38a718374f6c5bfb61f69cf38a645e1338b59a644f7641164d05f67f9247f1805846e204b47e17482507"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "signature": "55187b386aeea61d666749471c8c43606e20204e266039142d9ce6962d16a8f91b259d8059886e1b0fed1b698f47ea812c95c7dfdc6b9f0c48280efd29cd3d09"
+      },
+      {
+       "algorithm": "ed25519-demo",
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "signature": "39eb6bad9f82281d5893aa95848eb4e285315e6c6803abadfb78818006cad8cc6be20c65dcf461c427615bcc982cf25549dfbb0f8d8f398e605cc784d0695605"
+      }
+     ]
+    }
+   },
+   {
+    "step": "mock_unknown_method",
+    "error": "unsupported mock method experimental_tx_status"
+   },
+   {
+    "step": "mock_bad_nonce",
+    "error": "invalid nonce"
+   }
+  ],
+  "state_minted": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0x87038172525af0f3d989fad3dfac7db042036eb5",
+     "amount": 400,
+     "status": "minted",
+     "height": 1
+    }
+   }
+  },
+  "state_locked": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0x87038172525af0f3d989fad3dfac7db042036eb5",
+     "amount": 400,
+     "status": "locked",
+     "height": 1
+    }
+   }
+  },
+  "state_burned": {
+   "genesis_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "registry": {
+    "fort100878edb5d3a18f19eb7a5023a3e77fb4615f29d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+    },
+    "fort15f1fe6f0fe59d9a529c7e8df8f022ba3848a18b7": {
+     "algorithm": "ed25519-demo",
+     "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+    },
+    "fort1889107c15d6a33fced102439f90a945ca8f4c3d0": {
+     "algorithm": "ed25519-demo",
+     "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+    },
+    "fort1a8228be5326065fc6c58c2c22d4270870344a34d": {
+     "algorithm": "ed25519-demo",
+     "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+    }
+   },
+   "bridge_locks": {
+    "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345": {
+     "id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345",
+     "owner": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+     "dest_evm": "0x87038172525af0f3d989fad3dfac7db042036eb5",
+     "amount": 400,
+     "status": "burned",
+     "height": 1
+    }
+   }
+  },
+  "lock_id": "22d3e51b937211082454f811a74727aa1f8d74fccaad12cbf28626003186a345"
+ },
+ "watch": {
+  "variants": {
+   "ok": {
+    "a": {
+     "chain_id_result": "0x1",
+     "head": {
+      "hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    },
+    "b": {
+     "chain_id_result": "0x1",
+     "head": {
+      "hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    }
+   },
+   "disagree": {
+    "a": {
+     "chain_id_result": "0x1",
+     "head": {
+      "hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    },
+    "b": {
+     "chain_id_result": "0x1",
+     "head": {
+      "hash": "0x9999999999999999999999999999999999999999999999999999999999999999",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    }
+   },
+   "wrong_chain": {
+    "a": {
+     "chain_id_result": "0x1",
+     "head": {
+      "hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    },
+    "b": {
+     "chain_id_result": "0x2",
+     "head": {
+      "hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "number": "0x20"
+     },
+     "block": {
+      "hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "number": "0x10"
+     },
+     "receipt": {
+      "status": "0x1",
+      "blockNumber": "0x10",
+      "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+      "logs": [
+       {
+        "logIndex": "0x0",
+        "address": "0x1212121212121212121212121212121212121212",
+        "topics": [
+         "0x3434343434343434343434343434343434343434343434343434343434343434",
+         "0x0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "data": "0x1234",
+        "removed": false,
+        "transactionHash": "0xabababababababababababababababababababababababababababababababab",
+        "blockHash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "results": {
+   "ok": {
+    "ok": {
+     "chain_id": 1,
+     "tx_hash": "0xabababababababababababababababababababababababababababababababab",
+     "log_index": 0,
+     "height": 16,
+     "block_hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+     "finalized_head_height": 32,
+     "finalized_head_hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "contract": "0x1212121212121212121212121212121212121212",
+     "topic0": "0x3434343434343434343434343434343434343434343434343434343434343434",
+     "data": "0x1234",
+     "topics": [
+      "0x3434343434343434343434343434343434343434343434343434343434343434",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+     ],
+     "status": "finalized-tag-observed-two-rpc-NOT-light-client",
+     "mint_authorized": false,
+     "release_authorized": false
+    }
+   },
+   "disagree": {
+    "error": "RPC providers disagree about source receipt/event"
+   },
+   "wrong_chain": {
+    "error": "external RPC chain ID mismatch"
+   }
+  },
+  "record_first": true,
+  "record_second": false,
+  "record_authorizing": {
+   "error": "observation must not authorize asset movement"
+  },
+  "rows": [
+   [
+    1,
+    "0xabababababababababababababababababababababababababababababababab",
+    0,
+    "{\"block_hash\": \"0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef\", \"chain_id\": 1, \"contract\": \"0x1212121212121212121212121212121212121212\", \"data\": \"0x1234\", \"finalized_head_hash\": \"0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\", \"finalized_head_height\": 32, \"height\": 16, \"log_index\": 0, \"mint_authorized\": false, \"release_authorized\": false, \"status\": \"finalized-tag-observed-two-rpc-NOT-light-client\", \"topic0\": \"0x3434343434343434343434343434343434343434343434343434343434343434\", \"topics\": [\"0x3434343434343434343434343434343434343434343434343434343434343434\", \"0x0000000000000000000000000000000000000000000000000000000000000000\"], \"tx_hash\": \"0xabababababababababababababababababababababababababababababababab\"}"
+   ]
+  ],
+  "bad_endpoint": {
+   "error": "external bridge RPC requires HTTPS authority only"
+  },
+  "same_host": {
+   "error": "RPC endpoints must have different hostnames"
+  },
+  "tx": "0xabababababababababababababababababababababababababababababababab",
+  "contract": "0x1212121212121212121212121212121212121212",
+  "topic0": "0x3434343434343434343434343434343434343434343434343434343434343434",
+  "url_a": "https://rpc-a.example",
+  "url_b": "https://rpc-b.example"
+ },
+ "interop": {
+  "cases": [
+   {
+    "chain": "ethereum",
+    "address": "0xabababababababababababababababababababab",
+    "valid": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xABABABABABABABABABABABABABABABABABABABAB",
+    "valid": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x123",
+    "valid": false
+   },
+   {
+    "chain": "ethereum_evm",
+    "address": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "valid": true
+   },
+   {
+    "chain": "near",
+    "address": "user.testnet",
+    "valid": true
+   },
+   {
+    "chain": "near",
+    "address": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "valid": true
+   },
+   {
+    "chain": "near",
+    "address": "User.testnet",
+    "valid": false
+   },
+   {
+    "chain": "near",
+    "address": ".user.testnet",
+    "valid": false
+   },
+   {
+    "chain": "near",
+    "address": "user..testnet",
+    "valid": false
+   },
+   {
+    "chain": "near",
+    "address": "x",
+    "valid": false
+   },
+   {
+    "chain": "solana",
+    "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+    "valid": true
+   },
+   {
+    "chain": "solana",
+    "address": "11111111111111111111111111111111",
+    "valid": true
+   },
+   {
+    "chain": "solana",
+    "address": "0000000000000000000000000000000000000000",
+    "valid": false
+   },
+   {
+    "chain": "bitcoin",
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "valid": true
+   },
+   {
+    "chain": "bitcoin",
+    "address": "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy",
+    "valid": true
+   },
+   {
+    "chain": "bitcoin",
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNb",
+    "valid": false
+   },
+   {
+    "chain": "bitcoin",
+    "address": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+    "valid": false
+   },
+   {
+    "chain": "litecoin",
+    "address": "0xabababababababababababababababababababab",
+    "valid": false
+   }
+  ],
+  "watch_ok": {
+   "ok": {
+    "payload": {
+     "version": 1,
+     "mode": "WATCH_ONLY_NO_ASSET_TRANSFER",
+     "chain": "ethereum",
+     "account": "0xabababababababababababababababababababab",
+     "external_block_id": "abababababababababababababababababababababababababababababababab",
+     "min_finality": 12,
+     "local_nonce": 7
+    },
+    "request_id": "406948590e801dab0781bc8b74ed02a0ca3a58d5aa54f8d519d63a33f2f56b6b"
+   }
+  },
+  "watch_bad_block": {
+   "error": "external block identifier must be a 32-byte hex digest"
+  },
+  "watch_bad_finality": {
+   "error": "invalid finality policy"
+  },
+  "watch_bad_nonce": {
+   "error": "invalid local nonce"
+  },
+  "watch_bad_chain": {
+   "error": "unsupported chain or invalid address"
+  },
+  "submit": {
+   "error": "external submission not implemented: missing verified light clients; no funds moved"
+  }
+ },
+ "svm_lab": {
+  "trace": [
+   {
+    "step": "submit_ok",
+    "ok": {
+     "sender": "DwiiKAQ7MXWDnCQiZcH81bF1pMyf6mYBLSKNKAxSEWzd",
+     "recipient": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn",
+     "lamports": 250000,
+     "nonce": 0,
+     "post_balance": 750000,
+     "simulated": true
+    }
+   },
+   {
+    "step": "snapshot",
+    "ok": {
+     "balances": {
+      "DwiiKAQ7MXWDnCQiZcH81bF1pMyf6mYBLSKNKAxSEWzd": 750000,
+      "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn": 250500
+     },
+     "nonces": {
+      "DwiiKAQ7MXWDnCQiZcH81bF1pMyf6mYBLSKNKAxSEWzd": 1,
+      "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn": 0
+     },
+     "total_lamports": 1000500,
+     "svm_bytecode_supported": false,
+     "on_fortress_consensus": false
+    }
+   },
+   {
+    "step": "replay",
+    "error": "nonce replay or gap"
+   },
+   {
+    "step": "insufficient",
+    "error": "insufficient lamports"
+   },
+   {
+    "step": "not_writable",
+    "error": "source and destination must both be writable"
+   },
+   {
+    "step": "bad_signature",
+    "error": "invalid transfer signer/signature"
+   },
+   {
+    "step": "self_transfer",
+    "error": "self-transfer and System Program account not supported"
+   },
+   {
+    "step": "system_fixture",
+    "error": "invalid account balance"
+   },
+   {
+    "step": "bad_key_fixture",
+    "error": "invalid base58 pubkey length"
+   },
+   {
+    "step": "message",
+    "ok": {
+     "$b": "7b22636861696e223a22666f7274726573732d73766d2d6c6162222c22646f6d61696e223a22464f5254524553532f53564d2d5452414e534645522d4c41422f5631222c2266726f6d223a22447769694b4151374d5857446e4351695a63483831624631704d7966366d59424c534b4e4b41785345577a64222c226c616d706f727473223a3235303030302c226e6f6e6365223a302c2270726f6772616d5f6964223a223131313131313131313131313131313131313131313131313131313131313131222c2272657175697265645f7369676e657273223a5b22447769694b4151374d5857446e4351695a63483831624631704d7966366d59424c534b4e4b41785345577a64225d2c22746f223a22334143666f374d32553857326143674847424d4e5731746559795751657239455a776a76526b745573474c6e222c227772697461626c655f6163636f756e7473223a5b22447769694b4151374d5857446e4351695a63483831624631704d7966366d59424c534b4e4b41785345577a64222c22334143666f374d32553857326143674847424d4e5731746559795751657239455a776a76526b745573474c6e225d7d"
+    }
+   }
+  ],
+  "sender": "DwiiKAQ7MXWDnCQiZcH81bF1pMyf6mYBLSKNKAxSEWzd",
+  "recipient": "3ACfo7M2U8W2aCgHGBMNW1teYyWQer9EZwjvRktUsGLn"
+ },
+ "receipt_lab": {
+  "chain": {
+   "genesis": {
+    "chain_id": "fortress-local-devnet-10",
+    "height": 0,
+    "parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "transactions": [],
+    "tx_root": "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+    "state_root": "654e75ced6421265cd5c09691f50908343c1df22f6b7adf611eafa5622a1bd25",
+    "shard_roots": [
+     "bdd96aab0435c95db05cf36c07b619e4837819e62671451a92f526571507823c",
+     "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+     "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+     "be222f792edeeb4d9ed9c64c7abd52de2904560bc6b685fa2267299d23a9afe1"
+    ],
+    "validator_set": [
+     {
+      "algorithm": "ed25519-demo",
+      "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+     },
+     {
+      "algorithm": "ed25519-demo",
+      "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+     },
+     {
+      "algorithm": "ed25519-demo",
+      "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+     },
+     {
+      "algorithm": "ed25519-demo",
+      "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+     }
+    ],
+    "native_symbol": "FYX",
+    "voting_mode": "stake-weighted-v1",
+    "hash": "d1b63eadd2d555ed9879e1fbd21555577c7ad5cb1206e9e026f098049b6025db"
+   },
+   "blocks": [
+    {
+     "chain_id": "fortress-local-devnet-10",
+     "height": 1,
+     "parent_hash": "d1b63eadd2d555ed9879e1fbd21555577c7ad5cb1206e9e026f098049b6025db",
+     "transactions": [
+      {
+       "chain_id": "fortress-local-devnet-10",
+       "kind": "transfer",
+       "sender": "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6",
+       "recipient": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+       "amount": 10000,
+       "nonce": 1,
+       "fee": 1,
+       "policy": {},
+       "auth": {
+        "algorithm": "ed25519-demo",
+        "public_key": "d9bf2148748a85c89da5aad8ee0b0fc2d105fd39d41a4c796536354f0ae2900c",
+        "signature": "e649503ba4be872b33e5c0e5a7c341378ee7a8ba469a7068233fcd06ca857cfff69be3b2c18dd9a9c4d3a91e566f1700a4f482a002976ee43561a3dd59542902"
+       }
+      }
+     ],
+     "tx_root": "3320c314e477f119164dff8cb291e6be2d7a935c16bd95e7ad2f62b5d69794f0",
+     "shard_roots": [
+      "bdd96aab0435c95db05cf36c07b619e4837819e62671451a92f526571507823c",
+      "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+      "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+      "490b9e7694d03f212fd3141ca5e3b84e5e9342992eb06686f82aa4ccaab41527"
+     ],
+     "state_root": "e6fb4e6b594a61831dc5c6ffe18c3449da88eb54dcc7f9a1028070f194d8c1fc",
+     "hash": "b40fe7859c89b4ad47695aa672fd8da38055b4e865dcbba7d3d320e5afbc756a",
+     "certificate": [
+      {
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "algorithm": "ed25519-demo",
+       "signature": "14e94a5b0eefa6be095d6803bc883264931b4e259b56422606933cec284253783c6b2b70a2a2817b6eb674d5249d22d5d88c0c864291df612deccb9daf3c8a0b"
+      },
+      {
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "algorithm": "ed25519-demo",
+       "signature": "940f2e336ef2cb80f2e20b964a3f78485992e82e34494387929063726acbe12f31a130188d955134e330eb780dcc1bb59fc69ba9671919996f103cc22f60520b"
+      },
+      {
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "algorithm": "ed25519-demo",
+       "signature": "a31ca7f5fe139df90019f3b649a6dc82674b57fe161d061bb5400f789a64718450f57020cf8521cf653b50ebf6aa0c032e3a225650e5e8e38c488dbbfe053601"
+      },
+      {
+       "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751",
+       "algorithm": "ed25519-demo",
+       "signature": "2e17904127494a7beea68298a11d0cd409e19a995eabd4a599a9b196f4388f1d0d16acf5e596d3bb361f994d47122343544aeb4a98195a36f44143eb1b39dc07"
+      }
+     ]
+    },
+    {
+     "chain_id": "fortress-local-devnet-10",
+     "height": 2,
+     "parent_hash": "b40fe7859c89b4ad47695aa672fd8da38055b4e865dcbba7d3d320e5afbc756a",
+     "transactions": [
+      {
+       "chain_id": "fortress-local-devnet-10",
+       "kind": "transfer",
+       "sender": "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6",
+       "recipient": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+       "amount": 5,
+       "nonce": 2,
+       "fee": 1,
+       "policy": {},
+       "auth": {
+        "algorithm": "ed25519-demo",
+        "public_key": "d9bf2148748a85c89da5aad8ee0b0fc2d105fd39d41a4c796536354f0ae2900c",
+        "signature": "5b3cefd5b7532d58f5e9de693e7d8bec2b1e221109fa5dd9102da387aa8719192cf5ad509bdb0e73f0c393c7b9257f07e611267d26269854a4066106b5ad7302"
+       }
+      },
+      {
+       "chain_id": "fortress-local-devnet-10",
+       "kind": "transfer",
+       "sender": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+       "recipient": "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6",
+       "amount": 7,
+       "nonce": 1,
+       "fee": 1,
+       "policy": {},
+       "auth": {
+        "algorithm": "ed25519-demo",
+        "public_key": "66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a",
+        "signature": "19c935ee3bc93f15baaacff916916565876cc276f6dc92e58768792f836fd6eeda2c525b64a4b45d1c7fb1a37c37295d46370bee7c4efcd8428cbc03febcf705"
+       }
+      }
+     ],
+     "tx_root": "f6a2b5ad92c4911f741cb13f104f1f6235d5dace4145b64db0e92a1aca9f0a8b",
+     "shard_roots": [
+      "bdd96aab0435c95db05cf36c07b619e4837819e62671451a92f526571507823c",
+      "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+      "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+      "21ed40376fa0ced604de97c195eb11e8151062a71d2d8bcfd93a5a9e1fe1bd58"
+     ],
+     "state_root": "78b617cd51bfc48f2191220c9ed041560bd0da6dfffe8a9cd0525494a21e52e7",
+     "hash": "c18c760c9929002363fbb3bdfdfe7f72887938b5152e44cb81f7b3738808a8cc",
+     "certificate": [
+      {
+       "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3",
+       "algorithm": "ed25519-demo",
+       "signature": "3fa12e29662bbe2f037a33def8ba5098f042ca47f507966ceea587e8d5d70591e9eda9d4b264b6cc21182b69cf4562a584205f857821fc46695a17de0604e20f"
+      },
+      {
+       "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5",
+       "algorithm": "ed25519-demo",
+       "signature": "3f2ff8d8f3fb4442d5b9c0cd8433e94dd6cd03f640fba73600bd43c4282335ec1ac926282560ea623575691544da1715b2f7c7d6e4e9f49e34541f09e8b07d00"
+      },
+      {
+       "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec",
+       "algorithm": "ed25519-demo",
+       "signature": "9a5c9d9b6b37a85c11dd3bffea61d8892e0bf01e3c729efd0a7e6a1f6e9e7743dc288f906e1755cd25b67f021a29435f3b75f4239c90a9b82fbedf4a028c9e0e"
+      },
+      {
+       "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751",
+       "algorithm": "ed25519-demo",
+       "signature": "d412be3d2c701b42505af8dd9d9b75c90ab22473e40536580d3e409eb9a6a3b837ed1cb98e1a16f1b86104d1f3feef621278aff0d74386e0f4e8416956531903"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "balances": {
+     "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6": 499990000,
+     "fort16a023343a7458f7234a920558b78d2080ce0a124": 0,
+     "fort1e456403b11e72abdcabcdd05aa51818c66525865": 0,
+     "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1": 9997
+    },
+    "nonces": {
+     "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6": 2,
+     "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1": 1
+    },
+    "policies": {},
+    "agents": {},
+    "agent_spent": {},
+    "last_transfer_height": {
+     "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6": 2,
+     "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1": 2
+    },
+    "contracts": {},
+    "evm_balances": {},
+    "evm_nonces": {},
+    "fee_pool": 3,
+    "registry": {
+     "630a812a5c72d8b176227364eb0c8b52": {
+      "algorithm": "ed25519-demo",
+      "public_key": "b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3"
+     },
+     "2310aeb77e0ceb9e76c9bcd005b2b970": {
+      "algorithm": "ed25519-demo",
+      "public_key": "bc7cbcb5636375fa1d82434d466724d92377f53b980695dd49d26d0ce12205a5"
+     },
+     "23ddca2604ce7b5c8a8ce19884dd8204": {
+      "algorithm": "ed25519-demo",
+      "public_key": "65e8f9b0bc6eae124169f0576f97362d295a8cf5f770b45e14357ce647d33eec"
+     },
+     "aaf653b49fae3a7635080b2fe485ba21": {
+      "algorithm": "ed25519-demo",
+      "public_key": "acf12b4acc1c660a8326aed34039efb728a5e496488240f50a932ab7aba51751"
+     }
+    },
+    "delegations": {},
+    "delegation_unbonding": {},
+    "staking_rewards": {},
+    "staking_distributions": [],
+    "staking_last_distribution": 0,
+    "staking_evidence_used": [],
+    "stark_pool": {
+     "depth": 20,
+     "root_window": 100,
+     "leaf_count": 0,
+     "leaves": [],
+     "frontier": [
+      "aedf83ae0fefd4fe6f8e57758a0a9b0816abc2f3136fda05ff3962bba67b0674",
+      "6a5e74c2abf0a7eb987bd64c63b14cc78e29fb8b1c0152ae22899a190f110595",
+      "b0c2f7fed8059b20698733f8c5706d26e8740437d05cb7f93cd5cffb6694095d",
+      "91650a5e49fcbc38eb5221b9aa80ebc93517a0dc3180210ec2d889cf1f058481",
+      "4b68e3480dd66b056fde865367f4c5f44cecc909de0ea08801074eb0afe2a302",
+      "9d78c42c3e53b1e29922bc87701b5622273d5b4dfaedebb40c2a67a953a69619",
+      "791dea8674c6bb5ae8ba18c58319bc0efe152953b16dd8e43a5bfa95da8ddd67",
+      "bb39ceacf3dad7687ba28a8fb3bfbb8179f8f64e95f88dd26368fdbb9e4191f6",
+      "7d0a6d45b7b5f4cf4497fc3c18fccce682f80b0ff72ebbb81a11cbbf6b7ca0d4",
+      "e6490a8bfa5acc1306f9d7948a7e4f52c31d04ab0dfc602a26179e2a404b7181",
+      "60de4887a817f3037b2effe631bb7852faa60d5e5fb68540753fc34bcf78819e",
+      "5816fd63fa2169b7dd9c58d36e1eea75d9af6befbc96ac3cd0fd6ba02facda5a",
+      "2243c2b6943cd254d7275a2dbfb06221766df35a121bcca966aa9823768ff87d",
+      "04f323c72b100e29dc2ca88480cd84075b3a3faf7f38980e6fd1e1bed5ddce8a",
+      "3abd720f3ccf07fd1714261177eb6c6901ec0a18203b6015a3591230f3a5f8a3",
+      "58f38f2eb6917e1757784b6c68efb6f1708d03b03258dee128cbd84a676793b0",
+      "3cdd2654eb37b0ea7701684256fb7a31e3733019f65a0b973772fbad796f42c3",
+      "b25e2fd62e1925c6347272b2e85b8249042c78bc5806315392d361f7caeca916",
+      "8916f4e193a07fa03591ceec9e995e373eb84f0ef2f68bedf53e78565ef4f31f",
+      "e23b852fac2fbf9ff6b6e30b4d2b6ff3b1999426840fd250dc5229ebbc7d0154"
+     ],
+     "root": "24c626a6922837bd6dc34c984fd863133f3fb133eafbac32e166b26e9f2149be",
+     "roots": [
+      "24c626a6922837bd6dc34c984fd863133f3fb133eafbac32e166b26e9f2149be"
+     ],
+     "nullifiers": [],
+     "total_in": 0,
+     "total_out": 0,
+     "fees": 0
+    },
+    "stark_pool_v2": {
+     "depth": 20,
+     "root_window": 100,
+     "leaf_count": 0,
+     "leaves": [],
+     "frontier": [
+      "aedf83ae0fefd4fe6f8e57758a0a9b0816abc2f3136fda05ff3962bba67b0674",
+      "6a5e74c2abf0a7eb987bd64c63b14cc78e29fb8b1c0152ae22899a190f110595",
+      "b0c2f7fed8059b20698733f8c5706d26e8740437d05cb7f93cd5cffb6694095d",
+      "91650a5e49fcbc38eb5221b9aa80ebc93517a0dc3180210ec2d889cf1f058481",
+      "4b68e3480dd66b056fde865367f4c5f44cecc909de0ea08801074eb0afe2a302",
+      "9d78c42c3e53b1e29922bc87701b5622273d5b4dfaedebb40c2a67a953a69619",
+      "791dea8674c6bb5ae8ba18c58319bc0efe152953b16dd8e43a5bfa95da8ddd67",
+      "bb39ceacf3dad7687ba28a8fb3bfbb8179f8f64e95f88dd26368fdbb9e4191f6",
+      "7d0a6d45b7b5f4cf4497fc3c18fccce682f80b0ff72ebbb81a11cbbf6b7ca0d4",
+      "e6490a8bfa5acc1306f9d7948a7e4f52c31d04ab0dfc602a26179e2a404b7181",
+      "60de4887a817f3037b2effe631bb7852faa60d5e5fb68540753fc34bcf78819e",
+      "5816fd63fa2169b7dd9c58d36e1eea75d9af6befbc96ac3cd0fd6ba02facda5a",
+      "2243c2b6943cd254d7275a2dbfb06221766df35a121bcca966aa9823768ff87d",
+      "04f323c72b100e29dc2ca88480cd84075b3a3faf7f38980e6fd1e1bed5ddce8a",
+      "3abd720f3ccf07fd1714261177eb6c6901ec0a18203b6015a3591230f3a5f8a3",
+      "58f38f2eb6917e1757784b6c68efb6f1708d03b03258dee128cbd84a676793b0",
+      "3cdd2654eb37b0ea7701684256fb7a31e3733019f65a0b973772fbad796f42c3",
+      "b25e2fd62e1925c6347272b2e85b8249042c78bc5806315392d361f7caeca916",
+      "8916f4e193a07fa03591ceec9e995e373eb84f0ef2f68bedf53e78565ef4f31f",
+      "e23b852fac2fbf9ff6b6e30b4d2b6ff3b1999426840fd250dc5229ebbc7d0154"
+     ],
+     "root": "24c626a6922837bd6dc34c984fd863133f3fb133eafbac32e166b26e9f2149be",
+     "roots": [
+      "24c626a6922837bd6dc34c984fd863133f3fb133eafbac32e166b26e9f2149be"
+     ],
+     "nullifiers": [],
+     "total_in": 0,
+     "total_out": 0
+    }
+   },
+   "total_supply": 500000000,
+   "origin": {
+    "initial_address": "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6",
+    "supply": 500000000
+   }
+  },
+  "verify_chain": true,
+  "receipt": {
+   "origin_genesis": "d1b63eadd2d555ed9879e1fbd21555577c7ad5cb1206e9e026f098049b6025db",
+   "height": 2,
+   "block_hash": "c18c760c9929002363fbb3bdfdfe7f72887938b5152e44cb81f7b3738808a8cc",
+   "tx_root": "f6a2b5ad92c4911f741cb13f104f1f6235d5dace4145b64db0e92a1aca9f0a8b",
+   "tx_hash": "77e5fcbd582d0fbf8c30f4a36c8d2da83d4e7e67e0d60d43481e6a16999b8257",
+   "transaction": {
+    "chain_id": "fortress-local-devnet-10",
+    "kind": "transfer",
+    "sender": "fort1823205b9578e0b2ecae0f8b49177925d5205c2a1",
+    "recipient": "fort19ede73f84c4db41926cf5c904fc12aa769e5c5b6",
+    "amount": 7,
+    "nonce": 1,
+    "fee": 1,
+    "policy": {},
+    "auth": {
+     "algorithm": "ed25519-demo",
+     "public_key": "66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a",
+     "signature": "19c935ee3bc93f15baaacff916916565876cc276f6dc92e58768792f836fd6eeda2c525b64a4b45d1c7fb1a37c37295d46370bee7c4efcd8428cbc03febcf705"
+    }
+   },
+   "proof": {
+    "index": 1,
+    "size": 2,
+    "siblings": [
+     "a2e88067c89cd3ded375939a9ca89fba3f22a0e7c9464c837960fe5bf80bfc96"
+    ]
+   },
+   "destination": "near-testnet",
+   "scope": "VERIFIED-LOCAL-SOURCE-NO-MINT"
+  },
+  "unique_id": "cfffbdfa837fab3e049f016db0aaac4b2a238547601d204e85fce50f84b41013",
+  "replay": {
+   "error": "bridge replay detected"
+  },
+  "bad_scope": {
+   "error": "unsupported receipt scope"
+  },
+  "bad_block": {
+   "error": "source commitment mismatch"
+  },
+  "bad_destination": {
+   "error": "invalid destination namespace"
+  },
+  "merkle_empty": "0d99e289c8f488954cf123ecc22a4296abed6387ca5a025fded1212880abde03",
+  "merkle_root": "19e1d7a4f8d8fc54d48c9dcc798cf8d081efc869ad7c14312069cf0c5b916b61",
+  "merkle_proof": {
+   "index": 1,
+   "size": 3,
+   "siblings": [
+    "932b1188f480e6afb7051c2121597669347885d205f221d76b90d660e563dd1f",
+    "431b115f9cee27c37e4f38ad949522cbc140842d972a56a146a96d55f1c75062"
+   ]
+  },
+  "merkle_verify_ok": true,
+  "merkle_verify_wrong_root": false,
+  "merkle_verify_wrong_item": false
+ }
+}

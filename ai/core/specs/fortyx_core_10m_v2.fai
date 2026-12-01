@@ -1,0 +1,32 @@
+// FORTE AI model definition — FORTYX AI Core, 10M-class research LM.
+// Milestone-2 composition form of specs/fortyx_core_10m.fai: the SAME
+// architecture expressed as a language — a named layer, repeat, and
+// pipelines — instead of a flat list of numbers. The structure is
+// validated and lowered to the same ModelConfig; both files build
+// bit-identical models (proven by tests in fai-core::spec).
+
+layer transformer_block(d, ff, heads) {
+    x -> ln -> attention(d, heads) -> residual -> ln -> mlp(d, ff, gelu) -> residual
+}
+
+model fortyx_core {
+    vocab_size: 1024
+    d_model: 320
+    n_head: 8
+    n_layer: 8
+    d_ff: 1280
+    max_seq_len: 128
+    init_std: 0.02
+
+    structure {
+        embed: embedding(vocab_size, d_model) + positional(max_seq_len, d_model)
+        blocks: repeat(n_layer) { transformer_block(d_model, d_ff, n_head) }
+        head: tied(embed)
+    }
+}
+
+train {
+    lr: 0.003
+    batch: 4
+    grad_clip: 1.0
+}

@@ -1,0 +1,81 @@
+{
+ "stats": {
+  "agree": 99,
+  "status_diverge": 7,
+  "program_diverge": 0,
+  "category_diverge": 0,
+  "position_diverge": 0
+ },
+ "divergences": [
+  {
+   "id": "247b88f28fbe",
+   "origin": "test_mutable_locals.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "\ncontract LocalCounter {\n    state output: u64 = 0;\n    event Count(value: u64);\n    helper fn same(cell: ref mut u64, flag: bool) -> ref mut u64 {\n        if (flag) { return cell; } else { return cell; }\n    }\n    pub fn count(base: u64, flag: bool) -> u64 {\n        let value = base;\n        borrow_mut value as input {\n            let result: ref mut u64 = call same(input, flag);\n            if ("
+  },
+  {
+   "id": "3b155854434b",
+   "origin": "test_local_borrow.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "\ncontract C {\n    state reserve: resource = 9;\n    state paid: resource = 0;\n    pub fn pay(qty: u64) -> u64 {\n        let payment: resource = take reserve(3);\n        borrow_mut payment as writable {\n            drain writable -> paid(qty);\n        }\n        put payment -> reserve;\n        return balance(paid);\n    }\n}\n"
+  },
+  {
+   "id": "535d38890dcb",
+   "origin": "test_mutable_locals.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "contract Example {\n        state count: u64 = 0;\n        pub fn update() {\n            let total = count;\n            borrow_mut total as cell { repeat 2 { set cell = read(cell) + 1; } }\n            set count = total;\n        }\n    }"
+  },
+  {
+   "id": "b3db58c0a737",
+   "origin": "test_last_use_borrows.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "\ncontract Example {\n    state total: resource = 6;\n    state count: u64 = 0;\n    helper fn same(x: ref resource) -> ref resource { return x; }\n    pub fn check(flag: bool) -> u64 {\n        let part: resource = take total(2);\n        borrow part as held nll {\n            let returned: ref resource = call same(held);\n            if (flag) { set count = balance(returned); }\n            else { repeat "
+  },
+  {
+   "id": "b6d848d2c918",
+   "origin": "test_local_borrow.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "balance() requires a resource state field or borrowed alias",
+   "source": "\ncontract Vault {\n    state reserve: resource = 9;\n    state paid: resource = 0;\n    state seen: u64 = 0;\n    helper fn inspect(r: ref resource) -> u64 {\n        return balance(r);\n    }\n    helper fn relay(r: ref resource) -> u64 {\n        let size = call inspect(r);\n        return size;\n    }\n    helper fn settle(r: resource) { put r -> paid; }\n    pub fn pay() -> u64 {\n        let payment: reso"
+  },
+  {
+   "id": "b926c7fa54d2",
+   "origin": "test_branch_borrows.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "\ncontract Vault {\n    state reserve: resource = 6;\n    state paid: resource = 0;\n    state count: u64 = 0;\n    pub fn check(flag: bool) -> u64 {\n        let part: resource = take reserve(2);\n        borrow part as held nll {\n            if (flag) {\n                set count = balance(held);\n                put part -> reserve;\n            } else {\n                put part -> paid;\n                "
+  },
+  {
+   "id": "ec311c91519b",
+   "origin": "test_control_flow.py",
+   "problems": [
+    "status sdk=accept mine=reject"
+   ],
+   "sdk_error": "",
+   "my_error": "borrow requires an existing state field",
+   "source": "\n    contract C {\n      state coins: resource = 5;\n      pub fn spend(flag: bool) -> u64 {\n        let item: resource = take coins(1);\n        borrow item as held {\n          if (flag && balance(held) == 1) { require(true); }\n        }\n        put item -> coins;\n        return balance(coins);\n      }\n    }"
+  }
+ ]
+}

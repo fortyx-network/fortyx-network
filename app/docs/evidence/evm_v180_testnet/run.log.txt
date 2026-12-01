@@ -1,0 +1,8 @@
+[17:07:44 JST] init (FYX, slim-v2, evm-cancun-v1, ML-DSA-65, mTLS) ports 47910-47913
+[17:07:47 JST] fund 0x8ace16e7ef28ea0c341b2d122d583577eeca01c1 with 50000000 (native evm_fund through BFT)
+[17:07:47 JST] start fortress-evm-rpc on 127.0.0.1:47945
+[17:07:50 JST] MetaMask-equivalent e2e (ethers)
+[17:07:52 JST] 4-node state check after e2e
+[17:07:53 JST] stop node2, write through 3/4 quorum, restart node2, /sync catch-up
+[17:07:58 JST] restart fortress-evm-rpc (re-index from genesis by local re-execution)
+[17:08:02 JST] done

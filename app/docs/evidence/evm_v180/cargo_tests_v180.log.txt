@@ -1,0 +1,76 @@
+=== fortress-evm
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-evm/606ec9d3c435b175/out/fortress_evm-606ec9d3c435b175)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-evm exit 0
+=== fortress-core
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-core/2ceadca250b516b5/out/fortress_core-2ceadca250b516b5)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/fortress-core-cli.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-core/2bb9285acd3833e4/out/fortress_core_cli-2bb9285acd3833e4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/evm_v180.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-core/3aae1e91a12281c7/out/evm_v180-3aae1e91a12281c7)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/python_vectors.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-core/df218b369341c555/out/python_vectors-df218b369341c555)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-core exit 0
+=== fortress-evm-revm
+     Running unittests src/main.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-evm-revm/d7133d6a421f8139/out/fortress_evm_revm-d7133d6a421f8139)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/revm_exec.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-evm-revm/1c8e12beb3ae05a7/out/revm_exec-1c8e12beb3ae05a7)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/revm_transfer.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-evm-revm/571b8f3e5d2282bd/out/revm_transfer-571b8f3e5d2282bd)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+=== fortress-evm-revm exit 0
+=== fortress-exec
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-exec/294eb50d6874ecd5/out/fortress_exec-294eb50d6874ecd5)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/fortress-exec-cli.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-exec/d1cd8c7c201cbf83/out/fortress_exec_cli-d1cd8c7c201cbf83)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-exec exit 0
+=== fortress-node
+     Running unittests src/evm_rpc_main.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-node/3e3d6347fe05c9ff/out/fortress_evm_rpc-3e3d6347fe05c9ff)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+     Running unittests src/main.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-node/fa727ced4413b3aa/out/fortress_node-fa727ced4413b3aa)
+test result: ok. 19 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.27s
+=== fortress-node exit 0
+=== fortress-p2p
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/890058b3544f6235/out/fortress_p2p-890058b3544f6235)
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/fortress-p2p-node.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/dd24b8d77be29ba9/out/fortress_p2p_node-dd24b8d77be29ba9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/dandelion.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/883fd8f574a5d585/out/dandelion-883fd8f574a5d585)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.69s
+     Running tests/overlay.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/976cc1e57fa65b6d/out/overlay-976cc1e57fa65b6d)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.73s
+     Running tests/privacy_light.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/2c5a88c7762e899d/out/privacy_light-2c5a88c7762e899d)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.44s
+     Running tests/quic_dial_bind.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-p2p/b3d7ca494102a3fc/out/quic_dial_bind-b3d7ca494102a3fc)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-p2p exit 0
+=== fortress-engine
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-engine/b5565dfa9d354e79/out/fortress_engine-b5565dfa9d354e79)
+test result: ok. 68 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/bench.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-engine/0bb1e5c9a052cef2/out/bench-0bb1e5c9a052cef2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/forte_runner.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-engine/2b88ee23c48668ec/out/forte_runner-2b88ee23c48668ec)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-engine exit 0
+=== fortress-stark
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-stark/7fd9b4d5138978a7/out/fortress_stark-7fd9b4d5138978a7)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/stark_runner.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-stark/e4966598616a2d71/out/stark_runner-e4966598616a2d71)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/spend_proof.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-stark/f3d40e2e60b4d5ce/out/spend_proof-f3d40e2e60b4d5ce)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/spend_v2_proof.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-stark/7627ffec3c6d7ab8/out/spend_v2_proof-7627ffec3c6d7ab8)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-stark exit 0
+=== fortress-pq-proto
+     Running unittests src/main.rs (/workspace/fortyx/cargo-target-v180/release/build/fortress-pq-proto/96659752319246f6/out/fortress_pq_proto-96659752319246f6)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=== fortress-pq-proto exit 0

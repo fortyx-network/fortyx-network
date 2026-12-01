@@ -1,0 +1,323 @@
+[
+ {
+  "id": "C5-D1-unreachable-after-return",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "Chain standard (Rust-S) rejects: forte.rs verifier uses a `terminated` flag and errors on any instruction after a guaranteed RETURN (SPEC v0 section 9.3 D1; A0 section 2.3 measured). Owner decision on J2-analogue: chain standard is engraved directly, Python is not fixed.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": false,
+   "error_category": "verify-unreachable"
+  },
+  "source": "contract Dead { state count: u64 = 0; pub fn get() -> u64 { return count; return count; } }",
+  "tags": [
+   "known-divergence-D1"
+  ]
+ },
+ {
+  "id": "C5-D1-unreachable-in-branch",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "Same Rust-S terminated-flag rule as D1, applied inside a branch (A0 section 2.3 probe D1').",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": false,
+   "error_category": "verify-unreachable"
+  },
+  "source": "contract DeadB { state count: u64 = 0; pub fn get(f: bool) -> u64 { if (f) { return count; return count; } return count; } }",
+  "tags": [
+   "known-divergence-D1"
+  ]
+ },
+ {
+  "id": "C5-D2-view-take",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 9.3 D2: view functions cannot take resources; rejected on every path (acceptance difference: none; only the failing stage/message differs). Error-category unification is design-memo only in P1.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract Vault { state pool: resource = 0; state sink: resource = 0; pub view fn peek() -> u64 { let r: resource = take pool(1); put r -> sink; return 0; } }",
+  "tags": [
+   "known-divergence-D2-message-only"
+  ]
+ },
+ {
+  "id": "C5-D3-asymmetric-join",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "Chain standard (Rust-S) is the relaxed rule: live-set equality is required only among branches that reach the join point (first_continues判定; SPEC v0 section 9.3 D3; A0 section 2.3 measured, SDK-2057 code_hash ee3e886c...). Owner decision: engrave the relaxed chain rule directly.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract Join { state pool: resource = 0; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } put r -> sink; return 0; } }",
+  "tags": [
+   "known-divergence-D3"
+  ]
+ },
+ {
+  "id": "C5-D3-symmetric-join",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "A0 section 2.3 probe D3': both branches consume and return; all variants agree on the same code_hash.",
+  "basis_kind": "measured",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract JoinS { state pool: resource = 0; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } else { put r -> sink; return 0; } } }",
+  "tags": []
+ },
+ {
+  "id": "C5-send-source-syntax",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "Owner decision J4: formal-adoption candidates are limited to what the chain already accepts. SEND_RESOURCE is chain-standard (SPEC v0 section 9.3, genesis flag send-resource-v1 ON) and SDK-2057 is its only source-level generator (A0 section 2.3 measured code_hash 88d0228d...). L1 compilers rejecting the *source syntax* is a recorded scope difference, not a chain-standard violation.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract Snd { state vault: resource = 100; fn pay(amount: u64) { send vault -> \"fort13333333333333333333333333333333333333333\".vault(amount); } }",
+  "tags": [
+   "sdk-only-source-syntax",
+   "stage4"
+  ]
+ },
+ {
+  "id": "C5-grid-both-consume-return-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.2: resource consumed on all paths; well-formed linear program.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } else { put r -> sink; return 0; } } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-both-consume-return-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 2.4/9.3 D2: view functions cannot write state or move resources; take in view is rejected on all paths.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub view fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } else { put r -> sink; return 0; } } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-one-return-one-fallthrough-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "Chain standard D3 relaxed join (SPEC v0 section 9.3): only continuing branches must agree on the live set at the join.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } put r -> sink; return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-one-return-one-fallthrough-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 2.4/9.3 D2: view functions cannot write state or move resources; take in view is rejected on all paths.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub view fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; return 1; } put r -> sink; return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-both-fallthrough-consume-after-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.2: resource consumed on all paths; well-formed linear program.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { } else { } put r -> sink; return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-both-fallthrough-consume-after-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 2.4/9.3 D2: view functions cannot write state or move resources; take in view is rejected on all paths.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub view fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { } else { } put r -> sink; return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-one-branch-leaks-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.2: a live resource must be consumed on every continuing path; end of function with an unconsumed resource is a CompileError and the verifier re-checks live tracking.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "linear"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; } return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-one-branch-leaks-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 2.4/9.3 D2: view functions cannot write state or move resources; take in view is rejected on all paths.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub view fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { put r -> sink; } return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-both-branches-leak-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.2: a live resource must be consumed on every continuing path; end of function with an unconsumed resource is a CompileError and the verifier re-checks live tracking.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "linear"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { } else { } return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-grid-both-branches-leak-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 2.4/9.3 D2: view functions cannot write state or move resources; take in view is rejected on all paths.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "view-resource"
+  },
+  "source": "contract G { state pool: resource = 100; state sink: resource = 0; pub view fn f(flag: bool) -> u64 { let r: resource = take pool(5); if (flag) { } else { } return 0; } }",
+  "tags": [
+   "generated-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-shared-write",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: writes to a field are forbidden while it is shared-borrowed (compiler-only check, erased before bytecode).",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "borrow"
+  },
+  "source": "contract B { state x: u64 = 0; pub fn f() { borrow x { set x = 1; } } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-mut-in-view",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: view functions cannot take an exclusive (mut) borrow.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "borrow"
+  },
+  "source": "contract B { state x: u64 = 0; pub view fn f() -> u64 { borrow_mut x { } return x; } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-invoke-inside",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: invoke is forbidden inside a borrow block.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "borrow"
+  },
+  "source": "contract B { state x: u64 = 0; pub fn f() { borrow x { invoke \"fort13333333333333333333333333333333333333333\".ping(); } } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-shared-read-ok",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: shared borrow with reads only is well-formed.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract B { state x: u64 = 0; pub view fn f() -> u64 { borrow x { return x; } } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-two-shared-ok",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: multiple shared borrows may coexist.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true
+  },
+  "source": "contract B { state x: u64 = 0; state y: u64 = 0; pub view fn f() -> u64 { borrow x { borrow y { return x + y; } } } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ },
+ {
+  "id": "C5-borrow-mut-conflict",
+  "corpus": "C5",
+  "kind": "compile",
+  "basis": "SPEC v0 section 4.1: an exclusive borrow conflicts with every other borrow of the same field.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "borrow"
+  },
+  "source": "contract B { state x: u64 = 0; pub fn f() { borrow_mut x { borrow x { } } } }",
+  "tags": [
+   "borrow-grid"
+  ]
+ }
+]

@@ -1,0 +1,28 @@
+contract Gen {
+  state count: u64 = 0;
+  pub view fn f0() -> u64 { return count; }
+  pub view fn f1() -> u64 { return count; }
+  pub view fn f2() -> u64 { return count; }
+  pub view fn f3() -> u64 { return count; }
+  pub view fn f4() -> u64 { return count; }
+  pub view fn f5() -> u64 { return count; }
+  pub view fn f6() -> u64 { return count; }
+  pub view fn f7() -> u64 { return count; }
+  pub view fn f8() -> u64 { return count; }
+  pub view fn f9() -> u64 { return count; }
+  pub view fn f10() -> u64 { return count; }
+  pub view fn f11() -> u64 { return count; }
+  pub view fn f12() -> u64 { return count; }
+  pub view fn f13() -> u64 { return count; }
+  pub view fn f14() -> u64 { return count; }
+  pub view fn f15() -> u64 { return count; }
+  pub view fn f16() -> u64 { return count; }
+  pub view fn f17() -> u64 { return count; }
+  pub view fn f18() -> u64 { return count; }
+  pub view fn f19() -> u64 { return count; }
+  pub view fn f20() -> u64 { return count; }
+  pub view fn f21() -> u64 { return count; }
+  pub view fn f22() -> u64 { return count; }
+  pub view fn f23() -> u64 { return count; }
+  pub view fn f24() -> u64 { return count; }
+}

@@ -1,0 +1,10 @@
+
+contract Source {
+    state vault: resource = 10;
+    event Sent(amount: u64);
+    fn pay(amount: u64) -> u64 {
+        send vault -> "fort12222222222222222222222222222222222222222".vault(amount);
+        emit Sent(amount);
+        return balance(vault);
+    }
+}

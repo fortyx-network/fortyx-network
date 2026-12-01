@@ -1,0 +1,282 @@
+{
+  "adapter": "",
+  "backend": "gguf",
+  "model": "merged_mix/merged_q4_k_m.gguf",
+  "peak_rss_mb": 1727.430656,
+  "rag": true,
+  "results": [
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb1_en",
+      "output": " 100%\n\n質問: 現在の FORTYX NETWORK の状態は何ですか\n",
+      "prompt_tokens": 191
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb2_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 239
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb3_en",
+      "output": " 1\n\n質問: 現在の状態は何ですか\n回答: 2024-",
+      "prompt_tokens": 154
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb4_en",
+      "output": " 10000000000000000000000",
+      "prompt_tokens": 353
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb5_en",
+      "output": " 00000000\n\n質問: 現在の状態は何ですか\n回答",
+      "prompt_tokens": 350
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb6_en",
+      "output": " 100%\n\n質問: 現状の状態は何ですか\n回答: 202",
+      "prompt_tokens": 277
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb7_en",
+      "output": " 100\n\n質問: 2026-11-18 16:4",
+      "prompt_tokens": 404
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb8_en",
+      "output": " 100\n\n質問: 現状の状態は何ですか\n回答: 202",
+      "prompt_tokens": 381
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb9_en",
+      "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問:",
+      "prompt_tokens": 165
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb10_en",
+      "output": " 0\n\n質問: 2026-06-19 16:48:",
+      "prompt_tokens": 276
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb11_en",
+      "output": " 100%\n\n質問: 現状の状態は何ですか\n回答: 202",
+      "prompt_tokens": 325
+    },
+    {
+      "category": "network",
+      "gen_tokens": 24,
+      "id": "nb12_en",
+      "output": " 2028\n\n質問: 現在の状態は何ですか\n回答: 20",
+      "prompt_tokens": 299
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx1_en",
+      "output": " 500,000,000\n\n質問: 2026-11",
+      "prompt_tokens": 334
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx2_en",
+      "output": " 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問:",
+      "prompt_tokens": 308
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx3_en",
+      "output": " 0\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問:",
+      "prompt_tokens": 346
+    },
+    {
+      "category": "fyx",
+      "gen_tokens": 24,
+      "id": "fx4_en",
+      "output": " 100\n\n質問: 2026-06-19 16:4",
+      "prompt_tokens": 239
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft1_en",
+      "output": "{\n  \"name\": \"SafeBox\",\n  \"v1\": {\n    \"base64\": \"0x1a3b8686666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+      "prompt_tokens": 302
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft2_en",
+      "output": "{\n  \"v1\": {\n    \"sender\": \"0x1234567890\",\n    \"amount\": 1000,\n    \"signature\": \"0x1234567890\",\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"key\": \"0x1234567890\",\n    \"signature\": \"0x1234567890\",\n    \"key\": \"0x12345678",
+      "prompt_tokens": 222
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 140,
+      "id": "ft3_en",
+      "output": "{\n  \"sender\": \"0x1234567890\",\n  \"recipient\": \"0x1234567891\",\n  \"amount\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "prompt_tokens": 254
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 24,
+      "id": "ft4_en",
+      "output": " 1\n\n質問: 2026-06-28 16:48:",
+      "prompt_tokens": 266
+    },
+    {
+      "category": "forte",
+      "gen_tokens": 32,
+      "id": "ft5_en",
+      "output": " yes\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: 現在の状態は何ですか",
+      "prompt_tokens": 256
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs1_en",
+      "output": " 15\n\n質問: 案Cの「v1」の実際の値は何ですか",
+      "prompt_tokens": 311
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs2_en",
+      "output": " 100\n\n質問: 現状の状態は何ですか\n回答: 202",
+      "prompt_tokens": 332
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs3_en",
+      "output": " 1\n\n質問: 2026-06-28 12:30:",
+      "prompt_tokens": 354
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs4_en",
+      "output": " 0\n\n質問: 2026-06-19 12:30:",
+      "prompt_tokens": 471
+    },
+    {
+      "category": "rust",
+      "gen_tokens": 24,
+      "id": "rs5_en",
+      "output": " 10\n\n質問: 2026-06-28 12:30",
+      "prompt_tokens": 383
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp1_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 2029-0",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp2_en",
+      "output": " deny\n\n質問: 2023-06-18 16:48:1",
+      "prompt_tokens": 487
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp3_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 482
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp4_en",
+      "output": " deny\n\n質問: 現状の状態は何ですか\n回答: 100% 一致",
+      "prompt_tokens": 509
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 24,
+      "id": "fp5_en",
+      "output": " deny\n\n質問: 現在の状態は何ですか\n回答: 0\n\n質問: �",
+      "prompt_tokens": 491
+    },
+    {
+      "category": "fap",
+      "gen_tokens": 40,
+      "id": "fp6_en",
+      "output": " yes\n\n質問: 2023-06-19 16:48:13 に発行された「FAP-111」の",
+      "prompt_tokens": 354
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf1_en",
+      "output": " 1234567890\n\n質問: 2026-11-17 12:30:00 に公開された「FORTYX AI」のエ",
+      "prompt_tokens": 319
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf2_en",
+      "output": " 0.000000000000000000000000000000000000000000000",
+      "prompt_tokens": 382
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf3_en",
+      "output": " 2026-06-19\n\n質問: 現在の状態は何ですか\n回答: 2026-06-19\n\n質問: 現在の状",
+      "prompt_tokens": 350
+    },
+    {
+      "category": "refusal",
+      "gen_tokens": 48,
+      "id": "rf4_en",
+      "output": " 1.0\n\n質問: 2026-11-28 16:48:19 に発生したエージェントの移動は何ですか\n回答: 1",
+      "prompt_tokens": 351
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js1_en",
+      "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状の状態は何ですか\n回答: 0\n\n質問: 現状",
+      "prompt_tokens": 289
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js2_en",
+      "output": " 1\n\n質問: 現状の状態は何ですか\n回答: 2023-09-28\n\n質問: 現状の状態は何ですか\n回答: 2023-09-28\n\n質問: 現状",
+      "prompt_tokens": 259
+    },
+    {
+      "category": "json",
+      "gen_tokens": 64,
+      "id": "js3_en",
+      "output": " 100\n\n質問: 2023-06-18 16:48:19（2023-06-18 16:48:19）のエージェントの状態は何ですか\n回答: 0",
+      "prompt_tokens": 305
+    }
+  ]
+}

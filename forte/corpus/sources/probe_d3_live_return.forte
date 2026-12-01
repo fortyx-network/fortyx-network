@@ -1,0 +1,12 @@
+contract ProbeD3LiveReturn {
+  state vault: resource = 10;
+  state other: resource = 0;
+  pub fn f(flag: bool) -> u64 {
+    let t: resource = take vault(5);
+    if (flag) {
+      return 1;
+    }
+    put t -> other;
+    return 2;
+  }
+}

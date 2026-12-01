@@ -1,0 +1,9 @@
+// Replace each PLACEHOLDER with the PUBLIC KEY hex of a newly generated wallet.
+// Do not paste your private keys. This template cannot compile until edited.
+contract HighSecurityVault {
+  max_transfer 100;
+  guardian_threshold 2;
+  guardian ed25519-demo "PASTE_GUARD1_PUBLIC_KEY_HEX";
+  guardian ed25519-demo "PASTE_GUARD2_PUBLIC_KEY_HEX";
+  guardian ed25519-demo "PASTE_GUARD3_PUBLIC_KEY_HEX";
+}

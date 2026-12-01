@@ -1,0 +1,7 @@
+[package]
+name = "fai-tokbench"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+fai-tokenizer = { path = "../fai-tokenizer" }

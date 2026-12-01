@@ -1,0 +1,10 @@
+[package]
+name = "sepolia-keytool"
+version = "0.1.0"
+edition = "2021"
+description = "Testnet-only account generator for the FORTYX Sepolia bridge lab. Generates a secp256k1 key, stores it in a caller-specified file (0600), prints ONLY the EIP-55 address. Never prints the key."
+license = "MIT"
+
+[dependencies]
+k256 = { version = "0.13", features = ["ecdsa"] }
+sha3 = "0.10"

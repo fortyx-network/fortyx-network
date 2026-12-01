@@ -1,0 +1,47 @@
+{
+  "model": "gpt-5-nano",
+  "cap_micros_cumulative": 1000000,
+  "prior_spend_micros": 33479,
+  "phase4_cost_micros": 3374,
+  "cumulative_cost_micros": 36853,
+  "cumulative_cost_usd": 0.036853,
+  "stop_starting_micros": 950000,
+  "calls": 4,
+  "max_call_latency_ms": 12160,
+  "mean_call_latency_ms": 7718,
+  "items": [
+    {
+      "item": "G_economy_full_flow",
+      "passed": true,
+      "detail": "offered=Offered after_accept=Funded coord_balance=448 (expect 448) draft=Ready program=Some(\"LoyaltyCounter\") code_hash=Some(\"4c1a959900d970e65fcce158246d84da12ce52b4874cddfe7009d7fa8ac360fb\") tests=8/8 audit=Some(\"safe\") deploy_gate=AwaitingApproval (contracts 0 before approval) deploy_task=Done deployed=Some(\"fort1e115b15ca6110288cd8e755f8c293c27ec82acb3\") verify_ok=Ok(true) after_submit=Submitted final=Settled dev_balance=50 (expect 50) rating=5 trust=3.50 over 1 rating(s)inbox: dev has TaskOffer=true ; coord has OfferAccepted=true WorkSubmitted=true",
+      "llm_calls": 4,
+      "tokens_in": 4176,
+      "tokens_out": 7924,
+      "cost_micros": 3374,
+      "llm_latency_ms_total": 30873,
+      "wall_ms": 32464
+    },
+    {
+      "item": "H_failure_refund",
+      "passed": true,
+      "detail": "funded=Funded final=Refunded coord_balance=446 (expect 446) wallet_balance=0",
+      "llm_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_micros": 0,
+      "llm_latency_ms_total": 0,
+      "wall_ms": 629
+    },
+    {
+      "item": "I_impersonation_refused",
+      "passed": true,
+      "detail": "forged WorkSubmitted refused=true inbox_clean=true",
+      "llm_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_micros": 0,
+      "llm_latency_ms_total": 0,
+      "wall_ms": 113
+    }
+  ]
+}

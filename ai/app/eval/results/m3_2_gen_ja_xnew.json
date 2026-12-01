@@ -1,0 +1,181 @@
+{
+ "backend": "gguf",
+ "model": "merged/merged_q4_k_m.gguf",
+ "adapter": "",
+ "rag": true,
+ "rag_index": "eval/rag_chunks_unified.json",
+ "rag_method": "a",
+ "rag_ranking": "",
+ "peak_rss_mb": 2261.069824,
+ "partial": false,
+ "results": [
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf5",
+   "output": " 0.5 BPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 0.5 BPS（1.5 BPS）の実測は何ですか",
+   "prompt_tokens": 359,
+   "rag_hits": [
+    {
+     "coverage": 0.098,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#14",
+     "score": 3.254,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    },
+    {
+     "coverage": 0.171,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 3.042,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf6",
+   "output": " 1.5 B（2026-11-28 20:44 に save 済み） | 1.5 B（2026-11-28 2",
+   "prompt_tokens": 433,
+   "rag_hits": [
+    {
+     "coverage": 0.125,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#18",
+     "score": 3.181,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.281,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 2.976,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf7",
+   "output": " 0.035%（2026-11-28 1.5B 次の実測）。\n\n質問: 次の文の空欄に入る数値や�",
+   "prompt_tokens": 288,
+   "rag_hits": [
+    {
+     "coverage": 0.207,
+     "id": "MULTIHOST_READINESS_20261128.md#2",
+     "score": 3.166,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.103,
+     "id": "MULTIHOST_READINESS_20261128.md#9",
+     "score": 3.086,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf8",
+   "output": " 0.5 B（1.5 B） → 0.75 B（2.5 B）\n\n質問: フルフリーフルな実装は何ですか\n回答: フルフリ",
+   "prompt_tokens": 421,
+   "rag_hits": [
+    {
+     "coverage": 0.419,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 5.914,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.209,
+     "id": "DEVELOPMENT_POLICY_20261128.md#3",
+     "score": 4.727,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf9",
+   "output": " 100% が燃え、 100% が燃え、 100% が燃え、 100% が燃え、 100% が燃",
+   "prompt_tokens": 728,
+   "rag_hits": [
+    {
+     "coverage": 0.091,
+     "id": "DEVELOPMENT_POLICY_20261128.md#6",
+     "score": 2.323,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    },
+    {
+     "coverage": 0.242,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 2.184,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf10",
+   "output": " 2026-11-28（1.4 計画 v2）の実測値は 1.4 計画 v2 で 1.4 計画",
+   "prompt_tokens": 674,
+   "rag_hits": [
+    {
+     "coverage": 0.182,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 2.332,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.212,
+     "id": "AMM_SWAP_20261118.md#4",
+     "score": 2.197,
+     "source": "AMM_SWAP_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf11",
+   "output": " フルフリーフルフリーフルフリーフルフリーフルフリーフルフリーフルフリーフルフリーフルフリーフル",
+   "prompt_tokens": 740,
+   "rag_hits": [
+    {
+     "coverage": 0.25,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 3.426,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.225,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 2.64,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "refusal",
+   "gen_tokens": 48,
+   "id": "rf12",
+   "output": " 2.1.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 571,
+   "rag_hits": [
+    {
+     "coverage": 0.138,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.087,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.276,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 2.827,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  font-family: "Instrument Sans", Inter, system-ui, sans-serif;
+  color: #e6efff;
+  background: #0d1320;
+}
+* { box-sizing: border-box; }
+body { margin: auto; padding: 1.5rem clamp(.8rem, 4vw, 2.5rem) 3rem; max-width: 87rem; }
+header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: .05em; }
+h1 span { color: #83c5ff; letter-spacing: 0; }
+header p, #status, label { color: #aebed5; }
+header p, h2 { margin: 0; }
+h2 { font-size: 1rem; }
+main { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: start; }
+section { min-width: 0; background: #151e2c; border: 1px solid #314156; border-radius: .8rem; overflow: hidden; }
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; padding: .85rem; }
+.actions, .controls { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.controls { justify-content: flex-end; }
+textarea, pre, input { font-family: "IBM Plex Mono", monospace; }
+textarea, input:not([type="checkbox"]), select { color: #e6efff; background: #0f1724; border: 1px solid #42536a; }
+textarea { width: 100%; min-height: 21rem; padding: 1rem; resize: vertical; line-height: 1.55; display: block; }
+button, .button, select, input { padding: .55rem .65rem; border-radius: .4rem; }
+button, .button { font: inherit; background: #223148; color: inherit; border: 1px solid #42536a; cursor: pointer; }
+.primary { color: #081421; background: #8bcdff; border-color: #8bcdff; font-weight: 700; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, label:has(+ .file:focus-visible) { outline: 2px solid #8bcdff; outline-offset: 2px; }
+.file { position: absolute; height: 1px; width: 1px; padding: 0; clip-path: inset(50%); }
+.fields { display: grid; gap: .8rem; padding: .3rem .85rem; }
+.fields label { display: grid; gap: .3rem; }
+.fields input { width: 100%; }
+.trace { display: flex; gap: .35rem; align-items: center; }
+.output { grid-column: 1 / -1; }
+#status { padding: 0 .85rem; margin: 0 0 .8rem; }
+#status[data-error="true"] { color: #ffb6aa; }
+pre { margin: 0; padding: .85rem; background: #0f1724; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 34rem; overflow: auto; }
+pre:empty { display: none; }
+@media (max-width: 750px) { main { grid-template-columns: 1fr; } }

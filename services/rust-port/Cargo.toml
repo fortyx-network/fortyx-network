@@ -1,0 +1,44 @@
+[package]
+name = "fortress-ui-services"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "FORTYX dashboard + dedicated explorer services (Rust port of fortress/dashboard.py and fortress/explorer_service.py). Research devnet only."
+license = "MIT"
+
+[lib]
+name = "fortress_ui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fortress-dashboard"
+path = "src/bin/fortress-dashboard.rs"
+
+[[bin]]
+name = "fortress-explorer"
+path = "src/bin/fortress-explorer.rs"
+
+[dependencies]
+fortress-core = { path = "../../chain/rust/fortress-core" }
+fortress-exec = { path = "../../chain/rust/fortress-exec" }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha3 = "0.10"
+hex = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging"] }
+rustls-pemfile = "2"
+# Dependencies of the fortress-node modules mounted by the dashboard binary
+# (same module-mount pattern as fortress-node's own evm_rpc_main.rs).
+aes-gcm = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+ml-dsa = "0.1"
+rcgen = "0.13"
+zeroize = "1"
+rand = "0.8"
+scrypt = "0.11"
+time = "0.3"
+rpassword = "7"
+
+[profile.release]
+debug = false

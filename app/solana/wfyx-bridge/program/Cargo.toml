@@ -1,0 +1,20 @@
+[package]
+name = "wfyx-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX <-> Solana devnet wrapped-FYX bridge program (research prototype, devnet only)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+# Pinned to the Agave 2.1 platform-tools generation: newer 2.x releases
+# pull in edition-2024 crates that the SBF toolchain's cargo cannot parse.
+solana-program = "=2.1.0"
+
+[profile.release]
+overflow-checks = true

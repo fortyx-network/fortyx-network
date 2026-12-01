@@ -1,0 +1,166 @@
+{
+ "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60",
+ "events": {},
+ "functions": {
+  "lock": {
+   "code": [
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "PUSH_UINT",
+     0
+    ],
+    [
+     "GT"
+    ],
+    [
+     "SC_AND",
+     [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "available"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "GE"
+      ]
+     ]
+    ],
+    [
+     "REQUIRE"
+    ],
+    [
+     "LOAD_ARG",
+     "amount"
+    ],
+    [
+     "TAKE_RESOURCE",
+     "available",
+     "asset"
+    ],
+    [
+     "PUT_RESOURCE",
+     "asset",
+     "reserved"
+    ],
+    [
+     "LOAD_STATE",
+     "total_calls"
+    ],
+    [
+     "PUSH_UINT",
+     1
+    ],
+    [
+     "ADD"
+    ],
+    [
+     "STORE_STATE",
+     "total_calls"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "reserved"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "available",
+     "reserved",
+     "total_calls"
+    ],
+    "writes": [
+     "available",
+     "reserved",
+     "total_calls"
+    ]
+   },
+   "mode": "write",
+   "params": {
+    "amount": "u64"
+   },
+   "return_type": "u64",
+   "visibility": "public"
+  },
+  "supply": {
+   "code": [
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "available"
+    ],
+    [
+     "LOAD_RESOURCE_BALANCE",
+     "reserved"
+    ],
+    [
+     "ADD"
+    ],
+    [
+     "RETURN"
+    ]
+   ],
+   "effects": {
+    "events": [],
+    "reads": [
+     "available",
+     "reserved"
+    ],
+    "writes": []
+   },
+   "mode": "view",
+   "params": {},
+   "return_type": "u64",
+   "visibility": "public"
+  }
+ },
+ "invariants": [
+  [
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "available"
+   ],
+   [
+    "LOAD_RESOURCE_BALANCE",
+    "reserved"
+   ],
+   [
+    "ADD"
+   ],
+   [
+    "PUSH_UINT",
+    100
+   ],
+   [
+    "EQ"
+   ],
+   [
+    "REQUIRE"
+   ]
+  ]
+ ],
+ "name": "SafeEscrow",
+ "state": {
+  "available": {
+   "initial": 100,
+   "type": "resource"
+  },
+  "reserved": {
+   "initial": 0,
+   "type": "resource"
+  },
+  "total_calls": {
+   "initial": 0,
+   "type": "u64"
+  }
+ },
+ "version": 3
+}

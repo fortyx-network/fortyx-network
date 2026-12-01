@@ -1,0 +1,47 @@
+# forte-compiler — FORTE dedicated Rust compiler (P2 port)
+
+A from-scratch Rust port of the FORTE compiler, built under the owner's
+conditional approval of 2026-11-29 (plan 案B: core + send + helper +
+repeat/while + span errors; ownership model 案1: lexical borrows + linear
+resources; sandbox only). The Python compilers are kept untouched as the
+reference standard; this crate never modifies them.
+
+## Layout
+
+- `src/lexer.rs` — S-1 tokenizer (reference-identical token stream/spans)
+- `src/compiler.rs` — S-2 declarations, S-3 type checking, S-4 ownership,
+  S-5 code generation, in the reference's traversal order
+- `src/verify.rs` — port of SDK-2057 `verify_program` / `_check_code`
+  (also the compiler's self-check)
+- `src/codeutil.rs` — instruction counting / always-returns / effects
+- `src/json.rs` — canonical JSON byte-matching Python `json.dumps`
+- `src/sha3.rs` — SHA3-256 (zero external dependencies overall)
+
+## Usage
+
+```sh
+cargo build --release
+./target/release/forte-compiler compile source.forte   # -> program JSON
+./target/release/forte-compiler verify program.json
+./target/release/forte-compiler tokens source.forte
+./target/release/forte-compiler driver --ops ops.json --out results.json
+```
+
+## Verification
+
+```sh
+/tmp/a0venv/bin/python harness/run_p2.py        # corpus A1-A4/A6 judging
+/tmp/a0venv/bin/python harness/check_tokens.py  # S-1 token-stream check
+/tmp/a0venv/bin/python harness/diff_suites.py   # suite-source differential
+/tmp/a0venv/bin/python harness/diff_probes.py   # 案B feature probes + A7
+cargo test
+```
+
+Stage reports: `STAGE_S1_REPORT.md` … `STAGE_S5_REPORT.md`.
+Integrated report: `~/workspace/fortyx/FORTE_P2_IMPLEMENTATION_REPORT.md`.
+
+## Scope boundary
+
+Reference types / local borrows / NLL (E2/E3) are out of scope by the
+approval; sources using them diverge from SDK-2057 knowingly and are
+enumerated in the integrated report.

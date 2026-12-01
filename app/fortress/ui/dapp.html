@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#020713" name="theme-color"/>
+<meta content="FORTYX NETWORK dApp Hub — claim test FYX from the public faucet and use research-stage staking with the in-browser wallet (ML-DSA-65 by default; ECDSA-secp256k1 is NOT POST-QUANTUM)." name="description"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/dashboard.css" rel="stylesheet"/>
+<title>FORTYX NETWORK | dApp Hub</title>
+<script defer="" src="/assets/i18n.js"></script>
+<script defer="" src="/assets/fyx_wallet_v13.js"></script>
+<script defer="" src="/assets/dapp.js"></script>
+<link href="/assets/fortyx.css" rel="stylesheet"/>
+<link href="/assets/dapp.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="dapp-shell">
+<header class="dapp-topbar">
+<a class="dapp-back" href="/" data-i18n="dapp.back">← ダッシュボードへ戻る</a>
+<span class="top-wordmark"><img alt="FORTYX" class="top-blackletter" height="28" src="/assets/fortyx-wordmark.svg" width="145"/><i>NETWORK</i></span>
+<select aria-label="Language / 表示言語" class="lang-select" id="lang-select"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option></select>
+</header>
+<section class="notice-bar" role="note"><span class="notice-icon">!</span><div><strong data-i18n="idx.common.006">研究用ネットワーク</strong><span data-i18n="idx.common.001"> FORTYXは研究用のテストネットワークです（本番ネットではありません）。FYXに実際の価値はなく、表示する数値は接続中の台帳の実データだけです。</span></div></section>
+<div class="section-intro"><div><span class="section-kicker">DAPP HUB</span><h2 data-i18n="dapp.title">dApp ハブ</h2><p data-i18n="dapp.intro">FORTYX開発ネットの機能のうち、公開済みの経路で今すぐ使えるもの（Faucet・ステーキング）を、単一の流れにまとめた画面です。署名はこのブラウザ内ウォレット（既定はML-DSA-65）で行います。</p></div><span class="tag" data-i18n="dapp.tag">RESEARCH DEVNET · 段階1（Faucet＋Staking）</span></div>
+
+<article class="panel wallet-panel dapp-card">
+<h3 data-i18n="dapp.wallet.title">FYXウォレット（このブラウザ）</h3>
+<p data-i18n="dapp.wallet.note">ネイティブFYXの署名は、内蔵ウォレットで有効な口座の方式（ML-DSA-65＝耐量子、またはECDSA-secp256k1＝NOT POST-QUANTUM）で行います。MetaMaskなどのEVMウォレットではネイティブFYXに署名できません。鍵はこの端末の中だけで扱われ、サーバーへ送られるのは署名済み取引だけです。金庫がロックされている間は署名できません。</p>
+<div class="tool-result" id="fyx-browser-api-status" role="status" data-i18n="idx.wallet.067">接続確認中…</div>
+<div class="tool-result" id="fyx-browser-status" role="status" data-i18n="idx.wallet.068">未接続</div>
+<div class="tool-result" id="fyx-browser-balance" role="status" data-i18n="idx.wallet.069">残高未取得</div>
+<div class="control-stack"><label for="fyx-vault-password" data-i18n="idx.wallet.051">金庫パスワード（12文字以上）</label><input autocomplete="off" id="fyx-vault-password" spellcheck="false" type="password"/></div>
+<div class="ide-actions"><button class="secondary-action" id="fyx-vault-unlock" type="button" data-i18n="idx.wallet.053">金庫を解錠</button><button class="secondary-action" id="fyx-vault-lock" type="button" data-i18n="idx.wallet.054">今すぐロック</button><button class="secondary-action" id="fyx-browser-load" type="button" data-i18n="idx.wallet.043">保存済み鍵を読み込み</button><button class="secondary-action" id="fyx-browser-refresh" type="button" data-i18n="idx.wallet.044">残高・履歴更新</button><button class="secondary-action" id="fyx-browser-copy-address" type="button" data-i18n="idx.wallet.045">アドレスをコピー（30秒で自動消去）</button></div>
+<div class="tool-result" id="fyx-vault-status" role="status" data-i18n="idx.wallet.056">金庫の状態は未確認です</div>
+<p class="dapp-note"><span data-i18n="dapp.wallet.manage">ウォレットの作成・復元・バックアップと口座の切替（署名方式）はダッシュボードのウォレット画面で行います（この画面では行いません）。</span> <a href="/#wallet" data-i18n="dapp.wallet.open">ウォレット画面を開く →</a></p>
+<h4 class="dapp-subhead" data-i18n="idx.wallet.077">直近の確定取引履歴</h4>
+<div class="tool-result" id="fyx-browser-history" data-i18n="idx.wallet.078">まだ履歴はありません。</div>
+</article>
+
+<div class="control-stack hidden" id="fyx-review"><h3 data-i18n="idx.wallet.073">送信内容の確認</h3><div class="tool-result" id="fyx-review-body" role="status"></div><div class="ide-actions"><button class="primary-action" id="fyx-review-confirm" type="button" data-i18n="idx.wallet.074">この内容で署名・送信</button><button class="secondary-action" id="fyx-review-cancel" type="button" data-i18n="idx.wallet.075">キャンセル</button></div></div>
+
+<article class="panel wallet-panel dapp-card">
+<h3 data-i18n="dapp.faucet.title">Faucet（テストFYXの受け取り）</h3>
+<p data-i18n="dapp.faucet.note">公開Faucetからテスト用FYXを受け取ります。受け取り先は fort1 アドレスのみです（EVMアドレス宛には配れません）。下記の制限は運営設定の実値を表示しています。</p>
+<div class="tool-result" id="dapp-faucet-limits" role="status" data-i18n="dapp.common.loading">読み込み中…</div>
+<form class="control-stack" id="fyx-browser-faucet-form"><label for="fyx-browser-faucet-address" data-i18n="idx.faucet.011">FYX受取アドレス</label><input autocomplete="off" id="fyx-browser-faucet-address" maxlength="45" placeholder="fort1..." required="" spellcheck="false"/><button class="secondary-action" id="dapp-faucet-use-wallet" type="button" data-i18n="dapp.faucet.useWallet">接続中のアドレスを使う</button><button class="primary-action" type="submit" data-i18n="idx.faucet.012">テストFYXを申請</button></form>
+<div class="tool-result" id="dapp-faucet-fill-note" role="status"></div>
+<div class="tool-result" id="fyx-browser-faucet-result" role="status" data-i18n="idx.faucet.013">管理者による公開設定は既定で無効です。</div>
+<a class="text-button" data-i18n="idx.faucet.015" hidden="" id="fyx-browser-faucet-link" rel="noopener" target="_blank">エクスプローラーで見る →</a>
+</article>
+
+<article class="panel wallet-panel dapp-card">
+<h3 data-i18n="dapp.staking.title">ステーキング（研究段階）</h3>
+<p class="dapp-warn" data-i18n="dapp.staking.researchNote">ステーキングは研究段階の機能です。報酬の原資は徴収済みの取引手数料のみで、新規発行による利回りはありません。利回りは保証されず、実績に基づくAPR/APYは算出されていません（仮定計算はこの画面には置きません）。</p>
+<p class="dapp-warn dapp-warn-strong" id="dapp-weight-note" role="note"></p>
+<p class="dapp-note" data-i18n="dapp.staking.unitNote">金額はネイティブFYXの整数単位で入力します。EVM側の18桁の最小単位表示とは別物です。混同しないでください（手数料は1取引あたり1 FYX固定）。</p>
+<p class="dapp-note" id="dapp-unbond-note"></p>
+<div class="stats-grid">
+<article class="metric"><div class="metric-top" data-i18n="dapp.staking.totalStaked">エスクローのロック合計</div><div class="metric-value" id="dapp-m-total-staked">—</div><div class="metric-foot">FYX</div></article>
+<article class="metric"><div class="metric-top" data-i18n="dapp.staking.totalDelegated">委任合計</div><div class="metric-value" id="dapp-m-total-delegated">—</div><div class="metric-foot">FYX</div></article>
+<article class="metric"><div class="metric-top" data-i18n="dapp.staking.claimable">請求可能報酬（全体）</div><div class="metric-value" id="dapp-m-claimable">—</div><div class="metric-foot">FYX</div></article>
+<article class="metric"><div class="metric-top" data-i18n="dapp.staking.distributions">手数料報酬の分配回数</div><div class="metric-value" id="dapp-m-distributions">—</div><div class="metric-foot" id="dapp-staking-height"></div></article>
+</div>
+<div class="tool-result" id="dapp-staking-error" role="status" hidden=""></div>
+<h4 class="dapp-subhead" data-i18n="dapp.staking.validators">登録済みバリデータ</h4>
+<div class="table-scroll"><table><thead><tr><th data-i18n="dapp.staking.validatorCol">バリデータID</th><th data-i18n="dapp.staking.algCol">署名方式</th><th data-i18n="dapp.staking.delegatedCol">委任中（FYX）</th></tr></thead><tbody id="dapp-validators-body"></tbody></table></div>
+<h4 class="dapp-subhead" data-i18n="dapp.staking.positionTitle">自分のポジション（接続中ウォレット）</h4>
+<div class="tool-result" id="fyx-browser-delegate-position" data-i18n="idx.staking.033">ウォレット接続後に自分のステーキング状況を表示します。</div>
+<h4 class="dapp-subhead" data-i18n="dapp.staking.inspectTitle">アドレスで状況を確認（読み取り専用）</h4>
+<form class="control-stack" id="dapp-inspect-form"><label for="dapp-inspect-address" data-i18n="idx.staking.006">照会アドレス</label><input autocomplete="off" id="dapp-inspect-address" maxlength="45" placeholder="fort1..." required="" spellcheck="false"/><button class="secondary-action" id="dapp-inspect-use-wallet" type="button" data-i18n="dapp.faucet.useWallet">接続中のアドレスを使う</button><button class="secondary-action" type="submit" data-i18n="idx.staking.007">ロック状況を確認</button></form>
+<div class="tool-result" id="dapp-inspect-result" role="status" data-i18n="idx.wallet.010">アドレスを入力してください。</div>
+<h4 class="dapp-subhead" data-i18n="dapp.staking.formsTitle">署名して操作する</h4>
+<div class="tool-result" id="fyx-browser-delegate-summary" data-i18n="idx.staking.024">状態を読み込み中…</div>
+<h5 class="dapp-subhead" data-i18n="dapp.staking.delegateTitle">委任・報酬（ブラウザ署名）</h5>
+<form class="control-stack" id="fyx-browser-delegate-form"><label for="fyx-browser-delegate-action" data-i18n="idx.staking.009">操作</label><select id="fyx-browser-delegate-action"><option data-i18n="idx.staking.025" value="delegate">バリデータへ委任</option><option data-i18n="idx.staking.026" value="undelegate">委任の解除申請</option><option data-i18n="idx.staking.027" value="withdraw_delegated">解除完了分を受け取る</option><option data-i18n="idx.staking.028" value="claim_staking_rewards">確定済み報酬を請求</option></select><label for="fyx-browser-validator" data-i18n="idx.staking.029">登録済みバリデータID</label><select id="fyx-browser-validator"></select><label for="fyx-browser-delegate-amount" data-i18n="idx.staking.030">FYX整数単位（委任／解除の場合のみ）</label><input id="fyx-browser-delegate-amount" inputmode="numeric" max="1000000" min="1" step="1" type="number" value="10"/><button class="primary-action" type="submit" data-i18n="idx.staking.031">署名して実行</button></form>
+<div class="tool-result" id="fyx-browser-delegate-result" data-i18n="idx.staking.032">開発ネット用。実資産禁止。</div>
+<h5 class="dapp-subhead" data-i18n="dapp.staking.escrowTitle">エスクローロック（ブラウザ署名）</h5>
+<form class="control-stack" id="fyx-browser-escrow-form"><label for="fyx-browser-escrow-action" data-i18n="idx.staking.009">操作</label><select id="fyx-browser-escrow-action"><option data-i18n="idx.staking.010" value="stake">FYXをロック</option><option data-i18n="idx.staking.011" value="unstake">解除申請（12ブロック待機）</option><option data-i18n="idx.staking.012" value="withdraw_stake">解除済みFYXを引き出し</option><option data-i18n="idx.staking.036" value="distribute_staking_rewards">手数料報酬を分配</option></select><label for="fyx-browser-escrow-amount" data-i18n="idx.staking.037">FYX整数単位（ロック／解除申請の場合のみ）</label><input id="fyx-browser-escrow-amount" inputmode="numeric" max="1000000" min="1" step="1" type="number" value="100"/><button class="primary-action" type="submit" data-i18n="idx.staking.031">署名して実行</button></form>
+<div class="tool-result" id="fyx-browser-escrow-result" data-i18n="idx.staking.032">開発ネット用。実資産禁止。</div>
+</article>
+
+<article class="panel wallet-panel dapp-card">
+<h3 data-i18n="dapp.later.title">今後（現在は使えません）</h3>
+<p class="dapp-note" data-i18n="dapp.swap.note">スワップ：見積APIは公開されていますが、常駐チェーンにプールが存在せず、ブラウザからの実行も許可されていないため実行できません。対応は段階3の予定です。</p>
+<p class="dapp-note" data-i18n="dapp.bridge.note">ブリッジ：外部チェーンとのブリッジは未提供です。開発ネット内部のFYX⇔WFYX移動も、この画面からは実行できません。</p>
+</article>
+</div>
+</body>
+</html>

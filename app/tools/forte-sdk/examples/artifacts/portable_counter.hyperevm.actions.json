@@ -1,0 +1,238 @@
+{
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint32",
+          "name": "asset",
+          "type": "uint32"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint128",
+          "name": "cloid",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "actionHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ForteCancelSubmitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint32",
+          "name": "asset",
+          "type": "uint32"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint128",
+          "name": "cloid",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "actionHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ForteOrderSubmitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "a_value",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "a_halted",
+          "type": "bool"
+        }
+      ],
+      "name": "e_Changed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "f_current",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "a_by",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "a_guarded",
+          "type": "bool"
+        }
+      ],
+      "name": "f_increment",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "a_by",
+          "type": "uint64"
+        }
+      ],
+      "name": "f_safe_divide",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "a_value",
+          "type": "bool"
+        }
+      ],
+      "name": "f_set_paused",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "asset",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint128",
+          "name": "cloid",
+          "type": "uint128"
+        }
+      ],
+      "name": "hyper_cancel_by_cloid",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32",
+          "name": "asset",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bool",
+          "name": "isBuy",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint64",
+          "name": "price8",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "size8",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bool",
+          "name": "reduceOnly",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint8",
+          "name": "tif",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint128",
+          "name": "cloid",
+          "type": "uint128"
+        }
+      ],
+      "name": "hyper_limit_order",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a08060405234604057600080546001600160481b031916905533608052610889908161004682396080518181816101290152818161030701526104380152f35b600080fdfe6080604052600436101561001257600080fd5b6000803560e01c8063173fe666146103a15780632b4b10611461035b5780633651d134146102e65780637f7fed46146102b857806393a6840f146100df5763b63b0bff1461005f57600080fd5b346100dc5760203660031901126100dc576001600160401b03610080610665565b169081159081156100a1575b602082610097610866565b6040519015158152f35b6001600160401b03815416916100c857506020916001600160401b0391041615153861008c565b634e487b7160e01b81526012600452602490fd5b80fd5b50346100dc5760403660031901126100dc576100f961063e565b602435906001600160801b0382168092036102b4576103e7461480156102a9575b6101239061067b565b610157337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316146106c7565b81156102745760405163ffffffff6020820192169182815283604083015260408252610184606083610706565b6101bd602460405180936101ac6020830196630100000b60e01b88525180928585019061073d565b81010301601f198101835282610706565b7333333333333333333333333333333333333333333b15610265576040516317938e1360e01b815285908181806101f78660048301610760565b0381837333333333333333333333333333333333333333335af1801561026957610250575b50507f97eb68e8c36a98944f60f3f684bc6920280c299957da5417e1b8ba5d667a6e1f91602091519020604051908152a380f35b8161025a91610706565b61026557843861021c565b8480fd5b6040513d84823e3d90fd5b60405162461bcd60e51b815260206004820152600d60248201526c1a5b9d985b1a590818db1bda59609a1b6044820152606490fd5b50466103e61461011a565b8280fd5b50346100dc57806003193601126100dc576001600160401b0360209154166102de610866565b604051908152f35b50346100dc5760203660031901126100dc57600435801515809103610357577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036103575760ff60401b82549160401b169060ff60401b1916178155610354610866565b80f35b5080fd5b50346100dc5760403660031901126100dc57602061038861037a610665565b610382610656565b9061078c565b610390610866565b6001600160401b0360405191168152f35b50346100dc5760e03660031901126100dc576103bb61063e565b6103c3610656565b6044356001600160401b03811680910361063a57606435926001600160401b038416809403610265576084358015158091036106365760a4359060ff82168092036106325760c435956001600160801b03871680970361062e576103e746148015610623575b6104329061067b565b610466337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316146106c7565b8415158061061a575b8061060f575b80610604575b806105fb575b156105c6576040519463ffffffff60208701951696878652151560408701526060860152608085015260a084015260c08301528360e083015260e082526104ca61010083610706565b6104f2602460405180936101ac6020830196630100000160e01b88525180928585019061073d565b7333333333333333333333333333333333333333333b15610265576040516317938e1360e01b815285818061052a8560048301610760565b0381837333333333333333333333333333333333333333335af180156105bb57610582575b507f8420f836fc4e72f089745bd906dc2ed46fb2ac4ac4d3a51baf1ef2b316de601191602091519020604051908152a380f35b91856105b2602093977f8420f836fc4e72f089745bd906dc2ed46fb2ac4ac4d3a51baf1ef2b316de601195610706565b9591509161054f565b6040513d88823e3d90fd5b60405162461bcd60e51b815260206004820152600d60248201526c34b73b30b634b21037b93232b960991b6044820152606490fd5b50861515610481565b50600383111561047b565b506001831015610475565b5080151561046f565b50466103e614610429565b8780fd5b8680fd5b8580fd5b8380fd5b6004359063ffffffff8216820361065157565b600080fd5b60243590811515820361065157565b600435906001600160401b038216820361065157565b1561068257565b60405162461bcd60e51b815260206004820152601760248201527f487970657245564d20636861696e2072657175697265640000000000000000006044820152606490fd5b156106ce57565b60405162461bcd60e51b815260206004820152601060248201526f464f525445206f776e65722d6f6e6c7960801b6044820152606490fd5b90601f801991011681019081106001600160401b0382111761072757604052565b634e487b7160e01b600052604160045260246000fd5b60005b8381106107505750506000910152565b8181015183820152602001610740565b60409160208252610780815180928160208601526020868601910161073d565b601f01601f1916010190565b6000549160ff8360401c16159081610844575b5015610651576001600160401b03168015610837576001600160401b038216016001600160401b0381116108215760406001600160401b037fc3c0e65e0b243aaf1b8f7e32fc8a063c68714432ddad1aa32ffed91d889c116a921680936001600160401b031916178060005560ff825191858352831c1615156020820152a190565b634e487b7160e01b600052601160045260246000fd5b506001600160401b031690565b9050158015610854575b3861079f565b506001600160401b038116151561084e565b6103e86001600160401b0360005416116106515756fea164736f6c634300081c000a",
+  "chain_actions": true,
+  "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c",
+  "deployed_bytecode_template": "0x6080604052600436101561001257600080fd5b6000803560e01c8063173fe666146103a15780632b4b10611461035b5780633651d134146102e65780637f7fed46146102b857806393a6840f146100df5763b63b0bff1461005f57600080fd5b346100dc5760203660031901126100dc576001600160401b03610080610665565b169081159081156100a1575b602082610097610866565b6040519015158152f35b6001600160401b03815416916100c857506020916001600160401b0391041615153861008c565b634e487b7160e01b81526012600452602490fd5b80fd5b50346100dc5760403660031901126100dc576100f961063e565b602435906001600160801b0382168092036102b4576103e7461480156102a9575b6101239061067b565b610157337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316146106c7565b81156102745760405163ffffffff6020820192169182815283604083015260408252610184606083610706565b6101bd602460405180936101ac6020830196630100000b60e01b88525180928585019061073d565b81010301601f198101835282610706565b7333333333333333333333333333333333333333333b15610265576040516317938e1360e01b815285908181806101f78660048301610760565b0381837333333333333333333333333333333333333333335af1801561026957610250575b50507f97eb68e8c36a98944f60f3f684bc6920280c299957da5417e1b8ba5d667a6e1f91602091519020604051908152a380f35b8161025a91610706565b61026557843861021c565b8480fd5b6040513d84823e3d90fd5b60405162461bcd60e51b815260206004820152600d60248201526c1a5b9d985b1a590818db1bda59609a1b6044820152606490fd5b50466103e61461011a565b8280fd5b50346100dc57806003193601126100dc576001600160401b0360209154166102de610866565b604051908152f35b50346100dc5760203660031901126100dc57600435801515809103610357577f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031633036103575760ff60401b82549160401b169060ff60401b1916178155610354610866565b80f35b5080fd5b50346100dc5760403660031901126100dc57602061038861037a610665565b610382610656565b9061078c565b610390610866565b6001600160401b0360405191168152f35b50346100dc5760e03660031901126100dc576103bb61063e565b6103c3610656565b6044356001600160401b03811680910361063a57606435926001600160401b038416809403610265576084358015158091036106365760a4359060ff82168092036106325760c435956001600160801b03871680970361062e576103e746148015610623575b6104329061067b565b610466337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316146106c7565b8415158061061a575b8061060f575b80610604575b806105fb575b156105c6576040519463ffffffff60208701951696878652151560408701526060860152608085015260a084015260c08301528360e083015260e082526104ca61010083610706565b6104f2602460405180936101ac6020830196630100000160e01b88525180928585019061073d565b7333333333333333333333333333333333333333333b15610265576040516317938e1360e01b815285818061052a8560048301610760565b0381837333333333333333333333333333333333333333335af180156105bb57610582575b507f8420f836fc4e72f089745bd906dc2ed46fb2ac4ac4d3a51baf1ef2b316de601191602091519020604051908152a380f35b91856105b2602093977f8420f836fc4e72f089745bd906dc2ed46fb2ac4ac4d3a51baf1ef2b316de601195610706565b9591509161054f565b6040513d88823e3d90fd5b60405162461bcd60e51b815260206004820152600d60248201526c34b73b30b634b21037b93232b960991b6044820152606490fd5b50861515610481565b50600383111561047b565b506001831015610475565b5080151561046f565b50466103e614610429565b8780fd5b8680fd5b8580fd5b8380fd5b6004359063ffffffff8216820361065157565b600080fd5b60243590811515820361065157565b600435906001600160401b038216820361065157565b1561068257565b60405162461bcd60e51b815260206004820152601760248201527f487970657245564d20636861696e2072657175697265640000000000000000006044820152606490fd5b156106ce57565b60405162461bcd60e51b815260206004820152601060248201526f464f525445206f776e65722d6f6e6c7960801b6044820152606490fd5b90601f801991011681019081106001600160401b0382111761072757604052565b634e487b7160e01b600052604160045260246000fd5b60005b8381106107505750506000910152565b8181015183820152602001610740565b60409160208252610780815180928160208601526020868601910161073d565b601f01601f1916010190565b6000549160ff8360401c16159081610844575b5015610651576001600160401b03168015610837576001600160401b038216016001600160401b0381116108215760406001600160401b037fc3c0e65e0b243aaf1b8f7e32fc8a063c68714432ddad1aa32ffed91d889c116a921680936001600160401b031916178060005560ff825191858352831c1615156020820152a190565b634e487b7160e01b600052601160045260246000fd5b506001600160401b031690565b9050158015610854575b3861079f565b506001600160401b038116151561084e565b6103e86001600160401b0360005416116106515756fea164736f6c634300081c000a",
+  "events": {
+    "Changed": "e_Changed"
+  },
+  "evm_version": "paris",
+  "file": "ForteContract.sol",
+  "format": "forte-hyperevm-bytecode-v1",
+  "methods": {
+    "current": "f_current",
+    "increment": "f_increment",
+    "safe_divide": "f_safe_divide",
+    "set_paused": "f_set_paused"
+  },
+  "networks": {
+    "mainnet": {
+      "chain_id": 999,
+      "gas_token": "HYPE",
+      "rpc_url": "https://rpc.hyperliquid.xyz/evm"
+    },
+    "testnet": {
+      "chain_id": 998,
+      "gas_token": "HYPE",
+      "rpc_url": "https://rpc.hyperliquid-testnet.xyz/evm"
+    }
+  },
+  "source": "// Generated from FORTE IR v1. Requires solc 0.8.28.\npragma solidity 0.8.28;\ninterface IForteCoreWriter { function sendRawAction(bytes calldata data) external; }\ncontract ForteContract {\n    address private immutable forte_owner;\n    uint64 s_count = 0;\n    bool s_paused = false;\n    event e_Changed(uint64 a_value, bool a_halted);\n    constructor() {\n        forte_owner = msg.sender;\n        forte_invariants();\n    }\n    function forte_invariants() private view {\n        uint64 t_1 = s_count;\n        uint64 t_2 = 1000;\n        bool t_3 = t_1 <= t_2;\n        require(t_3);\n    }\n    function f_current() external view returns (uint64) {\n        uint64 forte_result = impl_current();\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_current() private view returns (uint64) {\n        uint64 t_4 = s_count;\n        return t_4;\n    }\n    function f_increment(uint64 a_by, bool a_guarded) external returns (uint64) {\n        uint64 forte_result = impl_increment(a_by, a_guarded);\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_increment(uint64 a_by, bool a_guarded) private returns (uint64) {\n        uint256 forte_events = 0;\n        bool t_5 = s_paused;\n        bool t_6 = !t_5;\n        bool t_7 = t_6;\n        if (t_7) {\n            bool t_8 = !a_guarded;\n            bool t_9 = t_8;\n            if (!t_9) {\n                uint64 t_10 = 0;\n                bool t_11 = a_by > t_10;\n                t_9 = t_11;\n            }\n            t_7 = t_9;\n        }\n        require(t_7);\n        uint64 t_12 = 0;\n        bool t_13 = a_by > t_12;\n        if (t_13) {\n            uint64 t_14 = s_count;\n            uint64 t_15 = t_14 + a_by;\n            s_count = t_15;\n            uint64 t_16 = s_count;\n            bool t_17 = s_paused;\n            require(forte_events < 16);\n            forte_events += 1;\n            emit e_Changed(t_16, t_17);\n            uint64 t_18 = s_count;\n            return t_18;\n        }\n        else {\n            uint64 t_19 = s_count;\n            return t_19;\n        }\n    }\n    function f_safe_divide(uint64 a_by) external view returns (bool) {\n        bool forte_result = impl_safe_divide(a_by);\n        forte_invariants();\n        return forte_result;\n    }\n    function impl_safe_divide(uint64 a_by) private view returns (bool) {\n        uint64 t_20 = 0;\n        bool t_21 = a_by == t_20;\n        bool t_22 = t_21;\n        if (!t_22) {\n            uint64 t_23 = s_count;\n            uint64 t_24 = t_23 / a_by;\n            uint64 t_25 = 0;\n            bool t_26 = t_24 > t_25;\n            t_22 = t_26;\n        }\n        return t_22;\n    }\n    function f_set_paused(bool a_value) external {\n        require(msg.sender == forte_owner);\n        impl_set_paused(a_value);\n        forte_invariants();\n    }\n    function impl_set_paused(bool a_value) private {\n        s_paused = a_value;\n    }\n    address private constant CORE_WRITER = 0x3333333333333333333333333333333333333333;\n\n    event ForteOrderSubmitted(uint32 indexed asset, uint128 indexed cloid, bytes32 actionHash);\n\n    event ForteCancelSubmitted(uint32 indexed asset, uint128 indexed cloid, bytes32 actionHash);\n\n    modifier forte_hyper_owner() {\n        require(block.chainid == 999 || block.chainid == 998, \"HyperEVM chain required\");\n        require(msg.sender == forte_owner, \"FORTE owner-only\");\n        _;\n    }\n\n    function hyper_limit_order(uint32 asset, bool isBuy, uint64 price8, uint64 size8,\n                               bool reduceOnly, uint8 tif, uint128 cloid)\n        external forte_hyper_owner\n    {\n        require(price8 != 0 && size8 != 0 && tif >= 1 && tif <= 3 && cloid != 0, \"invalid order\");\n        bytes memory action = abi.encodePacked(hex\"01000001\",\n            abi.encode(asset, isBuy, price8, size8, reduceOnly, tif, cloid));\n        IForteCoreWriter(CORE_WRITER).sendRawAction(action);\n        emit ForteOrderSubmitted(asset, cloid, keccak256(action));\n    }\n\n    function hyper_cancel_by_cloid(uint32 asset, uint128 cloid) external forte_hyper_owner {\n        require(cloid != 0, \"invalid cloid\");\n        bytes memory action = abi.encodePacked(hex\"0100000b\", abi.encode(asset, cloid));\n        IForteCoreWriter(CORE_WRITER).sendRawAction(action);\n        emit ForteCancelSubmitted(asset, cloid, keccak256(action));\n    }\n}\n",
+  "target": "hyperevm"
+}

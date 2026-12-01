@@ -1,0 +1,3982 @@
+{
+ "backend": "gguf",
+ "model": "merged/merged_q4_k_m.gguf",
+ "adapter": "",
+ "rag": true,
+ "rag_index": "eval/rag_chunks_unified.json",
+ "rag_method": "a",
+ "rag_ranking": "",
+ "peak_rss_mb": 2455.904256,
+ "partial": false,
+ "results": [
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv1",
+   "output": " 113.3\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答",
+   "prompt_tokens": 839,
+   "rag_hits": [
+    {
+     "coverage": 0.793,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 12.586,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.276,
+     "id": "STARK_POOL_V2_20261118.md#35",
+     "score": 4.253,
+     "source": "STARK_POOL_V2_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv2",
+   "output": " 置名が軽い場合の参照値。レイテンシ律速\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust",
+   "prompt_tokens": 909,
+   "rag_hits": [
+    {
+     "coverage": 0.72,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 9.572,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.52,
+     "id": "TX_SLIM_DESIGN_20261118.md#39",
+     "score": 3.893,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv3",
+   "output": " 30.8\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は 1.5",
+   "prompt_tokens": 744,
+   "rag_hits": [
+    {
+     "coverage": 0.75,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 12.221,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.208,
+     "id": "TX_SLIM_DESIGN_20261118.md#4",
+     "score": 5.789,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv4",
+   "output": " 10秒 TPS（中央値） | 60秒持続 TPS | 40 tx は 10秒 TPS（中央値）で 60秒持続 TPS（",
+   "prompt_tokens": 736,
+   "rag_hits": [
+    {
+     "coverage": 0.65,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 9.207,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "TX_SLIM_DESIGN_20261118.md#4",
+     "score": 5.789,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv5",
+   "output": " 113.3\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答",
+   "prompt_tokens": 1074,
+   "rag_hits": [
+    {
+     "coverage": 0.7,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 8.853,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.55,
+     "id": "PERFORMANCE_STATUS_20261128.md#24",
+     "score": 3.342,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv6",
+   "output": " 10秒 TPS（中央値） | 60秒持続 TPS | 並列実行は転送負荷では sequential に勝てない\n\n質問: 次の文",
+   "prompt_tokens": 714,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 5.839,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_READINESS_20261128.md#13",
+     "score": 2.625,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv7",
+   "output": " 122.5 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（40 tx）の実測は 1",
+   "prompt_tokens": 1010,
+   "rag_hits": [
+    {
+     "coverage": 0.773,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 9.296,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 5.303,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv8",
+   "output": " 126.5\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（v1）の実測は、10秒 T",
+   "prompt_tokens": 1076,
+   "rag_hits": [
+    {
+     "coverage": 0.739,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 8.085,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.696,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 5.423,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv9",
+   "output": " 40→70 tx で +8% のみ（上限に抵触）\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B",
+   "prompt_tokens": 915,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 6.282,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.444,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 4.161,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv10",
+   "output": " 113.3 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 845,
+   "rag_hits": [
+    {
+     "coverage": 0.8,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 12.655,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "TX_SLIM_DESIGN_20261118.md#54",
+     "score": 4.235,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv11",
+   "output": " 126.2 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 932,
+   "rag_hits": [
+    {
+     "coverage": 0.731,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 9.641,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.385,
+     "id": "PERFORMANCE_STATUS_20261128.md#28",
+     "score": 3.671,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv12",
+   "output": " 122.5 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（40 tx）の実測は、1",
+   "prompt_tokens": 1006,
+   "rag_hits": [
+    {
+     "coverage": 0.647,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 7.733,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.353,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 3.398,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv13",
+   "output": " 113.3 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（40 tx）の実測は 1",
+   "prompt_tokens": 916,
+   "rag_hits": [
+    {
+     "coverage": 0.611,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 6.521,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 2.703,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv14",
+   "output": " 138.5\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（1.5 B/tx）の実測は ",
+   "prompt_tokens": 783,
+   "rag_hits": [
+    {
+     "coverage": 0.778,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 15.046,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.407,
+     "id": "PERFORMANCE_STATUS_20261128.md#11",
+     "score": 6.117,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv15",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は 1.5B / 1.5B / ",
+   "prompt_tokens": 746,
+   "rag_hits": [
+    {
+     "coverage": 0.696,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 12.032,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.261,
+     "id": "TX_SLIM_DESIGN_20261118.md#4",
+     "score": 6.056,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv16",
+   "output": " 122.5 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 825,
+   "rag_hits": [
+    {
+     "coverage": 0.6,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 6.188,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "TX_SLIM_DESIGN_20261118.md#54",
+     "score": 3.437,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv17",
+   "output": " 103.3 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（v2）の実装は、以下の文",
+   "prompt_tokens": 822,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 4.976,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.375,
+     "id": "TX_SLIM_DESIGN_20261118.md#54",
+     "score": 2.81,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv18",
+   "output": " 40 tx は 1.5 GB/1.7 GB（1.7 GBは 1.7 GB で 1.7 GB が 1.7 GB で 1.7 GB",
+   "prompt_tokens": 756,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 3.174,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.182,
+     "id": "PERFORMANCE_STATUS_20261128.md#11",
+     "score": 1.902,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv19",
+   "output": " 138.5 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルRust（v2）の実装は、以下の",
+   "prompt_tokens": 657,
+   "rag_hits": [
+    {
+     "coverage": 0.533,
+     "id": "PERFORMANCE_STATUS_20261128.md#2",
+     "score": 4.664,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "PERFORMANCE_STATUS_20261128.md#19",
+     "score": 4.207,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv20",
+   "output": " 100 tx / 100 tx / 100 tx / 100 tx / 100 tx / 100 tx / 100 tx / 100 tx /",
+   "prompt_tokens": 709,
+   "rag_hits": [
+    {
+     "coverage": 0.333,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.599,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "TX_SLIM_DESIGN_20261118.md#51",
+     "score": 2.482,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv21",
+   "output": " 112 ms/ブロック\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は、",
+   "prompt_tokens": 630,
+   "rag_hits": [
+    {
+     "coverage": 0.696,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 4.336,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.565,
+     "id": "TX_SLIM_DESIGN_20261118.md#5",
+     "score": 4.315,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv22",
+   "output": " 2.54 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 635,
+   "rag_hits": [
+    {
+     "coverage": 0.76,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 6.752,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.68,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 5.65,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv23",
+   "output": " 78 ms/ブロック\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n",
+   "prompt_tokens": 561,
+   "rag_hits": [
+    {
+     "coverage": 0.682,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 4.258,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.545,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 4.103,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv24",
+   "output": " 1.35 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 470,
+   "rag_hits": [
+    {
+     "coverage": 0.75,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 6.674,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.208,
+     "id": "PERFORMANCE_STATUS_20261128.md#25",
+     "score": 4.954,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv25",
+   "output": " 35 ms\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実測は、1.5",
+   "prompt_tokens": 562,
+   "rag_hits": [
+    {
+     "coverage": 0.767,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 7.051,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.667,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 6.894,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv26",
+   "output": " 1.35 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 569,
+   "rag_hits": [
+    {
+     "coverage": 0.813,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 9.467,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.656,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 7.455,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv27",
+   "output": " 38.7 ms\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答",
+   "prompt_tokens": 361,
+   "rag_hits": [
+    {
+     "coverage": 0.696,
+     "id": "PERFORMANCE_STATUS_20261128.md#14",
+     "score": 5.712,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.565,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 5.317,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv28",
+   "output": " 1.35 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 568,
+   "rag_hits": [
+    {
+     "coverage": 0.76,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 7.527,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.56,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 5.878,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv29",
+   "output": " 7 ms/ブロック\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロント（1.5 B/tx）の実測は",
+   "prompt_tokens": 630,
+   "rag_hits": [
+    {
+     "coverage": 0.72,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 5.321,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.6,
+     "id": "TX_SLIM_DESIGN_20261118.md#5",
+     "score": 4.512,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv30",
+   "output": " 1.35 ms/tx\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 637,
+   "rag_hits": [
+    {
+     "coverage": 0.778,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 7.737,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.593,
+     "id": "TX_SLIM_DESIGN_20261118.md#5",
+     "score": 5.658,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv31",
+   "output": " 4 ms/ブロック\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実測は何ですか\n",
+   "prompt_tokens": 539,
+   "rag_hits": [
+    {
+     "coverage": 0.741,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 5.421,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.556,
+     "id": "TX_SLIM_DESIGN_20261118.md#29",
+     "score": 3.58,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv32",
+   "output": " 0.04 ms/件\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実測は",
+   "prompt_tokens": 470,
+   "rag_hits": [
+    {
+     "coverage": 0.793,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 7.837,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.172,
+     "id": "PERFORMANCE_STATUS_20261128.md#25",
+     "score": 4.954,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv33",
+   "output": " ≈56 ms / 259 ms 中（約22%）\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1",
+   "prompt_tokens": 669,
+   "rag_hits": [
+    {
+     "coverage": 0.647,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 4.9,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.412,
+     "id": "PERFORMANCE_STATUS_20261128.md#10",
+     "score": 3.278,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv34",
+   "output": " 1.3 約 0.48 ms/件 → 1.6 ms/件 → 2.1 ms/件 → 3.6 ms/件 → 5.6 ms/件 →",
+   "prompt_tokens": 759,
+   "rag_hits": [
+    {
+     "coverage": 0.824,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 9.216,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.412,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 5.643,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv35",
+   "output": " 約 6.5–6.9%（proposal 段階）。ただし、実測では 1.3 約 6.5%（実測）。\n\n質問: フルフ",
+   "prompt_tokens": 752,
+   "rag_hits": [
+    {
+     "coverage": 0.8,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 7.855,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.433,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 4.819,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv36",
+   "output": " ファイナリティが二層化する意味論変更。ロールバック機構が現行に存在せず新規構成が必要。オーナーの明示判断事項\n\n質問: �",
+   "prompt_tokens": 753,
+   "rag_hits": [
+    {
+     "coverage": 0.829,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 7.341,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "P2P_BASE_20261117.md#18",
+     "score": 3.654,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv37",
+   "output": " ファイナリティが二層化する意味論変更。ロールバック機構が現行に存在せず新規構成が必要。オーナーの明示判断事項\n\n質問: �",
+   "prompt_tokens": 746,
+   "rag_hits": [
+    {
+     "coverage": 0.806,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 5.98,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.452,
+     "id": "P2P_BASE_20261117.md#18",
+     "score": 3.654,
+     "source": "P2P_BASE_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv38",
+   "output": " 現在の状態管理は、実ストア化（copy-on-write）の前提下、状態の変更が完全に実現。状態の再構成は、状態の再構成",
+   "prompt_tokens": 668,
+   "rag_hits": [
+    {
+     "coverage": 0.818,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 8.392,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.242,
+     "id": "TX_SLIM_DESIGN_20261118.md#29",
+     "score": 2.621,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv39",
+   "output": " 現在の状態が完全に一致する（実測） → 現在の状態が一致する → 現在の状態が一致する → 現在の状態が一致",
+   "prompt_tokens": 661,
+   "rag_hits": [
+    {
+     "coverage": 0.793,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 7.031,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.276,
+     "id": "TX_SLIM_DESIGN_20261118.md#29",
+     "score": 2.621,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv40",
+   "output": " チェーン内実行 228 tx/s（単一プロセス参考値）×シャード数が原理上の上限。ただし現行シャーディングは全バリデータが全シャ",
+   "prompt_tokens": 850,
+   "rag_hits": [
+    {
+     "coverage": 0.786,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 11.346,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.536,
+     "id": "PERFORMANCE_STATUS_20261128.md#22",
+     "score": 5.764,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv41",
+   "output": " 3,000 TPS\n\n質問: フル フル フル フル フル フル フル フル フル フル フル フル",
+   "prompt_tokens": 998,
+   "rag_hits": [
+    {
+     "coverage": 0.848,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 8.744,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.485,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 3.616,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv42",
+   "output": " チェーン内実行 228 tx/s（単一プロセス参考値）×シャード数が原理上の上限。ただし現行シャーディングは全バリデータが全シャ",
+   "prompt_tokens": 716,
+   "rag_hits": [
+    {
+     "coverage": 0.793,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 7.015,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.379,
+     "id": "PERFORMANCE_STATUS_20261128.md#23",
+     "score": 3.421,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv43",
+   "output": " チェーン内実行 228 tx/s（単一プロセス参考値）×シャード数が原理上の上限。ただし現行シャーディングは全バリデータが全シャ",
+   "prompt_tokens": 859,
+   "rag_hits": [
+    {
+     "coverage": 0.778,
+     "id": "PERFORMANCE_STATUS_20261128.md#22",
+     "score": 9.671,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.593,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 7.939,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv44",
+   "output": " チェーンの状態が変更されるため、同期が中断する\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフリーフ",
+   "prompt_tokens": 498,
+   "rag_hits": [
+    {
+     "coverage": 0.833,
+     "id": "PERFORMANCE_STATUS_20261128.md#22",
+     "score": 12.309,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.194,
+     "id": "PERFORMANCE_STATUS_20261128.md#15",
+     "score": 4.54,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv45",
+   "output": " 1.5 CPU 環境（サンドボックス）＋並行ビルド下で採取された値であり、容量値として無効\n\n質問: 次の文の空欄に入る",
+   "prompt_tokens": 523,
+   "rag_hits": [
+    {
+     "coverage": 0.714,
+     "id": "PERFORMANCE_STATUS_20261128.md#7",
+     "score": 6.927,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.286,
+     "id": "TX_SLIM_DESIGN_20261118.md#52",
+     "score": 3.274,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv46",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は 1.5B / 3.5B / ",
+   "prompt_tokens": 931,
+   "rag_hits": [
+    {
+     "coverage": 0.792,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 9.578,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.375,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#0",
+     "score": 4.783,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv47",
+   "output": " 2.8 置名検証の STARK バッチ化は不可（調査済み NO-GO）\n\n質問: 次の文の空欄に入る数値や",
+   "prompt_tokens": 854,
+   "rag_hits": [
+    {
+     "coverage": 0.7,
+     "id": "PERFORMANCE_STATUS_20261128.md#17",
+     "score": 6.485,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.75,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 5.935,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv48",
+   "output": " フルオーナー判断（オーナー決定）とは、オーナーが実装の状態を判断する。実装の状態は「オーナーが実装中」であり",
+   "prompt_tokens": 788,
+   "rag_hits": [
+    {
+     "coverage": 0.722,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 5.102,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.556,
+     "id": "PERFORMANCE_STATUS_20261128.md#23",
+     "score": 3.967,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv49",
+   "output": " フルブロックサイズ（1.5 B/tx）は実測で棄却\n\n質問: フルブロックサイズの実測は何ですか\n回答: 2026-11-1",
+   "prompt_tokens": 957,
+   "rag_hits": [
+    {
+     "coverage": 0.773,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 5.989,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 2.326,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv50",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- schedule（並列実行）の実測は 0.90×（実測） → 0.85×",
+   "prompt_tokens": 290,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "PERFORMANCE_STATUS_20261128.md#27",
+     "score": 5.189,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.455,
+     "id": "PERFORMANCE_STATUS_20261128.md#16",
+     "score": 3.387,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv51",
+   "output": " 1.1 VPS は 1.1 VPS に 1.1 VPS が 1.1 VPS に 1.1 VPS が 1.1 VPS に",
+   "prompt_tokens": 535,
+   "rag_hits": [
+    {
+     "coverage": 0.524,
+     "id": "PERFORMANCE_STATUS_20261128.md#1",
+     "score": 11.055,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#0",
+     "score": 3.832,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv52",
+   "output": " 段階別コスト内訳（v1、40 tx、10秒窓、ms/ブロック）の実測は、以下の通りです。\n- v1: 112 ms/ブ",
+   "prompt_tokens": 649,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 10.369,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.37,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 5.48,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv53",
+   "output": " チェーン内 228 tx/s（4.39 ms/tx） → 4.39 ms/tx × 4.39 × 4.39 = 19.9 ms",
+   "prompt_tokens": 825,
+   "rag_hits": [
+    {
+     "coverage": 0.737,
+     "id": "PERFORMANCE_STATUS_20261128.md#6",
+     "score": 14.514,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.632,
+     "id": "PERFORMANCE_STATUS_20261128.md#21",
+     "score": 8.528,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv54",
+   "output": " 1.6 は 1.5 CPU で 1.5 TPS で 1.5 GB/日/ノード。1.6 は 1.6 CPU で 1.6",
+   "prompt_tokens": 634,
+   "rag_hits": [
+    {
+     "coverage": 0.6,
+     "id": "PERFORMANCE_STATUS_20261128.md#8",
+     "score": 10.066,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.2,
+     "id": "PERFORMANCE_STATUS_20261128.md#7",
+     "score": 2.232,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv55",
+   "output": " 1.5 vCPU → 4コア → 1.5 vCPU → 4コア → 1.5 vCPU → 4コア → 1.5 vCPU → 4コア →",
+   "prompt_tokens": 561,
+   "rag_hits": [
+    {
+     "coverage": 0.524,
+     "id": "PERFORMANCE_STATUS_20261128.md#10",
+     "score": 8.074,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.429,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#7",
+     "score": 2.769,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv56",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5B（1.5B）の実測は 1.5B × 1.5B × ",
+   "prompt_tokens": 394,
+   "rag_hits": [
+    {
+     "coverage": 0.545,
+     "id": "PERFORMANCE_STATUS_20261128.md#11",
+     "score": 10.316,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.318,
+     "id": "PERFORMANCE_STATUS_20261128.md#19",
+     "score": 6.172,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv57",
+   "output": " 3台の実行は「全ブロックを再実行」の状態を維持するため、実行の順序が変更される。実行順序が変更されるのは「全ブロック",
+   "prompt_tokens": 292,
+   "rag_hits": [
+    {
+     "coverage": 0.583,
+     "id": "PERFORMANCE_STATUS_20261128.md#12",
+     "score": 10.952,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.167,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.087,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv58",
+   "output": " 2.5 チェーン/状態成長に伴う減衰（実測）\n\n質問: チェーンの状態は何ですか\n回答: 2.5 チェーン/状態成長",
+   "prompt_tokens": 473,
+   "rag_hits": [
+    {
+     "coverage": 0.545,
+     "id": "PERFORMANCE_STATUS_20261128.md#14",
+     "score": 10.209,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.318,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 3.785,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv59",
+   "output": " フルホストの 1.5 B/tx は 1.5 B/tx で 1.5 B/tx が 1.5 B/tx で 1.5 B/",
+   "prompt_tokens": 338,
+   "rag_hits": [
+    {
+     "coverage": 0.333,
+     "id": "PERFORMANCE_STATUS_20261128.md#15",
+     "score": 4.632,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.267,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 1.924,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv60",
+   "output": " 2.7 フル実装（実測）の実装方法は、実装の順番と実装の状態が完全一致する。実装の順番は 1.4 フル",
+   "prompt_tokens": 490,
+   "rag_hits": [
+    {
+     "coverage": 0.375,
+     "id": "PERFORMANCE_STATUS_20261128.md#16",
+     "score": 6.14,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.313,
+     "id": "PERFORMANCE_STATUS_20261128.md#6",
+     "score": 2.084,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv61",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.3 署名検証の STARK バッチ化は不可（調査済み",
+   "prompt_tokens": 539,
+   "rag_hits": [
+    {
+     "coverage": 0.655,
+     "id": "PERFORMANCE_STATUS_20261128.md#17",
+     "score": 10.658,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.379,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 4.612,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv62",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 次の文の空欄に入る数値や値を答えてください:- 次の文の空欄",
+   "prompt_tokens": 447,
+   "rag_hits": [
+    {
+     "coverage": 0.655,
+     "id": "PERFORMANCE_STATUS_20261128.md#18",
+     "score": 12.278,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.172,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 2.86,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv63",
+   "output": " 約 1.5 B/tx（1.5 B/tx × 126 ） → 約 2.5 B/tx（1.5 B/tx × 1,00",
+   "prompt_tokens": 375,
+   "rag_hits": [
+    {
+     "coverage": 0.524,
+     "id": "PERFORMANCE_STATUS_20261128.md#19",
+     "score": 19.921,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.286,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 5.396,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv64",
+   "output": " 1.5 B/s（1.5 B/s） → 3.5 B/s（3.5 B/s） → 7 B/s（7 B/s） → 14 B/s（14 B/s",
+   "prompt_tokens": 362,
+   "rag_hits": [
+    {
+     "coverage": 0.267,
+     "id": "PERFORMANCE_STATUS_20261128.md#19",
+     "score": 6.205,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.267,
+     "id": "DEVELOPMENT_POLICY_20261128.md#5",
+     "score": 3.857,
+     "source": "DEVELOPMENT_POLICY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv65",
+   "output": " 以下の 4 つの方法が実施可能な。実施時は常駐ネット無干渉（別ポート帯・逐次実行）を従来どおり守る。\n\n質問: フル",
+   "prompt_tokens": 1048,
+   "rag_hits": [
+    {
+     "coverage": 0.577,
+     "id": "PERFORMANCE_STATUS_20261128.md#24",
+     "score": 5.469,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.192,
+     "id": "PERFORMANCE_STATUS_20261128.md#20",
+     "score": 2.046,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv66",
+   "output": " 0.48 ms/件\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 次の文の空欄に入る数値や値を",
+   "prompt_tokens": 594,
+   "rag_hits": [
+    {
+     "coverage": 0.75,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 25.599,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.303,
+     "id": "PERFORMANCE_STATUS_20261128.md#17",
+     "score": 9.599,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv67",
+   "output": " 6.5–6.9%（実測） → 段階別コスト内訳（v1、40 tx、10秒窓、ms/ブロック） → 1.3–",
+   "prompt_tokens": 715,
+   "rag_hits": [
+    {
+     "coverage": 0.789,
+     "id": "PERFORMANCE_STATUS_20261128.md#5",
+     "score": 31.538,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 14.14,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv68",
+   "output": " 1.4 シャーディング実行エンジンのベンチ（参考値であり BFT TPS ではない）\n\n質問: 次の文の空欄に入る数値や�",
+   "prompt_tokens": 562,
+   "rag_hits": [
+    {
+     "coverage": 0.701,
+     "id": "PERFORMANCE_STATUS_20261128.md#6",
+     "score": 16.201,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.403,
+     "id": "PERFORMANCE_STATUS_20261128.md#29",
+     "score": 15.833,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv69",
+   "output": " 1.5 CPU 環境（サンドボックス）の実測値は 1.5 CPU で 1.5 CPU が 1.5 CPU で 1.5 CPU ",
+   "prompt_tokens": 710,
+   "rag_hits": [
+    {
+     "coverage": 0.753,
+     "id": "PERFORMANCE_STATUS_20261128.md#7",
+     "score": 36.07,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.258,
+     "id": "PERFORMANCE_STATUS_20261128.md#10",
+     "score": 11.432,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv70",
+   "output": " 4.3 Storage\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 4.3 Storage: 4.3 Storage は 4.3 以下の",
+   "prompt_tokens": 644,
+   "rag_hits": [
+    {
+     "coverage": 0.444,
+     "id": "PERFORMANCE_STATUS_20261128.md#8",
+     "score": 13.906,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.306,
+     "id": "TX_SLIM_DESIGN_20261118.md#56",
+     "score": 7.769,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv71",
+   "output": " 81 件\n\n質問: 次の文の空欄に入る数値や値を答えてください:- チェーンの状態（1.7.7 世代）: �",
+   "prompt_tokens": 882,
+   "rag_hits": [
+    {
+     "coverage": 0.796,
+     "id": "PERFORMANCE_STATUS_20261128.md#13",
+     "score": 37.829,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.398,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 13.716,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv72",
+   "output": " 1.2 段階別コスト内訳（v1、40 tx、10秒窓、ms/ブロック）\n\n質問: 次の文の空欄に入る数値や",
+   "prompt_tokens": 704,
+   "rag_hits": [
+    {
+     "coverage": 0.815,
+     "id": "PERFORMANCE_STATUS_20261128.md#14",
+     "score": 46.644,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.389,
+     "id": "PERFORMANCE_STATUS_20261128.md#4",
+     "score": 14.797,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv73",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+   "prompt_tokens": 808,
+   "rag_hits": [
+    {
+     "coverage": 0.815,
+     "id": "PERFORMANCE_STATUS_20261128.md#18",
+     "score": 49.495,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.38,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 16.82,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv74",
+   "output": " 2026-11-28 は「実装は再開せず整理のみ」と再確認された。\n\n質問: 次の文の空欄に入る数値や値を答えて",
+   "prompt_tokens": 1189,
+   "rag_hits": [
+    {
+     "coverage": 0.835,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 36.265,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.298,
+     "id": "PERFORMANCE_STATUS_20261128.md#3",
+     "score": 15.722,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv75",
+   "output": " 1,000 TPS\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 805,
+   "rag_hits": [
+    {
+     "coverage": 0.556,
+     "id": "PERFORMANCE_STATUS_20261128.md#26",
+     "score": 8.598,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    },
+    {
+     "coverage": 0.133,
+     "id": "PERFORMANCE_STATUS_20261128.md#18",
+     "score": 5.164,
+     "source": "PERFORMANCE_STATUS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv76",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 471,
+   "rag_hits": [
+    {
+     "coverage": 0.731,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 5.463,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.654,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#7",
+     "score": 5.124,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv77",
+   "output": " 0.0.0.0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 451,
+   "rag_hits": [
+    {
+     "coverage": 0.263,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.559,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.632,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 4.323,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv78",
+   "output": " 10000000000000000000000000000000000000000000000",
+   "prompt_tokens": 822,
+   "rag_hits": [
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.492,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.175,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv79",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 868,
+   "rag_hits": [
+    {
+     "coverage": 0.467,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.105,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.673,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv80",
+   "output": " 0.000000000000000000000000000000000000000000000",
+   "prompt_tokens": 566,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.248,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.103,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv81",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 471,
+   "rag_hits": [
+    {
+     "coverage": 0.654,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#7",
+     "score": 5.124,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    },
+    {
+     "coverage": 0.692,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 4.918,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv82",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 451,
+   "rag_hits": [
+    {
+     "coverage": 0.263,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.559,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.579,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 3.778,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv83",
+   "output": " 10000000000000000000000000000000000000000000000",
+   "prompt_tokens": 822,
+   "rag_hits": [
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.492,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.175,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv84",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 868,
+   "rag_hits": [
+    {
+     "coverage": 0.467,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.105,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.773,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv85",
+   "output": " 0.5\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: ",
+   "prompt_tokens": 566,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.348,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.21,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv86",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 471,
+   "rag_hits": [
+    {
+     "coverage": 0.654,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#7",
+     "score": 5.124,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    },
+    {
+     "coverage": 0.692,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 4.918,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv87",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 451,
+   "rag_hits": [
+    {
+     "coverage": 0.263,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.559,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.579,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 3.778,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv88",
+   "output": " 10000000000000000000000000000000000000000000000",
+   "prompt_tokens": 822,
+   "rag_hits": [
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.492,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.175,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv89",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 868,
+   "rag_hits": [
+    {
+     "coverage": 0.467,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.105,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.708,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv90",
+   "output": " 0.5\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5B）の実装は、以下の文の空",
+   "prompt_tokens": 566,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.283,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.14,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv91",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 471,
+   "rag_hits": [
+    {
+     "coverage": 0.654,
+     "id": "CONTINUAL_LEARNING_DESIGN.md#7",
+     "score": 5.124,
+     "source": "CONTINUAL_LEARNING_DESIGN.md"
+    },
+    {
+     "coverage": 0.692,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 4.918,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv92",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 451,
+   "rag_hits": [
+    {
+     "coverage": 0.263,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#6",
+     "score": 4.559,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.579,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 3.778,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv93",
+   "output": " 10000000000000000000000000000000000000000000000",
+   "prompt_tokens": 822,
+   "rag_hits": [
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.492,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.175,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv94",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 868,
+   "rag_hits": [
+    {
+     "coverage": 0.467,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 3.105,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.686,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv95",
+   "output": " 0.000000000000000000000000000000000000000000000",
+   "prompt_tokens": 566,
+   "rag_hits": [
+    {
+     "coverage": 0.286,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.602,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#4",
+     "score": 2.261,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv96",
+   "output": " 10000000000000000000000000000000000000000000000",
+   "prompt_tokens": 823,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.492,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.455,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 2.866,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv97",
+   "output": " 100% 重み\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか",
+   "prompt_tokens": 950,
+   "rag_hits": [
+    {
+     "coverage": 0.417,
+     "id": "MULTIHOST_READINESS_20261128.md#1",
+     "score": 2.795,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.417,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 1.799,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv98",
+   "output": " 1.3 現在の実効重みは 3 重み + 3 重み + 3 重み + 3 重み + 3 重み + 3 ",
+   "prompt_tokens": 703,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 1.701,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.182,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#10",
+     "score": 1.611,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv99",
+   "output": " 3\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1台停止の状態では、以下の文の空欄に入る値を答えてください:-",
+   "prompt_tokens": 714,
+   "rag_hits": [
+    {
+     "coverage": 0.462,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 3.835,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.308,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.14,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv100",
+   "output": " 約 1.5-2.5 世代（3世代）の実装は 1.5-2.5世代の 3 世代の重みが 1.5-2.5世代",
+   "prompt_tokens": 719,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 7.882,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.471,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.523,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv101",
+   "output": " 3台の重みが 300% 以上、2台の重みが 200% 以上、1台の重みが 100% 以上\n\n質問: �",
+   "prompt_tokens": 711,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 2.75,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.14,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv102",
+   "output": " 3台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1台の実測は 1.5 GB/ホスト（1.5 GB/",
+   "prompt_tokens": 714,
+   "rag_hits": [
+    {
+     "coverage": 0.462,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 3.567,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.308,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.201,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv103",
+   "output": " 約 1.5 GB（1台 1.5 GB / 2台 3 GB / 3台 4 GB）\n\n質問: フルフロント（Fork 1.3）",
+   "prompt_tokens": 719,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 7.614,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.471,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.584,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv104",
+   "output": " 3台の重みが 300% 以上、2台の重みが 200% 以上、1台の重みが 100% 以上\n\n質問: フ",
+   "prompt_tokens": 711,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 2.482,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.201,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv105",
+   "output": " 400\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の重みは 1.5B",
+   "prompt_tokens": 707,
+   "rag_hits": [
+    {
+     "coverage": 0.455,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.181,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#7",
+     "score": 1.939,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv106",
+   "output": " 267\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.3 現在の実効クォーラムの実測",
+   "prompt_tokens": 723,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 5.564,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.222,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 4.184,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv107",
+   "output": " 3S が 1台で、2台の 3S が 2台で、3台の 3S が 3台で、4台の 3S が 4台で",
+   "prompt_tokens": 720,
+   "rag_hits": [
+    {
+     "coverage": 0.615,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.875,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.231,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 2.38,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv108",
+   "output": " 2台停止時（残 2S） → 約 1.5B（1.5B / 1.2B / 1.0B / 0.8B / 0.6",
+   "prompt_tokens": 1033,
+   "rag_hits": [
+    {
+     "coverage": 0.615,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.935,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.231,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#5",
+     "score": 2.345,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv109",
+   "output": " 4,000\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の重みは 1.",
+   "prompt_tokens": 709,
+   "rag_hits": [
+    {
+     "coverage": 0.4,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 2.629,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.2,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#7",
+     "score": 1.712,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv110",
+   "output": " 2,667\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.3 現在）の実装は",
+   "prompt_tokens": 725,
+   "rag_hits": [
+    {
+     "coverage": 0.647,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 5.011,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.235,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 4.184,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv111",
+   "output": " 3S が 3台の 1台を完全に停止する。残り 2台は 3S が 3台の 1台を完全に停止する。残り 2台は",
+   "prompt_tokens": 722,
+   "rag_hits": [
+    {
+     "coverage": 0.583,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.322,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 2.38,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv112",
+   "output": " 2台停止時（残 2S） → 約 1.5B（1.5B / 1.2B / 1.0B / 0.8B / 0.6",
+   "prompt_tokens": 1035,
+   "rag_hits": [
+    {
+     "coverage": 0.583,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 4.383,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#5",
+     "score": 2.345,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv113",
+   "output": " 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+   "prompt_tokens": 900,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 2.277,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "MULTIHOST_READINESS_20261128.md#17",
+     "score": 1.385,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv114",
+   "output": " CN = FORTRESS devnet CA（自己署名、EC P-256）\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装は、以下の順",
+   "prompt_tokens": 542,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 3.01,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "DANDELION_20261117.md#1",
+     "score": 2.335,
+     "source": "DANDELION_20261117.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv115",
+   "output": " 2036-11-25\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実",
+   "prompt_tokens": 628,
+   "rag_hits": [
+    {
+     "coverage": 0.462,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 2.859,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.308,
+     "id": "MULTIHOST_READINESS_20261128.md#15",
+     "score": 2.331,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv116",
+   "output": " 2036-11-25 まで、証明書が存在する\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.",
+   "prompt_tokens": 900,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 2.263,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "MULTIHOST_READINESS_20261128.md#17",
+     "score": 1.385,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv117",
+   "output": " 0.0.0.0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実測は何",
+   "prompt_tokens": 905,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.279,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#17",
+     "score": 2.628,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv118",
+   "output": " node0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）: 1.5 B/s × 1",
+   "prompt_tokens": 584,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 6.013,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.619,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 3.868,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv119",
+   "output": " 2036-11-25\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5B）の実",
+   "prompt_tokens": 907,
+   "rag_hits": [
+    {
+     "coverage": 0.611,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.862,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#17",
+     "score": 2.842,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv120",
+   "output": " FORTRESS devnet CA（自己署名、EC P-256）\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP",
+   "prompt_tokens": 904,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.127,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.529,
+     "id": "MULTIHOST_READINESS_20261128.md#17",
+     "score": 2.694,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv121",
+   "output": " チェーン証\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答",
+   "prompt_tokens": 518,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.653,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.806,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv122",
+   "output": " node1\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は、学習/推論/",
+   "prompt_tokens": 584,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 6.387,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.619,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 3.868,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv123",
+   "output": " node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem → node1.pem →",
+   "prompt_tokens": 517,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.501,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.235,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.806,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv124",
+   "output": " チェーン証\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実測は何ですか\n",
+   "prompt_tokens": 518,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.537,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.736,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv125",
+   "output": " node2\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は、学習/推論/",
+   "prompt_tokens": 584,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 6.27,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.619,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 3.868,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv126",
+   "output": " node2\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 517,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.384,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.235,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 2.736,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv127",
+   "output": " チェーン証\n\n質問: フルフローの実装は何ですか\n回答: 次の文の空欄に入る数値や値を答えてください:- フルフロー",
+   "prompt_tokens": 518,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.443,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.25,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 3.729,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv128",
+   "output": " node3\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 584,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 6.177,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.619,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 3.868,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv129",
+   "output": " node3\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1.",
+   "prompt_tokens": 517,
+   "rag_hits": [
+    {
+     "coverage": 0.588,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.291,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.235,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#9",
+     "score": 3.729,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv130",
+   "output": " チェーン用\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フル フル フル フル フル フル �",
+   "prompt_tokens": 583,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 4.373,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.357,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 2.051,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv131",
+   "output": " node0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5B）の実装は、実装の実装（",
+   "prompt_tokens": 582,
+   "rag_hits": [
+    {
+     "coverage": 0.632,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 5.107,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.579,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 3.623,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv132",
+   "output": " 127.0.0.1\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5 B/s）の実",
+   "prompt_tokens": 614,
+   "rag_hits": [
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 4.221,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.533,
+     "id": "TX_SLIM_DESIGN_20261118.md#12",
+     "score": 2.368,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv133",
+   "output": " チェーン用\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロント（1.5B）の実測は 1.",
+   "prompt_tokens": 583,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "MULTIHOST_READINESS_20261128.md#10",
+     "score": 4.359,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.357,
+     "id": "TX_SLIM_DESIGN_20261118.md#3",
+     "score": 2.051,
+     "source": "TX_SLIM_DESIGN_20261118.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv134",
+   "output": " `~/fortyx-backups/pre-ecdsa-regenesis-20261128-201756/`（419MB、権限 0700）\n\n質問",
+   "prompt_tokens": 694,
+   "rag_hits": [
+    {
+     "coverage": 0.75,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 12.664,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.292,
+     "id": "CHAIN_LINEAGE.md#12",
+     "score": 4.907,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv135",
+   "output": " フルバック（419MB） → フルバック（3.1GB） → フルバック（251MB） → フルバック（1.4GB） → フルバック",
+   "prompt_tokens": 951,
+   "rag_hits": [
+    {
+     "coverage": 0.76,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 12.013,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.48,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 4.999,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv136",
+   "output": " `~/fortyx-backups/pre-evm-regenesis-20261118-194224/`（251MB）\n\n質問: フルバックアップ（Stage 4",
+   "prompt_tokens": 695,
+   "rag_hits": [
+    {
+     "coverage": 0.727,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 11.508,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.409,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 4.342,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv137",
+   "output": " 3.1GB、権限 0700\n\n質問: フルバックアップ（Stage 4 再ジェネシス前）の状態は何ですか\n回答: 3.1GB",
+   "prompt_tokens": 697,
+   "rag_hits": [
+    {
+     "coverage": 0.739,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 11.625,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.391,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 4.342,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv138",
+   "output": " 1.4GB\n\n質問: フルバックの実装（VPS）の実装は何ですか\n回答: 3.1GB\n\n質問: フルバックの実装（VPS）",
+   "prompt_tokens": 982,
+   "rag_hits": [
+    {
+     "coverage": 0.524,
+     "id": "CHAIN_LINEAGE.md#4",
+     "score": 4.378,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.714,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 4.194,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv139",
+   "output": " `~/.pm2/d`（実装側） → `~/.pm2/`（実装側） → `~/.pm2/`（実装側） → `~/.pm2/`（実",
+   "prompt_tokens": 896,
+   "rag_hits": [
+    {
+     "coverage": 0.731,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 11.536,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.692,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 8.064,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv140",
+   "output": " 20261128-201756 世代の実装（vps_rollback_ecdsa.sh） → 20261128-194202 ",
+   "prompt_tokens": 898,
+   "rag_hits": [
+    {
+     "coverage": 0.704,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 11.536,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.741,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 8.897,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv141",
+   "output": " `~/fortyx/app/scripts/vps_rollback_stage4.sh`（`TS=20261128-194202` で実行）\n\n質問: フルエアの",
+   "prompt_tokens": 900,
+   "rag_hits": [
+    {
+     "coverage": 0.696,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 9.898,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.652,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 6.529,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv142",
+   "output": " 20261128-194202 世代の状態\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装は、",
+   "prompt_tokens": 902,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 9.898,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.708,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 7.362,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv143",
+   "output": " `~/fortyx/bin/*.stage4.bak` / `*.v181.bak`（fortress-node / evm-rpc / core-cli）\n\n質問: フルフローの実装は何ですか\n",
+   "prompt_tokens": 884,
+   "rag_hits": [
+    {
+     "coverage": 0.429,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 2.651,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.429,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 2.484,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv144",
+   "output": " 20261128-201756 世代 → 旧チェーン → 旧証明書 → 旧 node → 旧 node0 → 旧 node1 → 旧 node",
+   "prompt_tokens": 886,
+   "rag_hits": [
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#23",
+     "score": 3.009,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.4,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 2.651,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv145",
+   "output": " `~/fortyx/staging-ecdsa/`（`vps_rollback_ecdsa.sh`、`gen`、`verify`、`bin`）\n\n質問: フルバックの実装は何ですか\n回答",
+   "prompt_tokens": 930,
+   "rag_hits": [
+    {
+     "coverage": 0.636,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 5.706,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 3.556,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv146",
+   "output": " 2026-11-28 201756 世代（419MB） → 2026-11-28 194202 世代（",
+   "prompt_tokens": 932,
+   "rag_hits": [
+    {
+     "coverage": 0.609,
+     "id": "MULTIHOST_READINESS_20261128.md#20",
+     "score": 5.706,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.304,
+     "id": "MULTIHOST_READINESS_20261128.md#19",
+     "score": 3.673,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv147",
+   "output": " ノード 4 台 → dashboard / explorer / evm-rpc → public-proxy / tunnel / tsproxy → evm-rpc → evm-rpc → evm-rpc → evm-rpc → evm-r",
+   "prompt_tokens": 389,
+   "rag_hits": [
+    {
+     "coverage": 0.364,
+     "id": "MULTIHOST_READINESS_20261128.md#24",
+     "score": 3.051,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.182,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#12",
+     "score": 2.101,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv148",
+   "output": " 1.5B（1.5B / 1.5B / 1.5B）の実装（2026-11-28 20:44）。\n\n質問:",
+   "prompt_tokens": 282,
+   "rag_hits": [
+    {
+     "coverage": 0.333,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 1.499,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.167,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 1.29,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv149",
+   "output": " 45MB\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: ",
+   "prompt_tokens": 284,
+   "rag_hits": [
+    {
+     "coverage": 0.308,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 1.499,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.154,
+     "id": "FYX_SERVICES_V130.md#0",
+     "score": 1.29,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv150",
+   "output": " フルバック（45GB） → フルバック（45GB） → フルバック（45GB） → フルバック（45GB） → フルバック（45GB",
+   "prompt_tokens": 686,
+   "rag_hits": [
+    {
+     "coverage": 0.385,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 2.005,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.231,
+     "id": "FORTYX_AI_FEASIBILITY_20261128.md#3",
+     "score": 0.957,
+     "source": "FORTYX_AI_FEASIBILITY_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv151",
+   "output": " 146GB / 45GB\n\n質問: フルバックの実装は何ですか\n回答: フルバックの実装は、以下の文の空欄に入る数値や値を",
+   "prompt_tokens": 289,
+   "rag_hits": [
+    {
+     "coverage": 0.357,
+     "id": "MULTIHOST_READINESS_20261128.md#21",
+     "score": 2.005,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.143,
+     "id": "FORTE_LANGUAGE.md#0",
+     "score": 1.132,
+     "source": "FORTE_LANGUAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv152",
+   "output": " 1台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1",
+   "prompt_tokens": 821,
+   "rag_hits": [
+    {
+     "coverage": 0.409,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 5.529,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.682,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 5.194,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv153",
+   "output": " 約 3 台の継続\n\n質問: チェーンの実装（Hugging Face）の実装は何ですか\n回答: 次の文の空欄に入る数値や",
+   "prompt_tokens": 821,
+   "rag_hits": [
+    {
+     "coverage": 0.72,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 7.162,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.32,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 5.1,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv154",
+   "output": " 3台のプロバイダー全損（3台）は、現行 VPS 1台 + 3台 + さくら 1台 = 5台。現行 VPS 1台 + ",
+   "prompt_tokens": 759,
+   "rag_hits": [
+    {
+     "coverage": 0.421,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 5.1,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.474,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#8",
+     "score": 4.783,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv155",
+   "output": " 1台\n\n質問: フルフローの実装は何ですか\n回答: フルフローの実装は、以下の通りです\n- フルフローの実装は、以下の通りです",
+   "prompt_tokens": 1046,
+   "rag_hits": [
+    {
+     "coverage": 0.563,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 4.307,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.438,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 2.773,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv156",
+   "output": " 約 3 台の停止\n\n質問: フル フル フル フル フル フル フル フル フル フル フル フ",
+   "prompt_tokens": 1046,
+   "rag_hits": [
+    {
+     "coverage": 0.632,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 6.274,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.316,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 2.665,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv157",
+   "output": " さくらの全損は 1 台だけで、計画 v2 §6.4 の「残 3 台 = クォーラム」の現実性を重視する。\n\n質",
+   "prompt_tokens": 1044,
+   "rag_hits": [
+    {
+     "coverage": 0.462,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 3.517,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.385,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 2.213,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv158",
+   "output": " 2台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: 1",
+   "prompt_tokens": 815,
+   "rag_hits": [
+    {
+     "coverage": 0.611,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 4.969,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 3.386,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv159",
+   "output": " 3 台の 1 台が完全停止 → 2 台が継続 → 1 台が完全停止 → 0 台が継続 → 0 台が完全停止 → ",
+   "prompt_tokens": 681,
+   "rag_hits": [
+    {
+     "coverage": 0.667,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 6.936,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.429,
+     "id": "MULTIHOST_READINESS_20261128.md#29",
+     "score": 3.468,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv160",
+   "output": " 2台の全断が 3台の全断を完全に代替する\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフリー�",
+   "prompt_tokens": 813,
+   "rag_hits": [
+    {
+     "coverage": 0.533,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 4.179,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.333,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 2.957,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv161",
+   "output": " 3台\n\n質問: チェーンの実装（V1.1.1）の実装手順は何ですか\n回答: 1.1.1 フルバッチ（1.1.",
+   "prompt_tokens": 1055,
+   "rag_hits": [
+    {
+     "coverage": 0.684,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 7.193,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.421,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 2.122,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv162",
+   "output": " 3 台の同時停止\n\n質問: チェーンの実装（V1.5.1）の実装は何ですか\n回答: 1.5.1（v1.5.1）",
+   "prompt_tokens": 825,
+   "rag_hits": [
+    {
+     "coverage": 0.727,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 9.161,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.182,
+     "id": "CHAIN_LINEAGE.md#3",
+     "score": 2.535,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv163",
+   "output": " さくら分を大阪/石狩に置く等、契約時に拠点を分散させることで緩和できる\n\n質問: チェーンの状態は何ですか\n回答: 1.",
+   "prompt_tokens": 1053,
+   "rag_hits": [
+    {
+     "coverage": 0.625,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 6.403,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.375,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 1.563,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv164",
+   "output": " 3台\n\n質問: チェーンの状態は何ですか\n回答: 1台\n\n質問: チェーンの状態は何ですか\n回答: 1台\n\n質問: チェ",
+   "prompt_tokens": 841,
+   "rag_hits": [
+    {
+     "coverage": 0.739,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 5.271,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.261,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#24",
+     "score": 4.128,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv165",
+   "output": " 1 対 3 の分断なら 3 台側は継続。Tailscale のコントロールプレーン障害時に既存セッションがどう振る舞うかは一般論の",
+   "prompt_tokens": 844,
+   "rag_hits": [
+    {
+     "coverage": 0.769,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 7.238,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.385,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 4.811,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv166",
+   "output": " 1 対 3 の分断なら 3 台側は継続。Tailscale のコントロールプレーン障害時に既存セッションがどう振る舞うかは一般論の",
+   "prompt_tokens": 839,
+   "rag_hits": [
+    {
+     "coverage": 0.7,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 4.481,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.3,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#24",
+     "score": 4.128,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv167",
+   "output": " 1台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフリーフルフリーフルフリーフルフリー�",
+   "prompt_tokens": 330,
+   "rag_hits": [
+    {
+     "coverage": 0.7,
+     "id": "MULTIHOST_READINESS_20261128.md#29",
+     "score": 16.556,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.133,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#3",
+     "score": 2.293,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv168",
+   "output": " チェーン停止\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答:",
+   "prompt_tokens": 697,
+   "rag_hits": [
+    {
+     "coverage": 0.697,
+     "id": "MULTIHOST_READINESS_20261128.md#29",
+     "score": 17.143,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.273,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 3.884,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv169",
+   "output": " 1台の停止 = チェーン停止\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実",
+   "prompt_tokens": 328,
+   "rag_hits": [
+    {
+     "coverage": 0.741,
+     "id": "MULTIHOST_READINESS_20261128.md#29",
+     "score": 16.01,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.148,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#3",
+     "score": 2.293,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv170",
+   "output": " 重み付きモードの状態が完全に一致する（現実の状態）。\n\n質問: チェーンの状態（実測）とは何ですか\n回答: 1.4 �",
+   "prompt_tokens": 806,
+   "rag_hits": [
+    {
+     "coverage": 0.76,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 8.011,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.24,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 2.946,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv171",
+   "output": " フルバックバックアップ、旧チェーン、鍵のすべてが同一ホスト上にあり、ホスト喪失 = 資産喪失になる。\n\n質問: フルバックバックアップの実装",
+   "prompt_tokens": 654,
+   "rag_hits": [
+    {
+     "coverage": 0.765,
+     "id": "MULTIHOST_READINESS_20261128.md#25",
+     "score": 5.349,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.235,
+     "id": "MULTIHOST_READINESS_20261128.md#22",
+     "score": 1.967,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv172",
+   "output": " 約 1.5 〜 2.5 〜 3.5 〜 4.5 〜 6.5 〜 10 〜 15 〜 25 〜",
+   "prompt_tokens": 725,
+   "rag_hits": [
+    {
+     "coverage": 0.593,
+     "id": "MULTIHOST_READINESS_20261128.md#6",
+     "score": 11.619,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.222,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 3.515,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv173",
+   "output": " 重み付きモードの状態が「全員の重みが 0 で、等重みフォールバックが効いている」状態である。\n\n質問: フルフローの実装",
+   "prompt_tokens": 825,
+   "rag_hits": [
+    {
+     "coverage": 0.615,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 7.102,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.154,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#4",
+     "score": 3.378,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv174",
+   "output": " 2026-11-28 に `~/fortyx/home/tls/` を `openssl x509` で実測。`generate_transport` の仕様は `rust/fortress",
+   "prompt_tokens": 574,
+   "rag_hits": [
+    {
+     "coverage": 0.706,
+     "id": "MULTIHOST_READINESS_20261128.md#9",
+     "score": 27.022,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.529,
+     "id": "MULTIHOST_READINESS_20261128.md#31",
+     "score": 7.546,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv175",
+   "output": " 2.3 版本では、`generate_transport` が `generate_transport` と `generate_transport` が一致する。\n\n質問: 次の文の空欄に入る数値や値",
+   "prompt_tokens": 582,
+   "rag_hits": [
+    {
+     "coverage": 0.815,
+     "id": "MULTIHOST_READINESS_20261128.md#13",
+     "score": 29.977,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.704,
+     "id": "MULTIHOST_READINESS_20261128.md#31",
+     "score": 13.429,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv176",
+   "output": " 3.2 ケース別復旧手順\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の",
+   "prompt_tokens": 693,
+   "rag_hits": [
+    {
+     "coverage": 0.389,
+     "id": "MULTIHOST_READINESS_20261128.md#22",
+     "score": 4.545,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.278,
+     "id": "CHAIN_LINEAGE.md#0",
+     "score": 1.875,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv177",
+   "output": " 3 台（ConoHa 4GB ×2 + さくら 4GB ×1）の台数配分は現行 VPS 1 台 / ConoHa 2 台 / ",
+   "prompt_tokens": 386,
+   "rag_hits": [
+    {
+     "coverage": 0.6,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 10.865,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.28,
+     "id": "MULTIHOST_READINESS_20261128.md#16",
+     "score": 4.535,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv178",
+   "output": " 3世代の voting_mode は `voting_mode: \"voting\"`, 2世代は `voting_mode: \"voting\"`, 1世代は `voting_mode: \"voting\"`。\n\n質問",
+   "prompt_tokens": 638,
+   "rag_hits": [
+    {
+     "coverage": 0.5,
+     "id": "CHAIN_LINEAGE.md#2",
+     "score": 9.961,
+     "source": "CHAIN_LINEAGE.md"
+    },
+    {
+     "coverage": 0.457,
+     "id": "CHAIN_LINEAGE.md#9",
+     "score": 8.852,
+     "source": "CHAIN_LINEAGE.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv179",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.2.1.1（2026-11-28）の実",
+   "prompt_tokens": 519,
+   "rag_hits": [
+    {
+     "coverage": 0.6,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 10.692,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.52,
+     "id": "FYX_SERVICES_V130.md#6",
+     "score": 6.614,
+     "source": "FYX_SERVICES_V130.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv180",
+   "output": " 0\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.2.1.1.1.1.1.1.1.1.1",
+   "prompt_tokens": 766,
+   "rag_hits": [
+    {
+     "coverage": 0.722,
+     "id": "MULTIHOST_READINESS_20261128.md#3",
+     "score": 19.376,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.139,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 6.39,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv181",
+   "output": " 重み付きモード\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.4 計画 v2 の「投票力均等が前提",
+   "prompt_tokens": 884,
+   "rag_hits": [
+    {
+     "coverage": 0.765,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 21.442,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.284,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#4",
+     "score": 10.501,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv182",
+   "output": " 100 FYX\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フル フル フル フル フル フル",
+   "prompt_tokens": 1028,
+   "rag_hits": [
+    {
+     "coverage": 0.723,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 24.435,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.338,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 7.553,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv183",
+   "output": " 3台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.4 計画 v2 の「投票力均等が前提」ゲート",
+   "prompt_tokens": 1106,
+   "rag_hits": [
+    {
+     "coverage": 0.835,
+     "id": "MULTIHOST_READINESS_20261128.md#8",
+     "score": 47.777,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.394,
+     "id": "MULTIHOST_READINESS_20261128.md#7",
+     "score": 13.486,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv184",
+   "output": " 1 つ\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測は何ですか\n回答: ",
+   "prompt_tokens": 838,
+   "rag_hits": [
+    {
+     "coverage": 0.802,
+     "id": "MULTIHOST_READINESS_20261128.md#14",
+     "score": 34.095,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.307,
+     "id": "MULTIHOST_READINESS_20261128.md#12",
+     "score": 14.789,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv185",
+   "output": " 1 台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフローの実装（実装例: 1.5B）の",
+   "prompt_tokens": 803,
+   "rag_hits": [
+    {
+     "coverage": 0.779,
+     "id": "MULTIHOST_READINESS_20261128.md#14",
+     "score": 25.615,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.302,
+     "id": "MULTIHOST_READINESS_20261128.md#12",
+     "score": 11.207,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv186",
+   "output": " 1 回だけ\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フルフロー（1.5B）の実装は、以下の文の",
+   "prompt_tokens": 399,
+   "rag_hits": [
+    {
+     "coverage": 0.355,
+     "id": "MULTIHOST_READINESS_20261128.md#16",
+     "score": 12.162,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.226,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 4.071,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv187",
+   "output": " 3台の height / state root 一致\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1.5B（FP16ベース）の実測",
+   "prompt_tokens": 932,
+   "rag_hits": [
+    {
+     "coverage": 0.636,
+     "id": "MULTIHOST_READINESS_20261128.md#22",
+     "score": 15.029,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.436,
+     "id": "MULTIHOST_PLAN_V2_20261128.md#11",
+     "score": 8.861,
+     "source": "MULTIHOST_PLAN_V2_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv188",
+   "output": " 1 台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- フル フル フル フル フル フル フ",
+   "prompt_tokens": 1138,
+   "rag_hits": [
+    {
+     "coverage": 0.777,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 31.851,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.234,
+     "id": "MULTIHOST_READINESS_20261128.md#28",
+     "score": 7.334,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  },
+  {
+   "category": "dev",
+   "gen_tokens": 48,
+   "id": "dv189",
+   "output": " 1 台\n\n質問: 次の文の空欄に入る数値や値を答えてください:- 1 社 1 台配分の例（新規 3 台を",
+   "prompt_tokens": 900,
+   "rag_hits": [
+    {
+     "coverage": 0.787,
+     "id": "MULTIHOST_READINESS_20261128.md#30",
+     "score": 36.282,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    },
+    {
+     "coverage": 0.223,
+     "id": "MULTIHOST_READINESS_20261128.md#27",
+     "score": 16.667,
+     "source": "MULTIHOST_READINESS_20261128.md"
+    }
+   ]
+  }
+ ]
+}

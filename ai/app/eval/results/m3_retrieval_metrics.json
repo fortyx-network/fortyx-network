@@ -1,0 +1,1538 @@
+[
+ {
+  "lang": "ja",
+  "config": "separate_legacy",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.6842105263157895,
+   "recall@5": 0.8421052631578947,
+   "mrr": 0.6940608099195357,
+   "recall@2_covered": 0.6842105263157895
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 1.0,
+    "recall@5": 1.0,
+    "mrr": 1.0,
+    "recall@2_covered": 1.0
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.6666666666666666,
+    "recall@5": 0.6666666666666666,
+    "mrr": 0.5416666666666666,
+    "recall@2_covered": 0.6666666666666666
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.5833333333333334,
+    "recall@5": 0.8333333333333334,
+    "mrr": 0.6301796157059315,
+    "recall@2_covered": 0.5833333333333334
+   }
+  },
+  "items": [
+   {
+    "id": "nb1",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 1,
+    "top1_score": 4.779,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb2",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 3,
+    "top1_score": 4.737,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb3",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 3,
+    "top1_score": 3.605,
+    "top1_id": "FORTE_LANGUAGE.md#3"
+   },
+   {
+    "id": "nb4",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 5.989,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb5",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 2,
+    "top1_score": 3.064,
+    "top1_id": "CHAIN_LINEAGE.md#2"
+   },
+   {
+    "id": "nb6",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 1,
+    "top1_score": 3.324,
+    "top1_id": "CHAIN_LINEAGE.md#3"
+   },
+   {
+    "id": "nb7",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 19,
+    "top1_score": 3.081,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#9"
+   },
+   {
+    "id": "nb8",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 1,
+    "top1_score": 5.488,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#18"
+   },
+   {
+    "id": "nb9",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 7,
+    "top1_score": 2.724,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "nb10",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 1,
+    "top1_score": 5.685,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#3"
+   },
+   {
+    "id": "nb11",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 4.73,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#6"
+   },
+   {
+    "id": "nb12",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 5,
+    "top1_score": 3.273,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#25"
+   },
+   {
+    "id": "fx1",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 0.843,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx2",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 3.472,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx3",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 1,
+    "top1_score": 4.461,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx4",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 3.685,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "js1",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 4.442,
+    "top1_id": "CHAIN_LINEAGE.md#7"
+   },
+   {
+    "id": "js2",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 8,
+    "top1_score": 6.979,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#1"
+   },
+   {
+    "id": "js3",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 2,
+    "top1_score": 5.964,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "config": "separate_legacy",
+  "overall": {
+   "n": 19,
+   "coverage": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "mrr": 0.0,
+   "recall@2_covered": 0.0
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 0.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "recall@2_covered": 0.0
+   },
+   "json": {
+    "n": 3,
+    "coverage": 0.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "recall@2_covered": 0.0
+   },
+   "network": {
+    "n": 12,
+    "coverage": 0.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0,
+    "recall@2_covered": 0.0
+   }
+  },
+  "items": [
+   {
+    "id": "nb1_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 7.366,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb2_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.923,
+    "top1_id": "FYX_SERVICES_V130.md#1"
+   },
+   {
+    "id": "nb3_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 7.325,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#49"
+   },
+   {
+    "id": "nb4_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.663,
+    "top1_id": "STARK_POOL_V2_20261118.md#0"
+   },
+   {
+    "id": "nb5_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.837,
+    "top1_id": "STARK_POOL_V2_20261118.md#18"
+   },
+   {
+    "id": "nb6_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.316,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#55"
+   },
+   {
+    "id": "nb7_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.821,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#88"
+   },
+   {
+    "id": "nb8_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 8.033,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#81"
+   },
+   {
+    "id": "nb9_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.34,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   },
+   {
+    "id": "nb10_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.822,
+    "top1_id": "ARCHITECTURE.md#16"
+   },
+   {
+    "id": "nb11_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.659,
+    "top1_id": "STARK_POOL_V2_20261118.md#18"
+   },
+   {
+    "id": "nb12_en",
+    "category": "network",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.083,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#55"
+   },
+   {
+    "id": "fx1_en",
+    "category": "fyx",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.086,
+    "top1_id": "STARK_POOL_V2_20261118.md#19"
+   },
+   {
+    "id": "fx2_en",
+    "category": "fyx",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.991,
+    "top1_id": "AMM_SWAP_20261118.md#0"
+   },
+   {
+    "id": "fx3_en",
+    "category": "fyx",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 6.697,
+    "top1_id": "AMM_SWAP_20261118.md#1"
+   },
+   {
+    "id": "fx4_en",
+    "category": "fyx",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 5.912,
+    "top1_id": "STARK_POOL_V2_20261118.md#14"
+   },
+   {
+    "id": "js1_en",
+    "category": "json",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 7.369,
+    "top1_id": "FYX_SERVICES_V130.md#10"
+   },
+   {
+    "id": "js2_en",
+    "category": "json",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 8.923,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#49"
+   },
+   {
+    "id": "js3_en",
+    "category": "json",
+    "n_gold": 0,
+    "gold_rank": null,
+    "top1_score": 8.707,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   }
+  ]
+ },
+ {
+  "lang": "ja",
+  "config": "unified_legacy",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.47368421052631576,
+   "recall@5": 0.7894736842105263,
+   "mrr": 0.5447252747252748,
+   "recall@2_covered": 0.47368421052631576
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.75,
+    "recall@5": 1.0,
+    "mrr": 0.675,
+    "recall@2_covered": 0.75
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.6666666666666666,
+    "mrr": 0.1711111111111111,
+    "recall@2_covered": 0.0
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.5,
+    "recall@5": 0.75,
+    "mrr": 0.5947039072039072,
+    "recall@2_covered": 0.5
+   }
+  },
+  "items": [
+   {
+    "id": "nb1",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 1,
+    "top1_score": 4.711,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb2",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 13,
+    "top1_score": 4.817,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb3",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 4,
+    "top1_score": 4.25,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb4",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 7.231,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb5",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 3,
+    "top1_score": 2.448,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#9"
+   },
+   {
+    "id": "nb6",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 1,
+    "top1_score": 4.631,
+    "top1_id": "CHAIN_LINEAGE.md#3"
+   },
+   {
+    "id": "nb7",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 12,
+    "top1_score": 3.16,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb8",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 1,
+    "top1_score": 6.523,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#18"
+   },
+   {
+    "id": "nb9",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 7,
+    "top1_score": 3.398,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "nb10",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 1,
+    "top1_score": 4.558,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#7"
+   },
+   {
+    "id": "nb11",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 6.091,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#6"
+   },
+   {
+    "id": "nb12",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 4,
+    "top1_score": 3.872,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#25"
+   },
+   {
+    "id": "fx1",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 5,
+    "top1_score": 1.915,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "fx2",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 3.263,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx3",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 2,
+    "top1_score": 4.107,
+    "top1_id": "CHAIN_LINEAGE.md#9"
+   },
+   {
+    "id": "fx4",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 4.39,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "js1",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 4,
+    "top1_score": 4.587,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "js2",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 75,
+    "top1_score": 6.347,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#1"
+   },
+   {
+    "id": "js3",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 4,
+    "top1_score": 4.743,
+    "top1_id": "FORTE_LANGUAGE.md#0"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "config": "unified_legacy",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "mrr": 0.004654368777757402,
+   "recall@2_covered": 0.0
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0035361623179055147,
+    "recall@2_covered": 0.0
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0040609465737992505,
+    "recall@2_covered": 0.0
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.005175459815364235,
+    "recall@2_covered": 0.0
+   }
+  },
+  "items": [
+   {
+    "id": "nb1_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 269,
+    "top1_score": 8.531,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb2_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 47,
+    "top1_score": 6.888,
+    "top1_id": "FYX_SERVICES_V130.md#1"
+   },
+   {
+    "id": "nb3_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 272,
+    "top1_score": 8.878,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#49"
+   },
+   {
+    "id": "nb4_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 246,
+    "top1_score": 7.85,
+    "top1_id": "STARK_POOL_V2_20261118.md#0"
+   },
+   {
+    "id": "nb5_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 283,
+    "top1_score": 7.173,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#29"
+   },
+   {
+    "id": "nb6_en",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 253,
+    "top1_score": 7.568,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#37"
+   },
+   {
+    "id": "nb7_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 293,
+    "top1_score": 8.008,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#88"
+   },
+   {
+    "id": "nb8_en",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 288,
+    "top1_score": 9.533,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#81"
+   },
+   {
+    "id": "nb9_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 385,
+    "top1_score": 7.765,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   },
+   {
+    "id": "nb10_en",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 152,
+    "top1_score": 7.055,
+    "top1_id": "ARCHITECTURE.md#16"
+   },
+   {
+    "id": "nb11_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 400,
+    "top1_score": 8.146,
+    "top1_id": "FORTE_LANGUAGE.md#7"
+   },
+   {
+    "id": "nb12_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 301,
+    "top1_score": 7.343,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#55"
+   },
+   {
+    "id": "fx1_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 260,
+    "top1_score": 5.933,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1"
+   },
+   {
+    "id": "fx2_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 273,
+    "top1_score": 7.249,
+    "top1_id": "AMM_SWAP_20261118.md#0"
+   },
+   {
+    "id": "fx3_en",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 267,
+    "top1_score": 8.16,
+    "top1_id": "AMM_SWAP_20261118.md#1"
+   },
+   {
+    "id": "fx4_en",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 346,
+    "top1_score": 6.961,
+    "top1_id": "STARK_POOL_V2_20261118.md#14"
+   },
+   {
+    "id": "js1_en",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 215,
+    "top1_score": 8.873,
+    "top1_id": "AMM_SWAP_20261118.md#14"
+   },
+   {
+    "id": "js2_en",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 277,
+    "top1_score": 10.816,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#49"
+   },
+   {
+    "id": "js3_en",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 255,
+    "top1_score": 10.606,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   }
+  ]
+ },
+ {
+  "lang": "ja",
+  "config": "unified_a",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.5263157894736842,
+   "recall@5": 0.7894736842105263,
+   "mrr": 0.5850535356362666,
+   "recall@2_covered": 0.5263157894736842
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.75,
+    "recall@5": 1.0,
+    "mrr": 0.675,
+    "recall@2_covered": 0.75
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.3333333333333333,
+    "recall@5": 0.6666666666666666,
+    "mrr": 0.42073170731707316,
+    "recall@2_covered": 0.3333333333333333
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.5,
+    "recall@5": 0.75,
+    "mrr": 0.5961518379281537,
+    "recall@2_covered": 0.5
+   }
+  },
+  "items": [
+   {
+    "id": "nb1",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 1,
+    "top1_score": 5.101,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb2",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 19,
+    "top1_score": 5.207,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb3",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 4,
+    "top1_score": 4.67,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb4",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 7.231,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "nb5",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 3,
+    "top1_score": 2.448,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#9"
+   },
+   {
+    "id": "nb6",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 1,
+    "top1_score": 4.631,
+    "top1_id": "CHAIN_LINEAGE.md#3"
+   },
+   {
+    "id": "nb7",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 8,
+    "top1_score": 3.16,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb8",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 1,
+    "top1_score": 6.523,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#18"
+   },
+   {
+    "id": "nb9",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 7,
+    "top1_score": 3.398,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "nb10",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 1,
+    "top1_score": 5.052,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#7"
+   },
+   {
+    "id": "nb11",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 6.091,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#6"
+   },
+   {
+    "id": "nb12",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 4,
+    "top1_score": 3.872,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#25"
+   },
+   {
+    "id": "fx1",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 5,
+    "top1_score": 1.915,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "fx2",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 3.263,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx3",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 2,
+    "top1_score": 4.107,
+    "top1_id": "CHAIN_LINEAGE.md#9"
+   },
+   {
+    "id": "fx4",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 4.39,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "js1",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 5.364,
+    "top1_id": "CHAIN_LINEAGE.md#7"
+   },
+   {
+    "id": "js2",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 82,
+    "top1_score": 6.599,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#1"
+   },
+   {
+    "id": "js3",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 4,
+    "top1_score": 5.062,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "config": "unified_a",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.05263157894736842,
+   "recall@5": 0.05263157894736842,
+   "mrr": 0.031761252371720866,
+   "recall@2_covered": 0.05263157894736842
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.0047092359424423915,
+    "recall@2_covered": 0.0
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.0,
+    "recall@5": 0.0,
+    "mrr": 0.011473075501641339,
+    "recall@2_covered": 0.0
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.08333333333333333,
+    "recall@5": 0.08333333333333333,
+    "mrr": 0.04585063539900024,
+    "recall@2_covered": 0.08333333333333333
+   }
+  },
+  "items": [
+   {
+    "id": "nb1_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 202,
+    "top1_score": 10.722,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb2_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 2,
+    "top1_score": 6.406,
+    "top1_id": "FYX_SERVICES_V130.md#1"
+   },
+   {
+    "id": "nb3_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 194,
+    "top1_score": 8.3,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#49"
+   },
+   {
+    "id": "nb4_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 96,
+    "top1_score": 7.79,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#1"
+   },
+   {
+    "id": "nb5_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 264,
+    "top1_score": 6.965,
+    "top1_id": "CONTINUAL_LEARNING_DESIGN.md#14"
+   },
+   {
+    "id": "nb6_en",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 223,
+    "top1_score": 7.894,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#37"
+   },
+   {
+    "id": "nb7_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 284,
+    "top1_score": 8.074,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#5"
+   },
+   {
+    "id": "nb8_en",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 268,
+    "top1_score": 9.609,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#81"
+   },
+   {
+    "id": "nb9_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 384,
+    "top1_score": 8.967,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#0"
+   },
+   {
+    "id": "nb10_en",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 191,
+    "top1_score": 7.379,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#69"
+   },
+   {
+    "id": "nb11_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 404,
+    "top1_score": 9.082,
+    "top1_id": "DANDELION_20261117.md#26"
+   },
+   {
+    "id": "nb12_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 260,
+    "top1_score": 6.95,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#55"
+   },
+   {
+    "id": "fx1_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 143,
+    "top1_score": 5.803,
+    "top1_id": "STARK_POOL_V2_20261118.md#19"
+   },
+   {
+    "id": "fx2_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 232,
+    "top1_score": 6.451,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#68"
+   },
+   {
+    "id": "fx3_en",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 242,
+    "top1_score": 9.341,
+    "top1_id": "AMM_SWAP_20261118.md#1"
+   },
+   {
+    "id": "fx4_en",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 294,
+    "top1_score": 6.295,
+    "top1_id": "STARK_POOL_V2_20261118.md#14"
+   },
+   {
+    "id": "js1_en",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 38,
+    "top1_score": 10.315,
+    "top1_id": "AMM_SWAP_20261118.md#1"
+   },
+   {
+    "id": "js2_en",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 269,
+    "top1_score": 11.322,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#42"
+   },
+   {
+    "id": "js3_en",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 228,
+    "top1_score": 11.178,
+    "top1_id": "FORTE_LANGUAGE.md#1"
+   }
+  ]
+ },
+ {
+  "lang": "ja",
+  "config": "unified_a_rrf",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.47368421052631576,
+   "recall@5": 0.7368421052631579,
+   "mrr": 0.41448366192133507,
+   "recall@2_covered": 0.47368421052631576
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.5,
+    "recall@5": 1.0,
+    "mrr": 0.5208333333333334,
+    "recall@2_covered": 0.5
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.3333333333333333,
+    "recall@5": 0.6666666666666666,
+    "mrr": 0.3148148148148148,
+    "recall@2_covered": 0.3333333333333333
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.5,
+    "recall@5": 0.6666666666666666,
+    "mrr": 0.403950983227299,
+    "recall@2_covered": 0.5
+   }
+  },
+  "items": [
+   {
+    "id": "nb1",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 2,
+    "top1_score": 4.56,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb2",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 19,
+    "top1_score": 4.56,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb3",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 4,
+    "top1_score": 4.56,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb4",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 2,
+    "top1_score": 2.048,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb5",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 5,
+    "top1_score": 2.448,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#9"
+   },
+   {
+    "id": "nb6",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 2,
+    "top1_score": 1.477,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#28"
+   },
+   {
+    "id": "nb7",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 13,
+    "top1_score": 3.16,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb8",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 1,
+    "top1_score": 6.523,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#18"
+   },
+   {
+    "id": "nb9",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 8,
+    "top1_score": 3.398,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "nb10",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 1,
+    "top1_score": 5.052,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#7"
+   },
+   {
+    "id": "nb11",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 2,
+    "top1_score": 1.11,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#31"
+   },
+   {
+    "id": "nb12",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 7,
+    "top1_score": 3.872,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#25"
+   },
+   {
+    "id": "fx1",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 4,
+    "top1_score": 1.229,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "fx2",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 2,
+    "top1_score": 1.669,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#10"
+   },
+   {
+    "id": "fx3",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 3,
+    "top1_score": 4.107,
+    "top1_id": "CHAIN_LINEAGE.md#9"
+   },
+   {
+    "id": "fx4",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 1,
+    "top1_score": 4.39,
+    "top1_id": "DEVELOPMENT_POLICY_20261128.md#5"
+   },
+   {
+    "id": "js1",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 2,
+    "top1_score": 4.587,
+    "top1_id": "CHAIN_LINEAGE.md#0"
+   },
+   {
+    "id": "js2",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 9,
+    "top1_score": 6.599,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#1"
+   },
+   {
+    "id": "js3",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 3,
+    "top1_score": 4.743,
+    "top1_id": "FORTE_LANGUAGE.md#0"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "config": "unified_a_rrf",
+  "overall": {
+   "n": 19,
+   "coverage": 1.0,
+   "recall@2": 0.21052631578947367,
+   "recall@5": 0.42105263157894735,
+   "mrr": 0.26963388782507514,
+   "recall@2_covered": 0.21052631578947367
+  },
+  "per_category": {
+   "fyx": {
+    "n": 4,
+    "coverage": 1.0,
+    "recall@2": 0.5,
+    "recall@5": 0.75,
+    "mrr": 0.56640625,
+    "recall@2_covered": 0.5
+   },
+   "json": {
+    "n": 3,
+    "coverage": 1.0,
+    "recall@2": 0.3333333333333333,
+    "recall@5": 0.3333333333333333,
+    "mrr": 0.3633603238866397,
+    "recall@2_covered": 0.3333333333333333
+   },
+   "network": {
+    "n": 12,
+    "coverage": 1.0,
+    "recall@2": 0.08333333333333333,
+    "recall@5": 0.3333333333333333,
+    "mrr": 0.14727815808470904,
+    "recall@2_covered": 0.08333333333333333
+   }
+  },
+  "items": [
+   {
+    "id": "nb1_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 8,
+    "top1_score": 10.722,
+    "top1_id": "FORTYX_REBRAND_AND_FYX_GENESIS.md#0"
+   },
+   {
+    "id": "nb2_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 3,
+    "top1_score": 6.406,
+    "top1_id": "FYX_SERVICES_V130.md#1"
+   },
+   {
+    "id": "nb3_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 11,
+    "top1_score": 4.778,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb4_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 13,
+    "top1_score": 4.969,
+    "top1_id": "FYX_SERVICES_V130.md#0"
+   },
+   {
+    "id": "nb5_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 9,
+    "top1_score": 3.489,
+    "top1_id": "CHAIN_LINEAGE.md#2"
+   },
+   {
+    "id": "nb6_en",
+    "category": "network",
+    "n_gold": 5,
+    "gold_rank": 5,
+    "top1_score": 4.762,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#29"
+   },
+   {
+    "id": "nb7_en",
+    "category": "network",
+    "n_gold": 2,
+    "gold_rank": 47,
+    "top1_score": 5.571,
+    "top1_id": "PERFORMANCE_STATUS_20261128.md#0"
+   },
+   {
+    "id": "nb8_en",
+    "category": "network",
+    "n_gold": 8,
+    "gold_rank": 10,
+    "top1_score": 9.609,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#81"
+   },
+   {
+    "id": "nb9_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 209,
+    "top1_score": 5.084,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#13"
+   },
+   {
+    "id": "nb10_en",
+    "category": "network",
+    "n_gold": 15,
+    "gold_rank": 2,
+    "top1_score": 7.379,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#69"
+   },
+   {
+    "id": "nb11_en",
+    "category": "network",
+    "n_gold": 1,
+    "gold_rank": 250,
+    "top1_score": 9.082,
+    "top1_id": "DANDELION_20261117.md#26"
+   },
+   {
+    "id": "nb12_en",
+    "category": "network",
+    "n_gold": 3,
+    "gold_rank": 5,
+    "top1_score": 2.622,
+    "top1_id": "MULTIHOST_PLAN_V2_20261128.md#25"
+   },
+   {
+    "id": "fx1_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 1,
+    "top1_score": 2.641,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx2_en",
+    "category": "fyx",
+    "n_gold": 2,
+    "gold_rank": 4,
+    "top1_score": 6.451,
+    "top1_id": "TX_SLIM_DESIGN_20261118.md#68"
+   },
+   {
+    "id": "fx3_en",
+    "category": "fyx",
+    "n_gold": 5,
+    "gold_rank": 1,
+    "top1_score": 3.928,
+    "top1_id": "CHAIN_LINEAGE.md#6"
+   },
+   {
+    "id": "fx4_en",
+    "category": "fyx",
+    "n_gold": 1,
+    "gold_rank": 64,
+    "top1_score": 6.295,
+    "top1_id": "STARK_POOL_V2_20261118.md#14"
+   },
+   {
+    "id": "js1_en",
+    "category": "json",
+    "n_gold": 1,
+    "gold_rank": 76,
+    "top1_score": 4.588,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#19"
+   },
+   {
+    "id": "js2_en",
+    "category": "json",
+    "n_gold": 2,
+    "gold_rank": 13,
+    "top1_score": 5.021,
+    "top1_id": "MULTIHOST_READINESS_20261128.md#1"
+   },
+   {
+    "id": "js3_en",
+    "category": "json",
+    "n_gold": 8,
+    "gold_rank": 1,
+    "top1_score": 5.308,
+    "top1_id": "CHAIN_LINEAGE.md#9"
+   }
+  ]
+ }
+]

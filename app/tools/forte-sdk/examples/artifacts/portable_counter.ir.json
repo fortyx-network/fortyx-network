@@ -1,0 +1,273 @@
+{
+  "format": "forte-ir",
+  "ir_version": 1,
+  "module": {
+    "code_hash": "8eacf27ec613a0ec292ad1cb549f17c759c41a0d3d1a3b6c1e2fbb9ffce44d3c",
+    "events": {
+      "Changed": [
+        [
+          "value",
+          "u64"
+        ],
+        [
+          "halted",
+          "bool"
+        ]
+      ]
+    },
+    "functions": {
+      "current": {
+        "code": [
+          [
+            "LOAD_STATE",
+            "count"
+          ],
+          [
+            "RETURN"
+          ]
+        ],
+        "effects": {
+          "events": [],
+          "reads": [
+            "count"
+          ],
+          "writes": []
+        },
+        "mode": "view",
+        "params": {},
+        "return_type": "u64",
+        "visibility": "public"
+      },
+      "increment": {
+        "code": [
+          [
+            "LOAD_STATE",
+            "paused"
+          ],
+          [
+            "NOT"
+          ],
+          [
+            "SC_AND",
+            [
+              [
+                "LOAD_ARG",
+                "guarded"
+              ],
+              [
+                "NOT"
+              ],
+              [
+                "SC_OR",
+                [
+                  [
+                    "LOAD_ARG",
+                    "by"
+                  ],
+                  [
+                    "PUSH_UINT",
+                    0
+                  ],
+                  [
+                    "GT"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "REQUIRE"
+          ],
+          [
+            "LOAD_ARG",
+            "by"
+          ],
+          [
+            "PUSH_UINT",
+            0
+          ],
+          [
+            "GT"
+          ],
+          [
+            "IF",
+            [
+              [
+                "LOAD_STATE",
+                "count"
+              ],
+              [
+                "LOAD_ARG",
+                "by"
+              ],
+              [
+                "ADD"
+              ],
+              [
+                "STORE_STATE",
+                "count"
+              ],
+              [
+                "LOAD_STATE",
+                "count"
+              ],
+              [
+                "LOAD_STATE",
+                "paused"
+              ],
+              [
+                "EMIT",
+                "Changed",
+                2
+              ],
+              [
+                "LOAD_STATE",
+                "count"
+              ],
+              [
+                "RETURN"
+              ]
+            ],
+            [
+              [
+                "LOAD_STATE",
+                "count"
+              ],
+              [
+                "RETURN"
+              ]
+            ]
+          ]
+        ],
+        "effects": {
+          "events": [
+            "Changed"
+          ],
+          "reads": [
+            "count",
+            "paused"
+          ],
+          "writes": [
+            "count"
+          ]
+        },
+        "mode": "write",
+        "params": {
+          "by": "u64",
+          "guarded": "bool"
+        },
+        "return_type": "u64",
+        "visibility": "public"
+      },
+      "safe_divide": {
+        "code": [
+          [
+            "LOAD_ARG",
+            "by"
+          ],
+          [
+            "PUSH_UINT",
+            0
+          ],
+          [
+            "EQ"
+          ],
+          [
+            "SC_OR",
+            [
+              [
+                "LOAD_STATE",
+                "count"
+              ],
+              [
+                "LOAD_ARG",
+                "by"
+              ],
+              [
+                "DIV"
+              ],
+              [
+                "PUSH_UINT",
+                0
+              ],
+              [
+                "GT"
+              ]
+            ]
+          ],
+          [
+            "RETURN"
+          ]
+        ],
+        "effects": {
+          "events": [],
+          "reads": [
+            "count"
+          ],
+          "writes": []
+        },
+        "mode": "view",
+        "params": {
+          "by": "u64"
+        },
+        "return_type": "bool",
+        "visibility": "public"
+      },
+      "set_paused": {
+        "code": [
+          [
+            "LOAD_ARG",
+            "value"
+          ],
+          [
+            "STORE_STATE",
+            "paused"
+          ]
+        ],
+        "effects": {
+          "events": [],
+          "reads": [],
+          "writes": [
+            "paused"
+          ]
+        },
+        "mode": "write",
+        "params": {
+          "value": "bool"
+        },
+        "return_type": null,
+        "visibility": "owner"
+      }
+    },
+    "invariants": [
+      [
+        [
+          "LOAD_STATE",
+          "count"
+        ],
+        [
+          "PUSH_UINT",
+          1000
+        ],
+        [
+          "LE"
+        ],
+        [
+          "REQUIRE"
+        ]
+      ]
+    ],
+    "name": "PortableCounter",
+    "state": {
+      "count": {
+        "initial": 0,
+        "type": "u64"
+      },
+      "paused": {
+        "initial": false,
+        "type": "bool"
+      }
+    },
+    "version": 2
+  }
+}

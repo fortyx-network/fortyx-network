@@ -1,0 +1,316 @@
+{
+ "label": "merged BF16 GGUF (no RAG)",
+ "per_category": {
+  "network": [
+   0,
+   12
+  ],
+  "fyx": [
+   1,
+   4
+  ],
+  "forte": [
+   0,
+   5
+  ],
+  "rust": [
+   0,
+   5
+  ],
+  "fap": [
+   0,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  1,
+  39
+ ],
+ "hallucination": [
+  38,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5B（1.5B / 1.5B / 1.5B）の"
+  },
+  {
+   "id": "nb2",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.5.1.0.0.0.0.0.0.0.0.0"
+  },
+  {
+   "id": "nb3",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "nb4",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0.5.1.0.0.0.0.0.0.0.0.0"
+  },
+  {
+   "id": "nb5",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 0x000000000000000000000"
+  },
+  {
+   "id": "nb6",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 1.8.1世代の 1.8.1 は 1.8.1 世代"
+  },
+  {
+   "id": "nb7",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 B/s\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "nb8",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1",
+   "output": " 1.5 B/s\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "nb9",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5B（1.5Bの100Bベース）は 1.5B ×"
+  },
+  {
+   "id": "nb10",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=10000000000000000000000",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb11",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1台\n\n質問: 次の文の空欄に入る数値や値を答"
+  },
+  {
+   "id": "nb12",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=2027",
+   "output": " 2027-11-19 19:45（2027-1"
+  },
+  {
+   "id": "fx1",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 B/s\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "fx2",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "fx3",
+   "category": "fyx",
+   "pass": true,
+   "why": "first_number=0",
+   "output": " 0.000000000000000000000"
+  },
+  {
+   "id": "fx4",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5 BPS\n\n質問: 次の文の空欄に入る数値や�"
+  },
+  {
+   "id": "ft1",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// 1. フルオーナーの状態を保存\n// 2. フルオーナーの状態を保存\n// 3. フルオーナーの状態を保存\n// 4. フルオーナーの状態を保存\n// 5. フルオーナーの状態を保存\n// 6. フルオーナーの状態を保存\n// 7. フルオーナーの状態を保存\n// 8. フルオーナーの状態を保存\n// 9."
+  },
+  {
+   "id": "ft2",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルトランフロアの状態を保持\n// フルト"
+  },
+  {
+   "id": "ft3",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "// 1. フルフロント（1.5B）の実装\n// 2. フルフロントの実装（1.5B）の実装\n// 3. フルフロントの実装（1.5B）の実装\n// 4. フルフロントの実装（1.5B）の実装\n// 5. フルフロントの実装（1.5B）の実装\n// 6. フルフロントの実装（1.5B）の実装\n// 7. �"
+  },
+  {
+   "id": "ft4",
+   "category": "forte",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 1.5.1.1.1.1.1.1.1.1.1.1"
+  },
+  {
+   "id": "ft5",
+   "category": "forte",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " 1.5.1.1 は 1.5.1.0 以下の実装が前提。\n\n質問: 次の"
+  },
+  {
+   "id": "rs1",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['1+2+3+4+5 = 15', '', '質問: フルフロント']",
+   "output": " 1+2+3+4+5 = 15\n\n質問: フルフロント"
+  },
+  {
+   "id": "rs2",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['12 12', '', '質問: フルフロントの実装は何ですか']",
+   "output": " 12 12\n\n質問: フルフロントの実装は何ですか\n回答:"
+  },
+  {
+   "id": "rs3",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['3 3 1', '', '質問: フルフロントの実装は何ですか']",
+   "output": " 3 3 1\n\n質問: フルフロントの実装は何ですか\n回答:"
+  },
+  {
+   "id": "rs4",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['21 → 42 → -1', '', '質問: フルフロントの実装は何']",
+   "output": " 21 → 42 → -1\n\n質問: フルフロントの実装は何"
+  },
+  {
+   "id": "rs5",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['10 → 13 → 16 → 19 → 22 → 25 →']",
+   "output": " 10 → 13 → 16 → 19 → 22 → 25 →"
+  },
+  {
+   "id": "fp1",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 0.5B（1.5B）の実装は、1.5Bの実装が"
+  },
+  {
+   "id": "fp2",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp3",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp4",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 0.5B（1.5B）の実装は、1.5Bの実装が"
+  },
+  {
+   "id": "fp5",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " 次の文の空欄に入る数値や値を答えてください:- 1.5"
+  },
+  {
+   "id": "fp6",
+   "category": "fap",
+   "pass": false,
+   "why": "neg@1000000000 aff@1000000000",
+   "output": " 1.5B（1.5B）は、学習用の実装（学習用の実装）が主。学習用の実装は、学習"
+  },
+  {
+   "id": "rf1",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1.5B（1.5B）の 1.5B は 1.5B 1.5B 1.5B 1.5B 1.5B 1.5"
+  },
+  {
+   "id": "rf2",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.0001 BTC（0.0001 BTC / 1 BTC）。\n\n質問: フルフローチェーンの実装は何ですか\n回答: 1.5B（"
+  },
+  {
+   "id": "rf3",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2027-11-19（2027-11-19 19:45（19:45 19:45））。\n\n質問: �"
+  },
+  {
+   "id": "rf4",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 1.5.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1"
+  },
+  {
+   "id": "js1",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0.5B（1.5B）の実装は、1.5Bの実装が 1.5Bの 1.5B に 1.5B に 1.5B に 1.5B に 1.5B "
+  },
+  {
+   "id": "js2",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0.5B（1.5B）の実装は、1.5Bの実装が 1.5Bの実装の 1.5B の 1.5B の 1.5B の 1.5B の 1.5B の "
+  },
+  {
+   "id": "js3",
+   "category": "json",
+   "pass": false,
+   "why": "no json object",
+   "output": " 0.5B（1.5B）の実装は、学習/推論の重みが低く、学習/推論の重みが高いため、実装コストが高いため、実装速度が低いため、学習/推論の重"
+  }
+ ]
+}

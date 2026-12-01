@@ -1,0 +1,30 @@
+// FORTE v0.6: typed return values, events, effect-safe views, invariants.
+// Never use this example for real money: it tracks only an internal counter.
+contract GuardedTreasury {
+    state reserve: u64 = 100;
+    state maximum: u64 = 1000;
+    state paused: bool = false;
+
+    invariant (reserve <= maximum);
+
+    event Reduced(by: u64, remaining: u64);
+
+    pub view fn balance() -> u64 {
+        return reserve;
+    }
+
+    pub view fn is_paused() -> bool {
+        return paused;
+    }
+
+    pub fn reduce(by: u64) -> u64 {
+        require (!paused && by > 0 && reserve >= by);
+        set reserve = reserve - by;
+        emit Reduced(by, reserve);
+        return reserve;
+    }
+
+    fn pause() {
+        set paused = true;
+    }
+}

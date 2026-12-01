@@ -1,0 +1,370 @@
+{"q": "What is FN-DSA not implemented.?", "a": "A standard and reviewed implementation is required before it may become enabled.", "source": "ARCHITECTURE.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is ML-KEM not wired to transport.?", "a": "HTTP loopback is not quantum-resistant transport.", "source": "ARCHITECTURE.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about Consensus demo vs production BFT", "a": "fortress/network.py runs separate HTTP processes.", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about FORTE v0.2 language", "a": "Accepted declarations inside contract ContractName { ...", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Guardians vs MPC", "a": "Guardian multi-signature approvals are separate, individually verifiable signatures.", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Merkle and shards", "a": "The block commits to tx_root and four shard_roots.", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about External interoperability", "a": "fortress/interop.py exposes a fail-closed design registry for EVM, NEAR, Solana and Bitcoin.", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about v0.3.0 account-conflict execution engine", "a": "fortress/parallel.py builds a deterministic dependency DAG by reserving *both*", "source": "ARCHITECTURE.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - Official selected initial supply: ____ on an explicitly created new research devnet only.", "a": "500,000,000 FYX", "source": "FORTYX_REBRAND_AND_FYX_GENESIS.md", "pattern": "cloze", "lang": "en"}
+{"q": "Tell me about Try the locally opt-in web services", "a": "Run bash START_FORTYX_SERVICES_LOCAL.sh or START_FORTYX_SERVICES_LOCAL.bat; browse to http://127.0.0.1:8765.", "source": "FYX_SERVICES_V130.md", "pattern": "heading", "lang": "en"}
+{"q": "What is the Ledger of FYX?", "a": "state[\"balances\"]", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Accounts of FYX?", "a": "fort1… native accounts", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the How it is funded of FYX?", "a": "genesis supply, transfers, faucet", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Ledger of WFYX?", "a": "state[\"evm_balances\"]", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Accounts of WFYX?", "a": "0x… EVM accounts on the EVM sub-ledger (chain 913702)", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the How it is funded of WFYX?", "a": "evm_fund (locks native FYX 1:1), bridge_mint", "source": "AMM_SWAP_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is Impermanent loss?", "a": "is inherent to constant-product pools: LPs can", "source": "AMM_SWAP_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is MEV / sandwiching:?", "a": "txs are announced over the public P2P plane", "source": "AMM_SWAP_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is First-link race?", "a": "on the EVM-account binding (see §2) — devnet", "source": "AMM_SWAP_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Donations / ratio skew:?", "a": "direct transfers to pool accounts raise", "source": "AMM_SWAP_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Single pair:?", "a": "only FYX/WFYX exists; the pair is a wrapped pair", "source": "AMM_SWAP_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about Asset investigation — what can actually be pooled", "a": "A native (ledger-level) AMM can only pool assets that exist as ledger", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Pool identity and reserves", "a": "the sorted pair — one pool per pair, deterministic.", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Curve and fee", "a": "Constant product x · y = k with a 0.3% swap fee (997/1000),", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Liquidity shares", "a": "with MIN_LIQUIDITY = 1000 shares locked forever under the pool's", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Slippage and deadline", "a": "computed output; violation rejects the tx and leaves state", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about EVM-leg account binding", "a": "Native senders are fort1 accounts; WFYX legs move an 0x account.", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Router convenience (module-level, not tx kinds)", "a": "find_pool, quote_path (chains get_amount_out across a path;", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about CLI and dashboard", "a": "amm-swap subcommands in fortress/network.py, following the stake", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about The price-keeper question", "a": "ZERONYTH ran an off-chain price keeper that pushed reference prices", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Risks and scope limits", "a": "withdraw less value than holding, especially on a wrapped pair whose", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about NOT built (deliberately)", "a": "AMM routing across them).", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Tests", "a": "tests/test_amm_20261118.py (15 tests): pool creation + registry", "source": "AMM_SWAP_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: Constant product x · y = k with a ____ (997/1000),", "a": "0.3% swap fee", "source": "AMM_SWAP_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "What is the bytes of auth.signature (hex)?", "a": "6,618", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the note of auth.signature (hex)?", "a": "raw signature 3,309 B (FIPS 204, irreducible)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the bytes of auth.public_key (hex)?", "a": "5,452", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the note of auth.public_key (hex)?", "a": "hex of the PEM text (2,726 B), not of the raw key", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the bytes of everything else?", "a": "281", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the note of everything else?", "a": "field names, chain_id, kind, 2× addresses (45 ch), \"algorithm\":\"ML-DSA-65\", numbers, JSON syntax", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the bytes of total?", "a": "12,351", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the note of total?", "a": "briefs cite 12,349 (2-digit amount); same tx", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the total of ML-DSA-65 transfer?", "a": "12,351", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the pk hex of ML-DSA-65 transfer?", "a": "5,452", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the sig hex of ML-DSA-65 transfer?", "a": "6,618", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the total of ML-DSA-65 transfer + 1 guardian vote?", "a": "+12,126 per vote", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the pk hex of ML-DSA-65 transfer + 1 guardian vote?", "a": "5,452/vote", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the sig hex of ML-DSA-65 transfer + 1 guardian vote?", "a": "6,618/vote", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the total of ML-DSA-65 transfer + 2 guardian votes?", "a": "36,624", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the pk hex of ML-DSA-65 transfer + 2 guardian votes?", "a": "—", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the sig hex of ML-DSA-65 transfer + 2 guardian votes?", "a": "—", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the total of Ed25519 (demo) transfer?", "a": "476", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the pk hex of Ed25519 (demo) transfer?", "a": "64", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the sig hex of Ed25519 (demo) transfer?", "a": "128", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the total of SLH-DSA-SHA2-128s transfer?", "a": "16,245", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the pk hex of SLH-DSA-SHA2-128s transfer?", "a": "244", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the sig hex of SLH-DSA-SHA2-128s transfer?", "a": "15,712", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of sender public key?", "a": "5,467 (field + hex PEM)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of sender public key?", "a": "0 (state)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of sender public key?", "a": "0", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of sender public key?", "a": "0", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of signature?", "a": "6,618 (hex)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of signature?", "a": "6,618 (hex)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of signature?", "a": "4,412 (base64)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of signature?", "a": "3,309 (raw)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of addresses?", "a": "90 (2× fort1 string)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of addresses?", "a": "90", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of addresses?", "a": "90", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of addresses?", "a": "40 (2× 20 B)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of other fields + syntax?", "a": "194", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of other fields + syntax?", "a": "176", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of other fields + syntax?", "a": "176", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of other fields + syntax?", "a": "≈22 (kind/chain tags, u64 amount/nonce, fee, empty-policy marker)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of total / tx?", "a": "12,351", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of total / tx?", "a": "6,884", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of total / tx?", "a": "4,678", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of total / tx?", "a": "≈3,371", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of vs v1?", "a": "—", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of vs v1?", "a": "−44.3%", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of vs v1?", "a": "−62.1%", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of vs v1?", "a": "−72.7%", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of guardian vote (each)?", "a": "12,126", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of guardian vote (each)?", "a": "6,688", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of guardian vote (each)?", "a": "4,482", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of guardian vote (each)?", "a": "≈3,356", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of Ed25519 transfer?", "a": "476", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of Ed25519 transfer?", "a": "397", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of Ed25519 transfer?", "a": "341", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of Ed25519 transfer?", "a": "≈200", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (i) v1 as-is of SLH-DSA transfer?", "a": "16,245", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (ii) registry, JSON+hex kept of SLH-DSA transfer?", "a": "15,990", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-a) registry + base64 signature of SLH-DSA transfer?", "a": "10,753", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the (iii-b) registry + full binary envelope of SLH-DSA transfer?", "a": "≈7,920", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 of tx/block under 1,000,000 B cap?", "a": "80", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 (option ii) of tx/block under 1,000,000 B cap?", "a": "145 → count cap 100 binds", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the driver of tx/block under 1,000,000 B cap?", "a": "1,000,000 / 6,884 = 145.3", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 of block size at 100 tx?", "a": "(unreachable)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 (option ii) of block size at 100 tx?", "a": "688 KB", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the driver of block size at 100 tx?", "a": "100 × 6,884", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 of tx per 8,000,000 B sync page?", "a": "648", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 (option ii) of tx per 8,000,000 B sync page?", "a": "1,162", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the driver of tx per 8,000,000 B sync page?", "a": "8,000,000 / 6,884", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 of blocks of 100 per sync page?", "a": "—", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 (option ii) of blocks of 100 per sync page?", "a": "≈11 (5.5 MB per 8-block page in the bench harness)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the driver of blocks of 100 per sync page?", "a": "page cap stops binding", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the stored / tx of (i) v1?", "a": "≈13.4 KB (measured 13.3–13.8)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the GB/day per node @ 100 TPS of (i) v1?", "a": "≈116 (measured ≈120)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the ×4 nodes on one host of (i) v1?", "a": "≈465–507", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the stored / tx of (ii) registry?", "a": "≈7.93 KB", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the GB/day per node @ 100 TPS of (ii) registry?", "a": "≈69", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the ×4 nodes on one host of (ii) registry?", "a": "≈274", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the stored / tx of (iii-a)?", "a": "≈5.73 KB", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the GB/day per node @ 100 TPS of (iii-a)?", "a": "≈50", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the ×4 nodes on one host of (iii-a)?", "a": "≈198", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the stored / tx of (iii-b)?", "a": "≈4.2 KB", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the GB/day per node @ 100 TPS of (iii-b)?", "a": "≈36", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the ×4 nodes on one host of (iii-b)?", "a": "≈144", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 10?", "a": "stake", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 10?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 10?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 10?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 11?", "a": "unstake", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 11?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 11?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 11?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 12?", "a": "withdraw_stake", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 12?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 12?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 12?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 13?", "a": "delegate", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 13?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 13?", "a": "validator_id (a digest, not a key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 13?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 14?", "a": "undelegate", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 14?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 14?", "a": "as delegate", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 14?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 15?", "a": "withdraw_delegated", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 15?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 15?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 15?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 16?", "a": "distribute_staking_rewards", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 16?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 16?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 16?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 17?", "a": "claim_staking_rewards", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 17?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 17?", "a": "none", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 17?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 18?", "a": "slash_equivocation", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 18?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 18?", "a": "evidence: two BFT vote objects {algorithm, public_key, signature}", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 19?", "a": "bridge_lock", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 19?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 19?", "a": "dest_evm (not a key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 19?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 20?", "a": "bridge_mint", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 20?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 20?", "a": "attestations: list of {algorithm, public_key, signature} by staking-registry members", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 20?", "a": "auth → registry; attestations unchanged in v2 (see note)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 21?", "a": "bridge_burn", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 21?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 21?", "a": "lock_id reference", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 21?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 22?", "a": "bridge_release", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 22?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 22?", "a": "attestations, as bridge_mint", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 22?", "a": "as bridge_mint", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 23?", "a": "stark_deposit", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 23?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 23?", "a": "note commitment (no key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 23?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 24?", "a": "stark_spend", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 24?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 24?", "a": "proof + nullifier (no key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 24?", "a": "auth → registry (saving is minor next to the ~57 KB proof)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 25?", "a": "stark_withdraw", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 25?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 25?", "a": "proof (no key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 25?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 26?", "a": "stark_v2_deposit", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 26?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 26?", "a": "note commitment", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 26?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 27?", "a": "stark_v2_transfer", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 27?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 27?", "a": "proof (no key)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 27?", "a": "auth → registry (minor vs ~63 KB proof)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 28?", "a": "stark_v2_withdraw", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 28?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 28?", "a": "proof", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 28?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 29?", "a": "amm_create_pool", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 29?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 29?", "a": "asset ids (no keys)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 29?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 30?", "a": "amm_add_liquidity", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 30?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 30?", "a": "amounts / evm_address link", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 30?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 31?", "a": "amm_remove_liquidity", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 31?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 31?", "a": "amounts", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 31?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the kind of 32?", "a": "amm_swap", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key in v1 sender auth of 32?", "a": "yes", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the key material in policy payload (v1) of 32?", "a": "amounts / evm_address link", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 treatment of 32?", "a": "auth → registry", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is Dispatch predicate?", "a": "(single source of truth, both languages):", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is State-root inclusion?", "a": "state_root(state) = digest(state)", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Shard roots?", "a": "partition_roots (Python fortress/sharding.py,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Genesis content?", "a": "on a v2 genesis, keys is born containing", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Registration is the only writer.?", "a": "Entries are never modified or", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Batch overlay?", "a": "precheck_transactions (and its Rust", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Client rule?", "a": "(the only rule a client needs): *include", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is FYX browser wallet?", "a": "(fortress/ui/fyx_wallet_v13.js,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Gateway?", "a": "(fortress/fyx_gateway.py): browser-submitted txs", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Other constructors?", "a": "create_signed_tx gains a v2 sibling", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Failure mode if a client gets it wrong?", "a": "a tx from an", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Explorer / indexer requirement?", "a": "(functional, for phase 4):", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D1?", "a": "Format name/flag value: \"slim-v2\" in genesis[\"tx_format\"]", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D2?", "a": "Dispatch predicate: state.get(\"tx_format\") == \"slim-v2\";", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D3?", "a": "CHAIN_ID unchanged; separation via genesis hash + domains.", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D4?", "a": "Registry: state[\"keys\"]: {address → {\"algorithm\",", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D5?", "a": "Registry committed via state_root (automatic) and via", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D6?", "a": "Domains: FORTRESS/DEVNET/TX/V2\\0,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D7?", "a": "Auth keeps algorithm; drops public_key except on", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D8?", "a": "Guardian votes reference the guardian by address,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D9?", "a": "Registration is staged and written only on overall tx", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D10?", "a": "New Reject strings (exact, pinned by corpora):", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D11?", "a": "Agent-kind key resolution is forced to the head of", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D12?", "a": "Payload-embedded key *definitions* (set_policy guardians,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D13?", "a": "Encoding: option (ii) — JSON + hex kept.", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D14?", "a": "Client registration rule: carry the key iff", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is D15?", "a": "Admission gains a batch-local registration overlay;", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about Why: the measured v1 cost structure", "a": "One ML-DSA-65 transfer tx, canonical JSON (measured on this tree,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Genesis selection and dispatch", "a": "fortress-core/src/core.rs) gains a keyword/parameter", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about The key registry: state[\"keys\"]", "a": "State layout (identical in the Python dict-state and the Rust", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Transaction and auth shapes in v2", "a": "The tx envelope is unchanged: the same 9 fields", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Domains (no cross-format replay)", "a": "New constants, both languages, alongside the existing ones", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Key resolution and application algorithm (v2 branch of apply_tx)", "a": "The v2 branch replaces v1 steps \"auth shape → derive signer →", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Admission (cheap pre-checks)", "a": "Python fortress/admission.py::precheck_tx and Rust", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Parallel signature pre-verification (PAR-VERIFY interplay)", "a": "signature_jobs (Rust fortress-core/src/core.rs) derives verify", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What does not change", "a": "Block header/roots computation (other than the gated", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Encoding sub-decision", "a": "Three options for a plain ML-DSA-65 transfer, all including the §2", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What (iii-a) would additionally change", "a": "Base64 for auth.signature (and guardian vote signatures) only;", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What (iii-b) would additionally change", "a": "A binary tx cannot ride inside a JSON block without base64", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Recommendation", "a": "Reasoning: (1) the registry is the only consensus-novel element;", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Caps and capacities under (ii)", "a": "The sync-page cap that made >70 tx/block unmeasurable in the", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Stage costs and the TPS asymptote", "a": "Baseline (combined configuration, docs/SPEED_LEVERS_20261118.md):", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Storage", "a": "Stored bytes/tx ≈ canonical + block overhead.", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Per-kind treatment (all 32 native kinds + evm_raw_transfer)", "a": "Uniform rules first: every native kind's *sender auth* follows", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Registration flow — wallet and gateway impact", "a": "public_key in auth iff the account is not yet registered;", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Loss of standalone tx verifiability", "a": "In v1, a tx is self-contained: anyone holding the tx bytes can", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Admission / DoS analysis", "a": "v1 admission derives the sender from the carried key (a hash) and", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Key rotation", "a": "There is none in v1 and v2 does not add one: an account *is* its", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Registry growth and state-size tax", "a": "Covered quantitatively in §4.3: ≈5.54 KB of state per ML-DSA", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What v2 does not fix", "a": "Signature size (3,309 B raw floor), ML-DSA verification cost,", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Implementation plan", "a": "Each phase lands Python + Rust together or not at all; the", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Decision log (everything an implementer needs, in one place)", "a": "and state[\"tx_format\"]; absent = v1.", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: Scope: a new transaction format, ____, for NEW chains,", "a": "v2 (\"slim-v2\")", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: algorithms — so the field costs ____ chars, not the 3,904 that the", "a": "5,452", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: 0.443 ≈ (1.52 + 0.83 + 0.24 + 0.39) × 0.443 ≈ ____ →", "a": "1.32 ms/tx", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: marginal ≈ 3.41 ms/tx → ____ (from ≈210;", "a": "asymptote ≈ 290 TPS", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: default: block sizes ____, repo protocol (10 s ×3,", "a": "40 / 70 / 100", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Format name/flag value: \"slim-v2\" in genesis[\"tx_format\"]", "a": "D1", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Dispatch predicate: state.get(\"tx_format\") == \"slim-v2\";", "a": "D2", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ CHAIN_ID unchanged; separation via genesis hash + domains. (§2.1)", "a": "D3", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Registry: state[\"keys\"]: {address → {\"algorithm\",", "a": "D4", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Registry committed via state_root (automatic) and via", "a": "D5", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Domains: FORTRESS/DEVNET/TX/V2\\0,", "a": "D6", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Auth keeps algorithm; drops public_key except on", "a": "D7", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Guardian votes reference the guardian by address,", "a": "D8", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Registration is staged and written only on overall tx", "a": "D9", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ New Reject strings (exact, pinned by corpora):", "a": "D10", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Agent-kind key resolution is forced to the head of", "a": "D11", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Payload-embedded key *definitions* (set_policy guardians,", "a": "D12", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Encoding: option (ii) — JSON + hex kept. Base64 auth", "a": "D13", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Client registration rule: carry the key iff", "a": "D14", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: - ____ Admission gains a batch-local registration overlay;", "a": "D15", "source": "TX_SLIM_DESIGN_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "What is the v1 pool of Spend shape?", "a": "1-in / 1-out", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Spend shape?", "a": "1-in / 2-out (payee + change)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Payee?", "a": "same owner only (AIR binds output to input sk)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Payee?", "a": "any owner key", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Transfer amounts?", "a": "public (v_out, payout, fee are public inputs)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Transfer amounts?", "a": "hidden — no amount in any public output", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Conservation?", "a": "v_in = v_out + payout + fee, amounts < 2^32", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Conservation?", "a": "v_in = amt_payee + amt_change over the integers, amounts < field modulus (≈ 2^64)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of In-proof fee?", "a": "yes (public)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of In-proof fee?", "a": "none (exact identity; the ledger MIN_FEE still applies per tx)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Withdraw?", "a": "payout + change note in one proof", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Withdraw?", "a": "full-amount payout, no change note (aux2 pinned to zero)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Pool state?", "a": "state[\"stark_pool\"]", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Pool state?", "a": "state[\"stark_pool_v2\"] (own tree / nullifiers / account)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 pool of Tx kinds?", "a": "stark_deposit/spend/withdraw", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 pool of Tx kinds?", "a": "stark_v2_deposit/transfer/withdraw", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Trace?", "a": "512 × 25", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Trace?", "a": "512 × 25", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Trace?", "a": "512 × 39", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Trace?", "a": "512 × 39", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Assertions / constraints?", "a": "29 / 22", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Assertions / constraints?", "a": "29 / 22", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Assertions / constraints?", "a": "34 / 37", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Assertions / constraints?", "a": "34 / 37", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Proof size?", "a": "57,092 B", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Proof size?", "a": "56,993 B", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Proof size?", "a": "62,942 B (+10.2%)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Proof size?", "a": "59,891 B (+4.9%)", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Prove (quiet)?", "a": "89 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Prove (quiet)?", "a": "—", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Prove (quiet)?", "a": "109 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Prove (quiet)?", "a": "101 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Prove (loaded)?", "a": "195–207 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Prove (loaded)?", "a": "194–195 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Prove (loaded)?", "a": "183–215 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Prove (loaded)?", "a": "169–222 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 spend of Verify?", "a": "1.6–1.9 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v1 withdraw of Verify?", "a": "1.7–1.9 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 transfer of Verify?", "a": "1.7 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is the v2 withdraw of Verify?", "a": "1.7–1.9 ms", "source": "STARK_POOL_V2_20261118.md", "pattern": "table", "lang": "en"}
+{"q": "What is Transfer (mode 1)?", "a": "out_amount = 0, recipient = 0,", "source": "STARK_POOL_V2_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Withdraw (mode 2)?", "a": "out_amount = v_in (the note's full", "source": "STARK_POOL_V2_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Deposit and withdrawal amounts are public?", "a": "that is the", "source": "STARK_POOL_V2_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Transfer existence and timing are public?", "a": "every transfer is a", "source": "STARK_POOL_V2_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Metadata?", "a": "(who submits transactions, network-level observers)", "source": "STARK_POOL_V2_20261118.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about The v2 statement", "a": "One AIR, two modes, following the reference design's six-output", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Hash and note structure: Rescue stays", "a": "The reference is stated over an algebraic (Poseidon-style) hash.", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Range enforcement: why a ripple-carry adder (the important one)", "a": "The reference argues: range-check both summands to < 2^64; then", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about The §5 wei-cap does not bind for FYX", "a": "The reference's §5 flags that a 2^64 cap is a real constraint for", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about No in-proof fee in v2", "a": "v1's statement carries a public in-proof fee", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Pool layer (Python)", "a": "fortress/stark_pool_v2.py, a sibling module; v1's module is", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Security argument", "a": "Base: the only way value enters is a deposit, which moves a public", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Known limitation (inherited from v1): deposit commitments are depositor-supplied", "a": "The pool cannot verify that a deposited commitment actually", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What v2 does NOT hide", "a": "Following the reference's §6, stated for this implementation:", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Migration (mirrors reference §8)", "a": "The v1 pool stays live and unchanged.", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Measured costs (v1 vs v2)", "a": "Same prover options, hash and coin for both (v2 reuses v1's", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Files", "a": "Rust (rust/fortress-stark/, all additive — no v1 file changed", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Test results", "a": "18/18 and v2 suite 8/8 green.", "source": "STARK_POOL_V2_20261118.md", "pattern": "heading", "lang": "en"}
+{"q": "Fill in the blank with the correct value: ____: a 1-in / 2-out STARK statement with hidden transfer amounts,", "a": "v2", "source": "STARK_POOL_V2_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____ — out_amount = 0, recipient = 0,", "a": "Transfer (mode 1)", "source": "STARK_POOL_V2_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Fill in the blank with the correct value: * ____ — out_amount = v_in (the note's full", "a": "Withdraw (mode 2)", "source": "STARK_POOL_V2_20261118.md", "pattern": "cloze", "lang": "en"}
+{"q": "Tell me about Example", "a": "contract ParallelSafe {", "source": "FORTE_LANGUAGE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Design boundaries / planned language roadmap", "a": "1. Versioned deterministic bytecode schema and execution semantics (v0.4 subset now).", "source": "FORTE_LANGUAGE.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Compatibility", "a": "This change extends accepted transaction policy shapes and thus changes consensus validation.", "source": "FORTE_LANGUAGE.md", "pattern": "heading", "lang": "en"}
+{"q": "What is the Meaning of proposed?", "a": "Registered with dataset hash, base generation, expected resource use", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of proposed?", "a": "—", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of approved-to-train?", "a": "A human approved this specific run", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of approved-to-train?", "a": "owner approval (standing rule for long jobs)", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of training?", "a": "Running under fai-guard envelope (RSS/CPU limits, auto-stop)", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of training?", "a": "guard trip = automatic abort", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of trained?", "a": "Finished; checkpoints + training log preserved", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of trained?", "a": "—", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of evaluated?", "a": "Fixed eval suite run (see §3)", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of evaluated?", "a": "—", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of approved-to-serve?", "a": "Human approved promotion", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of approved-to-serve?", "a": "owner approval", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of serving?", "a": "The active generation", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of serving?", "a": "—", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Meaning of retired?", "a": "No longer serving; artifacts retained", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is the Gate of retired?", "a": "—", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "table", "lang": "en"}
+{"q": "What is FORTYX AI?", "a": "(app/): open-weight base + LoRA adapters.", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is FORTYX AI Core?", "a": "(core/): fully original small LMs trained from", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is App (LoRA)?", "a": "generations are adapter sets against a pinned base;", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "bold-def", "lang": "en"}
+{"q": "What is Core?", "a": "\"continual learning\" means a new run initialized from the", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "bold-def", "lang": "en"}
+{"q": "Tell me about Verified-data accumulation flow", "a": "Raw material becomes training data only through a gated pipeline.", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Training-candidate management", "a": "A *candidate* is a (dataset version, base generation, hyperparameter", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Model generation registry", "a": "One registry serves both tracks.", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Rollback on performance regression", "a": "Because generations are immutable and the previous generation is", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about Track-specific notes", "a": "rollback never requires touching the base model, and several", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}
+{"q": "Tell me about What is deliberately out of scope (for now)", "a": "unrelated artifacts; only the registry and pipeline are shared).", "source": "CONTINUAL_LEARNING_DESIGN.md", "pattern": "heading", "lang": "en"}

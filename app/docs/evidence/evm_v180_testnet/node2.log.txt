@@ -1,0 +1,1 @@
+fortress-node serving node2 on 127.0.0.1:47912 (transport mtls)

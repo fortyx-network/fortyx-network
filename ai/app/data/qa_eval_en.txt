@@ -1,0 +1,215 @@
+Question: Fill in the blank with the correct value: deliveries, ____ (no amplification
+Answer: exactly 60 accepted, zero duplicates
+
+Question: What is Per-peer monotonic sequence + replay window?
+Answer: (lab semantics: accept
+
+Question: What is AutoNAT?
+Answer: (v1) enabled, only_global_ips: false so devnet nodes run
+
+Question: What is the Validator plane (existing, untouched) of Purpose?
+Answer: BFT consensus
+
+Question: Tell me about Test evidence (all loopback, release build)
+Answer: cargo test --release in rust/fortress-p2p: 17/17 pass
+
+Question: Fill in the blank with the correct value: * ____: client transport composed into the swarm builder
+Answer: Circuit Relay v2
+
+Question: What is the Public plane (this crate) of Carries?
+Answer: signed tx / block announcements only
+
+Question: Tell me about Peer scoring, rate limiting, DoS hygiene
+Answer: our strike counter, −1/strike × weight 10; thresholds gossip −50 /
+
+Question: What is Loopback only.?
+Answer: This sandbox has no useful external network; NAT
+
+Question: What is the Validator plane (existing, untouched) of Membership?
+Answer: validator committee only
+
+Question: What is QUIC?
+Answer: (native TLS 1.3, identity-bound) and TCP + Noise (authenticated
+
+Question: Fill in the blank with the correct value: * ____: stem/fluff relaying for tx announcements on top of
+Answer: P2 (Dandelion++)
+
+Question: What is the Rationale of seen-payload cache?
+Answer: Session-scoped, like bans and replay windows; bounds memory while covering any realistic stem cycle.
+
+Question: What is Circuit Relay v2?
+Answer: client transport composed into the swarm builder
+
+Question: Tell me about Stem transport
+Answer: Stem traffic uses a dedicated libp2p request-response protocol,
+
+Question: What is Kademlia DHT?
+Answer: (server mode on all nodes) + Identify
+
+Question: Tell me about Fluff decision
+Answer: On accepting a stem envelope, a relay flips a coin:
+
+Question: What is the Default of epoch_secs?
+Answer: 600
+
+Question: What is P4 (PQ)?
+Answer: ML-KEM hybrid key exchange for the Noise handshake and
+
+Question: Tell me about NAT traversal
+Answer: the state machine (they will simply stay classified private).
+
+Question: What is P3 (Privacy Mode)?
+Answer: Arti-based Tor transport slotted into
+
+Question: Fill in the blank with the correct value: source is the origin = ____ (by construction — the author is
+Answer: 1.000
+
+Question: What is Genesis binding twice?
+Answer: topic names embed the genesis hash
+
+Question: Fill in the blank with the correct value: * ____: ML-KEM hybrid key exchange for the Noise handshake and
+Answer: P4 (PQ)
+
+Question: Tell me about The object that travels is the payload, not the origin's envelope
+Answer: The P1 envelope discipline binds every announcement to its author: an
+
+Question: What is the Validator plane (existing, untouched) of Transport?
+Answer: mTLS HTTP between committee members
+
+Question: What is Connection limits?
+Answer: behaviour: pending incoming/outgoing ≤ 32,
+
+Question: Fill in the blank with the correct value: 1. ____ — only node 0 is a bootnode;
+Answer: Discovery + propagation (5 nodes)
+
+Question: What is the Public plane (this crate) of Purpose?
+Answer: tx / block announcement propagation, peer discovery, sync assistance
+
+Question: Tell me about What remains for follow-ups
+Answer: this overlay; the envelope + topic split already separates announcement
+
+Question: Fill in the blank with the correct value: cargo test --release in rust/fortress-p2p: ____
+Answer: 17/17 pass
+
+Question: Fill in the blank with the correct value: * ____: Arti-based Tor transport slotted into
+Answer: P3 (Privacy Mode)
+
+Question: What is First-hop circumstantial evidence.?
+Answer: The first stem hop cannot
+
+Question: What is Height window?
+Answer: (lab rule, saturating): height must be within
+
+Question: Fill in the blank with the correct value: fraction = ____ (measured 2026-11-17, n = 16; the test
+Answer: 0.312
+
+Question: Tell me about Embargo: the only failure-recovery mechanism
+Answer: Every node that stems a payload — origin and relays alike — arms an
+
+Question: Tell me about Tests and measured results
+Answer: cargo test --release in rust/fortress-p2p: all 17 pre-existing
+
+Question: What is Loopback evidence.?
+Answer: All tests run in-process on loopback in a
+
+Question: Tell me about What was built, per requirement
+Answer: Versions pinned in Cargo.lock: libp2p 0.57.1 (gossipsub 0.50.1,
+
+Question: What is the Default of stem request timeout?
+Answer: 30 s
+
+Question: What is Latency?
+Answer: figures are sandbox-bound (see above).
+
+Question: What is the Public plane (this crate) of Transport?
+Answer: libp2p: TCP+Noise, QUIC (TLS 1.3), relay client
+
+Question: Tell me about Modes and configuration
+Answer: (placeholder for the Arti/Tor follow-up).
+
+Question: What is Integration?
+Answer: wiring fortress-node to run this overlay alongside
+
+Question: What is the Validator plane (existing, untouched) of Carries?
+Answer: proposals, prevotes, precommits, commits, /sync
+
+Question: Tell me about Stem graph: one successor per node per epoch
+Answer: Each node with Dandelion++ active picks a single stem peer (its stem
+
+Question: Fill in the blank with the correct value: * Signer identity is the ____; validation re-derives the
+Answer: libp2p PeerId
+
+Question: Tell me about Discovery
+Answer: (/fortyx/pub/0.1.0); Identify-learned listen addresses are fed into
+
+Question: Tell me about Validation discipline on the stem
+Answer: Inbound stem envelopes go through the *same* Validator instance and
+
+Question: What is Sybil / eclipse.?
+Answer: If an adversary controls most of an origin's
+
+Question: What is the Default of seen-payload cache?
+Answer: 8 192 hashes, FIFO
+
+Question: What is Ping?
+Answer: for liveness.
+
+Question: Fill in the blank with the correct value: * ____ (lab value); gossipsub max_transmit_size 73,728
+Answer: Payload cap 64 KiB
+
+Question: What is DCUtR?
+Answer: behaviour wired (direct connection upgrade over relayed
+
+Question: What is P2 (Dandelion++)?
+Answer: stem/fluff relaying for tx announcements on top of
+
+Question: Tell me about GossipSub announcements with the lab envelope discipline
+Answer: src/envelope.rs is the Rust port of fortress/p2p_envelope_lab.py:
+
+Question: Tell me about Attacker model and known limits
+Answer: What Dandelion++ here does: it breaks the *direct* link between a
+
+Question: Tell me about Known limitations
+Answer: traversal (AutoNAT classification, DCUtR hole punching, relay
+
+Question: Tell me about Architecture: two planes, kept apart
+Answer: Separation is by construction, not by policy text:
+
+Question: Tell me about Activation
+Answer: Config::dandelion_enabled() resolution:
+
+Question: What is Global passive adversary.?
+Answer: An observer watching *all* links
+
+Question: What is the Default of q (per-hop fluff probability)?
+Answer: 0.15
+
+Question: What is the Public plane (this crate) of Membership?
+Answer: any node; joining confers zero consensus rights
+
+Question: What is Malicious relays?
+Answer: can drop stems (recovered by embargoes, at
+
+Question: What is the Default of embargo_min_ms / embargo_max_ms?
+Answer: 30 000 / 60 000
+
+Question: What is Strikes → ban?
+Answer: hard failures (bad signature, oversize, wrong
+
+Question: What is Bootnodes?
+Answer: explicit config, full multiaddrs ending in /p2p/<id>
+
+Question: What is The origin-embargo tell.?
+Answer: When every stem route fails and the
+
+Question: What is Automatic reconnect?
+Answer: configured bootnodes are redialled with
+
+Question: Fill in the blank with the correct value: Task P1 deliverable: new crate ____ implementing the
+Answer: rust/fortress-p2p
+
+Question: Tell me about Transports (High-Speed mode)
+Answer: encryption) with yamux multiplexing; the libp2p-tls crate is enabled in the
+
+Question: What is Payload cap 64 KiB?
+Answer: (lab value); gossipsub max_transmit_size 73,728

@@ -1,0 +1,25 @@
+// FORTE 0.5: safe state-changing smart contract. No dynamic calls or host I/O.
+contract SecureCounter {
+  state count: u64 = 0;
+  state paused: bool = false;
+
+  // PUBLIC: anyone may call, but a caller cannot bypass the checks.
+  pub fn increment(by: u64) {
+    require (!paused && by > 0 && by <= 100);
+    let updated: u64 = count + by;
+    set count = updated;
+  }
+
+  // Owner-only by default (no 'pub').
+  fn set_paused(value: bool) {
+    set paused = value;
+  }
+
+  fn reset() {
+    if (count > 0) {
+      set count = 0;
+    } else {
+      require (count == 0);
+    }
+  }
+}

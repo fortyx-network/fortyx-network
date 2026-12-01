@@ -1,0 +1,22 @@
+// FORTE v4: ML-DSA-65 now; FN-DSA later only after audited protocol activation.
+// Parallelism runs automatically only across non-conflicting txs/contracts.
+contract QuantumParallelVault {
+    signatures auto;
+    parallel auto;
+
+    state free: resource = 100;
+    state locked: resource = 0;
+    invariant (balance(free) + balance(locked) == 100);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require(amount > 0);
+        borrow free { require(balance(free) >= amount); }
+        let ticket: resource = take free(amount);
+        put ticket -> locked;
+        return balance(locked);
+    }
+}

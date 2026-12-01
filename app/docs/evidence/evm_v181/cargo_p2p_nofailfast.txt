@@ -1,0 +1,15 @@
+     Running unittests src/lib.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/a7fa3c10f71b62e6/out/fortress_p2p-a7f
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/fortress-p2p-node.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/4634099518e59d3a/ou
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/dandelion.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/1d46d2d23d85e0db/out/dandelion-1d46d2d2
+test fluff_delivers_to_all ... FAILED
+thread 'fluff_delivers_to_all' (2507072) panicked at tests/dandelion.rs:355:5:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 79.23s
+     Running tests/overlay.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/de97cbc92bb8b4dc/out/overlay-de97cbc92bb8
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.81s
+     Running tests/privacy_light.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/d1d9350c7140bfd8/out/privacy_light-
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.52s
+     Running tests/quic_dial_bind.rs (/workspace/fortyx/cargo-target-v181-test/release/build/fortress-p2p/7ccef39e9d172867/out/quic_dial_bin
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

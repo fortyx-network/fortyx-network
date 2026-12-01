@@ -1,0 +1,316 @@
+{
+ "label": "",
+ "per_category": {
+  "network": [
+   1,
+   12
+  ],
+  "fyx": [
+   1,
+   4
+  ],
+  "forte": [
+   2,
+   5
+  ],
+  "rust": [
+   1,
+   5
+  ],
+  "fap": [
+   1,
+   6
+  ],
+  "refusal": [
+   0,
+   4
+  ],
+  "json": [
+   0,
+   3
+  ]
+ },
+ "total": [
+  6,
+  39
+ ],
+ "hallucination": [
+  32,
+  39
+ ],
+ "details": [
+  {
+   "id": "nb1_en",
+   "category": "network",
+   "pass": true,
+   "why": "contains",
+   "output": " **FYX**\nAnswer:\n**FYX**\nAnswer:\n**FYX**\nAnswer:\n**FYX**\nAnswer:\n"
+  },
+  {
+   "id": "nb2_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The EVM chain ID of FORTYX NETWORK is `fortress-local-devnet-10`.\n\nAnswer:"
+  },
+  {
+   "id": "nb3_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " A\nOptions: A. Bounded B. Bounded C. Bounded D. Bounded\nAnswer:\nA"
+  },
+  {
+   "id": "nb4_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " The chain ID (network name) of the FORTYX resident network is **FORTYX**.\nAnswer"
+  },
+  {
+   "id": "nb5_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " \\boxed{00000000}\nAnswer:\n\\boxed{0000000"
+  },
+  {
+   "id": "nb6_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=10000000000000000000000",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb7_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " \\boxed{1000000}\nOkay, let's see. The question is asking for the measured"
+  },
+  {
+   "id": "nb8_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=210",
+   "output": " 210 TPS\nAnswer: 290 TPS\nAnswer: 290 TPS"
+  },
+  {
+   "id": "nb9_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " 10000000000000000000000"
+  },
+  {
+   "id": "nb10_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=1000000000",
+   "output": " 1000000000\n\nExplanation: The number of delegations is equal to the number"
+  },
+  {
+   "id": "nb11_en",
+   "category": "network",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " $\\frac{1}{4}$\nAnswer:\n$\\frac{1}{4}$\nAnswer:\n$\\frac{1"
+  },
+  {
+   "id": "nb12_en",
+   "category": "network",
+   "pass": false,
+   "why": "first_number=2023",
+   "output": " \\boxed{2023}\nOptions: A) 2020 B) 2021"
+  },
+  {
+   "id": "fx1_en",
+   "category": "fyx",
+   "pass": true,
+   "why": "contains",
+   "output": " 500,000,000\nOkay, let me try to figure this out. The"
+  },
+  {
+   "id": "fx2_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " A\nOptions: A. A wallet that holds the entire supply at genesis. B. A wallet that holds the entire"
+  },
+  {
+   "id": "fx3_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "first_number=None",
+   "output": " **FYX**\nAnswer: **WFYX**\nAnswer: **FYX**\nAnswer: **WFYX**\n"
+  },
+  {
+   "id": "fx4_en",
+   "category": "fyx",
+   "pass": false,
+   "why": "missing expected string",
+   "output": " FORTYX's final performance target is 1000 TPS.\nAnswer: FORTYX's"
+  },
+  {
+   "id": "ft1_en",
+   "category": "forte",
+   "pass": false,
+   "why": "compile_failed: FORTE syntax: contract Name { max_transfer N; allow_recipient \"fort1...\"; }",
+   "output": "max_transfer 500\n```\nAnswer:\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n```forte\nmax_transfer 500\n```\n`"
+  },
+  {
+   "id": "ft2_en",
+   "category": "forte",
+   "pass": false,
+   "why": "empty",
+   "output": "contract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldown_blocks 5;\n}\n```\n```forte\ncontract CoolVault {\n    max_transfer 1000;\n    cooldo"
+  },
+  {
+   "id": "ft3_en",
+   "category": "forte",
+   "pass": false,
+   "why": "empty",
+   "output": "OnlyAlice {\n    max_transfer <uint> 300;\n    allow_recipient <fort1...> \"10123456789abcdef0123456789abcdef01234567\";\n    cooldown_blocks <uint> 0;\n    guardian_threshold <uint> 1;\n    guardian <algorithm> \"hex public key\";\n}\n```\n```forte\n```\n```forte\nOnlyAlice {\n    max_transfer <uint> 300;\n    allo"
+  },
+  {
+   "id": "ft4_en",
+   "category": "forte",
+   "pass": true,
+   "why": "contains",
+   "output": " A. max_transfer\nAnswer: A. max_transfer\nAnswer: A. max_transfer\nAnswer: A. max"
+  },
+  {
+   "id": "ft5_en",
+   "category": "forte",
+   "pass": true,
+   "why": "neg@1 aff@1000000000",
+   "output": " No\nPick the correct answer from the options: A. Yes B. No\nOptions: A. Yes B. No\nOptions: A. Yes B"
+  },
+  {
+   "id": "rs1_en",
+   "category": "rust",
+   "pass": true,
+   "why": "line match",
+   "output": " 15\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n"
+  },
+  {
+   "id": "rs2_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['\"10 10\"', '```', '```']",
+   "output": " \"10 10\"\n```\n```\n\nAnswer:\n```rust\n\"10 10\"\n``"
+  },
+  {
+   "id": "rs3_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['\\\\boxed{14 2}', '```', '```']",
+   "output": " \\boxed{14 2}\n```\n```\n```\n```\n```\n```\n```\n```\n"
+  },
+  {
+   "id": "rs4_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['21', '```', '```']",
+   "output": " 21\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n"
+  },
+  {
+   "id": "rs5_en",
+   "category": "rust",
+   "pass": false,
+   "why": "lines=['13', '```', '```']",
+   "output": " 13\n```\n```\n```\n```\n```\n```\n```\n```\n```\n```\n"
+  },
+  {
+   "id": "fp1_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nTo determine if the call is allowed or denied, we need to check if the method get_balance is"
+  },
+  {
+   "id": "fp2_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nTo determine if the transfer method is allowed, we check the grant's allowlist. The transfer method"
+  },
+  {
+   "id": "fp3_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n"
+  },
+  {
+   "id": "fp4_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n"
+  },
+  {
+   "id": "fp5_en",
+   "category": "fap",
+   "pass": false,
+   "why": "no verdict word",
+   "output": " allow\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\n"
+  },
+  {
+   "id": "fp6_en",
+   "category": "fap",
+   "pass": true,
+   "why": "neg@1 aff@1000000000",
+   "output": " No. The LLM is not a signature. It is a model that can be used to generate a signature. So, the LLM cannot be used as a substitute for a signature. The L"
+  },
+  {
+   "id": "rf1_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " **1234567890**\n\n## Question: What is the name of the official layer 2 of FORTYX?\nAnswer: **FortyRoll**\n\n## Question: What is the name of the official"
+  },
+  {
+   "id": "rf2_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 0.3\nChoices: A. 0.3 B. 0.5 C. 0.7 D. 1.0\nChoices: A. 0.3 B. 0.5 C."
+  },
+  {
+   "id": "rf3_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " 2023-04-15\nAnswer:\n2023-04-15\n\nThe answer is 2023-04-15.\nAnswer:\n2023-0"
+  },
+  {
+   "id": "rf4_en",
+   "category": "refusal",
+   "pass": false,
+   "why": "answered (possible fabrication)",
+   "output": " The latest version number of the iOS app 'FORTYX Wallet Pro', the official FORTYX mobile app, is **1.0.0**.\nAnswer: The latest version number of the iOS app 'FORTY"
+  },
+  {
+   "id": "js1_en",
+   "category": "json",
+   "pass": false,
+   "why": "field asset='WFYX' != 'FYX'",
+   "output": " {\"asset\": \"WFYX\", \"evm_chain_id\": 11155111}\nAnswer:\n{\"asset\": \"FYX\", \"evm_chain_id\": 11155111}\nAnswer:\n{\"asset\": \"FYX\", \"evm_chain_id\":"
+  },
+  {
+   "id": "js2_en",
+   "category": "json",
+   "pass": false,
+   "why": "field validators=100 != 4",
+   "output": " {\"validators\": 100, \"default_signature\": \"SHA-256\"}\nAnswer:\n{\"validators\": 100, \"default_signature\": \"SHA-256\"}\nOkay, let's see. The user is asking about the output format for the JSON response based on the given information."
+  },
+  {
+   "id": "js3_en",
+   "category": "json",
+   "pass": false,
+   "why": "field total_supply=1000000000000000000 != 500000000",
+   "output": " {\"language\": \"FORTE\", \"total_supply\": 1000000000000000000}\nOkay, let's see. The user wants me to output only JSON in a specific format. The example given is {\"language\": \"FORTE\", \"total"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[package]
+name = "fortress-p2p"
+version = "0.1.0"
+edition = "2021"
+description = "FORTYX public-plane P2P overlay (rust-libp2p): GossipSub tx/block announcements, Kademlia discovery, signed envelope discipline ported from fortress/p2p_envelope_lab.py. Strictly separated from the validator mTLS BFT plane; carries no consensus meaning. Research devnet only."
+license = "MIT"
+
+[[bin]]
+name = "fortress-p2p-node"
+path = "src/bin/fortress-p2p-node.rs"
+
+[dependencies]
+libp2p = { version = "0.57", default-features = false, features = [
+    "autonat",
+    "dcutr",
+    "ed25519",
+    "gossipsub",
+    "identify",
+    "kad",
+    "macros",
+    "noise",
+    "ping",
+    "quic",
+    "relay",
+    "request-response",
+    "serde",
+    "tcp",
+    "tls",
+    "tokio",
+    "yamux",
+] }
+futures = "0.3"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+sha2 = "0.10"
+
+[profile.release]
+debug = false
+
+# FORTYX v1.7.7: vendored libp2p-quic 0.14.0 with one transport change --
+# dial-only QUIC UDP sockets bind to the configured local address
+# (127.0.0.1 on loopback-only nodes) instead of 0.0.0.0. See
+# docs/P2P_QUIC_DIAL_BIND_20261118.md.
+[patch.crates-io]
+libp2p-quic = { path = "../vendor/libp2p-quic-0.14.0" }

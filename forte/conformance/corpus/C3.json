@@ -1,0 +1,2192 @@
+[
+ {
+  "id": "C3-prog-C1-secure_counter_v05",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 1,
+   "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+  },
+  "program": {
+   "version": 1,
+   "name": "SecureCounter",
+   "state": {
+    "count": {
+     "type": "u64",
+     "initial": 0
+    },
+    "paused": {
+     "type": "bool",
+     "initial": false
+    }
+   },
+   "functions": {
+    "increment": {
+     "visibility": "public",
+     "params": {
+      "by": "u64"
+     },
+     "code": [
+      [
+       "LOAD_STATE",
+       "paused"
+      ],
+      [
+       "NOT"
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "GT"
+        ]
+       ]
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         100
+        ],
+        [
+         "LE"
+        ]
+       ]
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_LOCAL",
+       "updated"
+      ],
+      [
+       "LOAD_LOCAL",
+       "updated"
+      ],
+      [
+       "STORE_STATE",
+       "count"
+      ]
+     ]
+    },
+    "set_paused": {
+     "visibility": "owner",
+     "params": {
+      "value": "bool"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "value"
+      ],
+      [
+       "STORE_STATE",
+       "paused"
+      ]
+     ]
+    },
+    "reset": {
+     "visibility": "owner",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "IF",
+       [
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "STORE_STATE",
+         "count"
+        ]
+       ],
+       [
+        [
+         "LOAD_STATE",
+         "count"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "EQ"
+        ],
+        [
+         "REQUIRE"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+  },
+  "tags": [
+   "version-v1"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-linear_escrow_v08",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 2,
+   "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+  },
+  "program": {
+   "version": 2,
+   "name": "LinearEscrow",
+   "state": {
+    "free": {
+     "type": "resource",
+     "initial": 100
+    },
+    "escrow": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {
+    "Locked": [
+     [
+      "amount",
+      "u64"
+     ]
+    ]
+   },
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "free"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "escrow"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "available": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "free"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "MOVE_RESOURCE",
+       "free",
+       "escrow"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "EMIT",
+       "Locked",
+       1
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "escrow"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "escrow",
+       "free"
+      ],
+      "writes": [
+       "escrow",
+       "free"
+      ],
+      "events": [
+       "Locked"
+      ]
+     }
+    },
+    "release": {
+     "visibility": "owner",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "MOVE_RESOURCE",
+       "escrow",
+       "free"
+      ]
+     ],
+     "return_type": null,
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "escrow",
+       "free"
+      ],
+      "writes": [
+       "escrow",
+       "free"
+      ],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+  },
+  "tags": [
+   "version-v2"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-forte_linear_v100",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 3,
+   "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+  },
+  "program": {
+   "version": 3,
+   "name": "LinearVault",
+   "state": {
+    "free": {
+     "type": "resource",
+     "initial": 100
+    },
+    "escrow": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {
+    "Locked": [
+     [
+      "amount",
+      "u64"
+     ],
+     [
+      "remaining",
+      "u64"
+     ]
+    ]
+   },
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "free"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "escrow"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "available": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "free"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "free",
+       "ticket"
+      ],
+      [
+       "PUT_RESOURCE",
+       "ticket",
+       "escrow"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "EMIT",
+       "Locked",
+       2
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "escrow"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "escrow",
+       "free"
+      ],
+      "writes": [
+       "escrow",
+       "free"
+      ],
+      "events": [
+       "Locked"
+      ]
+     }
+    }
+   },
+   "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+  },
+  "tags": [
+   "version-v3"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-forte_borrow_v130",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 3,
+   "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+  },
+  "program": {
+   "version": 3,
+   "name": "SafeEscrow",
+   "state": {
+    "available": {
+     "type": "resource",
+     "initial": 100
+    },
+    "reserved": {
+     "type": "resource",
+     "initial": 0
+    },
+    "total_calls": {
+     "type": "u64",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "available"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "reserved"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "supply": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "available"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "reserved"
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "available",
+       "reserved"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_RESOURCE_BALANCE",
+         "available"
+        ],
+        [
+         "LOAD_ARG",
+         "amount"
+        ],
+        [
+         "GE"
+        ]
+       ]
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "available",
+       "asset"
+      ],
+      [
+       "PUT_RESOURCE",
+       "asset",
+       "reserved"
+      ],
+      [
+       "LOAD_STATE",
+       "total_calls"
+      ],
+      [
+       "PUSH_UINT",
+       1
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_STATE",
+       "total_calls"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "reserved"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "available",
+       "reserved",
+       "total_calls"
+      ],
+      "writes": [
+       "available",
+       "reserved",
+       "total_calls"
+      ],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+  },
+  "tags": [
+   "version-v3"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-forte_auto_v150",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 4,
+   "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+  },
+  "program": {
+   "version": 4,
+   "name": "QuantumParallelVault",
+   "state": {
+    "free": {
+     "type": "resource",
+     "initial": 100
+    },
+    "locked": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "free"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "locked"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "available": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "free"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "GE"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "free",
+       "ticket"
+      ],
+      [
+       "PUT_RESOURCE",
+       "ticket",
+       "locked"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "locked"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "free",
+       "locked"
+      ],
+      "writes": [
+       "free",
+       "locked"
+      ],
+      "events": []
+     }
+    }
+   },
+   "signatures": "auto",
+   "parallel": "auto",
+   "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+  },
+  "tags": [
+   "version-v4"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-forte_compact_proof_v160",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 5,
+   "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+  },
+  "program": {
+   "version": 5,
+   "name": "QuantumCompactVault",
+   "state": {
+    "available": {
+     "type": "resource",
+     "initial": 100
+    },
+    "locked": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "available"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "locked"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "free_balance": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "available"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "available"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "available",
+       "ticket"
+      ],
+      [
+       "PUT_RESOURCE",
+       "ticket",
+       "locked"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "locked"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "available",
+       "locked"
+      ],
+      "writes": [
+       "available",
+       "locked"
+      ],
+      "events": []
+     }
+    }
+   },
+   "signatures": "auto",
+   "parallel": "auto",
+   "compact_proof": "prefer_fn_dsa_1024",
+   "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+  },
+  "tags": [
+   "version-v5"
+  ]
+ },
+ {
+  "id": "C3-prog-C1-minimal-v1",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 sections 5-7: program JSON format per version, code_hash = SHA3-256 of canonical JSON without the code_hash field. Program produced by L1-1043; A0 measured all variants agree on these examples.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": true,
+   "version": 1,
+   "code_hash": "0f4cfe3843e3060568ff66b354325977f9cf5e478bb895217458532f233577b4"
+  },
+  "program": {
+   "version": 1,
+   "name": "M",
+   "state": {
+    "x": {
+     "type": "u64",
+     "initial": 0
+    }
+   },
+   "functions": {
+    "bump": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "x"
+      ],
+      [
+       "PUSH_UINT",
+       1
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_STATE",
+       "x"
+      ]
+     ]
+    }
+   },
+   "code_hash": "0f4cfe3843e3060568ff66b354325977f9cf5e478bb895217458532f233577b4"
+  },
+  "tags": [
+   "version-v1"
+  ]
+ },
+ {
+  "id": "C3-prog-D1-unreachable",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "Rust-S verifier rejects any instruction after a guaranteed RETURN (terminated flag; SPEC v0 section 9.3 D1). The program itself is well-formed L1 output with a valid code_hash, so the rejection is purely the chain-standard unreachable rule.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": false,
+   "error_category": "verify-unreachable"
+  },
+  "program": {
+   "version": 2,
+   "name": "Dead",
+   "state": {
+    "count": {
+     "type": "u64",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [],
+   "functions": {
+    "get": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "RETURN"
+      ],
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "count"
+      ],
+      "writes": [],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "baf50771a7e7ac4a8388bb125fa2aa99f3ed87a2e2a6c1473eb4dc2a9530af62"
+  },
+  "tags": [
+   "known-divergence-D1"
+  ]
+ },
+ {
+  "id": "C3-prog-D3-relaxed-join",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "Rust-S verifier uses the relaxed join rule (live equality only among continuing branches; SPEC v0 section 9.3 D3). Program produced by SDK-2057, the compiler of the chain lineage.",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true,
+   "code_hash": "ee3e886c727fd0a9612c0ab98593c08e7bab1711a7bcce50c9d24d3088a4f6b1"
+  },
+  "program": {
+   "version": 3,
+   "name": "Join",
+   "state": {
+    "pool": {
+     "type": "resource",
+     "initial": 0
+    },
+    "sink": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [],
+   "functions": {
+    "f": {
+     "visibility": "public",
+     "params": {
+      "flag": "bool"
+     },
+     "code": [
+      [
+       "PUSH_UINT",
+       5
+      ],
+      [
+       "TAKE_RESOURCE",
+       "pool",
+       "r"
+      ],
+      [
+       "LOAD_ARG",
+       "flag"
+      ],
+      [
+       "IF",
+       [
+        [
+         "PUT_RESOURCE",
+         "r",
+         "sink"
+        ],
+        [
+         "PUSH_UINT",
+         1
+        ],
+        [
+         "RETURN"
+        ]
+       ],
+       []
+      ],
+      [
+       "PUT_RESOURCE",
+       "r",
+       "sink"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "pool",
+       "sink"
+      ],
+      "writes": [
+       "pool",
+       "sink"
+      ],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "ee3e886c727fd0a9612c0ab98593c08e7bab1711a7bcce50c9d24d3088a4f6b1"
+  },
+  "tags": [
+   "known-divergence-D3"
+  ]
+ },
+ {
+  "id": "C3-prog-send-resource",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SEND_RESOURCE is chain-standard: genesis flag forte_resources=send-resource-v1 is ON and Rust-S verifies/effects-analyses it (SPEC v0 section 9.3). Program produced by SDK-2057 (only source-level generator).",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true,
+   "code_hash": "08fd5484d6c118c88c98d0e523c0f6b7a2a4217c5c135baf1371810633e62d54"
+  },
+  "program": {
+   "version": 3,
+   "name": "Snd",
+   "state": {
+    "vault": {
+     "type": "resource",
+     "initial": 100
+    }
+   },
+   "events": {},
+   "invariants": [],
+   "functions": {
+    "pay": {
+     "visibility": "owner",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "SEND_RESOURCE",
+       "vault",
+       "fort13333333333333333333333333333333333333333",
+       "vault"
+      ]
+     ],
+     "return_type": null,
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "vault"
+      ],
+      "writes": [
+       "@external:fort13333333333333333333333333333333333333333",
+       "vault"
+      ],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "08fd5484d6c118c88c98d0e523c0f6b7a2a4217c5c135baf1371810633e62d54"
+  },
+  "tags": [
+   "stage4",
+   "send-resource"
+  ]
+ },
+ {
+  "id": "C3-prog-new-opcodes",
+  "corpus": "C3",
+  "kind": "execute",
+  "basis": "Owner decision J4: formal-adoption candidates are limited to what the chain already accepts. Rust-S accepts the 6 new opcodes (IF_RESULT/BORROW_LOCAL/DRAIN_LOCAL/READ_LOCAL_REF etc.); this exact program and its execution expectations are the test vector embedded in Rust-S full_vm.rs (true-arm: writes bank=7 escrow=3, gas 16, return 3).",
+  "basis_kind": "rust-s-rule",
+  "expected": {
+   "accept": true,
+   "code_hash": "2a40db2cf163fd77bf5a2b13d0cc2b3cf9d8263f77dd99d99fd17b594a0c1971"
+  },
+  "program": {
+   "version": 3,
+   "name": "Vault",
+   "state": {
+    "bank": {
+     "type": "resource",
+     "initial": 10
+    },
+    "escrow": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [],
+   "functions": {
+    "run": {
+     "visibility": "public",
+     "params": {
+      "on": "bool",
+      "qty": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "on"
+      ],
+      [
+       "STORE_LOCAL",
+       "_forte_slot_1"
+      ],
+      [
+       "LOAD_LOCAL",
+       "_forte_slot_1"
+      ],
+      [
+       "IF_RESULT",
+       [
+        [
+         "PUSH_UINT",
+         4
+        ],
+        [
+         "TAKE_RESOURCE",
+         "bank",
+         "item"
+        ]
+       ],
+       [
+        [
+         "PUSH_UINT",
+         2
+        ],
+        [
+         "TAKE_RESOURCE",
+         "bank",
+         "item"
+        ]
+       ],
+       [
+        "_forte_slot_2",
+        "resource",
+        "item",
+        "item"
+       ]
+      ],
+      [
+       "BORROW_LOCAL",
+       [
+        [
+         "READ_LOCAL_REF",
+         "_forte_slot_2"
+        ],
+        [
+         "LOAD_ARG",
+         "qty"
+        ],
+        [
+         "GE"
+        ],
+        [
+         "REQUIRE"
+        ],
+        [
+         "LOAD_ARG",
+         "qty"
+        ],
+        [
+         "DRAIN_LOCAL",
+         "_forte_slot_2",
+         "escrow"
+        ]
+       ],
+       "_forte_slot_2",
+       "exclusive"
+      ],
+      [
+       "PUT_RESOURCE",
+       "_forte_slot_2",
+       "bank"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "escrow"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "bank",
+       "escrow"
+      ],
+      "writes": [
+       "bank",
+       "escrow"
+      ],
+      "events": []
+     }
+    }
+   },
+   "code_hash": "2a40db2cf163fd77bf5a2b13d0cc2b3cf9d8263f77dd99d99fd17b594a0c1971"
+  },
+  "calls": [
+   {
+    "function": "run",
+    "args": {
+     "on": true,
+     "qty": 3
+    },
+    "caller": "owner"
+   }
+  ],
+  "expected_storage": {
+   "bank": 7,
+   "escrow": 3
+  },
+  "expected_gas": 16,
+  "expected_return": 3,
+  "tags": [
+   "new-opcodes",
+   "sdk-format"
+  ]
+ },
+ {
+  "id": "C3-mut-tampered-code-hash",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 section 7/9.2: the verifier recomputes code_hash and compares; a tampered hash is rejected.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "code-hash"
+  },
+  "program": {
+   "version": 1,
+   "name": "SecureCounter",
+   "state": {
+    "count": {
+     "type": "u64",
+     "initial": 0
+    },
+    "paused": {
+     "type": "bool",
+     "initial": false
+    }
+   },
+   "functions": {
+    "increment": {
+     "visibility": "public",
+     "params": {
+      "by": "u64"
+     },
+     "code": [
+      [
+       "LOAD_STATE",
+       "paused"
+      ],
+      [
+       "NOT"
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "GT"
+        ]
+       ]
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         100
+        ],
+        [
+         "LE"
+        ]
+       ]
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_LOCAL",
+       "updated"
+      ],
+      [
+       "LOAD_LOCAL",
+       "updated"
+      ],
+      [
+       "STORE_STATE",
+       "count"
+      ]
+     ]
+    },
+    "set_paused": {
+     "visibility": "owner",
+     "params": {
+      "value": "bool"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "value"
+      ],
+      [
+       "STORE_STATE",
+       "paused"
+      ]
+     ]
+    },
+    "reset": {
+     "visibility": "owner",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "IF",
+       [
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "STORE_STATE",
+         "count"
+        ]
+       ],
+       [
+        [
+         "LOAD_STATE",
+         "count"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "EQ"
+        ],
+        [
+         "REQUIRE"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "code_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "tags": [
+   "mutation"
+  ]
+ },
+ {
+  "id": "C3-mut-unknown-opcode",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 section 6: the verifier accepts only the opcode set allowed for the program version; an unknown opcode is rejected even with a self-consistent code_hash.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "opcode"
+  },
+  "program": {
+   "version": 1,
+   "name": "SecureCounter",
+   "state": {
+    "count": {
+     "type": "u64",
+     "initial": 0
+    },
+    "paused": {
+     "type": "bool",
+     "initial": false
+    }
+   },
+   "functions": {
+    "increment": {
+     "visibility": "public",
+     "params": {
+      "by": "u64"
+     },
+     "code": [
+      [
+       "LOAD_STATE",
+       "paused"
+      ],
+      [
+       "NOT"
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "GT"
+        ]
+       ]
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         100
+        ],
+        [
+         "LE"
+        ]
+       ]
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_LOCAL",
+       "updated"
+      ],
+      [
+       "LOAD_LOCAL",
+       "updated"
+      ],
+      [
+       "STORE_STATE",
+       "count"
+      ],
+      [
+       "NO_SUCH_OPCODE"
+      ]
+     ]
+    },
+    "set_paused": {
+     "visibility": "owner",
+     "params": {
+      "value": "bool"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "value"
+      ],
+      [
+       "STORE_STATE",
+       "paused"
+      ]
+     ]
+    },
+    "reset": {
+     "visibility": "owner",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "IF",
+       [
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "STORE_STATE",
+         "count"
+        ]
+       ],
+       [
+        [
+         "LOAD_STATE",
+         "count"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "EQ"
+        ],
+        [
+         "REQUIRE"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "code_hash": "723adf2070c4855687f6f3ca7cf28c355df15da3c633abd9f1af30414929d460"
+  },
+  "tags": [
+   "mutation"
+  ]
+ },
+ {
+  "id": "C3-mut-v4-missing-signatures-key",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 section 5: version 4 requires the signatures key (value 'auto'); a v4 program without it is rejected.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "version-keys"
+  },
+  "program": {
+   "version": 4,
+   "name": "QuantumParallelVault",
+   "state": {
+    "free": {
+     "type": "resource",
+     "initial": 100
+    },
+    "locked": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "free"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "locked"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "available": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "free"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "free"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "GE"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "free",
+       "ticket"
+      ],
+      [
+       "PUT_RESOURCE",
+       "ticket",
+       "locked"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "locked"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "free",
+       "locked"
+      ],
+      "writes": [
+       "free",
+       "locked"
+      ],
+      "events": []
+     }
+    }
+   },
+   "parallel": "auto",
+   "code_hash": "4ee2507a23090c8ff7413457592d3a947e06e854e668d7072278dd32b789b3ee"
+  },
+  "tags": [
+   "mutation"
+  ]
+ },
+ {
+  "id": "C3-mut-v5-wrong-compact-proof",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 section 5: version 5 requires compact_proof == 'prefer_fn_dsa_1024'; any other value is rejected.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "version-keys"
+  },
+  "program": {
+   "version": 5,
+   "name": "QuantumCompactVault",
+   "state": {
+    "available": {
+     "type": "resource",
+     "initial": 100
+    },
+    "locked": {
+     "type": "resource",
+     "initial": 0
+    }
+   },
+   "events": {},
+   "invariants": [
+    [
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "available"
+     ],
+     [
+      "LOAD_RESOURCE_BALANCE",
+      "locked"
+     ],
+     [
+      "ADD"
+     ],
+     [
+      "PUSH_UINT",
+      100
+     ],
+     [
+      "EQ"
+     ],
+     [
+      "REQUIRE"
+     ]
+    ]
+   ],
+   "functions": {
+    "free_balance": {
+     "visibility": "public",
+     "params": {},
+     "code": [
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "available"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "view",
+     "effects": {
+      "reads": [
+       "available"
+      ],
+      "writes": [],
+      "events": []
+     }
+    },
+    "lock": {
+     "visibility": "public",
+     "params": {
+      "amount": "u64"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_ARG",
+       "amount"
+      ],
+      [
+       "TAKE_RESOURCE",
+       "available",
+       "ticket"
+      ],
+      [
+       "PUT_RESOURCE",
+       "ticket",
+       "locked"
+      ],
+      [
+       "LOAD_RESOURCE_BALANCE",
+       "locked"
+      ],
+      [
+       "RETURN"
+      ]
+     ],
+     "return_type": "u64",
+     "mode": "write",
+     "effects": {
+      "reads": [
+       "available",
+       "locked"
+      ],
+      "writes": [
+       "available",
+       "locked"
+      ],
+      "events": []
+     }
+    }
+   },
+   "signatures": "auto",
+   "parallel": "auto",
+   "compact_proof": "prefer_something_else",
+   "code_hash": "a3bfe6e73c2921287b333b8b7dedc304fafa6ed347faff01648c8aefde30738a"
+  },
+  "tags": [
+   "mutation"
+  ]
+ },
+ {
+  "id": "C3-mut-version-9",
+  "corpus": "C3",
+  "kind": "program",
+  "basis": "SPEC v0 section 5: program versions are 1..5; version 9 is outside the defined range and rejected.",
+  "basis_kind": "spec",
+  "expected": {
+   "accept": false,
+   "error_category": "version-keys"
+  },
+  "program": {
+   "version": 9,
+   "name": "SecureCounter",
+   "state": {
+    "count": {
+     "type": "u64",
+     "initial": 0
+    },
+    "paused": {
+     "type": "bool",
+     "initial": false
+    }
+   },
+   "functions": {
+    "increment": {
+     "visibility": "public",
+     "params": {
+      "by": "u64"
+     },
+     "code": [
+      [
+       "LOAD_STATE",
+       "paused"
+      ],
+      [
+       "NOT"
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "GT"
+        ]
+       ]
+      ],
+      [
+       "SC_AND",
+       [
+        [
+         "LOAD_ARG",
+         "by"
+        ],
+        [
+         "PUSH_UINT",
+         100
+        ],
+        [
+         "LE"
+        ]
+       ]
+      ],
+      [
+       "REQUIRE"
+      ],
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "LOAD_ARG",
+       "by"
+      ],
+      [
+       "ADD"
+      ],
+      [
+       "STORE_LOCAL",
+       "updated"
+      ],
+      [
+       "LOAD_LOCAL",
+       "updated"
+      ],
+      [
+       "STORE_STATE",
+       "count"
+      ]
+     ]
+    },
+    "set_paused": {
+     "visibility": "owner",
+     "params": {
+      "value": "bool"
+     },
+     "code": [
+      [
+       "LOAD_ARG",
+       "value"
+      ],
+      [
+       "STORE_STATE",
+       "paused"
+      ]
+     ]
+    },
+    "reset": {
+     "visibility": "owner",
+     "params": {},
+     "code": [
+      [
+       "LOAD_STATE",
+       "count"
+      ],
+      [
+       "PUSH_UINT",
+       0
+      ],
+      [
+       "GT"
+      ],
+      [
+       "IF",
+       [
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "STORE_STATE",
+         "count"
+        ]
+       ],
+       [
+        [
+         "LOAD_STATE",
+         "count"
+        ],
+        [
+         "PUSH_UINT",
+         0
+        ],
+        [
+         "EQ"
+        ],
+        [
+         "REQUIRE"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "code_hash": "aa123261c0b31f2c6c4a81c737fb591d01cc97a2f2cc4ce392b82654853cc98a"
+  },
+  "tags": [
+   "mutation"
+  ]
+ }
+]

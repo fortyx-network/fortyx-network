@@ -1,0 +1,6 @@
+contract ProbeUnknownName {
+  state count: u64 = 0;
+  pub fn f() -> u64 {
+    return missing;
+  }
+}

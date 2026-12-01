@@ -1,0 +1,189 @@
+// Replace the sample address with a real devnet wallet's fort1 address.
+contract RestrictedTreasury {
+  max_transfer 100;
+  allow_recipient "fort10000000000000000000000000000000000000000";
+}
+// FORTE v4: ML-DSA-65 now; FN-DSA later only after audited protocol activation.
+// Parallelism runs automatically only across non-conflicting txs/contracts.
+contract QuantumParallelVault {
+    signatures auto;
+    parallel auto;
+
+    state free: resource = 100;
+    state locked: resource = 0;
+    invariant (balance(free) + balance(locked) == 100);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require(amount > 0);
+        borrow free { require(balance(free) >= amount); }
+        let ticket: resource = take free(amount);
+        put ticket -> locked;
+        return balance(locked);
+    }
+}
+// New syntax: lexical borrow scopes; compiler erases markers after checking.
+contract SafeEscrow {
+    state available: resource = 100;
+    state reserved: resource = 0;
+    state total_calls: u64 = 0;
+    invariant (balance(available) + balance(reserved) == 100);
+    pub view fn supply() -> u64 {
+        borrow available {
+            return balance(available) + balance(reserved);
+        }
+    }
+    pub fn lock(amount: u64) -> u64 {
+        borrow available {
+            require(amount > 0 && balance(available) >= amount);
+        }
+        let asset: resource = take available(amount);
+        put asset -> reserved;
+        borrow_mut total_calls {
+            set total_calls = total_calls + 1;
+        }
+        return balance(reserved);
+    }
+}
+// FORTE v5: future intent only. NO FN-DSA signatures are accepted today.
+contract QuantumCompactVault {
+    signatures auto;
+    signatures compact_proof prefer fn_dsa_1024;
+    parallel auto;
+
+    state available: resource = 100;
+    state locked: resource = 0;
+    invariant (balance(available) + balance(locked) == 100);
+
+    pub view fn free_balance() -> u64 { return balance(available); }
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        let ticket: resource = take available(amount);
+        put ticket -> locked;
+        return balance(locked);
+    }
+}
+contract LinearVault {
+    state free: resource = 100;
+    state escrow: resource = 0;
+    invariant (balance(free) + balance(escrow) == 100);
+
+    event Locked(amount: u64, remaining: u64);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        let ticket: resource = take free(amount);
+        put ticket -> escrow;
+        emit Locked(amount, balance(free));
+        return balance(escrow);
+    }
+}
+// FORTE v0.4: a typed, executable on-chain policy (not general EVM code)
+contract ParallelSafe {
+    max_transfer 100;
+    let max_safe_amount: u64 = 25;
+    let earliest_height: u64 = 2;
+    let enabled: bool = true;
+    require (enabled && amount <= max_safe_amount);
+    require (block_height >= earliest_height);
+    require (sender_balance >= amount && fee == 1);
+}
+// FORTE v0.6: typed return values, events, effect-safe views, invariants.
+// Never use this example for real money: it tracks only an internal counter.
+contract GuardedTreasury {
+    state reserve: u64 = 100;
+    state maximum: u64 = 1000;
+    state paused: bool = false;
+
+    invariant (reserve <= maximum);
+
+    event Reduced(by: u64, remaining: u64);
+
+    pub view fn balance() -> u64 {
+        return reserve;
+    }
+
+    pub view fn is_paused() -> bool {
+        return paused;
+    }
+
+    pub fn reduce(by: u64) -> u64 {
+        require (!paused && by > 0 && reserve >= by);
+        set reserve = reserve - by;
+        emit Reduced(by, reserve);
+        return reserve;
+    }
+
+    fn pause() {
+        set paused = true;
+    }
+}
+// Replace each PLACEHOLDER with the PUBLIC KEY hex of a newly generated wallet.
+// Do not paste your private keys. This template cannot compile until edited.
+contract HighSecurityVault {
+  max_transfer 100;
+  guardian_threshold 2;
+  guardian ed25519-demo "PASTE_GUARD1_PUBLIC_KEY_HEX";
+  guardian ed25519-demo "PASTE_GUARD2_PUBLIC_KEY_HEX";
+  guardian ed25519-demo "PASTE_GUARD3_PUBLIC_KEY_HEX";
+}
+contract LinearEscrow {
+    state free: resource = 100;
+    state escrow: resource = 0;
+
+    invariant (balance(free) + balance(escrow) == 100);
+
+    event Locked(amount: u64);
+
+    pub view fn available() -> u64 {
+        return balance(free);
+    }
+
+    pub fn lock(amount: u64) -> u64 {
+        require (amount > 0);
+        move free -> escrow (amount);
+        emit Locked(amount);
+        return balance(escrow);
+    }
+
+    fn release(amount: u64) {
+        move escrow -> free (amount);
+    }
+}
+// FORTE 0.5: safe state-changing smart contract. No dynamic calls or host I/O.
+contract SecureCounter {
+  state count: u64 = 0;
+  state paused: bool = false;
+
+  // PUBLIC: anyone may call, but a caller cannot bypass the checks.
+  pub fn increment(by: u64) {
+    require (!paused && by > 0 && by <= 100);
+    let updated: u64 = count + by;
+    set count = updated;
+  }
+
+  // Owner-only by default (no 'pub').
+  fn set_paused(value: bool) {
+    set paused = value;
+  }
+
+  fn reset() {
+    if (count > 0) {
+      set count = 0;
+    } else {
+      require (count == 0);
+    }
+  }
+}
+// FORTE v0.2 -- restricted policy compiled into a metered deterministic VM
+contract SecureVault {
+  max_transfer 250;
+  cooldown_blocks 2;
+}

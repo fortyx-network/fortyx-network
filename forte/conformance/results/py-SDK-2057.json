@@ -1,0 +1,834 @@
+{
+ "C1-secure_counter_v05": {
+  "compile": {
+   "accept": true,
+   "code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 17,
+    "return": null,
+    "events": [],
+    "storage": {
+     "count": 5,
+     "paused": false
+    }
+   },
+   {
+    "ok": true,
+    "gas": 17,
+    "return": null,
+    "events": [],
+    "storage": {
+     "count": 8,
+     "paused": false
+    }
+   }
+  ],
+  "final_storage": {
+   "count": 8,
+   "paused": false
+  }
+ },
+ "C1-linear_escrow_v08": {
+  "compile": {
+   "accept": true,
+   "code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "free": 100,
+     "escrow": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 16,
+    "return": 40,
+    "events": [
+     {
+      "event": "Locked",
+      "fields": {
+       "amount": 40
+      }
+     }
+    ],
+    "storage": {
+     "free": 60,
+     "escrow": 40
+    }
+   }
+  ],
+  "final_storage": {
+   "free": 60,
+   "escrow": 40
+  }
+ },
+ "C1-forte_linear_v100": {
+  "compile": {
+   "accept": true,
+   "code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "free": 100,
+     "escrow": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 18,
+    "return": 25,
+    "events": [
+     {
+      "event": "Locked",
+      "fields": {
+       "amount": 25,
+       "remaining": 75
+      }
+     }
+    ],
+    "storage": {
+     "free": 75,
+     "escrow": 25
+    }
+   }
+  ],
+  "final_storage": {
+   "free": 75,
+   "escrow": 25
+  }
+ },
+ "C1-forte_borrow_v130": {
+  "compile": {
+   "accept": true,
+   "code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 10,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "available": 100,
+     "reserved": 0,
+     "total_calls": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 23,
+    "return": 10,
+    "events": [],
+    "storage": {
+     "available": 90,
+     "reserved": 10,
+     "total_calls": 1
+    }
+   }
+  ],
+  "final_storage": {
+   "available": 90,
+   "reserved": 10,
+   "total_calls": 1
+  }
+ },
+ "C1-forte_auto_v150": {
+  "compile": {
+   "accept": true,
+   "code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9",
+   "version": 4
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "free": 100,
+     "locked": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 19,
+    "return": 7,
+    "events": [],
+    "storage": {
+     "free": 93,
+     "locked": 7
+    }
+   }
+  ],
+  "final_storage": {
+   "free": 93,
+   "locked": 7
+  }
+ },
+ "C1-forte_compact_proof_v160": {
+  "compile": {
+   "accept": true,
+   "code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94",
+   "version": 5
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 8,
+    "return": 100,
+    "events": [],
+    "storage": {
+     "available": 100,
+     "locked": 0
+    }
+   },
+   {
+    "ok": true,
+    "gas": 15,
+    "return": 9,
+    "events": [],
+    "storage": {
+     "available": 91,
+     "locked": 9
+    }
+   }
+  ],
+  "final_storage": {
+   "available": 91,
+   "locked": 9
+  }
+ },
+ "C1-minimal-v1": {
+  "compile": {
+   "accept": true,
+   "code_hash": "0f4cfe3843e3060568ff66b354325977f9cf5e478bb895217458532f233577b4",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0f4cfe3843e3060568ff66b354325977f9cf5e478bb895217458532f233577b4",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 4,
+    "return": null,
+    "events": [],
+    "storage": {
+     "x": 1
+    }
+   }
+  ],
+  "final_storage": {
+   "x": 1
+  }
+ },
+ "C1-POLICY-forte_v04_guard": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: expected fn, got max_transfer at offset 102"
+  }
+ },
+ "C1-POLICY-guarded_treasury_v06": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: invalid or reserved identifier balance at offset 372"
+  }
+ },
+ "C1-POLICY-allowlist_template": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: expected fn, got max_transfer at offset 105"
+  }
+ },
+ "C1-POLICY-guardian_template": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: expected fn, got max_transfer at offset 190"
+  }
+ },
+ "C1-POLICY-vault": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: expected fn, got max_transfer at offset 101"
+  }
+ },
+ "C3-prog-C1-secure_counter_v05": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "e3c964989346d0a848a772e5f7d7674d35032671a4405aed63a143ea59e3519e"
+ },
+ "C3-prog-C1-linear_escrow_v08": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "192c1e25188dbf099efc2d29655865a492d91d2daf423cb5287b4da000c8ac78"
+ },
+ "C3-prog-C1-forte_linear_v100": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "53c040bd2a1bc4c44815ff6747c8b5000d4871320de60feee8811bbac526342b"
+ },
+ "C3-prog-C1-forte_borrow_v130": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0e375fb96068bd4f6c60eaf15b58844eaa49e3cb3600375fab43ce8746ddcb60"
+ },
+ "C3-prog-C1-forte_auto_v150": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "a6ac2b9e499c55da2f8e2ef02382dea9289916a0878b3b775326c8dcfa4343a9"
+ },
+ "C3-prog-C1-forte_compact_proof_v160": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "a434fe0164079676dacdaa4c7597f3d3e468a60701c67e61fd4b76e4b11dda94"
+ },
+ "C3-prog-C1-minimal-v1": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0f4cfe3843e3060568ff66b354325977f9cf5e478bb895217458532f233577b4"
+ },
+ "C3-prog-D1-unreachable": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: unreachable instruction after guaranteed return"
+  },
+  "program_code_hash": "baf50771a7e7ac4a8388bb125fa2aa99f3ed87a2e2a6c1473eb4dc2a9530af62"
+ },
+ "C3-prog-D3-relaxed-join": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "ee3e886c727fd0a9612c0ab98593c08e7bab1711a7bcce50c9d24d3088a4f6b1"
+ },
+ "C3-prog-send-resource": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "08fd5484d6c118c88c98d0e523c0f6b7a2a4217c5c135baf1371810633e62d54"
+ },
+ "C3-prog-new-opcodes": {
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "2a40db2cf163fd77bf5a2b13d0cc2b3cf9d8263f77dd99d99fd17b594a0c1971",
+  "calls": [
+   {
+    "ok": true,
+    "gas": 16,
+    "return": 3,
+    "events": [],
+    "storage": {
+     "bank": 7,
+     "escrow": 3
+    }
+   }
+  ],
+  "final_storage": {
+   "bank": 7,
+   "escrow": 3
+  }
+ },
+ "C3-mut-tampered-code-hash": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: compiled program hash mismatch"
+  },
+  "program_code_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "C3-mut-unknown-opcode": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: forbidden or malformed opcode"
+  },
+  "program_code_hash": "723adf2070c4855687f6f3ca7cf28c355df15da3c633abd9f1af30414929d460"
+ },
+ "C3-mut-v4-missing-signatures-key": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: malformed program"
+  },
+  "program_code_hash": "4ee2507a23090c8ff7413457592d3a947e06e854e668d7072278dd32b789b3ee"
+ },
+ "C3-mut-v5-wrong-compact-proof": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: invalid FORTE v5 compact proof preference"
+  },
+  "program_code_hash": "a3bfe6e73c2921287b333b8b7dedc304fafa6ed347faff01648c8aefde30738a"
+ },
+ "C3-mut-version-9": {
+  "verify": {
+   "accept": false,
+   "error": "CompileError: malformed program"
+  },
+  "program_code_hash": "aa123261c0b31f2c6c4a81c737fb591d01cc97a2f2cc4ce392b82654853cc98a"
+ },
+ "C5-D1-unreachable-after-return": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: unreachable statement after guaranteed return"
+  }
+ },
+ "C5-D1-unreachable-in-branch": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: unreachable statement after guaranteed return"
+  }
+ },
+ "C5-D2-view-take": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-D3-asymmetric-join": {
+  "compile": {
+   "accept": true,
+   "code_hash": "ee3e886c727fd0a9612c0ab98593c08e7bab1711a7bcce50c9d24d3088a4f6b1",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "ee3e886c727fd0a9612c0ab98593c08e7bab1711a7bcce50c9d24d3088a4f6b1"
+ },
+ "C5-D3-symmetric-join": {
+  "compile": {
+   "accept": true,
+   "code_hash": "6f2e4e76a4ad7c1333b998b2aa5f3c1c013d85c16302a2f30db9242885305f5f",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "6f2e4e76a4ad7c1333b998b2aa5f3c1c013d85c16302a2f30db9242885305f5f"
+ },
+ "C5-send-source-syntax": {
+  "compile": {
+   "accept": true,
+   "code_hash": "08fd5484d6c118c88c98d0e523c0f6b7a2a4217c5c135baf1371810633e62d54",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "08fd5484d6c118c88c98d0e523c0f6b7a2a4217c5c135baf1371810633e62d54"
+ },
+ "C5-grid-both-consume-return-write": {
+  "compile": {
+   "accept": true,
+   "code_hash": "868c7934b8af2bc6ee9b7464ec2c8b75f42c1b248c7ae3fd3a6d45ff5571032f",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "868c7934b8af2bc6ee9b7464ec2c8b75f42c1b248c7ae3fd3a6d45ff5571032f"
+ },
+ "C5-grid-both-consume-return-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-grid-one-return-one-fallthrough-write": {
+  "compile": {
+   "accept": true,
+   "code_hash": "b5698329a1cbb4b6dc380f5e8d68a33753e11bcc7ccb863a5e3785ee58a48640",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "b5698329a1cbb4b6dc380f5e8d68a33753e11bcc7ccb863a5e3785ee58a48640"
+ },
+ "C5-grid-one-return-one-fallthrough-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-grid-both-fallthrough-consume-after-write": {
+  "compile": {
+   "accept": true,
+   "code_hash": "a8d21b2fbb7ee03d6c7186f4a80ee5171e46165c5a0d8080dd6426b1207f25b0",
+   "version": 3
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "a8d21b2fbb7ee03d6c7186f4a80ee5171e46165c5a0d8080dd6426b1207f25b0"
+ },
+ "C5-grid-both-fallthrough-consume-after-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-grid-one-branch-leaks-write": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: linear resource must be consumed on all continuing branches"
+  }
+ },
+ "C5-grid-one-branch-leaks-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-grid-both-branches-leak-write": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: linear resource must be consumed before return"
+  }
+ },
+ "C5-grid-both-branches-leak-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view function cannot take resources"
+  }
+ },
+ "C5-borrow-shared-write": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: cannot mutate state while immutably borrowed: x"
+  }
+ },
+ "C5-borrow-mut-in-view": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: view cannot take exclusive borrow"
+  }
+ },
+ "C5-borrow-invoke-inside": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: cross-contract invoke forbidden while borrowed"
+  }
+ },
+ "C5-borrow-shared-read-ok": {
+  "compile": {
+   "accept": true,
+   "code_hash": "06456ca0546d3ee88a646733e4a601da115d335a905e6efd520b1de97061f122",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "06456ca0546d3ee88a646733e4a601da115d335a905e6efd520b1de97061f122"
+ },
+ "C5-borrow-two-shared-ok": {
+  "compile": {
+   "accept": true,
+   "code_hash": "6b2d3adceec45e174dfa8ae962e9058cdab8d53d40a2f5aba2a067a00c17f1be",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "6b2d3adceec45e174dfa8ae962e9058cdab8d53d40a2f5aba2a067a00c17f1be"
+ },
+ "C5-borrow-mut-conflict": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: conflicting state field borrow: x"
+  }
+ },
+ "C6-fields-32": {
+  "compile": {
+   "accept": true,
+   "code_hash": "578e071c778164aa2cea1d5069d44d0ae2f8c972f8a9e51b49d1c938c51688e4",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "578e071c778164aa2cea1d5069d44d0ae2f8c972f8a9e51b49d1c938c51688e4"
+ },
+ "C6-fields-33": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many state fields"
+  }
+ },
+ "C6-functions-24": {
+  "compile": {
+   "accept": true,
+   "code_hash": "c1c00685984a7fb59e22ffcb55667ee0180516ae7bb3789db6981b98b4757f54",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "c1c00685984a7fb59e22ffcb55667ee0180516ae7bb3789db6981b98b4757f54"
+ },
+ "C6-functions-25": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many functions"
+  }
+ },
+ "C6-params-8": {
+  "compile": {
+   "accept": true,
+   "code_hash": "649137113618c2ed25b76c1d395d4ad6cd9df80c5f9d0ff098af14a76af7a471",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "649137113618c2ed25b76c1d395d4ad6cd9df80c5f9d0ff098af14a76af7a471"
+ },
+ "C6-params-9": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many parameters"
+  }
+ },
+ "C6-events-16": {
+  "compile": {
+   "accept": true,
+   "code_hash": "0a271ef127306033f852af8f0b8f943e6b643b74d9a95ca92993ae4ef5eec9b1",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0a271ef127306033f852af8f0b8f943e6b643b74d9a95ca92993ae4ef5eec9b1"
+ },
+ "C6-events-17": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many event declarations"
+  }
+ },
+ "C6-eventfields-6": {
+  "compile": {
+   "accept": true,
+   "code_hash": "0090792e4af273e6209bbc32d11fb483d201ec0142c03829d03a7d1d2d7a4ae3",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0090792e4af273e6209bbc32d11fb483d201ec0142c03829d03a7d1d2d7a4ae3"
+ },
+ "C6-eventfields-7": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many event fields"
+  }
+ },
+ "C6-invariants-16": {
+  "compile": {
+   "accept": true,
+   "code_hash": "98db438a16bd51a023dda876dd30fb5bbc84fd4fc5eaca529dc9f055a0882d97",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "98db438a16bd51a023dda876dd30fb5bbc84fd4fc5eaca529dc9f055a0882d97"
+ },
+ "C6-invariants-17": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too many invariants"
+  }
+ },
+ "C6-nesting-5": {
+  "compile": {
+   "accept": true,
+   "code_hash": "66ff2f62cac74fb5819e9d8e6e95c7b3a570694afa0da22bdcb1782320a9dbdf",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "66ff2f62cac74fb5819e9d8e6e95c7b3a570694afa0da22bdcb1782320a9dbdf"
+ },
+ "C6-nesting-6": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: too deeply nested"
+  }
+ },
+ "C6-source-32768": {
+  "compile": {
+   "accept": true,
+   "code_hash": "42d89b945430cca08cc84af8a372fb74e37acaccd2ca31a8017df9a20a17e419",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "42d89b945430cca08cc84af8a372fb74e37acaccd2ca31a8017df9a20a17e419"
+ },
+ "C6-source-32769": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: FORTE source too large"
+  }
+ },
+ "C6-ident-64": {
+  "compile": {
+   "accept": true,
+   "code_hash": "0b1cb083589a415c4ad159bdf91ef590d2e83d137b7166960b8f2c73fd7b3cee",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "0b1cb083589a415c4ad159bdf91ef590d2e83d137b7166960b8f2c73fd7b3cee"
+ },
+ "C6-ident-65": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: invalid or reserved identifier xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx at offset 19"
+  }
+ },
+ "C6-exprdepth-40": {
+  "compile": {
+   "accept": true,
+   "code_hash": "94aebb58e9da3443db33554cfdd99e0da6c1319c8a7d9b427a6cc544e75dcd35",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "94aebb58e9da3443db33554cfdd99e0da6c1319c8a7d9b427a6cc544e75dcd35"
+ },
+ "C6-exprdepth-80": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: expression nesting limit exceeded"
+  }
+ },
+ "C6-instructions-512": {
+  "compile": {
+   "accept": true,
+   "code_hash": "165488daf8e7cb303bee1b4cd66b8251b7eef47e58453763c25e47ac44d9e659",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "165488daf8e7cb303bee1b4cd66b8251b7eef47e58453763c25e47ac44d9e659"
+ },
+ "C6-instructions-516": {
+  "compile": {
+   "accept": false,
+   "error": "CompileError: instruction budget exceeded"
+  }
+ },
+ "C6-u64-overflow": {
+  "compile": {
+   "accept": true,
+   "code_hash": "b863b29a194b1116a348a9f08c66e5eb884c5544c303b2f7262c8889f59fe805",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "b863b29a194b1116a348a9f08c66e5eb884c5544c303b2f7262c8889f59fe805",
+  "calls": [
+   {
+    "ok": false,
+    "error": "ContractFault: checked u64 overflow/underflow"
+   }
+  ],
+  "final_storage": {
+   "x": 18446744073709551615
+  }
+ },
+ "C6-u64-div-zero": {
+  "compile": {
+   "accept": true,
+   "code_hash": "c159f40ae3f66f27e93105a19dba28cd3a786a6acb5cec756cd35ee703e7390b",
+   "version": 2
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "c159f40ae3f66f27e93105a19dba28cd3a786a6acb5cec756cd35ee703e7390b",
+  "calls": [
+   {
+    "ok": false,
+    "error": "ContractFault: division by zero"
+   }
+  ],
+  "final_storage": {
+   "x": 0
+  }
+ },
+ "C6-require-false": {
+  "compile": {
+   "accept": true,
+   "code_hash": "af1fe76326f3aa1bd23eb8c27182c4d865519122c9ccb17753de9b789a5296d6",
+   "version": 1
+  },
+  "verify": {
+   "accept": true
+  },
+  "program_code_hash": "af1fe76326f3aa1bd23eb8c27182c4d865519122c9ccb17753de9b789a5296d6",
+  "calls": [
+   {
+    "ok": false,
+    "error": "ContractFault: FORTE require failed"
+   }
+  ],
+  "final_storage": {
+   "x": 0
+  }
+ }
+}
