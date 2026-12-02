@@ -81,10 +81,10 @@ fn resources() -> Vec<(&'static str, &'static str, &'static str)> {
         // read into memory whole. The public proxy serves the same
         // paths from its own downloads directory and never forwards
         // them here; these routes keep loopback behaviour identical.
-        ("/downloads/FORTYX-NETWORK-v1.9-20261201.zip", "downloads/FORTYX-NETWORK-v1.9-20261201.zip", "application/zip"),
-        ("/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256", "downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256", "text/plain; charset=utf-8"),
-        ("/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "application/gzip"),
-        ("/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256", "downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256", "text/plain; charset=utf-8"),
+        ("/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip", "downloads/FORTYX-NETWORK-v1.9.1-20261202.zip", "application/zip"),
+        ("/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip.sha256", "downloads/FORTYX-NETWORK-v1.9.1-20261202.zip.sha256", "text/plain; charset=utf-8"),
+        ("/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz", "downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz", "application/gzip"),
+        ("/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz.sha256", "downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz.sha256", "text/plain; charset=utf-8"),
         ("/downloads/FULLNODE_INSTALL_GUIDE_JA.md", "downloads/FULLNODE_INSTALL_GUIDE_JA.md", "text/markdown; charset=utf-8"),
     ]
 }

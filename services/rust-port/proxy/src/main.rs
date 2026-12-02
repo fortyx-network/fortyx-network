@@ -476,18 +476,18 @@ impl Proxy {
 /// `Proxy::get`.
 fn download_route(path: &str) -> Option<(&'static str, &'static str, bool)> {
     match path {
-        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip" => {
-            Some(("FORTYX-NETWORK-v1.9-20261201.zip", "application/zip", true))
+        "/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip" => {
+            Some(("FORTYX-NETWORK-v1.9.1-20261202.zip", "application/zip", true))
         }
-        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256" => {
-            Some(("FORTYX-NETWORK-v1.9-20261201.zip.sha256", "text/plain; charset=utf-8", false))
+        "/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip.sha256" => {
+            Some(("FORTYX-NETWORK-v1.9.1-20261202.zip.sha256", "text/plain; charset=utf-8", false))
         }
-        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz" => {
-            Some(("fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz", "application/gzip", true))
+        "/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz" => {
+            Some(("fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz", "application/gzip", true))
         }
-        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256" => {
+        "/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz.sha256" => {
             Some((
-                "fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256",
+                "fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz.sha256",
                 "text/plain; charset=utf-8",
                 false,
             ))
@@ -2046,10 +2046,10 @@ fn main() {
         // plan A). These are streamed from disk by the proxy itself
         // (see the interception in Proxy::get); they are never
         // forwarded upstream, whose responses are capped at MAX_RESP.
-        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip",
-        "/downloads/FORTYX-NETWORK-v1.9-20261201.zip.sha256",
-        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz",
-        "/downloads/fortyx-fullnode-v0.1.1-linux-x86_64.tar.gz.sha256",
+        "/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip",
+        "/downloads/FORTYX-NETWORK-v1.9.1-20261202.zip.sha256",
+        "/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz",
+        "/downloads/fortyx-fullnode-v0.1.2-linux-x86_64.tar.gz.sha256",
         "/downloads/FULLNODE_INSTALL_GUIDE_JA.md",
     ]
     .into_iter()
